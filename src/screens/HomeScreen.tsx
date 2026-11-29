@@ -1,4 +1,5 @@
 import Botao from '../components/Botao';
+import BotaoInstalar from '../components/BotaoInstalar';
 import { JOGOS } from '../games/registry';
 import type { FichaDoJogo } from '../games/tipos';
 
@@ -29,9 +30,12 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
         </button>
       ))}
 
-      <Botao cor="branco" className="empurra" onClick={aoAbrirJogadores}>
-        👥 Jogadores ({totalJogadores})
-      </Botao>
+      <div className="empurra" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+        <BotaoInstalar />
+        <Botao cor="branco" onClick={aoAbrirJogadores}>
+          👥 Jogadores ({totalJogadores})
+        </Botao>
+      </div>
     </div>
   );
 }

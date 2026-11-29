@@ -11,6 +11,20 @@ npm run dev     # abre o app em modo desenvolvimento
 npm run build   # gera a versão final na pasta dist/
 ```
 
+## 📲 App instalável (PWA)
+
+O app é um **PWA**: pode ser instalado no celular e funciona **sem internet**.
+
+- **Android (Chrome):** toque em "📲 Instalar o app no celular" na tela inicial
+  (ou menu ⋮ > "Instalar app").
+- **iPhone (Safari):** botão Compartilhar > "Adicionar à Tela de Início".
+
+> A instalação só funciona quando o app está publicado num endereço **https**
+> (ou em `localhost` no computador). O teste com `npm run dev -- --host` pelo
+> Wi-Fi abre o app, mas não oferece a instalação.
+
+Arquivos envolvidos: `vite.config.ts` (manifesto e service worker) e `public/icons/` (ícones).
+
 ## Brincadeiras
 
 ### 🕵️ Impostor
