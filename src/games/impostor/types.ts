@@ -31,3 +31,9 @@ export type Resultado = {
 
 // Placar acumulado: nome -> pontos.
 export type Placar = Record<string, number>;
+
+// O que foi decidido no fim da partida.
+export type Decisao = {
+  impostorAcertou: boolean;  // impostor pego adivinhou a palavra?
+  ganhos: Placar;            // pontos ganhos nesta partida
+};

@@ -10,3 +10,28 @@ npm install     # baixa as dependências (só na primeira vez)
 npm run dev     # abre o app em modo desenvolvimento
 npm run build   # gera a versão final na pasta dist/
 ```
+
+## Brincadeiras
+
+### 🕵️ Impostor
+Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
+1. Configure o número de impostores, a categoria, a dica e o tempo por fala.
+2. Passe o celular: cada um vê o próprio papel e esconde antes de passar.
+3. Rodadas de falas: cada um diz uma palavra ou frase curta sobre a palavra secreta.
+4. Votação secreta (com desempate, se precisar).
+5. Se pegarem o impostor, ele tem uma última chance de adivinhar a palavra.
+
+**Pontos:** votou no impostor pego = +1 · impostor que escapou = +2 · impostor pego que adivinhou = +2.
+
+## Onde fica cada coisa
+
+| Pasta/arquivo | O que faz |
+|---|---|
+| `src/App.tsx` | Decide qual tela aparece |
+| `src/screens/` | Telas gerais (início, jogadores) |
+| `src/games/registry.ts` | Lista de brincadeiras do menu (adicione jogos novos aqui) |
+| `src/games/impostor/` | Tudo do Impostor: regras (`logic.ts`) e telas (`screens/`) |
+| `src/data/palavras/` | Listas de palavras em JSON (fácil de editar) |
+| `src/components/` | Peças reutilizáveis (botão, topo, cronômetro) |
+| `src/lib/` | Salvar no aparelho e funções de sorteio |
+| `src/styles/global.css` | Cores e visual |
