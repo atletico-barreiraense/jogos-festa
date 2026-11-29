@@ -11,6 +11,7 @@ Feito com React + TypeScript + Vite. Não precisa de servidor: tudo fica salvo n
 npm install     # baixa as dependências (só na primeira vez)
 npm run dev     # abre o app em modo desenvolvimento
 npm run build   # gera a versão final na pasta dist/
+npm test        # roda os testes automáticos
 ```
 
 ## 🌐 Publicação
