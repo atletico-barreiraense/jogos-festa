@@ -1,1 +1,165 @@
-body{font-family:sans-serif}
+/* ============================================================
+   Estilos globais: valem para o app inteiro.
+   As cores ficam em "variáveis" (--nome) para trocar fácil.
+   ============================================================ */
+:root {
+  --roxo: #7b2ff7;
+  --rosa: #f107a3;
+  --amarelo: #ffd23f;
+  --verde: #2ec4b6;
+  --laranja: #ff8c42;
+  --vermelho: #ef476f;
+  --branco: #ffffff;
+  --texto-escuro: #2b1a4a;
+  --cartao: rgba(255, 255, 255, 0.16);
+  --raio: 20px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { margin: 0; min-height: 100%; }
+
+body {
+  font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  font-size: 19px;
+  color: var(--branco);
+  background: linear-gradient(160deg, var(--roxo) 0%, var(--rosa) 100%) fixed;
+  background-color: var(--roxo);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Coluna central com largura de celular, mesmo em telas grandes */
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+}
+
+.tela { display: flex; flex-direction: column; gap: 16px; flex: 1; }
+.tela-centro { justify-content: center; text-align: center; }
+.empurra { margin-top: auto; } /* joga o elemento para o fim da tela */
+
+h1 { font-size: 2.2rem; margin: 8px 0; text-align: center; text-shadow: 0 3px 0 rgba(0,0,0,.18); }
+h2 { font-size: 1.6rem; margin: 4px 0; }
+p  { margin: 0; line-height: 1.4; }
+.sutil { opacity: .85; font-size: .95rem; }
+.gigante { font-size: 2.6rem; font-weight: 800; line-height: 1.15; word-break: break-word; }
+.emoji-grande { font-size: 4.5rem; line-height: 1; }
+
+/* ---------- Botões ---------- */
+.botao {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: var(--raio);
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--texto-escuro);
+  background: var(--amarelo);
+  box-shadow: 0 5px 0 rgba(0,0,0,.22);
+  cursor: pointer;
+  transition: transform .08s, box-shadow .08s;
+}
+.botao:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.22); }
+.botao:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.botao.verde    { background: var(--verde); }
+.botao.laranja  { background: var(--laranja); }
+.botao.vermelho { background: var(--vermelho); color: var(--branco); }
+.botao.branco   { background: var(--branco); }
+.botao.fantasma { background: transparent; color: var(--branco); box-shadow: none; border: 3px solid rgba(255,255,255,.7); }
+
+.linha-botoes { display: flex; gap: 12px; }
+.linha-botoes > * { flex: 1; }
+
+/* ---------- Cartões ---------- */
+.cartao {
+  background: var(--cartao);
+  border-radius: var(--raio);
+  padding: 18px;
+  backdrop-filter: blur(4px);
+}
+
+.cartao-jogo {
+  display: flex; align-items: center; gap: 16px;
+  width: 100%; text-align: left;
+  padding: 20px; border: none; border-radius: var(--raio);
+  background: var(--branco); color: var(--texto-escuro);
+  font: inherit; cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0,0,0,.2);
+}
+.cartao-jogo:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.cartao-jogo .icone { font-size: 3rem; }
+.cartao-jogo strong { font-size: 1.4rem; display: block; }
+
+/* ---------- Topo com botão voltar ---------- */
+.topo { display: flex; align-items: center; gap: 8px; min-height: 52px; }
+.topo h2 { flex: 1; text-align: center; margin-right: 52px; }
+.botao-voltar {
+  width: 52px; height: 52px; border-radius: 50%; border: none;
+  background: var(--cartao); color: var(--branco); font-size: 1.6rem; cursor: pointer;
+}
+
+/* ---------- Formulários ---------- */
+.campo {
+  width: 100%; min-height: 58px; padding: 12px 16px;
+  border: none; border-radius: var(--raio);
+  font: inherit; font-size: 1.2rem; color: var(--texto-escuro);
+}
+.rotulo { font-weight: 800; margin-bottom: 8px; display: block; }
+
+/* Grupo de opções (tipo "botões de rádio" grandes) */
+.opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcao {
+  flex: 1 1 auto; min-height: 52px; padding: 10px 14px;
+  border-radius: 16px; border: 3px solid transparent;
+  background: rgba(255,255,255,.22); color: var(--branco);
+  font: inherit; font-weight: 700; cursor: pointer;
+}
+.opcao.ativa { background: var(--branco); color: var(--texto-escuro); border-color: var(--amarelo); }
+
+/* Contador +/- */
+.contador { display: flex; align-items: center; gap: 16px; justify-content: center; }
+.contador button {
+  width: 60px; height: 60px; border-radius: 50%; border: none;
+  font-size: 2rem; font-weight: 800; background: var(--branco); color: var(--texto-escuro); cursor: pointer;
+}
+.contador button:disabled { opacity: .4; }
+.contador span { font-size: 2.2rem; font-weight: 800; min-width: 48px; text-align: center; }
+
+/* ---------- Listas ---------- */
+.lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.lista li {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--cartao); border-radius: 16px; padding: 10px 10px 10px 16px;
+  font-size: 1.2rem; font-weight: 700;
+}
+.lista li .nome { flex: 1; }
+.lista li .pontos { font-size: 1.4rem; }
+.botao-remover {
+  width: 46px; height: 46px; border-radius: 50%; border: none;
+  background: rgba(255,255,255,.25); color: var(--branco); font-size: 1.2rem; cursor: pointer;
+}
+
+.aviso { background: rgba(0,0,0,.2); border-radius: 14px; padding: 10px 14px; font-weight: 700; }
+
+/* ---------- Cronômetro ---------- */
+.cronometro { font-size: 4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cronometro.acabando { color: var(--amarelo); animation: pulsar .5s infinite alternate; }
+@keyframes pulsar { to { transform: scale(1.08); } }
+
+/* Cartão do papel secreto */
+.papel {
+  background: var(--branco); color: var(--texto-escuro);
+  border-radius: 28px; padding: 32px 20px;
+  display: flex; flex-direction: column; gap: 12px; align-items: center;
+  box-shadow: 0 8px 0 rgba(0,0,0,.2);
+}
+.papel.impostor { background: var(--texto-escuro); color: var(--branco); }
