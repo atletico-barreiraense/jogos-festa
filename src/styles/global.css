@@ -23,10 +23,18 @@ body {
   font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
   font-size: 19px;
   color: var(--branco);
-  background: linear-gradient(160deg, var(--roxo) 0%, var(--rosa) 100%) fixed;
   background-color: var(--roxo);
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
+}
+
+/* Fundo em degradê numa camada fixa: não "acaba" quando a página rola */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(160deg, var(--roxo) 0%, var(--rosa) 100%);
 }
 
 /* Coluna central com largura de celular, mesmo em telas grandes */
@@ -162,4 +170,5 @@ p  { margin: 0; line-height: 1.4; }
   display: flex; flex-direction: column; gap: 12px; align-items: center;
   box-shadow: 0 8px 0 rgba(0,0,0,.2);
 }
-.papel.impostor { background: var(--texto-escuro); color: var(--branco); }
+.papel.impostor .gigante { color: var(--vermelho); }
+/* Os dois cartões têm a mesma cor de fundo: quem espiar de longe não descobre o papel pela cor. */
