@@ -1,0 +1,142 @@
+{
+  "nome": "Animais",
+  "icone": "🐾",
+  "palavras": [
+    {
+      "palavra": "Cachorro",
+      "dica": "Fiel"
+    },
+    {
+      "palavra": "Gato",
+      "dica": "Independente"
+    },
+    {
+      "palavra": "Elefante",
+      "dica": "Tem boa memória"
+    },
+    {
+      "palavra": "Girafa",
+      "dica": "Vê tudo de cima"
+    },
+    {
+      "palavra": "Leão",
+      "dica": "Muita gente tem medo"
+    },
+    {
+      "palavra": "Macaco",
+      "dica": "Vive pulando"
+    },
+    {
+      "palavra": "Cavalo",
+      "dica": "Já foi meio de transporte"
+    },
+    {
+      "palavra": "Vaca",
+      "dica": "Mora no campo"
+    },
+    {
+      "palavra": "Galinha",
+      "dica": "Acorda cedo"
+    },
+    {
+      "palavra": "Pato",
+      "dica": "Anda engraçado"
+    },
+    {
+      "palavra": "Tubarão",
+      "dica": "Aparece em filme"
+    },
+    {
+      "palavra": "Golfinho",
+      "dica": "Muito esperto"
+    },
+    {
+      "palavra": "Baleia",
+      "dica": "Gigante"
+    },
+    {
+      "palavra": "Cobra",
+      "dica": "Não tem pernas"
+    },
+    {
+      "palavra": "Jacaré",
+      "dica": "Fica parado esperando"
+    },
+    {
+      "palavra": "Tartaruga",
+      "dica": "Não tem pressa"
+    },
+    {
+      "palavra": "Coelho",
+      "dica": "Associado a uma data"
+    },
+    {
+      "palavra": "Papagaio",
+      "dica": "Faz barulho"
+    },
+    {
+      "palavra": "Coruja",
+      "dica": "Fica acordada à noite"
+    },
+    {
+      "palavra": "Pinguim",
+      "dica": "Gosta de frio"
+    },
+    {
+      "palavra": "Urso",
+      "dica": "Dorme muito"
+    },
+    {
+      "palavra": "Zebra",
+      "dica": "Tem estampa"
+    },
+    {
+      "palavra": "Formiga",
+      "dica": "Trabalha em equipe"
+    },
+    {
+      "palavra": "Abelha",
+      "dica": "Muito ocupada"
+    },
+    {
+      "palavra": "Borboleta",
+      "dica": "Muda de forma"
+    },
+    {
+      "palavra": "Sapo",
+      "dica": "Aparece depois da chuva"
+    },
+    {
+      "palavra": "Porco",
+      "dica": "Gosta de lama"
+    },
+    {
+      "palavra": "Ovelha",
+      "dica": "Ajuda a dormir"
+    },
+    {
+      "palavra": "Rato",
+      "dica": "Pequeno e rápido"
+    },
+    {
+      "palavra": "Canguru",
+      "dica": "Carrega coisas consigo"
+    },
+    {
+      "palavra": "Tigre",
+      "dica": "Listrado"
+    },
+    {
+      "palavra": "Polvo",
+      "dica": "Muito flexível"
+    },
+    {
+      "palavra": "Camelo",
+      "dica": "Aguenta muito"
+    },
+    {
+      "palavra": "Onça",
+      "dica": "Símbolo do Brasil"
+    }
+  ]
+}

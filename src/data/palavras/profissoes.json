@@ -1,0 +1,138 @@
+{
+  "nome": "Profissões",
+  "icone": "👷",
+  "palavras": [
+    {
+      "palavra": "Médico",
+      "dica": "Trabalha de branco"
+    },
+    {
+      "palavra": "Professor",
+      "dica": "Fala para muita gente"
+    },
+    {
+      "palavra": "Dentista",
+      "dica": "Trabalha de perto"
+    },
+    {
+      "palavra": "Bombeiro",
+      "dica": "Sempre de prontidão"
+    },
+    {
+      "palavra": "Policial",
+      "dica": "Usa uniforme"
+    },
+    {
+      "palavra": "Cozinheiro",
+      "dica": "Trabalha no calor"
+    },
+    {
+      "palavra": "Motorista",
+      "dica": "Passa o dia sentado"
+    },
+    {
+      "palavra": "Piloto de avião",
+      "dica": "Trabalha lá em cima"
+    },
+    {
+      "palavra": "Advogado",
+      "dica": "Fala bem"
+    },
+    {
+      "palavra": "Pedreiro",
+      "dica": "Trabalho pesado"
+    },
+    {
+      "palavra": "Cabeleireiro",
+      "dica": "Ouve muita conversa"
+    },
+    {
+      "palavra": "Veterinário",
+      "dica": "Atende quem não fala"
+    },
+    {
+      "palavra": "Jogador de futebol",
+      "dica": "Corre muito"
+    },
+    {
+      "palavra": "Cantor",
+      "dica": "Usa a voz"
+    },
+    {
+      "palavra": "Ator",
+      "dica": "Finge muito bem"
+    },
+    {
+      "palavra": "Jornalista",
+      "dica": "Sempre atrás de novidade"
+    },
+    {
+      "palavra": "Programador",
+      "dica": "Passa o dia no computador"
+    },
+    {
+      "palavra": "Garçom",
+      "dica": "Anda de lá para cá"
+    },
+    {
+      "palavra": "Carteiro",
+      "dica": "Conhece a vizinhança"
+    },
+    {
+      "palavra": "Padeiro",
+      "dica": "Acorda cedinho"
+    },
+    {
+      "palavra": "Astronauta",
+      "dica": "Trabalho raro"
+    },
+    {
+      "palavra": "Enfermeiro",
+      "dica": "Cuida dos outros"
+    },
+    {
+      "palavra": "Fotógrafo",
+      "dica": "Pede para sorrir"
+    },
+    {
+      "palavra": "Palhaço",
+      "dica": "Faz rir"
+    },
+    {
+      "palavra": "Mecânico",
+      "dica": "Fica com as mãos sujas"
+    },
+    {
+      "palavra": "Eletricista",
+      "dica": "Precisa de cuidado"
+    },
+    {
+      "palavra": "Juiz",
+      "dica": "Toma decisões"
+    },
+    {
+      "palavra": "Agricultor",
+      "dica": "Depende do tempo"
+    },
+    {
+      "palavra": "Pintor",
+      "dica": "Trabalha com cores"
+    },
+    {
+      "palavra": "Faxineiro",
+      "dica": "Deixa tudo arrumado"
+    },
+    {
+      "palavra": "Mágico",
+      "dica": "Esconde segredos"
+    },
+    {
+      "palavra": "Salva-vidas",
+      "dica": "Fica de olho"
+    },
+    {
+      "palavra": "Detetive",
+      "dica": "Faz muitas perguntas"
+    }
+  ]
+}

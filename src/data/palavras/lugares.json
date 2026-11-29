@@ -1,0 +1,138 @@
+{
+  "nome": "Lugares",
+  "icone": "🗺️",
+  "palavras": [
+    {
+      "palavra": "Praia",
+      "dica": "Tem gente que vai no verão"
+    },
+    {
+      "palavra": "Escola",
+      "dica": "Tem horário para entrar"
+    },
+    {
+      "palavra": "Hospital",
+      "dica": "Ninguém quer ir, mas precisa"
+    },
+    {
+      "palavra": "Shopping",
+      "dica": "Bom para passear no ar-condicionado"
+    },
+    {
+      "palavra": "Cinema",
+      "dica": "Precisa ficar quieto"
+    },
+    {
+      "palavra": "Aeroporto",
+      "dica": "Tem muita espera"
+    },
+    {
+      "palavra": "Supermercado",
+      "dica": "Tem fila no fim"
+    },
+    {
+      "palavra": "Padaria",
+      "dica": "Cheira bem de manhã"
+    },
+    {
+      "palavra": "Igreja",
+      "dica": "Tem dia mais cheio"
+    },
+    {
+      "palavra": "Estádio",
+      "dica": "Lugar de gritar"
+    },
+    {
+      "palavra": "Biblioteca",
+      "dica": "Silêncio, por favor"
+    },
+    {
+      "palavra": "Academia",
+      "dica": "Lugar de suar"
+    },
+    {
+      "palavra": "Farmácia",
+      "dica": "Tem em toda esquina"
+    },
+    {
+      "palavra": "Zoológico",
+      "dica": "Passeio de família"
+    },
+    {
+      "palavra": "Parque de diversões",
+      "dica": "Dá frio na barriga"
+    },
+    {
+      "palavra": "Banco",
+      "dica": "Tem senha"
+    },
+    {
+      "palavra": "Cemitério",
+      "dica": "Lugar calmo"
+    },
+    {
+      "palavra": "Restaurante",
+      "dica": "Tem cardápio"
+    },
+    {
+      "palavra": "Hotel",
+      "dica": "Tem chave"
+    },
+    {
+      "palavra": "Museu",
+      "dica": "Não pode tocar"
+    },
+    {
+      "palavra": "Fazenda",
+      "dica": "Acorda cedo"
+    },
+    {
+      "palavra": "Rodoviária",
+      "dica": "Tem gente chegando e partindo"
+    },
+    {
+      "palavra": "Delegacia",
+      "dica": "Ninguém quer ir parar lá"
+    },
+    {
+      "palavra": "Piscina",
+      "dica": "Precisa de toalha"
+    },
+    {
+      "palavra": "Circo",
+      "dica": "Tem lona"
+    },
+    {
+      "palavra": "Cachoeira",
+      "dica": "Barulho de água"
+    },
+    {
+      "palavra": "Feira",
+      "dica": "Tem gritaria de vendedor"
+    },
+    {
+      "palavra": "Salão de beleza",
+      "dica": "Sai diferente de lá"
+    },
+    {
+      "palavra": "Prisão",
+      "dica": "Difícil de sair"
+    },
+    {
+      "palavra": "Montanha",
+      "dica": "Fica perto das nuvens"
+    },
+    {
+      "palavra": "Posto de gasolina",
+      "dica": "Parada rápida"
+    },
+    {
+      "palavra": "Correios",
+      "dica": "Lugar de mandar coisas"
+    },
+    {
+      "palavra": "Camping",
+      "dica": "Dorme perto do chão"
+    }
+  ]
+}
