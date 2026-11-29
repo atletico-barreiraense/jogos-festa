@@ -1,6 +1,8 @@
 # 🎉 Jogos de Festa
 
 Brincadeiras para jogar com **um celular só**, passando de mão em mão.
+
+**🎮 Jogue agora:** https://atletico-barreiraense.github.io/jogos-festa/
 Feito com React + TypeScript + Vite. Não precisa de servidor: tudo fica salvo no próprio aparelho.
 
 ## Como rodar
@@ -10,6 +12,11 @@ npm install     # baixa as dependências (só na primeira vez)
 npm run dev     # abre o app em modo desenvolvimento
 npm run build   # gera a versão final na pasta dist/
 ```
+
+## 🌐 Publicação
+
+A cada envio para a branch `main`, o GitHub Actions gera a versão final e publica
+no GitHub Pages (arquivo `.github/workflows/publicar.yml`). Acompanhe na aba **Actions** do repositório.
 
 ## 📲 App instalável (PWA)
 

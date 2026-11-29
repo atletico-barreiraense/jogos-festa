@@ -1,0 +1,60 @@
+# ============================================================
+# Publica o app no GitHub Pages.
+# Roda sozinho a cada envio (push) para a branch "main".
+# Também dá para rodar à mão: aba Actions > "Publicar no GitHub Pages" > Run workflow.
+# ============================================================
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permissões que o robô precisa para publicar no Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Se dois envios chegarem juntos, publica só o mais novo
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Gerar a versão final (pasta dist)
+        run: npm run build
+
+      - name: Preparar o Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar a pasta dist
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publicar
+        id: deploy
+        uses: actions/deploy-pages@v4
