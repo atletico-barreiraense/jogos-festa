@@ -7,21 +7,31 @@ type Props = {
   totalJogadores: number;
   aoEscolherJogo: (jogo: FichaDoJogo) => void;
   aoAbrirJogadores: () => void;
+  aoAbrirAjustes: () => void;
 };
 
 // Tela inicial: um cartão para cada brincadeira do cardápio.
-export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores }: Props) {
+export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes }: Props) {
   return (
     <div className="tela">
-      <div style={{ textAlign: 'center', marginTop: 16 }}>
-        <div className="emoji-grande">🎉</div>
+      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <button className="botao-redondo" onClick={aoAbrirAjustes} aria-label="Ajustes">⚙️</button>
+      </div>
+
+      <div style={{ textAlign: 'center' }}>
+        <div className="emoji-grande balancar">🎉</div>
         <h1>Jogos de Festa</h1>
         <p className="sutil">Um celular só, passando de mão em mão</p>
       </div>
 
       <h2>Escolha a brincadeira</h2>
-      {JOGOS.map((jogo) => (
-        <button key={jogo.id} className="cartao-jogo" onClick={() => aoEscolherJogo(jogo)}>
+      {JOGOS.map((jogo, i) => (
+        <button
+          key={jogo.id}
+          className="cartao-jogo aparecer"
+          style={{ animationDelay: `${0.1 + i * 0.08}s` }}
+          onClick={() => aoEscolherJogo(jogo)}
+        >
           <span className="icone">{jogo.icone}</span>
           <span>
             <strong>{jogo.nome}</strong>

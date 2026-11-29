@@ -40,7 +40,9 @@ export default defineConfig({
       // O "service worker" guarda os arquivos do app no celular
       // para ele abrir mesmo sem internet.
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,json}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'],
+        // A fonte traz letras hebraicas que não usamos: não precisa guardar.
+        globIgnores: ['**/*hebrew*'],
       },
     }),
   ],

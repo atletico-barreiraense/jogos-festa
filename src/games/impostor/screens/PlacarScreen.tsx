@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import Botao from '../../../components/Botao';
+import Confirmar from '../../../components/Confirmar';
 import Topo from '../../../components/Topo';
 import type { Placar } from '../types';
 import PlacarLista from './PlacarLista';
@@ -12,6 +14,7 @@ type Props = {
 
 // Tela do placar acumulado, com as regras de pontuação.
 export default function PlacarScreen({ jogadores, placar, aoZerar, aoVoltar }: Props) {
+  const [confirmando, setConfirmando] = useState(false);
   return (
     <div className="tela">
       <Topo titulo="🏆 Placar" aoVoltar={aoVoltar} />
@@ -25,10 +28,19 @@ export default function PlacarScreen({ jogadores, placar, aoZerar, aoVoltar }: P
       <Botao
         cor="vermelho"
         className="empurra"
-        onClick={() => window.confirm('Zerar o placar de todo mundo?') && aoZerar()}
+        onClick={() => setConfirmando(true)}
       >
         🗑️ Zerar placar
       </Botao>
+      {confirmando && (
+        <Confirmar
+          titulo="🗑️ Zerar placar?"
+          mensagem="Os pontos de todo mundo voltam para zero. Não dá para desfazer."
+          textoSim="Sim, zerar"
+          aoConfirmar={() => { aoZerar(); setConfirmando(false); }}
+          aoCancelar={() => setConfirmando(false)}
+        />
+      )}
     </div>
   );
 }

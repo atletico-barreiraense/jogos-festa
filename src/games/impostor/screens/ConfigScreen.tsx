@@ -11,6 +11,7 @@ type Props = {
   aoComecar: () => void;
   aoVoltar: () => void;
   aoVerPlacar: () => void;
+  aoVerRegras: () => void;
 };
 
 const OPCOES_DICA: { valor: TipoDica; texto: string; explica: string }[] = [
@@ -22,14 +23,18 @@ const OPCOES_DICA: { valor: TipoDica; texto: string; explica: string }[] = [
 const OPCOES_TEMPO = [0, 30, 60, 90];
 
 // Tela para escolher como vai ser a partida.
-export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComecar, aoVoltar, aoVerPlacar }: Props) {
+export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComecar, aoVoltar, aoVerPlacar, aoVerRegras }: Props) {
   const maximo = maxImpostores(totalJogadores);
   const impostores = Math.min(config.numImpostores, maximo);
   const mudar = (parte: Partial<Config>) => aoMudar({ ...config, ...parte });
 
   return (
     <div className="tela">
-      <Topo titulo="🕵️ Impostor" aoVoltar={aoVoltar} />
+      <Topo
+        titulo="🕵️ Impostor"
+        aoVoltar={aoVoltar}
+        direita={<button className="botao-redondo" onClick={aoVerRegras} aria-label="Como jogar">❓</button>}
+      />
 
       <section className="cartao">
         <span className="rotulo">Quantos impostores?</span>
@@ -88,7 +93,10 @@ export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComeca
       </section>
 
       <Botao cor="verde" onClick={aoComecar}>▶️ Sortear e começar</Botao>
-      <Botao cor="fantasma" onClick={aoVerPlacar}>🏆 Ver placar</Botao>
+      <div className="linha-botoes">
+        <Botao cor="fantasma" onClick={aoVerRegras}>❓ Regras</Botao>
+        <Botao cor="fantasma" onClick={aoVerPlacar}>🏆 Placar</Botao>
+      </div>
     </div>
   );
 }

@@ -1,10 +1,13 @@
 // ============================================================
 // Controla as fases do jogo do Impostor:
 // configurar -> revelar papéis -> falas -> votação -> resultado
+// Também cuida do menu de pausa, do botão voltar e da tela acesa.
 // ============================================================
 import { useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
+import { useVoltar } from '../../lib/voltar';
+import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { calcularPontos, maisVotados, novaPartida, somarPlacar } from './logic';
 import type { Config, Decisao, Partida, Placar, Resultado, Votos } from './types';
 import ConfigScreen from './screens/ConfigScreen';
@@ -13,7 +16,10 @@ import TalkScreen from './screens/TalkScreen';
 import VoteScreen from './screens/VoteScreen';
 import ResultScreen from './screens/ResultScreen';
 import PlacarScreen from './screens/PlacarScreen';
+import Regras from './Regras';
 import Botao from '../../components/Botao';
+import Janela from '../../components/Janela';
+import Confirmar from '../../components/Confirmar';
 
 type Fase =
   | { nome: 'config' }
@@ -24,6 +30,9 @@ type Fase =
   | { nome: 'aviso-empate'; empatados: string[] }
   | { nome: 'desempate'; empatados: string[] }
   | { nome: 'resultado'; resultado: Resultado };
+
+// Janelas que podem aparecer por cima da tela
+type JanelaAberta = null | 'pausa' | 'regras' | 'confirmar-sair' | 'confirmar-recomecar';
 
 const CONFIG_PADRAO: Config = { numImpostores: 1, categoriaId: 'aleatoria', dica: 'palavra', tempoFala: 0 };
 
@@ -36,17 +45,27 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   const [fase, setFase] = useState<Fase>({ nome: 'config' });
   const [partida, setPartida] = useState<Partida | null>(null);
   const [decisao, setDecisao] = useState<Decisao | null>(null);
+  const [janela, setJanela] = useState<JanelaAberta>(null);
+
+  const emPartida = fase.nome !== 'config' && fase.nome !== 'placar';
+  useTelaAcesa(emPartida);
+
+  // Botão voltar do celular: fecha janelas, abre a pausa no meio da partida
+  // ou volta uma tela fora dela.
+  useVoltar(() => {
+    if (janela) setJanela(null);
+    else if (emPartida) setJanela('pausa');
+    else if (fase.nome === 'placar') setFase({ nome: 'config' });
+    else aoSair();
+  });
 
   function comecar() {
     const nova = novaPartida(jogadores, config, usadas);
     setUsadas([...usadas, nova.palavra.palavra].slice(-150)); // guarda só as últimas 150
     setPartida(nova);
     setDecisao(null);
+    setJanela(null);
     setFase({ nome: 'revelar' });
-  }
-
-  function cancelar() {
-    if (window.confirm('Cancelar esta partida?')) setFase({ nome: 'config' });
   }
 
   // Primeira votação terminou: um mais votado, ou empate?
@@ -69,6 +88,44 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
     setPlacar(somarPlacar(placar, ganhos));
   }
 
+  // Janelas por cima da tela (pausa, regras, confirmações)
+  const janelas = (
+    <>
+      {janela === 'regras' && (
+        <Janela titulo="❓ Como jogar" aoFechar={() => setJanela(emPartida ? 'pausa' : null)}>
+          <Regras />
+          <Botao onClick={() => setJanela(emPartida ? 'pausa' : null)}>Entendi!</Botao>
+        </Janela>
+      )}
+      {janela === 'pausa' && (
+        <Janela titulo="⏸️ Pausa" aoFechar={() => setJanela(null)}>
+          <Botao cor="verde" onClick={() => setJanela(null)}>▶️ Continuar</Botao>
+          <Botao cor="branco" onClick={() => setJanela('regras')}>❓ Como jogar</Botao>
+          <Botao cor="laranja" onClick={() => setJanela('confirmar-recomecar')}>🔁 Sortear outra palavra</Botao>
+          <Botao cor="vermelho" onClick={() => setJanela('confirmar-sair')}>🚪 Sair da partida</Botao>
+        </Janela>
+      )}
+      {janela === 'confirmar-recomecar' && (
+        <Confirmar
+          titulo="🔁 Recomeçar?"
+          mensagem="Uma nova palavra e novos impostores serão sorteados. Esta partida não vale pontos."
+          textoSim="Sim, sortear de novo"
+          aoConfirmar={comecar}
+          aoCancelar={() => setJanela('pausa')}
+        />
+      )}
+      {janela === 'confirmar-sair' && (
+        <Confirmar
+          titulo="🚪 Sair da partida?"
+          mensagem="A partida atual será perdida (o placar continua salvo)."
+          textoSim="Sim, sair"
+          aoConfirmar={() => { setJanela(null); setFase({ nome: 'config' }); }}
+          aoCancelar={() => setJanela('pausa')}
+        />
+      )}
+    </>
+  );
+
   if (fase.nome === 'placar') {
     return (
       <PlacarScreen jogadores={jogadores} placar={placar} aoZerar={() => setPlacar({})} aoVoltar={() => setFase({ nome: 'config' })} />
@@ -77,54 +134,75 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
 
   if (fase.nome === 'config' || !partida) {
     return (
-      <ConfigScreen
-        totalJogadores={jogadores.length}
-        config={config}
-        aoMudar={setConfig}
-        aoComecar={comecar}
-        aoVoltar={aoSair}
-        aoVerPlacar={() => setFase({ nome: 'placar' })}
-      />
+      <>
+        <ConfigScreen
+          totalJogadores={jogadores.length}
+          config={config}
+          aoMudar={setConfig}
+          aoComecar={comecar}
+          aoVoltar={aoSair}
+          aoVerPlacar={() => setFase({ nome: 'placar' })}
+          aoVerRegras={() => setJanela('regras')}
+        />
+        {janelas}
+      </>
     );
   }
 
-  switch (fase.nome) {
-    case 'revelar':
-      return <RevealScreen partida={partida} dica={config.dica} aoTerminar={() => setFase({ nome: 'falas' })} aoSair={cancelar} />;
+  return (
+    <>
+      {/* Barrinha do topo com o botão de pausa, em todas as fases da partida */}
+      <div className="topo">
+        <span className="sutil">🕵️ Impostor</span>
+        <button className="botao-redondo acao-direita" onClick={() => setJanela('pausa')} aria-label="Pausar">⏸️</button>
+      </div>
+      {telaDaFase()}
+      {janelas}
+    </>
+  );
 
-    case 'falas':
-      return <TalkScreen ordemFala={partida.ordemFala} tempoFala={config.tempoFala} aoVotar={() => setFase({ nome: 'votacao' })} />;
+  function telaDaFase() {
+    if (!partida) return null;
+    switch (fase.nome) {
+      case 'revelar':
+        return <RevealScreen partida={partida} dica={config.dica} aoTerminar={() => setFase({ nome: 'falas' })} />;
 
-    case 'votacao':
-      return <VoteScreen key="votacao" eleitores={partida.jogadores} candidatos={partida.jogadores} desempate={false} aoTerminar={fimDaVotacao} />;
+      case 'falas':
+        return <TalkScreen ordemFala={partida.ordemFala} tempoFala={config.tempoFala} pausado={janela !== null} aoVotar={() => setFase({ nome: 'votacao' })} />;
 
-    case 'aviso-empate':
-      return (
-        <div className="tela tela-centro">
-          <div className="emoji-grande">⚖️</div>
-          <h1>Empate!</h1>
-          <p style={{ fontSize: '1.3rem' }}>Ficaram empatados: <strong>{fase.empatados.join(', ')}</strong></p>
-          <p>Vamos votar de novo, só entre eles. Se empatar outra vez, ninguém é acusado.</p>
-          <Botao className="empurra" onClick={() => setFase({ nome: 'desempate', empatados: fase.empatados })}>
-            Começar desempate
-          </Botao>
-        </div>
-      );
+      case 'votacao':
+        return <VoteScreen key="votacao" eleitores={partida.jogadores} candidatos={partida.jogadores} desempate={false} aoTerminar={fimDaVotacao} />;
 
-    case 'desempate':
-      return <VoteScreen key="desempate" eleitores={partida.jogadores} candidatos={fase.empatados} desempate aoTerminar={fimDoDesempate} />;
+      case 'aviso-empate':
+        return (
+          <div className="tela tela-centro">
+            <div className="emoji-grande balancar">⚖️</div>
+            <h1>Empate!</h1>
+            <p style={{ fontSize: '1.3rem' }}>Ficaram empatados: <strong>{fase.empatados.join(', ')}</strong></p>
+            <p>Vamos votar de novo, só entre eles. Se empatar outra vez, ninguém é acusado.</p>
+            <Botao className="empurra" onClick={() => setFase({ nome: 'desempate', empatados: fase.empatados })}>
+              Começar desempate
+            </Botao>
+          </div>
+        );
 
-    case 'resultado':
-      return (
-        <ResultScreen
-          partida={partida}
-          resultado={fase.resultado}
-          decisao={decisao}
-          placar={placar}
-          aoDecidir={(acertou) => decidir(fase.resultado, acertou)}
-          aoJogarDeNovo={() => setFase({ nome: 'config' })}
-          aoSair={aoSair}
-        />
-      );
+      case 'desempate':
+        return <VoteScreen key="desempate" eleitores={partida.jogadores} candidatos={fase.empatados} desempate aoTerminar={fimDoDesempate} />;
+
+      case 'resultado':
+        return (
+          <ResultScreen
+            partida={partida}
+            resultado={fase.resultado}
+            decisao={decisao}
+            placar={placar}
+            aoDecidir={(acertou) => decidir(fase.resultado, acertou)}
+            aoJogarDeNovo={comecar}
+            aoSair={() => setFase({ nome: 'config' })}
+          />
+        );
+      default:
+        return null;
+    }
   }
 }

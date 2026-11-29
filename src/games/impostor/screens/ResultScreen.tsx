@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Botao from '../../../components/Botao';
+import Confete from '../../../components/Confete';
+import { tocar, vibrar } from '../../../lib/sons';
 import { contarVotos } from '../logic';
 import type { Decisao, Partida, Placar, Resultado } from '../types';
 import PlacarLista from './PlacarLista';
@@ -14,48 +16,59 @@ type Props = {
   aoSair: () => void;
 };
 
-// Revelação em etapas: quem foi acusado -> última chance do impostor -> palavra e placar.
+type Etapa = 'votos' | 'suspense' | 'revelado';
+const TEMPO_SUSPENSE = 1800; // milissegundos
+
+// Revelação em etapas: votos -> suspense -> (última chance do impostor) -> palavra e placar.
 export default function ResultScreen({ partida, resultado, decisao, placar, aoDecidir, aoJogarDeNovo, aoSair }: Props) {
-  const [revelado, setRevelado] = useState(false);
+  const [etapa, setEtapa] = useState<Etapa>('votos');
   const { acusado, votos } = resultado;
   const acusadoEhImpostor = acusado !== null && partida.impostores.includes(acusado);
-  const contagem = contarVotos(votos);
 
-  // Etapa 1: mostrar os votos e o acusado, com suspense.
-  if (!revelado) {
-    const ordenados = Object.entries(contagem).sort((a, b) => b[1] - a[1]);
+  function revelar() {
+    if (acusado === null) {
+      // Ninguém acusado: não há suspense, vai direto para o resultado.
+      aoDecidir(false);
+      setEtapa('revelado');
+      return;
+    }
+    setEtapa('suspense');
+    tocar('suspense');
+  }
+
+  // Depois do suspense, mostra a resposta.
+  useEffect(() => {
+    if (etapa !== 'suspense') return;
+    const id = setTimeout(() => {
+      setEtapa('revelado');
+      vibrar(acusadoEhImpostor ? [80, 60, 80] : 200);
+      if (!acusadoEhImpostor) aoDecidir(false); // inocente: já dá para pontuar
+    }, TEMPO_SUSPENSE);
+    return () => clearTimeout(id);
+  }, [etapa]); // eslint-disable-line
+
+  if (etapa === 'votos') return <TelaVotos votos={votos} acusado={acusado} aoRevelar={revelar} />;
+
+  if (etapa === 'suspense') {
     return (
       <div className="tela tela-centro">
-        <h1>🗳️ Votos</h1>
-        <ul className="lista">
-          {ordenados.map(([nome, qtd]) => (
-            <li key={nome}><span className="nome">{nome}</span><span className="pontos">{'✋'.repeat(qtd)} {qtd}</span></li>
-          ))}
-        </ul>
-        {acusado ? (
-          <p style={{ fontSize: '1.3rem' }}>O grupo acusou <strong>{acusado}</strong>!</p>
-        ) : (
-          <p style={{ fontSize: '1.3rem' }}>Empatou de novo! Ninguém foi acusado.</p>
-        )}
-        <Botao className="empurra" onClick={() => {
-          setRevelado(true);
-          // Se não pegaram um impostor, não há "última chance": já dá para pontuar.
-          if (!acusadoEhImpostor) aoDecidir(false);
-        }}>
-          🥁 Revelar
-        </Botao>
+        <div className="emoji-grande balancar">🥁</div>
+        <p style={{ fontSize: '1.4rem' }}>{acusado} é…</p>
+        <p className="gigante pulsando">???</p>
       </div>
     );
   }
 
-  // Etapa 2: impostor pego tenta adivinhar a palavra.
+  // Impostor pego tenta adivinhar a palavra.
   if (acusadoEhImpostor && decisao === null) {
     return (
       <div className="tela tela-centro">
-        <div className="emoji-grande">🎯</div>
-        <h1>Pegaram o impostor: {acusado}!</h1>
+        <div className="emoji-grande aparecer">🎯</div>
+        <h1 className="aparecer">Pegaram o impostor: {acusado}!</h1>
         <div className="cartao">
-          <p style={{ fontSize: '1.2rem' }}><strong>Última chance:</strong> {acusado}, diga em voz alta qual você acha que é a palavra secreta.</p>
+          <p style={{ fontSize: '1.2rem' }}>
+            <strong>Última chance:</strong> {acusado}, diga em voz alta qual você acha que é a palavra secreta.
+          </p>
         </div>
         <p>O grupo decide: acertou?</p>
         <div className="linha-botoes empurra">
@@ -66,22 +79,70 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
     );
   }
 
-  // Etapa 3: resultado final.
+  return <TelaFinal {...{ partida, acusado, acusadoEhImpostor, decisao, placar, aoJogarDeNovo, aoSair }} />;
+}
+
+// ---------- Etapa 1: contagem dos votos ----------
+function TelaVotos({ votos, acusado, aoRevelar }: { votos: Resultado['votos']; acusado: string | null; aoRevelar: () => void }) {
+  const ordenados = Object.entries(contarVotos(votos)).sort((a, b) => b[1] - a[1]);
+  return (
+    <div className="tela tela-centro">
+      <h1>🗳️ Votos</h1>
+      <ul className="lista">
+        {ordenados.map(([nome, qtd], i) => (
+          <li key={nome} className="aparecer" style={{ animationDelay: `${i * 0.12}s` }}>
+            <span className="nome">{nome}</span>
+            <span className="pontos">{'✋'.repeat(qtd)} {qtd}</span>
+          </li>
+        ))}
+      </ul>
+      {acusado ? (
+        <p style={{ fontSize: '1.3rem' }}>O grupo acusou <strong>{acusado}</strong>!</p>
+      ) : (
+        <p style={{ fontSize: '1.3rem' }}>Empatou de novo! Ninguém foi acusado.</p>
+      )}
+      <Botao className="empurra" onClick={aoRevelar} data-sem-som>
+        {acusado ? `🥁 ${acusado} é o impostor?` : '🕵️ Ver o resultado'}
+      </Botao>
+    </div>
+  );
+}
+
+// ---------- Etapa final: quem venceu, a palavra e o placar ----------
+type PropsFinal = {
+  partida: Partida;
+  acusado: string | null;
+  acusadoEhImpostor: boolean;
+  decisao: Decisao | null;
+  placar: Placar;
+  aoJogarDeNovo: () => void;
+  aoSair: () => void;
+};
+
+function TelaFinal({ partida, acusado, acusadoEhImpostor, decisao, placar, aoJogarDeNovo, aoSair }: PropsFinal) {
   const impostorAcertou = decisao?.impostorAcertou ?? false;
   const ganhos = decisao?.ganhos ?? {};
   const grupoVenceu = acusadoEhImpostor && !impostorAcertou;
   const plural = partida.impostores.length > 1;
 
+  useEffect(() => { tocar(grupoVenceu ? 'vitoria' : 'derrota'); }, []); // eslint-disable-line
+
+  let emoji: string;
   let titulo: string;
-  if (grupoVenceu) titulo = '🎉 O grupo venceu!';
-  else if (impostorAcertou) titulo = `😎 ${acusado} adivinhou a palavra!`;
-  else if (acusado) titulo = `😱 ${acusado} era inocente!`;
-  else titulo = `🕵️ ${plural ? 'Os impostores escaparam' : 'O impostor escapou'}!`;
+  if (grupoVenceu) [emoji, titulo] = ['🎉', 'O grupo venceu!'];
+  else if (impostorAcertou) [emoji, titulo] = ['😎', `${acusado} adivinhou a palavra!`];
+  else if (acusado) [emoji, titulo] = ['😱', `${acusado} era inocente!`];
+  else [emoji, titulo] = ['🕵️', `${plural ? 'Os impostores escaparam' : 'O impostor escapou'}!`];
 
   return (
     <div className="tela">
-      <h1>{titulo}</h1>
-      <div className="papel">
+      {grupoVenceu && <Confete />}
+      <div style={{ textAlign: 'center' }}>
+        <div className="emoji-grande aparecer">{emoji}</div>
+        <h1 className="aparecer" style={{ animationDelay: '.1s' }}>{titulo}</h1>
+      </div>
+
+      <div className="papel aparecer" style={{ animationDelay: '.25s' }}>
         <p className="sutil">A palavra era</p>
         <p className="gigante">{partida.palavra.palavra}</p>
         <p className="sutil">{plural ? 'Impostores' : 'Impostor'}: <strong>{partida.impostores.join(', ')}</strong></p>
@@ -98,7 +159,7 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
 
       <div className="empurra" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <Botao cor="verde" onClick={aoJogarDeNovo}>🔁 Jogar de novo</Botao>
-        <Botao cor="fantasma" onClick={aoSair}>🏠 Menu</Botao>
+        <Botao cor="fantasma" onClick={aoSair}>⚙️ Mudar configurações</Botao>
       </div>
     </div>
   );

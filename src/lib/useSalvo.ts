@@ -7,6 +7,6 @@ import { carregar, salvar } from './storage';
  */
 export function useSalvo<T>(chave: string, padrao: T) {
   const [valor, setValor] = useState<T>(() => carregar(chave, padrao));
-  useEffect(() => salvar(chave, valor), [chave, valor]);
+  useEffect(() => { salvar(chave, valor); }, [chave, valor]);
   return [valor, setValor] as const;
 }

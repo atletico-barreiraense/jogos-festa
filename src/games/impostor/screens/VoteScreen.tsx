@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Botao from '../../../components/Botao';
+import { tocar, vibrar } from '../../../lib/sons';
 import type { Votos } from '../types';
 
 type Props = {
@@ -20,6 +21,8 @@ export default function VoteScreen({ eleitores, candidatos, desempate, aoTermina
 
   function confirmar() {
     if (!escolhido) return;
+    tocar('voto');
+    vibrar(40);
     const novos = { ...votos, [eleitor]: escolhido };
     setVotos(novos);
     setEscolhido(null);
@@ -30,9 +33,9 @@ export default function VoteScreen({ eleitores, candidatos, desempate, aoTermina
 
   if (!votando) {
     return (
-      <div className="tela tela-centro">
+      <div className="tela tela-centro" key={eleitor}>
         <p className="sutil">{desempate ? '⚖️ Desempate · ' : '🗳️ Votação · '}voto {indice + 1} de {eleitores.length}</p>
-        <div className="emoji-grande">📱</div>
+        <div className="emoji-grande balancar">📱</div>
         <p style={{ fontSize: '1.3rem' }}>Passe o celular para</p>
         <p className="gigante">{eleitor}</p>
         <p className="sutil">O voto é secreto! 🤐</p>
@@ -53,7 +56,7 @@ export default function VoteScreen({ eleitores, candidatos, desempate, aoTermina
           </button>
         ))}
       </div>
-      <Botao cor="verde" className="empurra" disabled={!escolhido} onClick={confirmar}>
+      <Botao cor="verde" className="empurra" disabled={!escolhido} onClick={confirmar} data-sem-som>
         ✅ Confirmar voto
       </Botao>
     </div>
