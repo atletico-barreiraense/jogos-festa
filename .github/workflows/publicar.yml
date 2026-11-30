@@ -40,6 +40,19 @@ jobs:
       - name: Rodar os testes automáticos
         run: npm test
 
+      - name: Instalar o navegador dos testes
+        run: npx playwright install --with-deps chromium
+
+      - name: Testar no navegador (jogando as brincadeiras de verdade)
+        run: npm run test:e2e
+
+      - name: Guardar fotos dos testes, se algum falhar
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fotos-dos-testes
+          path: test-results/
+
       - name: Gerar a versão final (pasta dist)
         run: npm run build
 
