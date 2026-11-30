@@ -1,5 +1,6 @@
 import Botao from '../components/Botao';
 import BotaoInstalar from '../components/BotaoInstalar';
+import { atualizarAgora, useVersaoNova } from '../lib/atualizacao';
 import { JOGOS } from '../games/registry';
 import type { FichaDoJogo } from '../games/tipos';
 
@@ -12,8 +13,14 @@ type Props = {
 
 // Tela inicial: um cartão para cada brincadeira do cardápio.
 export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes }: Props) {
+  const versaoNova = useVersaoNova();
   return (
     <div className="tela">
+      {versaoNova && (
+        <button className="aviso-versao aparecer" onClick={atualizarAgora}>
+          ✨ <span><strong>Nova versão disponível!</strong> Toque para atualizar</span> ➜
+        </button>
+      )}
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
         <button className="botao-redondo" onClick={aoAbrirAjustes} aria-label="Ajustes">⚙️</button>
       </div>

@@ -1,19 +1,35 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { execSync } from 'node:child_process';
+
+// Versão do app = código curto do commit do Git (aparece nos Ajustes).
+function versao(): string {
+  if (process.env.VERSAO_APP) return process.env.VERSAO_APP;
+  try {
+    return execSync('git rev-parse --short HEAD').toString().trim();
+  } catch {
+    return 'dev';
+  }
+}
 
 // Configuração do Vite: o plugin do React entende os arquivos .tsx.
 // "base: './'" usa caminhos relativos, o que ajuda quando o app for
 // empacotado como app Android com o Capacitor.
 export default defineConfig({
   base: './',
+  define: {
+    __VERSAO__: JSON.stringify(versao()),
+    __DATA_BUILD__: JSON.stringify(new Date().toISOString()),
+  },
   plugins: [
     react(),
 
     // PWA: deixa o app instalável e funcionando sem internet.
     VitePWA({
-      // Quando sair uma versão nova, o app se atualiza sozinho.
-      registerType: 'autoUpdate',
+      // Versão nova: o app avisa e a pessoa escolhe a hora de atualizar
+      // (ver src/lib/atualizacao.ts). Assim nunca recarrega no meio de uma partida.
+      registerType: 'prompt',
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
 
       // O "manifesto": a carteira de identidade do app para o celular

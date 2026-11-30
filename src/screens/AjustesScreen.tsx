@@ -1,7 +1,9 @@
 import Topo from '../components/Topo';
 import Interruptor from '../components/Interruptor';
 import { useAjustes } from '../lib/ajustes';
-import { tocar, VIBRACOES } from '../lib/sons';
+import Botao from '../components/Botao';
+import { tocar, vibrar, VIBRACOES } from '../lib/sons';
+import { DATA_BUILD, VERSAO } from '../lib/atualizacao';
 
 // Ajustes gerais: som, vibração e jeito de revelar o papel secreto.
 export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
@@ -50,8 +52,27 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
         </p>
       </section>
 
+      {ajustes.vibracao && (
+        <Botao
+          cor="fantasma"
+          onClick={() => {
+            // Toca alguns padrões em sequência para sentir como são
+            vibrar('passar');
+            setTimeout(() => vibrar('toque'), 700);
+            setTimeout(() => vibrar('pegou'), 1300);
+          }}
+        >
+          📳 Testar vibração
+        </Botao>
+      )}
+      <p className="sutil" style={{ textAlign: 'center', fontSize: '.85rem' }}>
+        No iPhone, apps feitos para o navegador não conseguem vibrar (limitação da Apple).
+      </p>
+
       <p className="sutil empurra" style={{ textAlign: 'center' }}>
         Jogos de Festa · feito com 💜
+        <br />
+        <small>Versão {VERSAO} · {new Date(DATA_BUILD).toLocaleDateString('pt-BR')}</small>
       </p>
     </div>
   );

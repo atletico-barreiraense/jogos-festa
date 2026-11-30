@@ -20,29 +20,30 @@ export function configurarSons(opcoes: { som: boolean; vibracao: boolean }) {
 // ============================================================
 // Vocabulário de vibrações: cada momento tem um padrão próprio.
 // Os números são milissegundos: [vibra, pausa, vibra, pausa, ...].
-// Todos curtos, para dar imersão sem incomodar.
+// Todos curtos, para dar imersão sem incomodar. Nenhum pulso tem menos
+// de ~35 ms: em muitos celulares o motor nem chega a girar com menos.
 // ============================================================
 
 // "Rufar de tambor": batidinhas cada vez mais rápidas (dura ~1,8 s, igual ao suspense)
 function rufar(): number[] {
   const padrao: number[] = [];
-  for (let pausa = 150; pausa >= 30; pausa -= 12) padrao.push(18, pausa);
-  return [...padrao, 18, 25, 18, 25, 18];
+  for (let pausa = 150; pausa >= 40; pausa -= 15) padrao.push(35, pausa);
+  return [...padrao, 35, 35, 35, 35, 35];
 }
 
 export const VIBRACOES = {
-  leve: 10,                         // escolher uma opção, ligar/desligar
-  toque: 22,                        // encostar na carta, passar a vez
-  passar: [35, 70, 35],             // "passe o celular para…"
-  confirmar: [30, 50, 60],          // voto confirmado
-  tique: 14,                        // últimos segundos do cronômetro
+  leve: 35,                         // escolher uma opção, ligar/desligar
+  toque: 50,                        // encostar na carta, passar a vez
+  passar: [60, 90, 60],             // "passe o celular para…"
+  confirmar: [50, 70, 90],          // voto confirmado
+  tique: 40,                        // últimos segundos do cronômetro
   alarme: [300, 100, 300],          // tempo esgotado
-  alerta: [50, 60, 50, 60, 50],     // momento importante (última chance, fim da rodada)
+  alerta: [70, 70, 70, 70, 70],     // momento importante (fim da rodada)
   suspense: rufar(),                // antes de revelar o acusado
-  pegou: [70, 50, 70, 50, 160],     // acertaram: era impostor
+  pegou: [90, 60, 90, 60, 200],     // acertaram: era impostor
   errou: [380],                     // erraram: era inocente
   empate: [120, 90, 120],           // empate na votação
-  vitoria: [60, 40, 60, 40, 60, 40, 220], // grupo venceu
+  vitoria: [80, 50, 80, 50, 80, 50, 250], // grupo venceu
   derrota: [200, 120, 450],         // impostores venceram
 } satisfies Record<string, number | number[]>;
 
