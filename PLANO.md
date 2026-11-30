@@ -20,7 +20,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Quem sou eu?** (v0.10.0), com gestos de cabeça pelo sensor e palavra que gira sozinha.
 - **Mímica** (v0.11.0) e **sistema de times** reaproveitável.
 - **Palavras proibidas** (v0.12.0), com fiscal do outro time e 126 cartas.
-- **Próximas brincadeiras (sugestão):** 🙋 Quem é mais provável… → 🔥 Verdade ou desafio.
+- **Quem é mais provável…** (v0.13.0), com apontar juntos ou voto secreto.
+- **Próxima brincadeira (sugestão):** 🔥 Verdade ou desafio.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões

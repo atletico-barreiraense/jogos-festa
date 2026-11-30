@@ -32,6 +32,10 @@ contra o relógio. Cada acerto vale 1 ponto; o time com mais pontos vence.
 Em times: explique a palavra sem dizer as 4 palavras proibidas. Um fiscal do outro time
 olha a tela e aperta "Falou proibida!" (−1 ponto). Cada acerto vale +1.
 
+### 🙋 Quem é mais provável…
+O app mostra uma frase ("…de esquecer o próprio aniversário?") e todo mundo aponta para alguém
+ao mesmo tempo (ou vota em segredo). Quem recebe mais votos ganha o título.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -84,6 +88,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/games/batata/` | Tudo da Batata quente (temas em `src/data/batata/temas.json`) |
 | `src/games/quemsou/` | Tudo do Quem sou eu? (sensor em `useSensor.ts`) |
 | `src/games/mimica/` | Tudo da Mímica |
+| `src/games/provavel/` | Tudo do Quem é mais provável… (perguntas em `src/data/provavel/perguntas.json`) |
 | `src/games/proibidas/` | Tudo do Palavras proibidas (cartas em `src/data/proibidas/cartas.json`) |
 | `src/lib/times.ts` + `src/components/TimesEditor.tsx` | Sistema de times (reaproveitável) |
 | `src/lib/baralho.ts` | Baralho de palavras (Quem sou eu?, Mímica) |

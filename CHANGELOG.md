@@ -9,6 +9,14 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.13.0 — 30/11/2026 (Quem é mais provável…)
+- 🙋 **Nova brincadeira: Quem é mais provável…** O app mostra uma frase e todo mundo
+  aponta para quem combina com ela.
+  - 👉 **Apontar juntos:** "3, 2, 1… AGORA!" e vocês marcam quem recebeu mais dedos (empates valem).
+  - 🤫 **Voto secreto:** o celular passa de mão em mão; pode votar em si mesmo; revelação com suspense.
+  - 84 perguntas leves 😇 e 40 apimentadas 🌶️ (opcionais, sem baixaria).
+  - No final, **👑 o mais provável da noite** e os títulos de cada um.
+
 ## 0.12.0 — 30/11/2026 (Palavras proibidas)
 - 🚫 **Nova brincadeira: Palavras proibidas!** Em times, explique a palavra sem dizer
   as 4 proibidas que aparecem embaixo dela.

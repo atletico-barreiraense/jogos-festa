@@ -15,6 +15,7 @@ import MimicaGame from './mimica/MimicaGame';
 import { renomearNaMimica } from './mimica/dados';
 import ProibidasGame from './proibidas/ProibidasGame';
 import { renomearNasProibidas } from './proibidas/dados';
+import ProvavelGame from './provavel/ProvavelGame';
 
 export const JOGOS: FichaDoJogo[] = [
   {
@@ -61,5 +62,13 @@ export const JOGOS: FichaDoJogo[] = [
     minJogadores: 4,
     Componente: ProibidasGame,
     aoRenomearJogador: renomearNasProibidas,
+  },
+  {
+    id: 'provavel',
+    nome: 'Quem é mais provável…',
+    icone: '🙋',
+    descricao: 'Todo mundo aponta para quem combina com a frase!',
+    minJogadores: 3,
+    Componente: ProvavelGame,
   },
 ];
