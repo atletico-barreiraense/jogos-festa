@@ -28,7 +28,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   **visual novo "vidro líquido"** com fonte Nunito e cor própria por brincadeira (v0.16.0).
 - **Animações fluidas** em todo o app por um motor único (`src/lib/animacoes.ts`) (v0.17.0).
 - **Logo nova** no estilo vidro líquido, gerada por `scripts/logo/gerar.py` (v0.18.0).
-- **Perfis de grupo** (v0.19.0). Próximo: animação de entrada do app em vidro líquido (ideia do usuário).
+- **Perfis de grupo** (v0.19.0).
+- **Abertura do app** em vidro líquido, com o vidro voando até a logo da tela inicial (v0.20.0).
 - **Todas as brincadeiras planejadas estão prontas.** Próximo: testar com amigos, polir, e pensar
   no lançamento 1.0 (Play Store: chave secreta, conta de desenvolvedor, página da loja).
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).

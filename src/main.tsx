@@ -7,6 +7,7 @@ import ProtecaoErro from './components/ProtecaoErro';
 import { iniciarAtualizacao } from './lib/atualizacao';
 import { iniciarNativo } from './lib/nativo';
 import { iniciarAnimacoes } from './lib/animacoes';
+import { iniciarAbertura } from './lib/abertura';
 import '@fontsource-variable/nunito'; // fonte moderna, guardada no app (funciona offline)
 import './styles/global.css';
 
@@ -22,3 +23,5 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     </ProtecaoErro>
   </React.StrictMode>,
 );
+
+iniciarAbertura(); // a abertura (que está no index.html) sai quando o app estiver pronto

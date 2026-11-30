@@ -100,6 +100,24 @@ function entrarTela(tela: HTMLElement) {
   });
 }
 
+/**
+ * Cascata dos itens da tela atual (usada no fim da abertura do app).
+ * Quem tiver "fixo" (ex.: a linha da logo, onde o vidro da abertura vai pousar) não se mexe.
+ */
+export function cascataDaTelaAtual(fixo?: Element | null) {
+  if (semAnimacao()) return;
+  const tela = document.querySelector<HTMLElement>('#root .tela');
+  if (!tela) return;
+  filhosDe(tela).slice(0, 10).forEach((filho, i) => {
+    if (fixo && filho.contains(fixo)) return;
+    if (filho.matches(FIXOS) || filho.querySelector(FIXOS)) return;
+    filho.animate(
+      [{ opacity: 0, transform: 'translateY(22px) scale(.97)' }, { opacity: 1, transform: 'none' }],
+      { duration: 520, delay: 80 + i * 45, easing: SUAVE, fill: 'backwards' },
+    );
+  });
+}
+
 // ---------- Palco das cópias ----------
 // As cópias do que saiu da tela ficam num "palco" isolado (shadow DOM fechado):
 // são só enfeite, então nada na página (nem leitores de tela, nem os testes) as encontra.

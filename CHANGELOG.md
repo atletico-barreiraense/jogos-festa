@@ -9,6 +9,15 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.20.0 — 30/11/2026 (Abertura do app)
+- ✨ **Abertura em vidro líquido:** o fundo com manchas de cor surge, o vidro da logo se
+  materializa com um balanço de gelatina, um reflexo de luz atravessa o vidro, os confetes
+  estouram e o nome aparece.
+- 🛬 Na saída, o vidro **voa até a logo do topo da tela inicial** e os cartões entram em cascata.
+- 👆 Tocar na tela pula a abertura; com "reduzir movimento" ela é só um esmaecer rápido.
+- ⚡ Aparece no primeiro instante (fica no `index.html`), servindo também de tela de carregamento.
+- 🧪 Teste novo no navegador para a abertura (19 no total).
+
 ## 0.19.0 — 30/11/2026 (Perfis de grupo)
 - 👥 **Perfis:** crie um perfil para cada grupo (Amigos, Família, Trabalho…) e troque na
   tela inicial. Nada de apagar e cadastrar todo mundo de novo ao jogar com outra turma.
