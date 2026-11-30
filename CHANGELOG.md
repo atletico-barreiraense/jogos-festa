@@ -9,6 +9,10 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.18.1 — 30/11/2026
+- 🪟 No topo da tela inicial, a logo aparece só com o vidro (sem o fundo colorido em volta),
+  direto sobre o fundo do app.
+
 ## 0.18.0 — 30/11/2026 (Logo nova)
 - 🎉 **Logo nova no estilo "vidro líquido":** fundo escuro com manchas de cor, um azulejo de
   vidro fosco e um lança-confete desenhado (não depende mais do emoji do celular).

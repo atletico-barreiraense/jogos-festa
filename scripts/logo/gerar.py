@@ -29,6 +29,10 @@ completa = svg('completa.svg', 1, 1, 1)
 for nome, tam in [('icon-512.png', 512), ('icon-192.png', 192), ('apple-touch-icon.png', 180)]:
     png(completa, os.path.join(RAIZ, 'public', 'icons', nome), tam)
 png(svg('maskable.svg', 1, 1, 0.85), os.path.join(RAIZ, 'public', 'icons', 'maskable-512.png'), 512)
+# Só o vidro (fundo transparente), para o topo da tela inicial: o app já tem o fundo colorido.
+# A sombra fica por conta do CSS (.logo-app), para não ser cortada na borda da imagem.
+vidro = open(svg('vidro.svg', 0, 1, 1.55)).read().replace(' filter="url(#sombra)"', '')
+open(os.path.join(RAIZ, 'public', 'icons', 'logo-vidro.svg'), 'w').write(vidro)
 fav = svg('favicon.svg', 1, 1, 1.2, cantos=True)
 open(os.path.join(RAIZ, 'public', 'favicon.svg'), 'w').write(open(fav).read())
 
