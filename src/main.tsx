@@ -3,6 +3,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import ProtecaoErro from './components/ProtecaoErro';
 import { iniciarAtualizacao } from './lib/atualizacao';
 import { iniciarNativo } from './lib/nativo';
 import '@fontsource-variable/fredoka'; // fonte arredondada, guardada no app (funciona offline)
@@ -13,6 +14,9 @@ iniciarAtualizacao(); // procura versões novas do app
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <App />
+    {/* Última proteção: se algo der muito errado, mostra a tela de "Ops!" em vez de tela branca */}
+    <ProtecaoErro>
+      <App />
+    </ProtecaoErro>
   </React.StrictMode>,
 );

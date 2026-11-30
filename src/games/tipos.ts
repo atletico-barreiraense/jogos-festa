@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react';
+import type { ComponentType, LazyExoticComponent } from 'react';
 
 // O que toda brincadeira recebe do app quando começa.
 export type PropsDoJogo = {
@@ -15,7 +15,7 @@ export type FichaDoJogo = {
   minJogadores: number;
   /** Uma etiqueta curta para o menu (ex.: "👥 times", "📱 sensor"). */
   etiqueta?: string;
-  Componente: ComponentType<PropsDoJogo>;
+  Componente: ComponentType<PropsDoJogo> | LazyExoticComponent<ComponentType<PropsDoJogo>>;
   /** Chamado quando um jogador muda de nome, para o jogo atualizar placar/histórico. */
   aoRenomearJogador?: (antigo: string, novo: string) => void;
 };

@@ -2,7 +2,7 @@
 // O "maestro" do app: guarda a lista de jogadores e decide
 // qual tela aparece agora.
 // ============================================================
-import { useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
 import HomeScreen from './screens/HomeScreen';
 import PlayersScreen from './screens/PlayersScreen';
 import AjustesScreen from './screens/AjustesScreen';
@@ -11,7 +11,8 @@ import { AjustesProvider } from './lib/ajustes';
 import { tocar } from './lib/sons';
 import { useVoltar } from './lib/voltar';
 import type { FichaDoJogo } from './games/tipos';
-import { JOGOS } from './games/registry';
+import { JOGOS, preCarregarJogos } from './games/registry';
+import ProtecaoErro from './components/ProtecaoErro';
 import { JogadoresProvider } from './components/Avatar';
 import { migrarJogadores, type Jogador } from './lib/jogadores';
 
@@ -49,6 +50,9 @@ function Telas() {
     document.addEventListener('click', aoClicar);
     return () => document.removeEventListener('click', aoClicar);
   }, []);
+
+  // Depois que o app abre, baixa as brincadeiras em segundo plano
+  useEffect(() => { preCarregarJogos(); }, []);
 
   // Volta para o topo da página a cada troca de tela.
   useEffect(() => { window.scrollTo(0, 0); }, [tela]);
@@ -92,8 +96,25 @@ function Telas() {
         />
       )}
 
-      {tela.nome === 'jogo' && <tela.jogo.Componente jogadores={nomes} aoSair={irParaInicio} />}
+      {tela.nome === 'jogo' && (
+        // Se algo der errado dentro de uma brincadeira, mostra a tela de "Ops!" com volta ao início
+        <ProtecaoErro key={tela.jogo.id} aoVoltar={irParaInicio}>
+          <Suspense fallback={<Carregando />}>
+            <tela.jogo.Componente jogadores={nomes} aoSair={irParaInicio} />
+          </Suspense>
+        </ProtecaoErro>
+      )}
     </main>
     </JogadoresProvider>
+  );
+}
+
+// Enquanto uma brincadeira carrega (quase sempre é instantâneo)
+function Carregando() {
+  return (
+    <div className="tela tela-centro">
+      <div className="emoji-grande balancar">🎲</div>
+      <p>Carregando…</p>
+    </div>
   );
 }

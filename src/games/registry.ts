@@ -1,22 +1,25 @@
 // ============================================================
-// O "cardápio" de brincadeiras. O menu inicial lê esta lista.
+// O "cardápio" de brincadeiras.
+// Cada brincadeira é carregada só quando é aberta ("lazy"): assim o app
+// abre mais rápido. Depois que o app abre, todas são baixadas em segundo plano. O menu inicial lê esta lista.
 // Para acrescentar um jogo novo:
 //   1. crie a pasta dele em src/games/nome-do-jogo/
 //   2. importe o componente aqui e adicione uma ficha na lista.
 // ============================================================
+import { lazy } from 'react';
 import type { FichaDoJogo } from './tipos';
-import ImpostorGame from './impostor/ImpostorGame';
+const ImpostorGame = lazy(() => import('./impostor/ImpostorGame'));
 import { renomearNoImpostor } from './impostor/dados';
-import BatataGame from './batata/BatataGame';
+const BatataGame = lazy(() => import('./batata/BatataGame'));
 import { renomearNaBatata } from './batata/dados';
-import QuemSouGame from './quemsou/QuemSouGame';
+const QuemSouGame = lazy(() => import('./quemsou/QuemSouGame'));
 import { renomearNoQuemSou } from './quemsou/dados';
-import MimicaGame from './mimica/MimicaGame';
+const MimicaGame = lazy(() => import('./mimica/MimicaGame'));
 import { renomearNaMimica } from './mimica/dados';
-import ProibidasGame from './proibidas/ProibidasGame';
+const ProibidasGame = lazy(() => import('./proibidas/ProibidasGame'));
 import { renomearNasProibidas } from './proibidas/dados';
-import ProvavelGame from './provavel/ProvavelGame';
-import VerdadeGame from './verdade/VerdadeGame';
+const ProvavelGame = lazy(() => import('./provavel/ProvavelGame'));
+const VerdadeGame = lazy(() => import('./verdade/VerdadeGame'));
 
 export const JOGOS: FichaDoJogo[] = [
   {
@@ -86,3 +89,16 @@ export const JOGOS: FichaDoJogo[] = [
     Componente: VerdadeGame,
   },
 ];
+
+/** Baixa todas as brincadeiras em segundo plano (para abrirem na hora, mesmo offline). */
+export function preCarregarJogos() {
+  const carregar = () => {
+    for (const caminho of [
+      () => import('./impostor/ImpostorGame'), () => import('./batata/BatataGame'), () => import('./quemsou/QuemSouGame'),
+      () => import('./mimica/MimicaGame'), () => import('./proibidas/ProibidasGame'), () => import('./provavel/ProvavelGame'),
+      () => import('./verdade/VerdadeGame'),
+    ]) void caminho().catch(() => {});
+  };
+  if ('requestIdleCallback' in window) (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(carregar);
+  else setTimeout(carregar, 1500);
+}
