@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig } from 'vitest/config'; // igual ao do Vite, mas também aceita a seção "test"
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { execSync } from 'node:child_process';
@@ -25,6 +25,10 @@ function commit(): string {
 // empacotado como app Android com o Capacitor.
 export default defineConfig({
   base: './',
+  // Testes rápidos (Vitest) ficam em src/. Os testes de navegador (e2e/) rodam com o Playwright.
+  test: {
+    include: ['src/**/*.test.ts'],
+  },
   define: {
     __VERSAO__: JSON.stringify(versao()),
     __COMMIT__: JSON.stringify(commit()),
