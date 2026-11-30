@@ -9,6 +9,10 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.6.1 — 30/11/2026
+- 🩺 Diagnóstico no botão **Testar vibração**: mostra se o navegador tem vibração,
+  se recusou ou se aceitou (e o que conferir no celular).
+
 ## 0.6.0 — 30/11/2026
 - 🎯 **Eliminação** com 2 ou mais impostores: o jogo continua até eliminarem todos.
 - 🤝 Cúmplices mais claros (quadro com avatar) e cartas sempre da mesma altura.

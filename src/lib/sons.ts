@@ -77,6 +77,21 @@ export function vibrar(padrao: NomeVibracao | number | number[]) {
   }
 }
 
+/**
+ * Diagnóstico: o que o navegador responde quando pedimos para vibrar.
+ * - 'sem-recurso': o navegador nem tem vibração (iPhone, Firefox…)
+ * - 'recusou': tem, mas recusou o pedido
+ * - 'aceitou': aceitou; se mesmo assim não vibrar, é configuração do celular
+ */
+export function diagnosticarVibracao(): 'sem-recurso' | 'recusou' | 'aceitou' {
+  if (typeof navigator.vibrate !== 'function') return 'sem-recurso';
+  try {
+    return navigator.vibrate(ajustarForca(VIBRACOES.pegou, vibracaoForte)) ? 'aceitou' : 'recusou';
+  } catch {
+    return 'recusou';
+  }
+}
+
 // Toca uma nota: frequência (Hz), quando começa, quanto dura, tipo de onda e volume.
 function nota(freq: number, inicio: number, duracao: number, tipo: OscillatorType = 'sine', volume = 0.15) {
   if (!audio) return;

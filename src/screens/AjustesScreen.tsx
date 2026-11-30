@@ -2,12 +2,14 @@ import Topo from '../components/Topo';
 import Interruptor from '../components/Interruptor';
 import { useAjustes } from '../lib/ajustes';
 import Botao from '../components/Botao';
-import { ajustarForca, configurarSons, tocar, vibrar, VIBRACOES } from '../lib/sons';
+import { useState } from 'react';
+import { ajustarForca, configurarSons, diagnosticarVibracao, tocar, vibrar, VIBRACOES } from '../lib/sons';
 import { COMMIT, DATA_BUILD, VERSAO } from '../lib/atualizacao';
 
 // Ajustes gerais: som, vibração e jeito de revelar o papel secreto.
 export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
   const { ajustes, mudarAjustes } = useAjustes();
+  const [diagnostico, setDiagnostico] = useState<ReturnType<typeof diagnosticarVibracao> | null>(null);
 
   return (
     <div className="tela">
@@ -78,15 +80,20 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
             cor="branco"
             style={{ marginTop: 10 }}
             data-sem-som // sem o "clique": assim dá para saber se o que você sente é só a vibração
-            onClick={() => {
-              // Toca alguns padrões em sequência para sentir como são
-              vibrar('passar');
-              setTimeout(() => vibrar('toque'), 800);
-              setTimeout(() => vibrar('pegou'), 1500);
-            }}
+            onClick={() => setDiagnostico(diagnosticarVibracao())}
           >
             📳 Testar vibração
           </Botao>
+          {diagnostico && (
+            <p className="aviso" style={{ marginTop: 10 }}>
+              {diagnostico === 'sem-recurso' &&
+                '❌ Este navegador não tem vibração. Acontece no iPhone e em alguns navegadores (como o Firefox). No Android, use o Chrome.'}
+              {diagnostico === 'recusou' &&
+                '❌ O navegador recusou a vibração. Tente abrir o app pelo Chrome e tocar no botão de novo.'}
+              {diagnostico === 'aceitou' &&
+                '✅ O navegador aceitou o pedido. Se o celular não vibrou, confira: modo silencioso ou "Não perturbe", economia de bateria e a intensidade da vibração nas configurações do celular.'}
+            </p>
+          )}
         </section>
       )}
       <p className="sutil" style={{ textAlign: 'center', fontSize: '.85rem' }}>
