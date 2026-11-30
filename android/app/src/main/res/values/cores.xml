@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Cores do Jogos de Festa (as mesmas do site) -->
+    <color name="roxo">#7B2FF7</color>
+    <color name="rosa">#F107A3</color>
+    <color name="rosa_escuro">#D4129A</color>
+</resources>

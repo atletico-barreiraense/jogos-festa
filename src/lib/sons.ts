@@ -5,18 +5,20 @@
 // funciona offline.
 // ============================================================
 
+import { ehAppNativo, Tatil, type EfeitoTatil, type PassoTatil } from './nativo';
+
 export type NomeSom = 'toque' | 'revelar' | 'tique' | 'tempo' | 'vitoria' | 'derrota' | 'suspense' | 'voto';
 
 let somLigado = true;
 let vibracaoLigada = true;
-let vibracaoForte = true;
+let vibracaoForte = false;
 let audio: AudioContext | null = null;
 
 /** Chamado pelos Ajustes sempre que o usuário liga/desliga som ou vibração. */
 export function configurarSons(opcoes: { som: boolean; vibracao: boolean; forcaVibracao?: 'suave' | 'forte' }) {
   somLigado = opcoes.som;
   vibracaoLigada = opcoes.vibracao;
-  vibracaoForte = opcoes.forcaVibracao !== 'suave';
+  vibracaoForte = opcoes.forcaVibracao === 'forte';
 }
 
 // ============================================================
@@ -51,6 +53,47 @@ export const VIBRACOES = {
 
 export type NomeVibracao = keyof typeof VIBRACOES;
 
+// ------------------------------------------------------------
+// No app Android: o mesmo vocabulário, mas com a RESPOSTA TÁTIL do
+// sistema (a do teclado), que é mais precisa e funciona no silencioso.
+// Níveis: 1 = leve, 2 = médio, 3 = forte. No ajuste "Forte", tudo sobe um nível.
+// ------------------------------------------------------------
+type Nivel = 1 | 2 | 3 | 'confirmar' | 'rejeitar';
+const T = (nivel: Nivel, espera = 0) => ({ nivel, espera });
+
+function rufarTatil() {
+  const passos = [T(1)];
+  for (let espera = 150; espera >= 40; espera -= 12) passos.push(T(1, espera));
+  return [...passos, T(1, 35), T(1, 35), T(1, 35)];
+}
+
+export const TATIL: Record<NomeVibracao, { nivel: Nivel; espera: number }[]> = {
+  leve: [T(1)],
+  toque: [T(2)],
+  passar: [T(2), T(2, 110)],
+  confirmar: [T('confirmar')],
+  tique: [T(1)],
+  alarme: [T(3), T(3, 250), T(3, 250)],
+  alerta: [T(2), T(2, 130), T(2, 130)],
+  suspense: rufarTatil(),
+  pegou: [T('confirmar'), T(2, 140), T(2, 120)],
+  errou: [T('rejeitar'), T(3, 180)],
+  empate: [T(3), T(3, 220)],
+  vitoria: [T(2), T(2, 120), T(2, 120), T('confirmar', 160)],
+  derrota: [T('rejeitar'), T(3, 300)],
+};
+
+/** Converte os níveis em efeitos do Android, conforme a força escolhida. */
+export function passosTateis(nome: NomeVibracao, forte: boolean): PassoTatil[] {
+  const porNivel: Record<1 | 2 | 3, EfeitoTatil> = forte
+    ? { 1: 'tap', 2: 'tecla', 3: 'forte' }
+    : { 1: 'tick', 2: 'tap', 3: 'tecla' };
+  return TATIL[nome].map(({ nivel, espera }) => ({
+    efeito: typeof nivel === 'number' ? porNivel[nivel] : nivel,
+    espera,
+  }));
+}
+
 /**
  * Um site não consegue mudar a FORÇA do motor, só a DURAÇÃO.
  * Pulsos mais longos parecem mais fortes: no modo "forte", cada pulso
@@ -69,6 +112,11 @@ export function ajustarForca(padrao: number | number[], forte: boolean): number 
  */
 export function vibrar(padrao: NomeVibracao | number | number[]) {
   if (!vibracaoLigada) return;
+  // No app Android, usa a resposta tátil do sistema (funciona no silencioso)
+  if (ehAppNativo && typeof padrao === 'string') {
+    void Tatil.tocar({ passos: passosTateis(padrao, vibracaoForte) }).catch(() => {});
+    return;
+  }
   const ms = ajustarForca(typeof padrao === 'string' ? VIBRACOES[padrao] : padrao, vibracaoForte);
   try {
     navigator.vibrate?.(ms);
@@ -83,7 +131,11 @@ export function vibrar(padrao: NomeVibracao | number | number[]) {
  * - 'recusou': tem, mas recusou o pedido
  * - 'aceitou': aceitou; se mesmo assim não vibrar, é configuração do celular
  */
-export function diagnosticarVibracao(): 'sem-recurso' | 'recusou' | 'aceitou' {
+export function diagnosticarVibracao(): 'sem-recurso' | 'recusou' | 'aceitou' | 'nativo' {
+  if (ehAppNativo) {
+    vibrar('pegou');
+    return 'nativo';
+  }
   if (typeof navigator.vibrate !== 'function') return 'sem-recurso';
   try {
     return navigator.vibrate(ajustarForca(VIBRACOES.pegou, vibracaoForte)) ? 'aceitou' : 'recusou';

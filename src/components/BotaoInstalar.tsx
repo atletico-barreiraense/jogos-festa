@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Botao from './Botao';
+import { ehAppNativo } from '../lib/nativo';
 
 // O navegador (Chrome/Android) avisa quando o app pode ser instalado,
 // com o evento "beforeinstallprompt". Guardamos esse aviso e mostramos
@@ -24,7 +25,7 @@ export default function BotaoInstalar() {
     };
   }, []);
 
-  if (!evento) return null; // já instalado ou navegador sem suporte
+  if (!evento || ehAppNativo) return null; // já instalado, navegador sem suporte ou app Android
 
   return (
     <Botao cor="fantasma" onClick={async () => { await evento.prompt(); setEvento(null); }}>

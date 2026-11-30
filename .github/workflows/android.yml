@@ -1,0 +1,82 @@
+# ============================================================
+# Gera o app Android (APK) e publica na página de versões (Releases).
+# Roda sozinho a cada envio para a "main" e também à mão
+# (aba Actions > "Gerar app Android" > Run workflow).
+# ============================================================
+name: Gerar app Android
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Precisa de permissão para criar a versão (Release) com o APK
+permissions:
+  contents: write
+
+concurrency:
+  group: android
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v4
+
+      - name: Instalar o Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Rodar os testes automáticos
+        run: npm test
+
+      - name: Gerar o app web
+        run: npm run build
+
+      - name: Copiar o app web para o projeto Android
+        run: npx cap sync android
+
+      - name: Instalar o Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Gerar o APK
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Dar nome ao APK
+        run: |
+          VERSAO=$(node -p "require('./package.json').version")
+          echo "VERSAO=$VERSAO" >> "$GITHUB_ENV"
+          cp android/app/build/outputs/apk/release/app-release.apk "jogos-de-festa-$VERSAO.apk"
+
+      - name: Guardar o APK (aba Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: jogos-de-festa-${{ env.VERSAO }}
+          path: jogos-de-festa-*.apk
+
+      - name: Publicar na página de versões (Releases)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$VERSAO"
+          ARQUIVO="jogos-de-festa-$VERSAO.apk"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Mesma versão publicada de novo: troca o APK
+            gh release upload "$TAG" "$ARQUIVO" --clobber
+          else
+            gh release create "$TAG" "$ARQUIVO" \
+              --target "$GITHUB_SHA" \
+              --title "Jogos de Festa $VERSAO" \
+              --notes "📲 Para instalar no Android: baixe o arquivo **$ARQUIVO** abaixo e abra no celular. Novidades: veja o CHANGELOG.md."
+          fi

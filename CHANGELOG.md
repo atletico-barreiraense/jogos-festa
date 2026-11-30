@@ -9,6 +9,14 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.8.0 — 30/11/2026 (App Android)
+- 🤖 **App Android** (Capacitor): o APK é gerado automaticamente no GitHub, na página de versões.
+- 📳 No app, a vibração usa a **resposta tátil do sistema** (a mesma do teclado):
+  mais precisa e **funciona no modo silencioso**.
+- 📱 No app: tela sempre acesa durante a partida, botão voltar do Android integrado ao jogo,
+  ícone e tela de abertura próprios, aviso quando sai um APK novo.
+- 🪶 Força da vibração "Suave" agora é o padrão.
+
 ## 0.7.0 — 30/11/2026 (Fase 4: conteúdo)
 - 📝 **Categorias personalizadas**: o grupo cria listas próprias pelo app
   (palavra + dica opcional + palavra parecida opcional). Mínimo de 5 palavras;

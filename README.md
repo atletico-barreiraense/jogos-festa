@@ -14,6 +14,16 @@ npm run build   # gera a versão final na pasta dist/
 npm test        # roda os testes automáticos
 ```
 
+## 🤖 App Android
+
+O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
+No app, a vibração usa a resposta tátil do sistema (funciona no modo silencioso).
+
+- **Baixar:** página de versões do repositório (*Releases*) → arquivo `jogos-de-festa-X.Y.Z.apk`.
+- **Gerar:** automático no GitHub a cada envio (`.github/workflows/android.yml`).
+- **Código nativo:** `android/app/src/main/java/com/jogosdefesta/app/` (plugin `TatilPlugin`).
+- **Para testar no computador** (precisa do Android Studio): `npm run android` e abrir a pasta `android/`.
+
 ## 🌐 Publicação
 
 A cada envio para a branch `main`, o GitHub Actions gera a versão final e publica

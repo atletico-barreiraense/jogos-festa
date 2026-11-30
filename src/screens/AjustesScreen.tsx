@@ -5,6 +5,7 @@ import Botao from '../components/Botao';
 import { useState } from 'react';
 import { ajustarForca, configurarSons, diagnosticarVibracao, tocar, vibrar, VIBRACOES } from '../lib/sons';
 import { COMMIT, DATA_BUILD, VERSAO } from '../lib/atualizacao';
+import { ehAppNativo } from '../lib/nativo';
 
 // Ajustes gerais: som, vibração e jeito de revelar o papel secreto.
 export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
@@ -33,7 +34,10 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
         ligado={ajustes.vibracao}
         aoMudar={(vibracao) => {
           mudarAjustes({ vibracao });
-          if (vibracao) setTimeout(() => navigator.vibrate?.(ajustarForca(VIBRACOES.pegou, ajustes.forcaVibracao === 'forte')), 50); // amostra
+          if (vibracao) {
+            configurarSons({ ...ajustes, vibracao: true });
+            setTimeout(() => (ehAppNativo ? vibrar('pegou') : navigator.vibrate?.(ajustarForca(VIBRACOES.pegou, ajustes.forcaVibracao === 'forte'))), 50); // amostra
+          }
         }}
       />
 
@@ -74,7 +78,9 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
             ))}
           </div>
           <p className="sutil" style={{ marginTop: 8 }}>
-            Se você só ouve o zumbido mas não sente na mão, use <strong>Forte</strong>.
+            {ehAppNativo
+              ? 'Escolha a que for mais gostosa na mão.'
+              : 'Se você só ouve o zumbido mas não sente na mão, use Forte.'}
           </p>
           <Botao
             cor="branco"
@@ -90,20 +96,25 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
                 '❌ Este navegador não tem vibração. Acontece no iPhone e em alguns navegadores (como o Firefox). No Android, use o Chrome.'}
               {diagnostico === 'recusou' &&
                 '❌ O navegador recusou a vibração. Tente abrir o app pelo Chrome e tocar no botão de novo.'}
+              {diagnostico === 'nativo' &&
+                '✅ Usando a resposta tátil do sistema (a mesma do teclado). Funciona até no modo silencioso, se a "resposta ao toque" estiver ligada nas configurações do celular.'}
               {diagnostico === 'aceitou' &&
                 '✅ O navegador aceitou o pedido. Se o celular não vibrou, confira: modo silencioso ou "Não perturbe", economia de bateria e a intensidade da vibração nas configurações do celular.'}
             </p>
           )}
         </section>
       )}
-      <p className="sutil" style={{ textAlign: 'center', fontSize: '.85rem' }}>
-        No iPhone, apps feitos para o navegador não conseguem vibrar (limitação da Apple).
-      </p>
+      {!ehAppNativo && (
+        <p className="sutil" style={{ textAlign: 'center', fontSize: '.85rem' }}>
+          No navegador, a vibração não funciona no modo silencioso nem no iPhone.
+          No <strong>app Android</strong>, ela usa a resposta tátil do sistema e funciona no silencioso.
+        </p>
+      )}
 
       <p className="sutil empurra" style={{ textAlign: 'center' }}>
         Jogos de Festa · feito com 💜
         <br />
-        <strong>Versão {VERSAO}</strong> · {new Date(DATA_BUILD).toLocaleDateString('pt-BR')}
+        <strong>Versão {VERSAO}</strong>{ehAppNativo ? ' (app Android)' : ''} · {new Date(DATA_BUILD).toLocaleDateString('pt-BR')}
         <br />
         <small style={{ opacity: 0.6 }}>compilação {COMMIT}</small>
       </p>

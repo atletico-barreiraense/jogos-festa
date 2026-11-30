@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { ehAppNativo, Tatil } from './nativo';
 
 // Impede a tela do celular de apagar sozinha enquanto "ativo" for true.
 // Usa a Wake Lock API; se o navegador não tiver, simplesmente não faz nada.
@@ -6,6 +7,12 @@ type Trava = { release: () => Promise<void> };
 
 export function useTelaAcesa(ativo: boolean) {
   useEffect(() => {
+    // No app Android: o próprio app mantém a tela acesa
+    if (ehAppNativo) {
+      if (!ativo) return;
+      void Tatil.telaAcesa({ ligar: true }).catch(() => {});
+      return () => { void Tatil.telaAcesa({ ligar: false }).catch(() => {}); };
+    }
     if (!ativo || !('wakeLock' in navigator)) return;
     let trava: Trava | null = null;
     let cancelado = false;

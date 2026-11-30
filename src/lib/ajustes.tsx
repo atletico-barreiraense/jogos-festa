@@ -14,7 +14,7 @@ export type Ajustes = {
   forcaVibracao: 'suave' | 'forte';
 };
 
-const PADRAO: Ajustes = { som: true, vibracao: true, revelar: 'segurar', forcaVibracao: 'forte' };
+const PADRAO: Ajustes = { som: true, vibracao: true, revelar: 'segurar', forcaVibracao: 'suave' };
 
 type ValorContexto = { ajustes: Ajustes; mudarAjustes: (parte: Partial<Ajustes>) => void };
 const Contexto = createContext<ValorContexto>({ ajustes: PADRAO, mudarAjustes: () => {} });

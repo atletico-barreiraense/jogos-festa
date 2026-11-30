@@ -1,6 +1,6 @@
 import Botao from '../components/Botao';
 import BotaoInstalar from '../components/BotaoInstalar';
-import { atualizarAgora, useVersaoNova } from '../lib/atualizacao';
+import { atualizacaoEhDownload, atualizarAgora, useVersaoNova } from '../lib/atualizacao';
 import { JOGOS } from '../games/registry';
 import type { FichaDoJogo } from '../games/tipos';
 
@@ -18,7 +18,10 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
     <div className="tela">
       {versaoNova && (
         <button className="aviso-versao aparecer" onClick={atualizarAgora}>
-          ✨ <span><strong>Nova versão disponível!</strong> Toque para atualizar</span> ➜
+          ✨ <span>
+            <strong>{atualizacaoEhDownload() ? 'Nova versão do app!' : 'Nova versão disponível!'}</strong>{' '}
+            {atualizacaoEhDownload() ? 'Toque para baixar' : 'Toque para atualizar'}
+          </span> ➜
         </button>
       )}
       <div style={{ display: 'flex', justifyContent: 'flex-end' }}>

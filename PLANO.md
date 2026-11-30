@@ -15,7 +15,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   revisão das dicas. (v0.7.0)
 
 ## 🔜 Próximas fases
-- **Próximo:** testar bastante com amigos e polir o que aparecer.
+- **App Android (Capacitor):** APK gerado no GitHub; vibração com resposta tátil do sistema. (v0.8.0)
+- **Próximo:** testar bastante com amigos e polir o que aparecer; depois, novas brincadeiras.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões
@@ -29,8 +30,10 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Dica do impostor:** três níveis — sem dica, categoria, dica vaga da palavra.
 - **Revelar papel:** segurar o dedo (padrão) ou tocar.
 - **Sons:** ligados por padrão, com opção de desligar.
-- **Vibração:** força "Forte" por padrão (pulsos mais longos); "Suave" nos Ajustes.
-  Um site só controla a duração, não a força do motor. iPhone não vibra em PWA.
+- **Vibração:** força "Suave" por padrão. No site, a vibração comum (bloqueada no silencioso,
+  não existe no iPhone). No app Android, a resposta tátil do sistema (funciona no silencioso).
+- **Assinatura do APK:** chave fixa no repositório (para as atualizações instalarem por cima).
+  Antes da Play Store, trocar por chave secreta nos secrets do GitHub.
 - **Rodada surpresa (Fase 3): tem que ser RARA.**
   - chance de ~1 em 12 partidas (≈ 8%);
   - nunca duas seguidas: depois de uma, as próximas 3 partidas são normais com certeza;
