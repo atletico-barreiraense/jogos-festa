@@ -20,6 +20,8 @@ const ProibidasGame = lazy(() => import('./proibidas/ProibidasGame'));
 import { renomearNasProibidas } from './proibidas/dados';
 const ProvavelGame = lazy(() => import('./provavel/ProvavelGame'));
 const VerdadeGame = lazy(() => import('./verdade/VerdadeGame'));
+const CidadeGame = lazy(() => import('./cidade/CidadeGame'));
+import { renomearNaCidade } from './cidade/dados';
 
 export const JOGOS: FichaDoJogo[] = [
   {
@@ -95,6 +97,17 @@ export const JOGOS: FichaDoJogo[] = [
     minJogadores: 2,
     Componente: VerdadeGame,
   },
+  {
+    id: 'cidade',
+    cor: '#6366f1',
+    nome: 'Cidade dorme',
+    icone: '🐺',
+    descricao: 'Lobisomens disfarçados na cidade: descubram quem são!',
+    minJogadores: 5,
+    etiqueta: '🌙 papéis',
+    Componente: CidadeGame,
+    aoRenomearJogador: renomearNaCidade,
+  },
 ];
 
 /** Baixa todas as brincadeiras em segundo plano (para abrirem na hora, mesmo offline). */
@@ -103,7 +116,7 @@ export function preCarregarJogos() {
     for (const caminho of [
       () => import('./impostor/ImpostorGame'), () => import('./batata/BatataGame'), () => import('./quemsou/QuemSouGame'),
       () => import('./mimica/MimicaGame'), () => import('./proibidas/ProibidasGame'), () => import('./provavel/ProvavelGame'),
-      () => import('./verdade/VerdadeGame'),
+      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'),
     ]) void caminho().catch(() => {});
   };
   if ('requestIdleCallback' in window) (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(carregar);

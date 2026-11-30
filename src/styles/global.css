@@ -788,3 +788,27 @@ p  { margin: 0; line-height: 1.45; }
 
 /* Cópias do que saiu da tela (só enfeite, enquanto desaparecem) */
 .fantasma-saida, .fantasma-saida * { animation: none !important; transition: none !important; pointer-events: none !important; }
+
+/* ============================================================
+   Cidade dorme
+   ============================================================ */
+/* De noite o fundo do app escurece devagar (e clareia ao amanhecer) */
+body::before { transition: filter 1.4s ease; }
+html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-25deg); }
+
+.resumo-papeis { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.resumo-papeis span {
+  font-weight: 850; padding: 4px 12px; border-radius: 999px;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22);
+}
+.papel-cidade { display: flex; align-items: center; gap: 14px; }
+.papel-icone { font-size: 3.2rem; line-height: 1; filter: drop-shadow(0 8px 14px rgba(0,0,0,.4)); }
+.papel-nome { font-size: 1.8rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+.papel-lobisomem { background: linear-gradient(150deg, rgba(244,63,94,.38), rgba(244,63,94,.1)); border-color: rgba(253,164,175,.45); }
+.papel-vidente { background: linear-gradient(150deg, rgba(139,92,246,.4), rgba(139,92,246,.12)); }
+.papel-anjo { background: linear-gradient(150deg, rgba(34,211,238,.32), rgba(34,211,238,.08)); }
+.selo-visao {
+  font-size: 1.5rem; font-weight: 900; padding: 10px 20px; border-radius: 999px;
+  background: linear-gradient(135deg, #6ee7b7, #059669); box-shadow: 0 12px 28px -10px rgba(16,185,129,.8);
+}
+.selo-visao.lobo { background: linear-gradient(135deg, #fda4af, #e11d48); box-shadow: 0 12px 28px -10px rgba(244,63,94,.8); }

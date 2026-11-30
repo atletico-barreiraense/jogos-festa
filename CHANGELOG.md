@@ -9,6 +9,17 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.21.0 — 30/11/2026 (Cidade dorme)
+- 🐺 **Nova brincadeira: Cidade dorme!** (5 a 15 pessoas)
+  - Papéis secretos: 🐺 Lobisomem, 🔮 Vidente, 😇 Anjo da guarda e 🏡 Aldeia.
+  - 🌙 À noite o celular passa por todos e cada um faz sua escolha escondido (todos escolhem
+    algo, para ninguém ser descoberto pelo tempo com o celular). O fundo do app escurece.
+  - ☀️ De dia: o que aconteceu à noite, "o mais suspeito da noite", conversa com cronômetro
+    e votação aberta (todos apontam) ou secreta (passando o celular). Empate: ninguém sai.
+  - Opções: número de lobisomens, Vidente e Anjo liga/desliga, mostrar ou não o papel de quem sai.
+  - 🏆 Placar de vitórias por perfil; no fim, o papel de todo mundo.
+- 🧪 12 testes novos de regras e 1 teste no navegador jogando duas partidas inteiras (20 no total).
+
 ## 0.20.0 — 30/11/2026 (Abertura do app)
 - ✨ **Abertura em vidro líquido:** o fundo com manchas de cor surge, o vidro da logo se
   materializa com um balanço de gelatina, um reflexo de luz atravessa o vidro, os confetes

@@ -30,6 +30,7 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Logo nova** no estilo vidro líquido, gerada por `scripts/logo/gerar.py` (v0.18.0).
 - **Perfis de grupo** (v0.19.0).
 - **Abertura do app** em vidro líquido, com o vidro voando até a logo da tela inicial (v0.20.0).
+- **Cidade dorme** (v0.21.0): lobisomem, vidente, anjo da guarda e aldeia; noite passando o celular por todos.
 - **Todas as brincadeiras planejadas estão prontas.** Próximo: testar com amigos, polir, e pensar
   no lançamento 1.0 (Play Store: chave secreta, conta de desenvolvedor, página da loja).
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
@@ -40,6 +41,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - A cada publicação: aumentar `"version"` no `package.json` e anotar no `CHANGELOG.md`.
 
 ## 📌 Decisões
+- **Cidade dorme:** à noite TODOS fazem uma escolha (a aldeia marca uma desconfiança), para
+  ninguém ser descoberto pelo tempo com o celular. Empate na votação: ninguém sai.
 - **Perfis:** jogadores, times, placares, históricos e palavras já sorteadas são de cada perfil;
   ajustes, categorias criadas e configurações dos jogos são de todos. O perfil "principal"
   usa as chaves antigas (quem já usava o app não perde nada).
