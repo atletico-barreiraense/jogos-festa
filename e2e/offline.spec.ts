@@ -15,7 +15,7 @@ test('Sem internet: todas as brincadeiras abrem', async ({ browser }) => {
   await p.reload(); await p.waitForTimeout(1500);
   await ctx.setOffline(true);
   await p.reload(); await p.waitForTimeout(800);
-  for (const jogo of ['Impostor','Batata quente','Quem sou eu?','Mímica','Palavras proibidas','Quem é mais provável','Verdade ou desafio','Cidade dorme']) {
+  for (const jogo of ['Impostor','Batata quente','Quem sou eu?','Mímica','Palavras proibidas','Quem é mais provável','Verdade ou desafio','Cidade dorme','Telefone sem fio']) {
     await p.click(`.cartao-mini:has-text("${jogo}")`);
     const abriu = await p.waitForSelector('.rodape-fixo', { timeout: 4000 }).then(()=>true).catch(()=>false);
     ok(abriu, `sem internet: ${jogo} abre`);

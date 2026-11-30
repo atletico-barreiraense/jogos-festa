@@ -21,6 +21,7 @@ import { renomearNasProibidas } from './proibidas/dados';
 const ProvavelGame = lazy(() => import('./provavel/ProvavelGame'));
 const VerdadeGame = lazy(() => import('./verdade/VerdadeGame'));
 const CidadeGame = lazy(() => import('./cidade/CidadeGame'));
+const TelefoneGame = lazy(() => import('./telefone/TelefoneGame'));
 import { renomearNaCidade } from './cidade/dados';
 
 export const JOGOS: FichaDoJogo[] = [
@@ -108,6 +109,16 @@ export const JOGOS: FichaDoJogo[] = [
     Componente: CidadeGame,
     aoRenomearJogador: renomearNaCidade,
   },
+  {
+    id: 'telefone',
+    cor: '#0ea5e9',
+    nome: 'Telefone sem fio desenhado',
+    icone: '✏️',
+    descricao: 'Frase vira desenho, desenho vira frase… onde vai parar?',
+    minJogadores: 4,
+    etiqueta: '🎨 desenho',
+    Componente: TelefoneGame,
+  },
 ];
 
 /** Baixa todas as brincadeiras em segundo plano (para abrirem na hora, mesmo offline). */
@@ -116,7 +127,7 @@ export function preCarregarJogos() {
     for (const caminho of [
       () => import('./impostor/ImpostorGame'), () => import('./batata/BatataGame'), () => import('./quemsou/QuemSouGame'),
       () => import('./mimica/MimicaGame'), () => import('./proibidas/ProibidasGame'), () => import('./provavel/ProvavelGame'),
-      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'),
+      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'),
     ]) void caminho().catch(() => {});
   };
   if ('requestIdleCallback' in window) (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(carregar);

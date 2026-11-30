@@ -47,6 +47,11 @@ cada um vê o próprio papel (🐺 Lobisomem, 🔮 Vidente, 😇 Anjo da guarda 
 escolha escondido. De dia, o celular conta o que aconteceu, todos conversam e votam em quem sai.
 A cidade vence se tirar todos os lobisomens; os lobisomens, se ficarem em número igual ao resto.
 
+### ✏️ Telefone sem fio desenhado
+Quem começa escreve uma frase (ou sorteia uma pronta). O próximo vê só a frase e a desenha com o dedo;
+o seguinte vê só o desenho e escreve o que acha que é; e assim vai, alternando. No final, a corrente
+inteira é revelada passo a passo. De 4 a 12 pessoas, de 1 a 3 correntes, com tempo para desenhar.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -102,6 +107,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/games/verdade/` | Tudo do Verdade ou desafio (cartas em `src/data/verdade/cartas.json`) |
 | `src/games/provavel/` | Tudo do Quem é mais provável… (perguntas em `src/data/provavel/perguntas.json`) |
 | `src/games/cidade/` | Tudo do Cidade dorme: regras (`logic.ts`) e telas (noite, amanhecer, votação, fim) |
+| `src/games/telefone/` + `src/components/QuadroDesenho.tsx` | Tudo do Telefone sem fio desenhado e o quadro de desenho (frases em `src/data/telefone/frases.json`) |
 | `src/games/proibidas/` | Tudo do Palavras proibidas (cartas em `src/data/proibidas/cartas.json`) |
 | `src/lib/times.ts` + `src/components/TimesEditor.tsx` | Sistema de times (reaproveitável) |
 | `src/lib/baralho.ts` | Baralho de palavras (Quem sou eu?, Mímica) |

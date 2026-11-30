@@ -16,6 +16,8 @@ test('Abertura: aparece, sai sozinha, pode ser pulada e respeita "reduzir movime
   ok(t > 1500, `a abertura fica tempo suficiente para ser vista (${Math.round(t)} ms)`);
   ok(await p.locator('.logo-app').isVisible(), 'logo do topo visível depois da abertura');
   ok(await p.locator('.logo-app').evaluate((e) => (e as HTMLElement).style.visibility !== 'hidden'), 'logo do topo não fica escondida');
+  // O html não pode ter cor de fundo: senão o fundo do body cobre as manchas de cor do app
+  ok(await p.evaluate(() => getComputedStyle(document.documentElement).backgroundColor === 'rgba(0, 0, 0, 0)'), 'as manchas de cor do fundo ficam visíveis');
 
   // Tocar pula a abertura
   await p.reload();

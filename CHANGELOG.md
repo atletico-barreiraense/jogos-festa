@@ -9,6 +9,17 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.22.0 — 30/11/2026 (Telefone sem fio desenhado)
+- ✏️ **Nova brincadeira: Telefone sem fio desenhado!** (4 a 12 pessoas)
+  - Frase → desenho → palpite → desenho… cada um vê só o passo anterior.
+  - 🎨 Quadro de desenho com o dedo: 8 cores, 3 pincéis, borracha, desfazer e limpar.
+  - ⏱️ Tempo para desenhar (60 s, 90 s ou livre); acabou o tempo, o desenho vai como estiver.
+  - 🎲 80 frases prontas para sortear (sem repetir no mesmo perfil).
+  - 🎬 Revelação passo a passo da corrente inteira; de 1 a 3 correntes por partida.
+- 🎨 **Correção:** desde a 0.20.0 as manchas de cor do fundo sumiam em várias telas (o fundo da
+  página cobria as manchas). Voltaram, e um teste confere isso.
+- 🧪 4 testes novos de regras e 1 teste no navegador que desenha de verdade (21 no total).
+
 ## 0.21.1 — 30/11/2026
 - 🤫 **Cidade dorme: ninguém descobre o papel pela tela.** Antes, a Vidente tinha um passo a
   mais e um som diferente, e os papéis tinham cores e tamanhos de tela diferentes.

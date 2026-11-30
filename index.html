@@ -19,7 +19,9 @@
       até a logo da tela inicial) é feita por src/lib/abertura.ts.
     -->
     <style>
-      html, body { background: #120a2e; margin: 0; }
+      /* Só o body tem cor: assim o navegador leva a cor para o fundo da página, ATRÁS das manchas
+         de cor do app (se o html também tiver cor, o body passa a cobrir as manchas). */
+      body { background: #120a2e; margin: 0; }
       #abertura {
         position: fixed; inset: 0; z-index: 1000; overflow: hidden;
         display: flex; align-items: center; justify-content: center;
