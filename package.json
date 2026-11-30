@@ -1,7 +1,7 @@
 {
   "name": "jogos-festa",
   "private": true,
-  "version": "0.15.0",
+  "version": "0.16.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@capacitor/core": "^6.2.0",
-    "@fontsource-variable/fredoka": "^5.2.6",
+    "@fontsource-variable/nunito": "^5.2.6",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

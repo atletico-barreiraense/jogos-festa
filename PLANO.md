@@ -24,6 +24,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Verdade ou desafio** (v0.14.0): garrafa desenhada, 3 níveis, desafio obrigatório após 2 verdades.
 - **Polimento 1** (v0.15.0): menu em grade, Começar fixo, carregamento por brincadeira,
   tela de erro, dados corrompidos tratados, backup/restaurar/apagar.
+- **Testes automáticos no repositório** (Playwright, rodam no GitHub antes de publicar) e
+  **visual novo "vidro líquido"** com fonte Nunito e cor própria por brincadeira (v0.16.0).
 - **Todas as brincadeiras planejadas estão prontas.** Próximo: testar com amigos, polir, e pensar
   no lançamento 1.0 (Play Store: chave secreta, conta de desenvolvedor, página da loja).
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).

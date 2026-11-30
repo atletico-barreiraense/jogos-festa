@@ -112,7 +112,7 @@ export default function AtuandoScreen({ cartas, tempo, time, pausado, aoTerminar
       )}
 
       <div className="empurra" style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%' }}>
-        <button className="botao-passar" style={{ background: 'var(--verde)', minHeight: 110 }} onClick={() => responder(true)} data-sem-som>
+        <button className="botao-passar verde" style={{ minHeight: 110 }} onClick={() => responder(true)} data-sem-som>
           ✅ Acertaram!
         </button>
         <button className="botao fantasma" onClick={() => responder(false)} data-sem-som>⏭️ Pular</button>

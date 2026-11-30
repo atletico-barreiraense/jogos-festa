@@ -19,7 +19,7 @@ test('Impostor: todas as cartas com a mesma altura', async ({ browser }) => {
     const hs = []; const papeis = [];
     for (const n of nomes) {
       await p.waitForTimeout(350);
-      hs.push(Math.round((await p.locator('.carta').boundingBox()).height));   // carta VIRADA PARA BAIXO
+      hs.push(await p.locator('.carta').evaluate((e) => (e as HTMLElement).offsetHeight));   // carta VIRADA PARA BAIXO (altura real, sem a animação de entrada)
       const box = await p.locator('.carta').boundingBox();
       await p.mouse.move(box.x+box.width/2, box.y+box.height/2); await p.mouse.down(); await p.waitForTimeout(450);
       const t = await p.locator('.carta-verso:not(.carta-fantasma)').innerText();

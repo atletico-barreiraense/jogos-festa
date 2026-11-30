@@ -1,8 +1,10 @@
 // Teste automático: Categorias personalizadas
 // Roda com: npm run test:e2e
-import { test, expect, devices } from '@playwright/test';
+import { test, expect, devices, type Locator } from '@playwright/test';
 
 const ok = (condicao: unknown, mensagem: string) => expect.soft(Boolean(condicao), mensagem).toBe(true);
+/** Espera até 5 s o elemento aparecer (as brincadeiras carregam aos poucos; o computador de testes pode ser lento). */
+const aparece = (l: Locator) => l.waitFor({ timeout: 5000 }).then(() => true, () => false);
 
 
 test('Categorias personalizadas', async ({ browser }) => {
@@ -14,7 +16,7 @@ test('Categorias personalizadas', async ({ browser }) => {
   const J = ['Ana','Bia','Caio','Duda'];
   await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J)); }, J);
   await p.reload(); await p.click('text=Impostor');
-  ok(await p.locator('button.opcao:has-text("Esportes")').isVisible(), 'categorias novas aparecem (Esportes)');
+  ok(await aparece(p.locator('button.opcao:has-text("Esportes")')), 'categorias novas aparecem (Esportes)');
   await p.click('text=Minhas categorias');
   await p.click('text=Criar categoria');
   await p.fill('input[placeholder^="Ex.:"]', 'Família');
@@ -77,7 +79,7 @@ test('Categorias personalizadas', async ({ browser }) => {
 
   // continua salva depois de fechar e abrir
   await p.reload(); await p.click('text=Impostor');
-  ok(await p.locator('button.opcao:has-text("Família")').isVisible(), 'categoria continua salva depois de reabrir o app');
+  ok(await aparece(p.locator('button.opcao:has-text("Família")')), 'categoria continua salva depois de reabrir o app');
   // apagar
   await p.click('text=Minhas categorias'); await p.click('.lista li:has-text("Família")');
   await p.click('text=Apagar categoria'); await p.click('text=Sim, apagar');

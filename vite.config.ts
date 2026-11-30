@@ -55,8 +55,8 @@ export default defineConfig({
         scope: './',
         display: 'standalone',      // abre sem a barra do navegador
         orientation: 'portrait',    // celular em pé
-        theme_color: '#7b2ff7',
-        background_color: '#7b2ff7',
+        theme_color: '#120a2e',
+        background_color: '#120a2e',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -70,7 +70,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,json,woff2}'],
         // A fonte traz letras hebraicas que não usamos: não precisa guardar.
-        globIgnores: ['**/*hebrew*'],
+        globIgnores: ['**/*hebrew*', '**/*cyrillic*', '**/*vietnamese*', '**/*greek*', '**/*italic*'],
       },
     }),
   ],

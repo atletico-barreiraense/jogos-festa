@@ -4,4 +4,6 @@
     <color name="roxo">#7B2FF7</color>
     <color name="rosa">#F107A3</color>
     <color name="rosa_escuro">#D4129A</color>
+    <!-- Fundo escuro do visual "vidro líquido" -->
+    <color name="fundo">#120A2E</color>
 </resources>

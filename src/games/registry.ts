@@ -24,6 +24,7 @@ const VerdadeGame = lazy(() => import('./verdade/VerdadeGame'));
 export const JOGOS: FichaDoJogo[] = [
   {
     id: 'impostor',
+    cor: '#8b5cf6',
     nome: 'Impostor',
     icone: '🕵️',
     descricao: 'Todos sabem a palavra secreta… menos o impostor!',
@@ -34,6 +35,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'batata',
+    cor: '#f97316',
     nome: 'Batata quente',
     icone: '🥔',
     descricao: 'Fale rápido e passe adiante antes que exploda!',
@@ -44,6 +46,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'quemsou',
+    cor: '#06b6d4',
     nome: 'Quem sou eu?',
     icone: '🙈',
     descricao: 'Celular na testa: os amigos dão dicas e você adivinha!',
@@ -54,6 +57,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'mimica',
+    cor: '#ec4899',
     nome: 'Mímica',
     icone: '🎭',
     descricao: 'Em times: faça seu time adivinhar só com gestos!',
@@ -64,6 +68,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'proibidas',
+    cor: '#f43f5e',
     nome: 'Palavras proibidas',
     icone: '🚫',
     descricao: 'Em times: explique a palavra sem dizer as proibidas!',
@@ -74,6 +79,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'provavel',
+    cor: '#10b981',
     nome: 'Quem é mais provável…',
     icone: '🙋',
     descricao: 'Todo mundo aponta para quem combina com a frase!',
@@ -82,6 +88,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'verdade',
+    cor: '#f59e0b',
     nome: 'Verdade ou desafio',
     icone: '🔥',
     descricao: 'Gire a garrafa: responda a verdade ou encare o desafio!',

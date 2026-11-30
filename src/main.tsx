@@ -6,7 +6,7 @@ import App from './App';
 import ProtecaoErro from './components/ProtecaoErro';
 import { iniciarAtualizacao } from './lib/atualizacao';
 import { iniciarNativo } from './lib/nativo';
-import '@fontsource-variable/fredoka'; // fonte arredondada, guardada no app (funciona offline)
+import '@fontsource-variable/nunito'; // fonte moderna, guardada no app (funciona offline)
 import './styles/global.css';
 
 iniciarNativo();      // app Android: barras do sistema transparentes

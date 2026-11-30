@@ -58,7 +58,7 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
             <button
               key={jogo.id}
               className="cartao-mini aparecer"
-              style={{ animationDelay: `${0.05 + i * 0.05}s` }}
+              style={{ animationDelay: `${0.05 + i * 0.05}s`, ['--cor-jogo' as string]: jogo.cor }}
               onClick={() => aoEscolherJogo(jogo)}
               aria-label={jogo.nome}
             >

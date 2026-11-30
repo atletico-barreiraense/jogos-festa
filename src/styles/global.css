@@ -1,18 +1,32 @@
 /* ============================================================
-   Estilos globais: valem para o app inteiro.
-   As cores ficam em "variáveis" (--nome) para trocar fácil.
+   Estilos globais — visual "liquid glass" (vidro líquido)
+   Superfícies de vidro fosco sobre um fundo escuro com manchas de cor.
+   As cores e o "vidro" ficam em variáveis (--nome) para trocar fácil.
    ============================================================ */
 :root {
-  --roxo: #7b2ff7;
-  --rosa: #f107a3;
-  --amarelo: #ffd23f;
-  --verde: #2ec4b6;
-  --laranja: #ff8c42;
-  --vermelho: #ef476f;
+  /* Cores de destaque */
+  --roxo: #8b5cf6;
+  --rosa: #ec4899;
+  --amarelo: #fbbf24;
+  --verde: #10b981;
+  --laranja: #f97316;
+  --vermelho: #f43f5e;
+  --ciano: #22d3ee;
   --branco: #ffffff;
-  --texto-escuro: #2b1a4a;
-  --cartao: rgba(255, 255, 255, 0.16);
-  --raio: 20px;
+  --texto-escuro: #1c1336;
+  --fundo: #120a2e;
+
+  /* O "vidro" */
+  --vidro: linear-gradient(150deg, rgba(255,255,255,.17), rgba(255,255,255,.06) 60%, rgba(255,255,255,.09));
+  --vidro-forte: linear-gradient(150deg, rgba(255,255,255,.26), rgba(255,255,255,.12));
+  --vidro-claro: linear-gradient(150deg, rgba(255,255,255,.97), rgba(246,242,255,.9));
+  --vidro-borda: rgba(255,255,255,.22);
+  --vidro-brilho: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(255,255,255,.05);
+  --desfoque: blur(22px) saturate(170%);
+  --sombra: 0 14px 34px -10px rgba(6,0,28,.55);
+  --cartao: rgba(255, 255, 255, 0.1); /* (compatibilidade) */
+
+  --raio: 22px;
   /* Altura das barras do sistema (o app Android preenche; no navegador, ficam em 0) */
   --inset-topo: 0px;
   --inset-base: 0px;
@@ -25,25 +39,38 @@
 html, body, #root { margin: 0; min-height: 100%; }
 
 body {
-  font-family: 'Fredoka Variable', 'Trebuchet MS', system-ui, sans-serif;
-  font-size: 19px;
+  font-family: 'Nunito Variable', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 18px;
   color: var(--branco);
-  background-color: var(--roxo);
+  background-color: var(--fundo);
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
   /* evita selecionar texto sem querer ao tocar e segurar */
   -webkit-user-select: none;
   user-select: none;
 }
-input { -webkit-user-select: text; user-select: text; }
+input, textarea { -webkit-user-select: text; user-select: text; }
 
-/* Fundo em degradê numa camada fixa: não "acaba" quando a página rola */
+/* Fundo: manchas de cor bem borradas, que flutuam devagar (é o que faz o vidro "aparecer") */
 body::before {
   content: '';
   position: fixed;
-  inset: 0;
+  inset: -15%;
   z-index: -1;
-  background: linear-gradient(160deg, var(--roxo) 0%, var(--rosa) 100%);
+  background:
+    radial-gradient(42% 36% at 18% 12%, rgba(139, 92, 246, .85), transparent 70%),
+    radial-gradient(38% 32% at 88% 22%, rgba(236, 72, 153, .7), transparent 70%),
+    radial-gradient(40% 34% at 14% 82%, rgba(34, 211, 238, .45), transparent 70%),
+    radial-gradient(36% 32% at 86% 88%, rgba(249, 115, 22, .5), transparent 70%),
+    linear-gradient(165deg, #1d1050 0%, #120a2e 55%, #0d0822 100%);
+  animation: deriva 28s ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes deriva {
+  0% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate3d(-3%, 2%, 0) scale(1.08) rotate(4deg); }
+  100% { transform: translate3d(3%, -2%, 0) scale(1.04) rotate(-3deg); }
 }
 
 /* Coluna central com largura de celular, mesmo em telas grandes */
@@ -62,138 +89,173 @@ body::before {
   flex-direction: column;
 }
 
-.tela { display: flex; flex-direction: column; gap: 16px; flex: 1; animation: entrar .28s ease-out; }
+.tela { display: flex; flex-direction: column; gap: 14px; flex: 1; animation: entrar .32s cubic-bezier(.2,.8,.2,1); }
 .tela-centro { justify-content: center; text-align: center; }
 .empurra { margin-top: auto; } /* joga o elemento para o fim da tela */
 
-h1 { font-size: 2.2rem; margin: 8px 0; text-align: center; text-shadow: 0 3px 0 rgba(0,0,0,.18); }
-h2 { font-size: 1.6rem; margin: 4px 0; }
-p  { margin: 0; line-height: 1.4; }
-.sutil { opacity: .85; font-size: .95rem; }
-.gigante { font-size: 2.6rem; font-weight: 800; line-height: 1.15; word-break: break-word; }
-.emoji-grande { font-size: 4.5rem; line-height: 1; }
+h1 { font-size: 2.1rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; margin: 6px 0; text-align: center; }
+h2 { font-size: 1.45rem; font-weight: 850; letter-spacing: -.01em; margin: 4px 0; }
+p  { margin: 0; line-height: 1.45; }
+.sutil { opacity: .72; font-size: .95rem; }
+.gigante { font-size: 2.6rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; word-break: break-word; }
+.emoji-grande { font-size: 4.4rem; line-height: 1; filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+
+/* ============================================================
+   Vidro: a "receita" usada em cartões, listas, opções e botões claros
+   ============================================================ */
+.cartao, .lista li, .opcao, .escolha, .ajuste, .botao-redondo, .abas, .faixa-jogadores, .aviso,
+.contador button, .cartao-mini, .cartao-jogo, .botao.fantasma, .botao-mini, .botao-remover,
+.grade button, .testa-botoes button, .vida-jogador.na-vez {
+  background: var(--vidro);
+  border: 1px solid var(--vidro-borda);
+  box-shadow: var(--vidro-brilho), var(--sombra);
+}
+/* O desfoque de verdade só nas superfícies grandes (deixa leve em celular simples) */
+.cartao, .cartao-mini, .cartao-jogo, .abas, .botao-redondo, .faixa-jogadores, .ajuste {
+  -webkit-backdrop-filter: var(--desfoque);
+  backdrop-filter: var(--desfoque);
+}
+/* Celulares sem desfoque: vidro um pouco mais opaco, para continuar legível */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .cartao, .lista li, .opcao, .escolha, .ajuste, .abas, .cartao-mini, .cartao-jogo, .janela { background: rgba(48, 28, 100, .92); }
+}
 
 /* ---------- Botões ---------- */
 .botao {
+  --cor1: #fde68a; --cor2: #f59e0b; --brilho: rgba(245, 158, 11, .55);
   display: block;
   width: 100%;
-  min-height: 60px;
-  padding: 14px 18px;
-  border: none;
-  border-radius: var(--raio);
+  min-height: 58px;
+  padding: 14px 20px;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 999px;
   font: inherit;
-  font-size: 1.25rem;
-  font-weight: 800;
+  font-size: 1.15rem;
+  font-weight: 850;
+  letter-spacing: -.005em;
   color: var(--texto-escuro);
-  background: var(--amarelo);
-  box-shadow: 0 5px 0 rgba(0,0,0,.22);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,0) 52%),
+    linear-gradient(135deg, var(--cor1), var(--cor2));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -3px 8px rgba(0,0,0,.12), 0 12px 26px -10px var(--brilho);
   cursor: pointer;
-  transition: transform .08s, box-shadow .08s;
+  transition: transform .12s ease, filter .12s ease, box-shadow .12s ease;
 }
-.botao:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.22); }
-.botao:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-.botao.verde    { background: var(--verde); }
-.botao.laranja  { background: var(--laranja); }
-.botao.vermelho { background: var(--vermelho); color: var(--branco); }
-.botao.branco   { background: var(--branco); }
-.botao.fantasma { background: transparent; color: var(--branco); box-shadow: none; border: 3px solid rgba(255,255,255,.7); }
+.botao:active { transform: scale(.97); filter: brightness(.95); }
+.botao:disabled { opacity: .42; filter: grayscale(.35); cursor: not-allowed; transform: none; }
+.botao.verde    { --cor1: #6ee7b7; --cor2: #059669; --brilho: rgba(16,185,129,.6); color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.18); }
+.botao.laranja  { --cor1: #fdba74; --cor2: #ea580c; --brilho: rgba(249,115,22,.55); color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.18); }
+.botao.vermelho { --cor1: #fda4af; --cor2: #e11d48; --brilho: rgba(244,63,94,.55); color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.18); }
+.botao.branco   { background: var(--vidro-claro); --brilho: rgba(255,255,255,.35); }
+.botao.fantasma { color: var(--branco); }
 
 .linha-botoes { display: flex; gap: 12px; }
 .linha-botoes > * { flex: 1; }
 
 /* ---------- Cartões ---------- */
-.cartao {
-  background: var(--cartao);
-  border-radius: var(--raio);
-  padding: 18px;
-  backdrop-filter: blur(4px);
-}
+.cartao { border-radius: var(--raio); padding: 18px; }
 
 .cartao-jogo {
-  display: flex; align-items: center; gap: 16px;
+  display: flex; align-items: center; gap: 14px;
   width: 100%; text-align: left;
-  padding: 20px; border: none; border-radius: var(--raio);
-  background: var(--branco); color: var(--texto-escuro);
-  font: inherit; cursor: pointer;
-  box-shadow: 0 6px 0 rgba(0,0,0,.2);
+  padding: 16px 18px; border-radius: var(--raio);
+  color: var(--branco); font: inherit; cursor: pointer;
+  transition: transform .12s ease;
 }
-.cartao-jogo:active { transform: translateY(4px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
-.cartao-jogo .icone { font-size: 3rem; }
-.cartao-jogo strong { font-size: 1.4rem; display: block; }
+.cartao-jogo:active { transform: scale(.98); }
+.cartao-jogo .icone { font-size: 2.6rem; }
+.cartao-jogo strong { font-size: 1.2rem; display: block; }
 
 /* ---------- Topo com botão voltar ---------- */
-.topo { display: flex; align-items: center; gap: 8px; min-height: 52px; }
-.topo h2 { flex: 1; text-align: center; }
+.topo { display: flex; align-items: center; gap: 8px; min-height: 50px; }
+.topo h2 { flex: 1; text-align: center; font-size: 1.3rem; }
 
 /* ---------- Formulários ---------- */
 .campo {
-  width: 100%; min-height: 58px; padding: 12px 16px;
-  border: none; border-radius: var(--raio);
-  font: inherit; font-size: 1.2rem; color: var(--texto-escuro);
+  width: 100%; min-height: 56px; padding: 12px 18px;
+  border: 1px solid rgba(255,255,255,.55); border-radius: 18px;
+  background: var(--vidro-claro);
+  box-shadow: inset 0 2px 6px rgba(0,0,0,.08);
+  font: inherit; font-size: 1.15rem; color: var(--texto-escuro);
+  outline: none; transition: box-shadow .15s;
 }
-.rotulo { font-weight: 800; margin-bottom: 8px; display: block; }
+.campo:focus { box-shadow: inset 0 2px 6px rgba(0,0,0,.08), 0 0 0 4px rgba(139,92,246,.45); }
+.campo::placeholder { color: rgba(28,19,54,.45); }
+.rotulo { font-weight: 850; margin-bottom: 10px; display: block; letter-spacing: -.005em; }
 
 /* Grupo de opções (tipo "botões de rádio" grandes) */
 .opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
 .opcao {
-  flex: 1 1 auto; min-height: 52px; padding: 10px 14px;
-  border-radius: 16px; border: 3px solid transparent;
-  background: rgba(255,255,255,.22); color: var(--branco);
-  font: inherit; font-weight: 700; cursor: pointer;
+  flex: 1 1 auto; min-height: 48px; padding: 10px 14px;
+  border-radius: 16px; color: var(--branco);
+  font: inherit; font-weight: 750; cursor: pointer;
+  box-shadow: var(--vidro-brilho);
+  transition: transform .12s ease, background .15s ease;
 }
-.opcao.ativa { background: var(--branco); color: var(--texto-escuro); border-color: var(--amarelo); }
+.opcao:active { transform: scale(.97); }
+.opcao.ativa, .escolha.ativa {
+  background: var(--vidro-claro); color: var(--texto-escuro);
+  border-color: rgba(255,255,255,.9);
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 3px rgba(167,139,250,.55), 0 10px 24px -10px rgba(139,92,246,.8);
+}
 
 /* Contador +/- */
-.contador { display: flex; align-items: center; gap: 16px; justify-content: center; }
+.contador { display: flex; align-items: center; gap: 18px; justify-content: center; }
 .contador button {
-  width: 60px; height: 60px; border-radius: 50%; border: none;
-  font-size: 2rem; font-weight: 800; background: var(--branco); color: var(--texto-escuro); cursor: pointer;
+  width: 56px; height: 56px; border-radius: 50%;
+  font-size: 1.8rem; font-weight: 800; color: var(--branco); cursor: pointer;
 }
-.contador button:disabled { opacity: .4; }
-.contador span { font-size: 2.2rem; font-weight: 800; min-width: 48px; text-align: center; }
+.contador button:disabled { opacity: .35; }
+.contador span { font-size: 2.2rem; font-weight: 900; min-width: 48px; text-align: center; }
 
 /* ---------- Listas ---------- */
 .lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .lista li {
   display: flex; align-items: center; gap: 12px;
-  background: var(--cartao); border-radius: 16px; padding: 10px 10px 10px 16px;
-  font-size: 1.2rem; font-weight: 700;
+  border-radius: 18px; padding: 10px 12px 10px 14px;
+  font-size: 1.12rem; font-weight: 750;
+  box-shadow: var(--vidro-brilho);
 }
 .lista li .nome { flex: 1; }
-.lista li .pontos { font-size: 1.4rem; }
+.lista li .pontos { font-size: 1.3rem; font-weight: 900; }
 .botao-remover {
-  width: 46px; height: 46px; border-radius: 50%; border: none;
-  background: rgba(255,255,255,.25); color: var(--branco); font-size: 1.2rem; cursor: pointer;
+  width: 42px; height: 42px; border-radius: 50%;
+  color: var(--branco); font-size: 1.05rem; cursor: pointer;
 }
 
-.aviso { background: rgba(0,0,0,.2); border-radius: 14px; padding: 10px 14px; font-weight: 700; }
+.aviso {
+  background: linear-gradient(150deg, rgba(0,0,0,.28), rgba(0,0,0,.16));
+  border-radius: 16px; padding: 10px 14px; font-weight: 750; box-shadow: var(--vidro-brilho);
+}
 
 /* ---------- Cronômetro ---------- */
-.cronometro { font-size: 4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cronometro { font-size: 4rem; font-weight: 900; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .cronometro.acabando { color: var(--amarelo); animation: pulsar .5s infinite alternate; }
 @keyframes pulsar { to { transform: scale(1.08); } }
 
-/* Cartão do papel secreto */
+/* Cartão claro (papel secreto, palavra revelada…) */
 .papel {
-  background: var(--branco); color: var(--texto-escuro);
-  border-radius: 28px; padding: 32px 20px;
-  display: flex; flex-direction: column; gap: 12px; align-items: center;
-  box-shadow: 0 8px 0 rgba(0,0,0,.2);
+  background: var(--vidro-claro); color: var(--texto-escuro);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 28px; padding: 30px 20px;
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+  box-shadow: inset 0 1px 0 #fff, 0 24px 50px -18px rgba(6,0,28,.7);
 }
+.papel .sutil { opacity: .6; }
 .papel.impostor .gigante { color: var(--vermelho); }
 /* Os dois cartões têm a mesma cor de fundo: quem espiar de longe não descobre o papel pela cor. */
 
 /* ============================================================
    Animações
    ============================================================ */
-@keyframes entrar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@keyframes aparecer { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+@keyframes entrar { from { opacity: 0; transform: translateY(12px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes aparecer { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: none; } }
 @keyframes balancar { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
 @keyframes pulsar-suave { 50% { transform: scale(1.05); } }
 
-.aparecer { animation: aparecer .35s cubic-bezier(.2,1.4,.5,1) both; }
-.balancar { animation: balancar .6s ease-in-out infinite; display: inline-block; }
-.pulsando { animation: pulsar-suave 1.4s ease-in-out infinite; }
+.aparecer { animation: aparecer .4s cubic-bezier(.2,1.3,.4,1) both; }
+.balancar { animation: balancar .8s ease-in-out infinite; display: inline-block; }
+.pulsando { animation: pulsar-suave 1.6s ease-in-out infinite; }
 
 /* Quem configurou o celular para "reduzir movimento" não vê animações */
 @media (prefers-reduced-motion: reduce) {
@@ -203,9 +265,12 @@ p  { margin: 0; line-height: 1.4; }
 /* ---------- Topo com ação à direita (ex.: pausar) ---------- */
 .topo .acao-direita { margin-left: auto; }
 .botao-redondo {
-  width: 52px; height: 52px; border-radius: 50%; border: none; flex: none;
-  background: var(--cartao); color: var(--branco); font-size: 1.4rem; cursor: pointer;
+  width: 48px; height: 48px; border-radius: 50%; flex: none;
+  color: var(--branco); font-size: 1.3rem; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: transform .12s ease;
 }
+.botao-redondo:active { transform: scale(.92); }
 
 /* ============================================================
    Carta do papel secreto (vira em 3D)
@@ -221,42 +286,55 @@ p  { margin: 0; line-height: 1.4; }
 .carta-miolo {
   position: relative; width: 100%; min-height: 340px;
   display: grid; /* as duas faces ocupam a mesma "célula": a carta cresce com o conteúdo */
-  transition: transform .45s cubic-bezier(.3,1.3,.5,1);
+  transition: transform .5s cubic-bezier(.3,1.25,.5,1);
   transform-style: preserve-3d;
 }
 .carta.virada .carta-miolo { transform: rotateY(180deg); }
 .carta-face {
   grid-area: 1 / 1;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  border-radius: 28px; padding: 28px 20px;
+  border-radius: 30px; padding: 28px 20px;
   display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; text-align: center;
-  box-shadow: 0 8px 0 rgba(0,0,0,.2);
+  border: 1px solid rgba(255,255,255,.5);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 26px 50px -18px rgba(6,0,28,.75);
 }
+/* Frente: vidro colorido com brilho diagonal */
 .carta-frente {
-  background: repeating-linear-gradient(45deg, #ffd23f 0 18px, #ffc300 18px 36px);
-  color: var(--texto-escuro);
+  color: #fff;
+  background:
+    linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.28) 45%, rgba(255,255,255,0) 60%),
+    radial-gradient(120% 80% at 0% 0%, rgba(255,255,255,.35), transparent 60%),
+    linear-gradient(150deg, #a78bfa 0%, #8b5cf6 35%, #db2777 100%);
+  text-shadow: 0 2px 8px rgba(40,0,80,.35);
 }
-.carta-verso { background: var(--branco); color: var(--texto-escuro); transform: rotateY(180deg); }
+.carta-verso { background: var(--vidro-claro); color: var(--texto-escuro); transform: rotateY(180deg); }
 .carta-verso.impostor .gigante { color: var(--vermelho); }
 
 /* ============================================================
-   Menu de pausa (janela por cima da tela)
+   Janela por cima da tela (pausa, ajustes, regras…)
    ============================================================ */
 .sobreposicao {
   position: fixed; inset: 0; z-index: 50;
-  background: rgba(30, 10, 60, .7);
-  backdrop-filter: blur(6px);
+  background: rgba(10, 4, 30, .55);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
   display: flex; align-items: center; justify-content: center;
   padding: calc(16px + var(--inset-topo)) 16px calc(16px + var(--inset-base));
   animation: entrar .2s ease-out;
 }
 .janela {
   width: 100%; max-width: 420px;
-  background: linear-gradient(160deg, #8d45ff, #e01aa8);
-  border-radius: 28px; padding: 24px;
+  background:
+    radial-gradient(120% 60% at 0% 0%, rgba(167,139,250,.35), transparent 60%),
+    radial-gradient(100% 60% at 100% 100%, rgba(236,72,153,.28), transparent 60%),
+    rgba(30, 18, 70, .82);
+  border: 1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  backdrop-filter: blur(28px) saturate(170%);
+  border-radius: 30px; padding: 24px;
   display: flex; flex-direction: column; gap: 12px;
-  box-shadow: 0 20px 50px rgba(0,0,0,.35);
-  animation: aparecer .3s cubic-bezier(.2,1.4,.5,1) both;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 30px 70px -20px rgba(0,0,0,.7);
+  animation: aparecer .3s cubic-bezier(.2,1.3,.5,1) both;
   max-height: calc(100dvh - 32px - var(--inset-topo) - var(--inset-base)); overflow-y: auto;
 }
 .janela h2 { text-align: center; }
@@ -273,66 +351,74 @@ p  { margin: 0; line-height: 1.4; }
   to { transform: translateY(110vh) rotate(720deg); opacity: .8; }
 }
 
-/* ---------- Interruptor (liga/desliga) ---------- */
+/* ---------- Ajustes com interruptor (liga/desliga) ---------- */
 .ajuste {
   display: flex; align-items: center; gap: 12px;
-  background: var(--cartao); border-radius: var(--raio); padding: 14px 16px;
-  font-weight: 700; font-size: 1.15rem; cursor: pointer; border: none; color: inherit; font-family: inherit; width: 100%; text-align: left;
+  border-radius: var(--raio); padding: 14px 16px;
+  font-weight: 800; font-size: 1.1rem; cursor: pointer; color: inherit; font-family: inherit; width: 100%; text-align: left;
+  box-shadow: var(--vidro-brilho);
 }
 .ajuste .texto { flex: 1; }
-.ajuste small { display: block; font-weight: 400; opacity: .85; font-size: .9rem; }
+.ajuste small { display: block; font-weight: 500; opacity: .75; font-size: .88rem; margin-top: 2px; }
+.ajuste:disabled { cursor: not-allowed; opacity: .55; }
 .interruptor {
-  width: 58px; height: 34px; border-radius: 20px; background: rgba(0,0,0,.25); position: relative; flex: none; transition: background .2s;
+  width: 56px; height: 32px; border-radius: 999px; position: relative; flex: none;
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.25);
+  box-shadow: inset 0 2px 5px rgba(0,0,0,.25);
+  transition: background .25s;
 }
 .interruptor::after {
-  content: ''; position: absolute; top: 4px; left: 4px; width: 26px; height: 26px; border-radius: 50%;
-  background: var(--branco); transition: transform .2s;
+  content: ''; position: absolute; top: 2px; left: 2px; width: 26px; height: 26px; border-radius: 50%;
+  background: linear-gradient(180deg, #fff, #ece8f7);
+  box-shadow: 0 3px 8px rgba(0,0,0,.3);
+  transition: transform .25s cubic-bezier(.3,1.4,.5,1);
 }
-.interruptor.ligado { background: var(--verde); }
+.interruptor.ligado { background: linear-gradient(135deg, #34d399, #059669); border-color: rgba(255,255,255,.4); }
 .interruptor.ligado::after { transform: translateX(24px); }
 
 /* Regras */
-.regras h3 { margin: 8px 0 4px; font-size: 1.2rem; }
-.regras p, .regras li { line-height: 1.45; }
+.regras h3 { margin: 10px 0 4px; font-size: 1.15rem; font-weight: 850; }
+.regras p, .regras li { line-height: 1.5; }
 .regras ol, .regras ul { margin: 4px 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
 
 /* ---------- Avatar ---------- */
 .avatar {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
   border-radius: 50%; line-height: 1;
-  box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), 0 0 0 3px rgba(255,255,255,.85);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -4px 8px rgba(0,0,0,.15), 0 0 0 2px rgba(255,255,255,.7), 0 6px 14px -6px rgba(0,0,0,.5);
 }
 .nome-avatar { display: inline-flex; align-items: center; gap: 10px; }
 
 /* Grade de emojis e cores na tela de editar jogador */
-.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 5px; }
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
 .grade button {
-  height: 42px; border-radius: 14px; border: 3px solid transparent;
-  background: rgba(255,255,255,.2); font-size: 1.35rem; cursor: pointer; padding: 0;
+  height: 42px; border-radius: 14px; font-size: 1.35rem; cursor: pointer; padding: 2px;
+  box-shadow: var(--vidro-brilho);
 }
-.grade button.ativa { border-color: var(--amarelo); background: rgba(255,255,255,.45); }
+.grade button.ativa { background: rgba(255,255,255,.5); border-color: #fff; box-shadow: 0 0 0 3px rgba(251,191,36,.9); }
 .grade .bolinha-cor { width: 100%; height: 100%; border-radius: 10px; display: block; }
 
-/* Abas (Placar / Histórico / Estatísticas) */
-.abas { display: flex; gap: 6px; background: rgba(0,0,0,.18); padding: 6px; border-radius: 18px; }
+/* Abas (Placar / Histórico / Estatísticas): controle segmentado de vidro */
+.abas { display: flex; gap: 4px; padding: 5px; border-radius: 999px; }
 .abas button {
-  flex: 1; min-height: 46px; border: none; border-radius: 14px; background: transparent;
-  color: var(--branco); font: inherit; font-weight: 700; cursor: pointer;
+  flex: 1; min-height: 44px; border: none; border-radius: 999px; background: transparent;
+  color: var(--branco); font: inherit; font-weight: 800; cursor: pointer; transition: background .2s, color .2s;
 }
-.abas button.ativa { background: var(--branco); color: var(--texto-escuro); }
+.abas button.ativa { background: var(--vidro-claro); color: var(--texto-escuro); box-shadow: 0 4px 12px -4px rgba(0,0,0,.4); }
 
 .lista li.clicavel { cursor: pointer; }
+.lista li.clicavel:active { transform: scale(.985); }
 .botao-mini {
-  width: 44px; height: 44px; border-radius: 12px; border: none; flex: none;
-  background: rgba(255,255,255,.25); color: var(--branco); font-size: 1.2rem; cursor: pointer;
+  width: 44px; height: 44px; border-radius: 14px; flex: none;
+  color: var(--branco); font-size: 1.2rem; cursor: pointer;
 }
 .botao-mini:disabled { opacity: .3; }
 
 /* Rodapé fixo dentro da janela (ex.: Salvar / Remover) */
 .rodape-janela {
-  position: sticky; bottom: -24px; margin: 4px -24px -24px; padding: 12px 24px 24px;
+  position: sticky; bottom: -24px; margin: 4px -24px -24px; padding: 14px 24px 24px;
   display: flex; gap: 10px;
-  background: linear-gradient(to top, #d81fae 70%, rgba(216,31,174,0));
+  background: linear-gradient(to top, rgba(30,18,70,.97) 65%, rgba(30,18,70,0));
 }
 .rodape-janela > * { flex: 1; }
 
@@ -340,27 +426,30 @@ p  { margin: 0; line-height: 1.4; }
 .escolhas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .escolha {
   display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
-  padding: 14px 10px; border-radius: 18px; border: 3px solid transparent;
-  background: rgba(255,255,255,.18); color: var(--branco); font: inherit; cursor: pointer;
+  padding: 14px 10px; border-radius: 20px;
+  color: var(--branco); font: inherit; cursor: pointer;
+  box-shadow: var(--vidro-brilho);
+  transition: transform .12s ease;
 }
-.escolha strong { font-size: 1.1rem; }
-.escolha small { font-size: .85rem; opacity: .9; line-height: 1.25; }
+.escolha:active { transform: scale(.97); }
+.escolha strong { font-size: 1.05rem; font-weight: 850; }
+.escolha small { font-size: .82rem; opacity: .8; line-height: 1.25; }
 .escolha-icone { font-size: 2rem; }
-.escolha.ativa { background: var(--branco); color: var(--texto-escuro); border-color: var(--amarelo); }
 
 /* Selo "Rodada surpresa" */
 .selo {
-  align-self: center; background: var(--amarelo); color: var(--texto-escuro);
-  font-weight: 800; padding: 6px 14px; border-radius: 999px; font-size: 1rem;
+  align-self: center; color: var(--texto-escuro);
+  background: linear-gradient(135deg, #fde68a, #f59e0b);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 8px 20px -8px rgba(245,158,11,.8);
+  font-weight: 900; padding: 6px 16px; border-radius: 999px; font-size: .95rem;
 }
-.ajuste:disabled { cursor: not-allowed; }
 
 /* Quadro dos parceiros (cúmplices) na carta do impostor */
 .quadro-parceiros {
-  width: 100%; background: #fff1c2; border: 3px dashed var(--laranja); border-radius: 18px;
+  width: 100%; background: #fff4d6; border: 2px dashed #f59e0b; border-radius: 18px;
   padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; align-items: center;
 }
-.quadro-parceiros > p:first-child { font-weight: 800; }
+.quadro-parceiros > p:first-child { font-weight: 850; }
 .parceiros { display: flex; flex-wrap: wrap; gap: 10px 16px; justify-content: center; font-weight: 800; font-size: 1.2rem; }
 
 /* Cópias invisíveis das faces: só ocupam espaço, para todas as cartas terem a mesma altura */
@@ -369,9 +458,10 @@ p  { margin: 0; line-height: 1.4; }
 /* Aviso de versão nova (tela inicial) */
 .aviso-versao {
   display: flex; align-items: center; gap: 10px; width: 100%;
-  background: var(--amarelo); color: var(--texto-escuro); border: none; border-radius: 16px;
-  padding: 12px 16px; font: inherit; font-size: 1rem; text-align: left; cursor: pointer;
-  box-shadow: 0 4px 0 rgba(0,0,0,.2);
+  background: linear-gradient(135deg, #fde68a, #f59e0b); color: var(--texto-escuro);
+  border: 1px solid rgba(255,255,255,.5); border-radius: 18px;
+  padding: 12px 16px; font: inherit; font-size: 1rem; font-weight: 700; text-align: left; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 10px 24px -10px rgba(245,158,11,.8);
 }
 .aviso-versao span { flex: 1; }
 
@@ -379,17 +469,18 @@ p  { margin: 0; line-height: 1.4; }
    Batata quente
    ============================================================ */
 .tema-batata { width: 100%; text-align: center; padding: 14px 16px; }
-.tema-texto { font-size: 1.9rem; font-weight: 800; line-height: 1.15; }
+.tema-texto { font-size: 1.9rem; font-weight: 900; letter-spacing: -.01em; line-height: 1.15; }
 
 .vidas-roda { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .vida-jogador {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 4px 6px; border-radius: 14px; opacity: .65; transition: transform .15s, opacity .15s;
+  padding: 4px 6px; border-radius: 16px; opacity: .6; transition: transform .15s, opacity .15s;
+  border: 1px solid transparent;
 }
 .vida-jogador small { font-size: .65rem; line-height: 1; }
-.vida-jogador.na-vez { opacity: 1; transform: scale(1.15); background: rgba(255,255,255,.22); }
+.vida-jogador.na-vez { opacity: 1; transform: scale(1.15); }
 
-.batata-girando { font-size: 5.5rem; line-height: 1; animation: batata 0.9s ease-in-out infinite; }
+.batata-girando { font-size: 5.5rem; line-height: 1; animation: batata 0.9s ease-in-out infinite; filter: drop-shadow(0 14px 20px rgba(0,0,0,.4)); }
 @keyframes batata {
   0%, 100% { transform: rotate(-12deg) scale(1); }
   50% { transform: rotate(12deg) scale(1.08); }
@@ -397,19 +488,26 @@ p  { margin: 0; line-height: 1.4; }
 
 /* Botão de passar: enorme, para acertar sem olhar */
 .botao-passar {
-  width: 100%; min-height: 120px; border: none; border-radius: 28px;
-  background: var(--laranja); color: var(--texto-escuro);
-  font: inherit; font-size: 1.8rem; font-weight: 800; cursor: pointer;
-  box-shadow: 0 8px 0 rgba(0,0,0,.25);
-  touch-action: manipulation;
+  width: 100%; min-height: 120px; border: 1px solid rgba(255,255,255,.45); border-radius: 32px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 50%),
+    linear-gradient(135deg, #fdba74, #ea580c);
+  color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.2);
+  font: inherit; font-size: 1.8rem; font-weight: 900; cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 20px 40px -14px rgba(249,115,22,.8);
+  touch-action: manipulation; transition: transform .1s ease;
 }
-.botao-passar:active { transform: translateY(6px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.botao-passar:active { transform: scale(.97); }
+.botao-passar.verde {
+  background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 50%), linear-gradient(135deg, #6ee7b7, #059669);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 20px 40px -14px rgba(16,185,129,.8);
+}
 
 /* Explosão */
 .tela-explosao { position: relative; }
 .tela-explosao::before {
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(circle, #fff3b0 0%, #ff8c42 35%, #ef476f 70%, transparent 100%);
+  background: radial-gradient(circle, #fff3b0 0%, #fb923c 35%, #f43f5e 70%, transparent 100%);
   animation: clarao 1.2s ease-out forwards;
 }
 @keyframes clarao { from { opacity: 1; } to { opacity: 0; } }
@@ -421,11 +519,14 @@ p  { margin: 0; line-height: 1.4; }
    ============================================================ */
 .tela-testa {
   position: fixed; inset: 0; z-index: 30; overflow: hidden;
-  background: linear-gradient(160deg, var(--roxo), var(--rosa));
+  background:
+    radial-gradient(60% 50% at 15% 15%, rgba(167,139,250,.9), transparent 70%),
+    radial-gradient(60% 50% at 85% 85%, rgba(236,72,153,.8), transparent 70%),
+    #241455;
   transition: background .2s;
 }
-.tela-testa.testa-acertou { background: #06b67a; }
-.tela-testa.testa-passou { background: var(--laranja); }
+.tela-testa.testa-acertou { background: linear-gradient(150deg, #34d399, #059669); }
+.tela-testa.testa-passou { background: linear-gradient(150deg, #fdba74, #ea580c); }
 .testa-conteudo {
   position: absolute; top: 50%; left: 50%;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vmin;
@@ -434,38 +535,42 @@ p  { margin: 0; line-height: 1.4; }
 .testa-topo {
   position: absolute; top: 3vmin; left: 6vmin; right: 6vmin;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 3vmin;
-  font-size: 5vmin; font-weight: 700;
+  font-size: 5vmin; font-weight: 800;
 }
 .testa-topo > span:first-child { text-align: left; opacity: .9; }
 .testa-topo > span:last-child { text-align: right; opacity: .9; }
-.testa-topo .botao-redondo { opacity: .7; }
+.testa-topo .botao-redondo { opacity: .75; }
 .testa-tempo.acabando { color: var(--amarelo); }
-.testa-palavra { font-size: 13vmin; font-weight: 800; line-height: 1.05; word-break: break-word; text-shadow: 0 4px 0 rgba(0,0,0,.18); }
-.testa-contagem { font-size: 35vmin; font-weight: 800; line-height: 1; }
-.testa-dica { font-size: 6vmin; font-weight: 700; }
+.testa-palavra { font-size: 13vmin; font-weight: 900; letter-spacing: -.02em; line-height: 1.05; word-break: break-word; text-shadow: 0 6px 20px rgba(0,0,0,.25); }
+.testa-contagem { font-size: 35vmin; font-weight: 900; line-height: 1; }
+.testa-dica { font-size: 6vmin; font-weight: 800; }
 .testa-botoes { position: absolute; bottom: 4vmin; left: 6vmin; right: 6vmin; display: flex; gap: 4vmin; }
 .testa-botoes button {
-  flex: 1; min-height: 12vmin; border: none; border-radius: 4vmin; font: inherit; font-weight: 800; font-size: 5vmin;
-  background: rgba(255,255,255,.25); color: var(--branco); cursor: pointer;
+  flex: 1; min-height: 12vmin; border-radius: 999px; font: inherit; font-weight: 850; font-size: 5vmin;
+  color: var(--branco); cursor: pointer;
 }
 
 /* ============================================================
    Times
    ============================================================ */
 .cartao-time {
-  background: var(--branco); color: var(--texto-escuro);
-  border-radius: 16px; padding: 10px 12px; border-left: 8px solid;
+  background: var(--vidro-claro); color: var(--texto-escuro);
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 20px; padding: 12px 14px; border-left: 8px solid;
   display: flex; flex-direction: column; gap: 8px;
+  box-shadow: 0 14px 30px -14px rgba(6,0,28,.7);
 }
 .chips-time { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip-jogador {
   display: inline-flex; align-items: center; gap: 6px;
   border: none; border-radius: 999px; padding: 4px 12px 4px 4px;
-  background: #f1eafe; color: var(--texto-escuro); font: inherit; font-weight: 700; cursor: pointer;
+  background: #efe9fd; color: var(--texto-escuro); font: inherit; font-weight: 750; cursor: pointer;
 }
 .faixa-time {
-  border-radius: var(--raio); padding: 10px 16px; color: var(--branco); font-weight: 800; font-size: 1.2rem;
-  text-align: center; box-shadow: 0 4px 0 rgba(0,0,0,.18);
+  border-radius: 999px; padding: 10px 18px; color: var(--branco); font-weight: 900; font-size: 1.15rem;
+  text-align: center; border: 1px solid rgba(255,255,255,.35);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 12px 26px -12px rgba(0,0,0,.6);
+  text-shadow: 0 1px 2px rgba(0,0,0,.2);
 }
 
 /* Piscar a tela inteira (acerto/pulo na Mímica) */
@@ -473,7 +578,7 @@ p  { margin: 0; line-height: 1.4; }
   content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   animation: clarao .5s ease-out forwards;
 }
-.piscar-verde::before { background: #06b67a; }
+.piscar-verde::before { background: #10b981; }
 .piscar-laranja::before { background: var(--laranja); }
 .piscar-vermelho::before { background: var(--vermelho); }
 
@@ -481,23 +586,24 @@ p  { margin: 0; line-height: 1.4; }
    Palavras proibidas
    ============================================================ */
 .carta-proibida {
-  width: 100%; background: var(--branco); color: var(--texto-escuro);
-  border-radius: 28px; overflow: hidden; box-shadow: 0 8px 0 rgba(0,0,0,.2);
+  width: 100%; background: var(--vidro-claro); color: var(--texto-escuro);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 30px; overflow: hidden; box-shadow: 0 26px 50px -18px rgba(6,0,28,.75);
   min-height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: center;
 }
 .palavra-alvo {
-  width: 100%; padding: 26px 16px; font-size: 2.6rem; font-weight: 800; line-height: 1.1;
-  background: var(--amarelo); text-align: center;
+  width: 100%; padding: 26px 16px; font-size: 2.5rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.1;
+  background: linear-gradient(135deg, #fde68a, #fbbf24); text-align: center;
 }
 .lista-proibidas { display: flex; flex-direction: column; gap: 10px; padding: 20px; width: 100%; }
 .lista-proibidas span {
-  font-size: 1.45rem; font-weight: 800; color: var(--vermelho);
-  background: #ffe8ee; border-radius: 14px; padding: 8px 14px; text-align: center;
+  font-size: 1.4rem; font-weight: 850; color: #e11d48;
+  background: #ffe4ea; border-radius: 999px; padding: 8px 14px; text-align: center;
 }
 
 /* Grade de jogadores para escolher (Quem é mais provável…) */
 .grade-jogadores { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
-.grade-jogadores .opcao { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; }
+.grade-jogadores .opcao { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; border-radius: 20px; }
 
 /* ============================================================
    Verdade ou desafio
@@ -507,17 +613,24 @@ p  { margin: 0; line-height: 1.4; }
   position: relative; width: calc(var(--raio-roda) * 2 + 70px); height: calc(var(--raio-roda) * 2 + 70px);
   margin: 8px auto;
 }
+/* Círculo de vidro atrás da roda */
+.roda::before {
+  content: ''; position: absolute; inset: 30px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.14), rgba(255,255,255,.04) 70%);
+  border: 1px solid rgba(255,255,255,.18);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
+}
 .roda-jogador {
   position: absolute; top: 50%; left: 50%; margin: -32px 0 0 -35px; width: 70px;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
 }
-.roda-jogador small { font-weight: 700; font-size: .75rem; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.roda-jogador small { font-weight: 750; font-size: .75rem; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .garrafa {
   position: absolute; top: 50%; left: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px;
   display: flex; align-items: center; justify-content: center;
 }
 /* Garrafa desenhada com CSS: o gargalo aponta para cima quando não está girada */
-.garrafa-desenho { display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 6px 6px rgba(0,0,0,.3)); }
+.garrafa-desenho { display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)); }
 .garrafa-gargalo {
   width: 16px; height: 34px; border-radius: 6px 6px 2px 2px;
   background: linear-gradient(90deg, #0b6b3a, #23b26b 45%, #0b6b3a);
@@ -530,53 +643,81 @@ p  { margin: 0; line-height: 1.4; }
 }
 .garrafa-rotulo { width: 44px; height: 22px; background: var(--amarelo); opacity: .9; }
 
-.escolha-verdade.escolha, .escolha-desafio.escolha { min-height: 150px; justify-content: center; color: var(--texto-escuro); }
-.escolha-verdade.escolha { background: #7bdff2; }
-.escolha-desafio.escolha { background: var(--laranja); }
+.escolha-verdade.escolha, .escolha-desafio.escolha {
+  min-height: 150px; justify-content: center; color: var(--texto-escuro);
+  border-color: rgba(255,255,255,.5);
+}
+.escolha-verdade.escolha { background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 50%), linear-gradient(135deg, #a5f3fc, #22d3ee); }
+.escolha-desafio.escolha { background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 50%), linear-gradient(135deg, #fdba74, #f97316); }
 
 .carta-vd {
-  width: 100%; border-radius: 28px; padding: 26px 20px; text-align: center;
-  background: var(--branco); color: var(--texto-escuro); box-shadow: 0 8px 0 rgba(0,0,0,.2);
-  border-top: 14px solid #7bdff2;
+  width: 100%; border-radius: 30px; padding: 26px 20px; text-align: center;
+  background: var(--vidro-claro); color: var(--texto-escuro);
+  border: 1px solid rgba(255,255,255,.9); border-top: 12px solid #22d3ee;
+  box-shadow: 0 26px 50px -18px rgba(6,0,28,.75);
 }
 .carta-vd.desafio { border-top-color: var(--laranja); }
-.carta-vd-tipo { font-weight: 800; font-size: 1.1rem; opacity: .8; margin-bottom: 10px; }
-.carta-vd-texto { font-size: 1.6rem; font-weight: 800; line-height: 1.25; }
+.carta-vd-tipo { font-weight: 850; font-size: 1.05rem; opacity: .7; margin-bottom: 10px; letter-spacing: .02em; }
+.carta-vd-texto { font-size: 1.55rem; font-weight: 850; line-height: 1.28; }
 
 /* ============================================================
-   Polimento: menu em grade, boas-vindas e botão "Começar" fixo
+   Tela inicial: menu em grade, boas-vindas e botão "Começar" fixo
    ============================================================ */
-.grade-jogos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grade-jogos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .cartao-mini {
+  --cor-jogo: #8b5cf6;
+  position: relative; overflow: hidden; isolation: isolate;
   display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left;
-  padding: 14px 12px 12px; border: none; border-radius: var(--raio);
-  background: var(--branco); color: var(--texto-escuro); font: inherit; cursor: pointer;
-  box-shadow: 0 5px 0 rgba(0,0,0,.2); min-height: 170px;
+  padding: 14px 13px 13px; border-radius: 24px;
+  color: var(--branco); font: inherit; cursor: pointer;
+  min-height: 178px; transition: transform .12s ease;
 }
-.cartao-mini:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
-.cartao-mini-icone { font-size: 2.6rem; line-height: 1; margin-bottom: 4px; }
-.cartao-mini strong { font-size: 1.08rem; line-height: 1.15; }
+/* Um brilho da cor do jogo no canto do cartão */
+.cartao-mini::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(90% 70% at 0% 0%, color-mix(in srgb, var(--cor-jogo) 45%, transparent), transparent 70%);
+}
+.cartao-mini:active { transform: scale(.97); }
+.cartao-mini-icone {
+  font-size: 1.9rem; line-height: 1; margin-bottom: 8px;
+  width: 54px; height: 54px; border-radius: 17px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0) 55%),
+    var(--cor-jogo);
+  border: 1px solid rgba(255,255,255,.45);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 10px 20px -8px var(--cor-jogo);
+}
+.cartao-mini strong { font-size: 1.06rem; font-weight: 850; letter-spacing: -.01em; line-height: 1.15; }
 .cartao-mini-desc {
-  font-size: .82rem; line-height: 1.25; opacity: .75;
+  font-size: .8rem; line-height: 1.3; opacity: .72;
   display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
-.etiquetas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 6px; }
-.etiqueta { font-size: .72rem; font-weight: 800; background: #f1eafe; border-radius: 999px; padding: 3px 8px; }
-.etiqueta.falta { background: #ffe8ee; color: var(--vermelho); }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 8px; }
+.etiqueta {
+  font-size: .7rem; font-weight: 800; border-radius: 999px; padding: 3px 9px;
+  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.2);
+}
+.etiqueta.falta { background: rgba(244,63,94,.25); border-color: rgba(253,164,175,.5); color: #ffe4ea; }
 
 .boas-vindas, .faixa-jogadores {
   display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
-  border: none; border-radius: var(--raio); font: inherit; cursor: pointer; color: var(--texto-escuro);
+  border-radius: var(--raio); font: inherit; cursor: pointer;
 }
-.boas-vindas { background: var(--amarelo); padding: 14px 16px; box-shadow: 0 5px 0 rgba(0,0,0,.2); font-size: 1.05rem; }
-.boas-vindas small { display: block; font-size: .85rem; opacity: .8; }
-.faixa-jogadores { background: rgba(255,255,255,.2); color: var(--branco); padding: 10px 16px; font-size: 1rem; }
+.boas-vindas {
+  color: var(--texto-escuro); padding: 14px 16px; font-size: 1.05rem; font-weight: 700;
+  border: 1px solid rgba(255,255,255,.5);
+  background: linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 50%), linear-gradient(135deg, #fde68a, #f59e0b);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 12px 26px -10px rgba(245,158,11,.7);
+}
+.boas-vindas small { display: block; font-size: .85rem; opacity: .8; font-weight: 600; }
+.faixa-jogadores { color: var(--branco); padding: 10px 16px; font-size: 1rem; font-weight: 700; }
 
 /* Botão de começar preso no rodapé da tela de configuração */
 .rodape-fixo {
   position: sticky; bottom: calc(8px + var(--inset-base)); z-index: 5;
   padding-top: 10px;
 }
-.rodape-fixo .botao { box-shadow: 0 5px 0 rgba(0,0,0,.25), 0 8px 24px rgba(40,0,80,.45); }
+.rodape-fixo .botao { box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 14px 32px -8px var(--brilho), 0 10px 30px rgba(10,0,30,.5); }
 /* Se sobrar um cartão sozinho na última linha, ele ocupa a linha inteira */
 .grade-jogos > .cartao-mini:last-child:nth-child(odd) { grid-column: span 2; min-height: 0; }

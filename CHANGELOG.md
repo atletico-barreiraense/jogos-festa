@@ -9,6 +9,16 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.16.0 — 30/11/2026 (Visual novo: vidro líquido)
+- ✨ **Visual repaginado** no estilo "vidro líquido": fundo escuro com manchas de cor que flutuam
+  devagar, cartões e botões de vidro fosco com brilho nas bordas, botões em formato de pílula.
+- 🎨 Cada brincadeira tem **sua cor** no menu (quadradinho do ícone com brilho).
+- 🔤 **Fonte nova (Nunito)**, mais moderna e fácil de ler; continua funcionando sem internet.
+- 🃏 Cartas, janelas, abas, interruptores e placares redesenhados; textos secretos em cartões
+  claros para ler bem.
+- 📱 Barras do celular e tela de abertura do app na mesma cor do fundo novo.
+- 🧪 Testes no navegador mais estáveis no GitHub (esperam a brincadeira carregar).
+
 ## 0.15.0 — 30/11/2026 (Polimento)
 - 🏠 **Menu novo em grade**, com etiquetas (👥 3+, 📱 sensor, 🤝 times…) e "faltam N" quando
   falta gente; aviso de boas-vindas para cadastrar os jogadores na primeira vez.

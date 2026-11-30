@@ -15,6 +15,8 @@ export type FichaDoJogo = {
   minJogadores: number;
   /** Uma etiqueta curta para o menu (ex.: "👥 times", "📱 sensor"). */
   etiqueta?: string;
+  /** Cor de destaque do jogo no menu (o quadradinho do ícone). */
+  cor?: string;
   Componente: ComponentType<PropsDoJogo> | LazyExoticComponent<ComponentType<PropsDoJogo>>;
   /** Chamado quando um jogador muda de nome, para o jogo atualizar placar/histórico. */
   aoRenomearJogador?: (antigo: string, novo: string) => void;

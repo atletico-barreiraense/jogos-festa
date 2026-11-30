@@ -121,7 +121,7 @@ export default function ExplicandoScreen({ cartas, config, time, pausado, aoTerm
       )}
 
       <div className="empurra" style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%' }}>
-        <button className="botao-passar" style={{ background: 'var(--verde)', minHeight: 96 }} onClick={() => responder('acertou')} data-sem-som>
+        <button className="botao-passar verde" style={{ minHeight: 96 }} onClick={() => responder('acertou')} data-sem-som>
           ✅ Acertaram!
         </button>
         <div className="linha-botoes">

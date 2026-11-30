@@ -11,7 +11,7 @@ const config: CapacitorConfig = {
   webDir: 'dist',
   android: {
     // Cor de fundo enquanto o app abre (evita um "flash" branco)
-    backgroundColor: '#7b2ff7',
+    backgroundColor: '#120a2e',
   },
 };
 
