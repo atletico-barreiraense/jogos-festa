@@ -31,7 +31,7 @@ export default function Regras() {
 
       <h3>✨ Extras</h3>
       <ul>
-        <li><strong>🤝 Cúmplices:</strong> com 2 ou mais impostores, eles sabem quem são os parceiros.</li>
+        <li><strong>🤝 Cúmplices:</strong> com 2 ou mais impostores (precisa de 7+ jogadores), cada impostor vê na própria carta quem é o parceiro. Assim, um pode ajudar o outro: concordar com o que o parceiro falou, desviar a desconfiança... Sem os cúmplices, cada impostor joga sozinho e nem sabe quem é o outro!</li>
         <li><strong>🎲 Rodada surpresa:</strong> rara! De vez em quando ninguém é impostor (ou todos são). Na votação aparece a opção "Ninguém é impostor".</li>
         <li><strong>🤡 Palhaço:</strong> um inocente sabe a palavra, mas ganha se for votado. Ele tenta parecer suspeito, sem exagerar!</li>
       </ul>

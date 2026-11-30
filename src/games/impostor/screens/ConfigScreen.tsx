@@ -42,7 +42,7 @@ export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComeca
   // Quando um extra não pode ser usado agora, explicamos o porquê.
   const motivoCumplices =
     config.modo === 'parecida' ? 'Só no modo Clássico (no Parecida o impostor nem sabe que é)'
-    : impostores < 2 ? (maximo < 2 ? 'Precisa de 7 jogadores ou mais (2 impostores)' : 'Escolha 2 impostores ou mais')
+    : maximo < 2 ? 'Precisa de 7 jogadores ou mais (para ter 2 impostores)'
     : undefined;
   const motivoPalhaco = totalJogadores < MIN_JOGADORES_PALHACO ? `Precisa de ${MIN_JOGADORES_PALHACO} jogadores ou mais` : undefined;
 
@@ -153,9 +153,14 @@ export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComeca
       <Interruptor
         icone="🤝"
         titulo="Cúmplices"
-        descricao="Os impostores sabem quem são os parceiros."
+        descricao={
+          config.cumplices && impostores < 2
+            ? '⚠️ Escolha 2 impostores ou mais para valer.'
+            : 'Com 2 ou mais impostores, cada impostor vê na carta quem é o parceiro.'
+        }
         ligado={config.cumplices}
-        aoMudar={(cumplices) => mudar({ cumplices })}
+        // Ligar os cúmplices já coloca 2 impostores (se ainda tiver só 1).
+        aoMudar={(cumplices) => mudar(cumplices ? { cumplices, numImpostores: Math.max(2, impostores) } : { cumplices })}
         desativado={!!motivoCumplices}
         motivo={motivoCumplices}
       />

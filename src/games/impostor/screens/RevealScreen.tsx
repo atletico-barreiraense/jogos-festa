@@ -1,6 +1,6 @@
 import { useMemo, useState, type PointerEvent } from 'react';
 import Botao from '../../../components/Botao';
-import Avatar from '../../../components/Avatar';
+import Avatar, { NomeComAvatar } from '../../../components/Avatar';
 import { useAjustes } from '../../../lib/ajustes';
 import { tocar, vibrar } from '../../../lib/sons';
 import { embaralhar } from '../../../lib/sorteio';
@@ -116,7 +116,13 @@ function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, parceiros, a
               {dica === 'categoria' && <p>Categoria: <strong>{partida.categoria.icone} {partida.categoria.nome}</strong></p>}
               {dica === 'palavra' && <p>Dica: <strong>"{partida.palavra.dica}"</strong></p>}
               {parceiros.length > 0 && (
-                <p>🤝 {parceiros.length > 1 ? 'Seus parceiros' : 'Seu parceiro'}: <strong>{parceiros.join(', ')}</strong></p>
+                <div className="quadro-parceiros">
+                  <p>🤝 {parceiros.length > 1 ? 'Seus parceiros de crime:' : 'Seu parceiro de crime:'}</p>
+                  <div className="parceiros">
+                    {parceiros.map((n) => <NomeComAvatar key={n} nome={n} tamanho={34} />)}
+                  </div>
+                  <p className="sutil">Ajudem um ao outro sem dar bandeira!</p>
+                </div>
               )}
               <p className="sutil">Disfarce e tente descobrir a palavra!</p>
             </div>
