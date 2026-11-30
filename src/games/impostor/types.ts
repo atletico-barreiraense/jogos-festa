@@ -3,30 +3,49 @@ import type { Categoria, Palavra } from '../../data/palavras';
 
 export type TipoDica = 'nenhuma' | 'categoria' | 'palavra';
 
+// 🎭 clássico: o impostor sabe que é impostor
+// 🔀 parecida: o impostor recebe outra palavra e não sabe que é impostor
+export type Modo = 'classico' | 'parecida';
+
+// 🗣️ falas em roda ou ❓ perguntas de um para outro
+export type Rodadas = 'falas' | 'perguntas';
+
+// Rodada surpresa: ninguém é impostor, ou todos são
+export type Surpresa = 'nenhum' | 'todos';
+
 // O que é escolhido na tela de configuração.
 export type Config = {
+  modo: Modo;
+  rodadas: Rodadas;
   numImpostores: number;
   categoriaId: string;   // id de uma categoria ou 'aleatoria'
-  dica: TipoDica;
+  dica: TipoDica;        // só vale no modo clássico
   tempoFala: number;     // segundos por fala; 0 = sem cronômetro
+  cumplices: boolean;    // impostores sabem quem são os parceiros
+  surpresa: boolean;     // rodada surpresa (rara) ligada?
+  palhaco: boolean;      // papel extra do palhaço ligado?
 };
 
 // Tudo o que foi sorteado para uma partida.
 export type Partida = {
+  modo: Modo;
   jogadores: string[];
-  impostores: string[];
+  impostores: string[];          // vazio = ninguém; todos = rodada surpresa "todos"
   categoria: Categoria;
-  palavra: Palavra;
-  ordemFala: string[];   // quem fala primeiro, segundo...
+  palavra: Palavra;              // a palavra do grupo
+  palavraImpostor: string | null; // modo parecida: a palavra que o impostor recebe
+  palhaco: string | null;
+  surpresa: Surpresa | null;
+  ordemFala: string[];           // quem fala primeiro, segundo...
 };
 
-// Votos: quem votou -> em quem votou.
+// Votos: quem votou -> em quem votou (um nome ou NINGUEM).
 export type Votos = Record<string, string>;
 
 // Resultado final da votação.
 export type Resultado = {
   votos: Votos;
-  acusado: string | null;   // null = empate sem decisão
+  acusado: string | null;   // um nome, NINGUEM, ou null (empate sem decisão)
 };
 
 // Placar acumulado: nome -> pontos.
@@ -40,19 +59,24 @@ export type Decisao = {
 
 // Como a partida terminou
 export type Desfecho =
-  | 'grupo'      // grupo pegou o impostor e ele errou a palavra
-  | 'adivinhou'  // impostor foi pego mas adivinhou a palavra
-  | 'inocente'   // grupo acusou um inocente
-  | 'escapou';   // empate: ninguém foi acusado
+  | 'grupo'        // grupo pegou o impostor e ele errou a palavra
+  | 'adivinhou'    // impostor foi pego mas adivinhou a palavra
+  | 'inocente'     // grupo acusou um inocente
+  | 'escapou'      // impostor escapou (empate ou votaram em "ninguém")
+  | 'semImpostor'  // rodada surpresa: grupo acertou que não tinha impostor
+  | 'palhaco';     // o palhaço foi votado e venceu
 
 // Uma linha do histórico de partidas
 export type RegistroPartida = {
   data: number;          // momento em que terminou (milissegundos desde 1970)
   palavra: string;
+  palavraImpostor?: string | null;
   categoria: string;
   icone: string;
   jogadores: string[];
   impostores: string[];
+  palhaco?: string | null;
+  surpresa?: Surpresa | null;
   acusado: string | null;
   desfecho: Desfecho;
   ganhos: Placar;

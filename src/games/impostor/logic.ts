@@ -2,35 +2,109 @@
 // Regras do Impostor, sem nada de tela. São funções "puras":
 // recebem dados e devolvem dados, o que facilita entender e testar.
 // ============================================================
-import { CATEGORIAS, type Categoria } from '../../data/palavras';
+import { CATEGORIAS, PARECIDAS, type Categoria, type Palavra } from '../../data/palavras';
 import { embaralhar, sortearUm } from '../../lib/sorteio';
-import type { Config, Desfecho, Partida, Placar, RegistroPartida, Votos } from './types';
+import type { Config, Desfecho, Partida, Placar, RegistroPartida, Surpresa, Votos } from './types';
+
+export const CONFIG_PADRAO: Config = {
+  modo: 'classico',
+  rodadas: 'falas',
+  numImpostores: 1,
+  categoriaId: 'aleatoria',
+  dica: 'palavra',
+  tempoFala: 0,
+  cumplices: false,
+  surpresa: false,
+  palhaco: false,
+};
+
+/** Opção especial da votação: "Ninguém é impostor!" (só com a rodada surpresa ligada). */
+export const NINGUEM = '__ninguem__';
+
+/** Rodada surpresa: chance por partida e quantas partidas normais, no mínimo, entre duas surpresas. */
+export const CHANCE_SURPRESA = 1 / 12;
+export const PARTIDAS_ENTRE_SURPRESAS = 3;
+
+/** Palhaço só a partir deste número de jogadores. */
+export const MIN_JOGADORES_PALHACO = 5;
 
 /** Quantos impostores dá para ter: 1 a cada 3 jogadores, no mínimo 1. */
 export function maxImpostores(totalJogadores: number): number {
   return Math.max(1, Math.floor((totalJogadores - 1) / 3));
 }
 
+/** Cúmplices só fazem sentido no modo clássico, com 2 ou mais impostores. */
+export function cumplicesValem(config: Config, totalJogadores: number): boolean {
+  return config.cumplices && config.modo === 'classico' && Math.min(config.numImpostores, maxImpostores(totalJogadores)) >= 2;
+}
+
+type OpcoesSorteio = {
+  /** Já passaram partidas normais suficientes desde a última surpresa? */
+  podeSurpresa?: boolean;
+  /** Gerador de números aleatórios (os testes passam um "de mentira"). */
+  aleatorio?: () => number;
+};
+
 /**
  * Sorteia uma partida nova.
  * "usadas" são palavras que já saíram, para evitar repetir tão cedo.
  */
-export function novaPartida(jogadores: string[], config: Config, usadas: string[]): Partida {
-  const categoria: Categoria =
-    CATEGORIAS.find((c) => c.id === config.categoriaId) ?? sortearUm(CATEGORIAS);
+export function novaPartida(jogadores: string[], config: Config, usadas: string[], opcoes: OpcoesSorteio = {}): Partida {
+  const aleatorio = opcoes.aleatorio ?? Math.random;
 
-  // Prefere palavras que ainda não saíram; se todas já saíram, libera tudo de novo.
-  const novas = categoria.palavras.filter((p) => !usadas.includes(p.palavra));
-  const palavra = sortearUm(novas.length > 0 ? novas : categoria.palavras);
+  // 🎲 Rodada surpresa: rara (1 em 12) e nunca logo depois de outra.
+  // (É o primeiro sorteio da partida, o que facilita os testes.)
+  let surpresa: Surpresa | null = null;
+  if (config.surpresa && opcoes.podeSurpresa !== false && aleatorio() < CHANCE_SURPRESA) {
+    // No modo parecida, "todos impostores" não faz sentido: só "ninguém".
+    surpresa = config.modo === 'parecida' || aleatorio() < 0.5 ? 'nenhum' : 'todos';
+  }
 
-  const qtd = Math.min(config.numImpostores, maxImpostores(jogadores.length));
-  const impostores = embaralhar(jogadores).slice(0, qtd);
+  const { categoria, palavra, palavraImpostor } = sortearPalavras(config, usadas);
 
-  // A roda de falas segue a ordem do cadastro, começando por alguém sorteado.
+  let impostores: string[];
+  if (surpresa === 'nenhum') impostores = [];
+  else if (surpresa === 'todos') impostores = [...jogadores];
+  else impostores = embaralhar(jogadores).slice(0, Math.min(config.numImpostores, maxImpostores(jogadores.length)));
+
+  // 🤡 Palhaço: um inocente qualquer (fora das rodadas surpresa).
+  const inocentes = jogadores.filter((j) => !impostores.includes(j));
+  const palhaco =
+    config.palhaco && !surpresa && jogadores.length >= MIN_JOGADORES_PALHACO && inocentes.length > 0 ? sortearUm(inocentes) : null;
+
+  // A roda segue a ordem do cadastro, começando por alguém sorteado.
   const inicio = Math.floor(Math.random() * jogadores.length);
   const ordemFala = [...jogadores.slice(inicio), ...jogadores.slice(0, inicio)];
 
-  return { jogadores, impostores, categoria, palavra, ordemFala };
+  return { modo: config.modo, jogadores, impostores, categoria, palavra, palavraImpostor, palhaco, surpresa, ordemFala };
+}
+
+// Escolhe categoria e palavra(s), evitando as que saíram há pouco.
+function sortearPalavras(config: Config, usadas: string[]): { categoria: Categoria; palavra: Palavra; palavraImpostor: string | null } {
+  const categoria: Categoria = CATEGORIAS.find((c) => c.id === config.categoriaId) ?? sortearUm(CATEGORIAS);
+
+  if (config.modo === 'parecida') {
+    const pares = PARECIDAS[categoria.id] ?? [];
+    const novos = pares.filter(([a, b]) => !usadas.includes(a) && !usadas.includes(b));
+    // Qual lado do par fica com o grupo e qual com o impostor é sorteado.
+    const [a, b] = embaralhar(sortearUm(novos.length > 0 ? novos : pares));
+    return { categoria, palavra: { palavra: a, dica: '' }, palavraImpostor: b };
+  }
+
+  const novas = categoria.palavras.filter((p) => !usadas.includes(p.palavra));
+  return { categoria, palavra: sortearUm(novas.length > 0 ? novas : categoria.palavras), palavraImpostor: null };
+}
+
+/**
+ * Modo perguntas: cada jogador pergunta uma vez e responde uma vez por rodada,
+ * e ninguém pergunta para si mesmo.
+ */
+export function sortearPerguntas(ordem: string[]): { quem: string; para: string }[] {
+  if (ordem.length < 2) return [];
+  let alvos: string[];
+  do alvos = embaralhar(ordem);
+  while (alvos.some((alvo, i) => alvo === ordem[i]));
+  return ordem.map((quem, i) => ({ quem, para: alvos[i] }));
 }
 
 /** Conta quantos votos cada pessoa recebeu. */
@@ -49,32 +123,39 @@ export function maisVotados(votos: Votos): string[] {
   return Object.keys(contagem).filter((nome) => contagem[nome] === maximo);
 }
 
+/** Como a partida terminou, a partir de quem foi acusado. */
+export function desfechoDe(partida: Partida, acusado: string | null, impostorAcertou: boolean): Desfecho {
+  if (partida.impostores.length === 0) return acusado === NINGUEM ? 'semImpostor' : 'inocente';
+  if (acusado !== null && acusado === partida.palhaco) return 'palhaco';
+  if (acusado === null || acusado === NINGUEM) return 'escapou';
+  if (!partida.impostores.includes(acusado)) return 'inocente';
+  return impostorAcertou ? 'adivinhou' : 'grupo';
+}
+
 /**
  * Calcula os pontos ganhos na partida.
  * - Impostor que não foi acusado: +2
  * - Impostor acusado que acertou a palavra: +2 (e ninguém mais pontua por ele)
  * - Quem não é impostor e votou num impostor pego: +1
+ * - Palhaço que foi votado: +3
+ * - Rodada sem impostor: quem votou em "Ninguém é impostor": +1
  */
-export function calcularPontos(
-  partida: Partida,
-  votos: Votos,
-  acusado: string | null,
-  impostorAcertou: boolean,
-): Placar {
+export function calcularPontos(partida: Partida, votos: Votos, acusado: string | null, impostorAcertou: boolean): Placar {
   const pontos: Placar = {};
   const somar = (nome: string, qtd: number) => (pontos[nome] = (pontos[nome] ?? 0) + qtd);
   const ehImpostor = (nome: string) => partida.impostores.includes(nome);
 
   for (const impostor of partida.impostores) {
-    if (impostor !== acusado) somar(impostor, 2);
-    else if (impostorAcertou) somar(impostor, 2);
+    if (impostor !== acusado || impostorAcertou) somar(impostor, 2);
   }
 
+  if (acusado !== null && acusado === partida.palhaco) somar(acusado, 3);
+
   const grupoPegou = acusado !== null && ehImpostor(acusado) && !impostorAcertou;
-  if (grupoPegou) {
-    for (const [eleitor, suspeito] of Object.entries(votos)) {
-      if (!ehImpostor(eleitor) && suspeito === acusado) somar(eleitor, 1);
-    }
+  const acertaramNinguem = partida.impostores.length === 0 && acusado === NINGUEM;
+  for (const [eleitor, suspeito] of Object.entries(votos)) {
+    if (grupoPegou && !ehImpostor(eleitor) && suspeito === acusado) somar(eleitor, 1);
+    if (acertaramNinguem && suspeito === NINGUEM) somar(eleitor, 1);
   }
   return pontos;
 }
@@ -94,20 +175,18 @@ export const MAX_HISTORICO = 100;
 
 /** Monta a linha do histórico de uma partida que acabou de terminar. */
 export function registrarPartida(partida: Partida, acusado: string | null, impostorAcertou: boolean, ganhos: Placar): RegistroPartida {
-  let desfecho: Desfecho;
-  if (acusado === null) desfecho = 'escapou';
-  else if (!partida.impostores.includes(acusado)) desfecho = 'inocente';
-  else desfecho = impostorAcertou ? 'adivinhou' : 'grupo';
-
   return {
     data: Date.now(),
     palavra: partida.palavra.palavra,
+    palavraImpostor: partida.palavraImpostor,
     categoria: partida.categoria.nome,
     icone: partida.categoria.icone,
     jogadores: partida.jogadores,
     impostores: partida.impostores,
+    palhaco: partida.palhaco,
+    surpresa: partida.surpresa,
     acusado,
-    desfecho,
+    desfecho: desfechoDe(partida, acusado, impostorAcertou),
     ganhos,
   };
 }
@@ -135,27 +214,32 @@ export function estatisticas(historico: RegistroPartida[]): Estatisticas {
   const vezesImpostor: Record<string, number> = {};
   const acusadoInocente: Record<string, number> = {};
   let vitoriasGrupo = 0;
+  let vitoriasImpostor = 0;
 
   for (const r of historico) {
-    if (r.desfecho === 'grupo') vitoriasGrupo++;
-    if (r.desfecho === 'inocente' && r.acusado) acusadoInocente[r.acusado] = (acusadoInocente[r.acusado] ?? 0) + 1;
-    for (const imp of r.impostores) {
-      vezesImpostor[imp] = (vezesImpostor[imp] ?? 0) + 1;
-      if ((r.ganhos[imp] ?? 0) >= 2) vitoriasComoImpostor[imp] = (vitoriasComoImpostor[imp] ?? 0) + 1;
+    if (r.desfecho === 'grupo' || r.desfecho === 'semImpostor') vitoriasGrupo++;
+    if (r.desfecho === 'adivinhou' || r.desfecho === 'escapou' || (r.desfecho === 'inocente' && r.impostores.length > 0)) vitoriasImpostor++;
+    if (r.desfecho === 'inocente' && r.acusado && r.acusado !== NINGUEM) acusadoInocente[r.acusado] = (acusadoInocente[r.acusado] ?? 0) + 1;
+    // Rodada "todos impostores" não conta para os destaques de impostor (seria injusto).
+    if (r.surpresa !== 'todos') {
+      for (const imp of r.impostores) {
+        vezesImpostor[imp] = (vezesImpostor[imp] ?? 0) + 1;
+        if ((r.ganhos[imp] ?? 0) >= 2) vitoriasComoImpostor[imp] = (vitoriasComoImpostor[imp] ?? 0) + 1;
+      }
     }
     for (const [nome, pts] of Object.entries(r.ganhos)) {
-      if (!r.impostores.includes(nome) && pts > 0) acertos[nome] = (acertos[nome] ?? 0) + 1;
+      if (!r.impostores.includes(nome) && nome !== r.palhaco && pts > 0) acertos[nome] = (acertos[nome] ?? 0) + 1;
     }
   }
 
   const destaques: Destaque[] = [
-    { titulo: 'Melhor detetive', icone: '🔍', ...lideres(acertos), unidade: ['impostor pego', 'impostores pegos'] },
+    { titulo: 'Melhor detetive', icone: '🔍', ...lideres(acertos), unidade: ['acerto', 'acertos'] },
     { titulo: 'Melhor impostor', icone: '🕵️', ...lideres(vitoriasComoImpostor), unidade: ['vitória como impostor', 'vitórias como impostor'] },
     { titulo: 'Mais vezes impostor', icone: '🎲', ...lideres(vezesImpostor), unidade: ['vez', 'vezes'] },
     { titulo: 'Cara de culpado', icone: '😬', ...lideres(acusadoInocente), unidade: ['acusação sendo inocente', 'acusações sendo inocente'] },
   ];
 
-  return { partidas: historico.length, vitoriasGrupo, vitoriasImpostor: historico.length - vitoriasGrupo, destaques };
+  return { partidas: historico.length, vitoriasGrupo, vitoriasImpostor, destaques };
 }
 
 // ============================================================
@@ -174,6 +258,7 @@ export function renomearRegistro(r: RegistroPartida, antigo: string, novo: strin
     ...r,
     jogadores: r.jogadores.map(troca),
     impostores: r.impostores.map(troca),
+    palhaco: r.palhaco ? troca(r.palhaco) : r.palhaco,
     acusado: r.acusado === null ? null : troca(r.acusado),
     ganhos: renomearPlacar(r.ganhos, antigo, novo),
   };

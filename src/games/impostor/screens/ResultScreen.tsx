@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import Botao from '../../../components/Botao';
 import Confete from '../../../components/Confete';
-import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
-import { contarVotos } from '../logic';
-import type { Decisao, Partida, Placar, Resultado } from '../types';
+import { contarVotos, desfechoDe, NINGUEM } from '../logic';
+import type { Decisao, Desfecho, Partida, Placar, Resultado } from '../types';
 import PlacarLista from './PlacarLista';
+import { AvatarCandidato, nomeCandidato } from './Candidato';
 
 type Props = {
   partida: Partida;
@@ -44,7 +44,7 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
     const id = setTimeout(() => {
       setEtapa('revelado');
       vibrar(acusadoEhImpostor ? [80, 60, 80] : 200);
-      if (!acusadoEhImpostor) aoDecidir(false); // inocente: já dá para pontuar
+      if (!acusadoEhImpostor) aoDecidir(false); // sem "última chance": já dá para pontuar
     }, TEMPO_SUSPENSE);
     return () => clearTimeout(id);
   }, [etapa]); // eslint-disable-line
@@ -55,8 +55,14 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
     return (
       <div className="tela tela-centro">
         <div className="emoji-grande balancar">🥁</div>
-        <Avatar nome={acusado ?? ''} tamanho={88} />
-        <p style={{ fontSize: '1.4rem' }}>{acusado} é…</p>
+        {acusado === NINGUEM ? (
+          <p style={{ fontSize: '1.4rem' }}>Será que não tinha impostor…</p>
+        ) : (
+          <>
+            <AvatarCandidato nome={acusado ?? ''} tamanho={88} />
+            <p style={{ fontSize: '1.4rem' }}>{acusado} é…</p>
+          </>
+        )}
         <p className="gigante pulsando">???</p>
       </div>
     );
@@ -68,9 +74,13 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
       <div className="tela tela-centro">
         <div className="emoji-grande aparecer">🎯</div>
         <h1 className="aparecer">Pegaram o impostor: {acusado}!</h1>
+        {partida.surpresa === 'todos' && <p className="selo aparecer">🎲 Rodada surpresa: TODOS eram impostores!</p>}
         <div className="cartao">
           <p style={{ fontSize: '1.2rem' }}>
-            <strong>Última chance:</strong> {acusado}, diga em voz alta qual você acha que é a palavra secreta.
+            <strong>Última chance:</strong> {acusado},{' '}
+            {partida.modo === 'parecida'
+              ? 'agora que sabe que era o impostor, diga em voz alta qual era a palavra do grupo.'
+              : 'diga em voz alta qual você acha que é a palavra secreta.'}
           </p>
         </div>
         <p>O grupo decide: acertou?</p>
@@ -82,7 +92,7 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
     );
   }
 
-  return <TelaFinal {...{ partida, acusado, acusadoEhImpostor, decisao, placar, aoJogarDeNovo, aoSair, aoVerPlacar }} />;
+  return <TelaFinal {...{ partida, acusado, decisao, placar, aoJogarDeNovo, aoSair, aoVerPlacar }} />;
 }
 
 // ---------- Etapa 1: contagem dos votos ----------
@@ -94,19 +104,19 @@ function TelaVotos({ votos, acusado, aoRevelar }: { votos: Resultado['votos']; a
       <ul className="lista">
         {ordenados.map(([nome, qtd], i) => (
           <li key={nome} className="aparecer" style={{ animationDelay: `${i * 0.12}s` }}>
-            <Avatar nome={nome} tamanho={36} />
-            <span className="nome">{nome}</span>
+            <AvatarCandidato nome={nome} tamanho={36} />
+            <span className="nome">{nomeCandidato(nome)}</span>
             <span className="pontos">{'✋'.repeat(qtd)} {qtd}</span>
           </li>
         ))}
       </ul>
-      {acusado ? (
-        <p style={{ fontSize: '1.3rem' }}>O grupo acusou <strong>{acusado}</strong>!</p>
-      ) : (
-        <p style={{ fontSize: '1.3rem' }}>Empatou de novo! Ninguém foi acusado.</p>
-      )}
+      <p style={{ fontSize: '1.3rem' }}>
+        {acusado === null && 'Empatou de novo! Ninguém foi acusado.'}
+        {acusado === NINGUEM && <>O grupo acha que <strong>não tem impostor</strong>!</>}
+        {acusado !== null && acusado !== NINGUEM && <>O grupo acusou <strong>{acusado}</strong>!</>}
+      </p>
       <Botao className="empurra" onClick={aoRevelar} data-sem-som>
-        {acusado ? `🥁 ${acusado} é o impostor?` : '🕵️ Ver o resultado'}
+        {acusado === null ? '🕵️ Ver o resultado' : acusado === NINGUEM ? '🥁 Não tem impostor mesmo?' : `🥁 ${acusado} é o impostor?`}
       </Botao>
     </div>
   );
@@ -116,7 +126,6 @@ function TelaVotos({ votos, acusado, aoRevelar }: { votos: Resultado['votos']; a
 type PropsFinal = {
   partida: Partida;
   acusado: string | null;
-  acusadoEhImpostor: boolean;
   decisao: Decisao | null;
   placar: Placar;
   aoJogarDeNovo: () => void;
@@ -124,39 +133,62 @@ type PropsFinal = {
   aoVerPlacar: () => void;
 };
 
-function TelaFinal({ partida, acusado, acusadoEhImpostor, decisao, placar, aoJogarDeNovo, aoSair, aoVerPlacar }: PropsFinal) {
-  const impostorAcertou = decisao?.impostorAcertou ?? false;
+// Emoji e título para cada final possível.
+function tituloDoFinal(desfecho: Desfecho, partida: Partida, acusado: string | null): [string, string] {
+  const plural = partida.impostores.length > 1;
+  switch (desfecho) {
+    case 'grupo': return ['🎉', 'O grupo venceu!'];
+    case 'semImpostor': return ['🎉', 'Acertaram: não tinha impostor!'];
+    case 'adivinhou': return ['😎', `${acusado} adivinhou a palavra!`];
+    case 'palhaco': return ['🤡', `${acusado} era o palhaço e venceu!`];
+    case 'inocente':
+      if (partida.impostores.length === 0) return ['😅', 'Não tinha impostor nenhum!'];
+      return ['😱', `${acusado} era inocente!`];
+    case 'escapou':
+      if (acusado === NINGUEM) return ['🕵️', 'Tinha impostor, sim!'];
+      return ['🕵️', `${plural ? 'Os impostores escaparam' : 'O impostor escapou'}!`];
+  }
+}
+
+function TelaFinal({ partida, acusado, decisao, placar, aoJogarDeNovo, aoSair, aoVerPlacar }: PropsFinal) {
   const ganhos = decisao?.ganhos ?? {};
-  const grupoVenceu = acusadoEhImpostor && !impostorAcertou;
+  const desfecho = desfechoDe(partida, acusado, decisao?.impostorAcertou ?? false);
+  const grupoVenceu = desfecho === 'grupo' || desfecho === 'semImpostor';
+  const [emoji, titulo] = tituloDoFinal(desfecho, partida, acusado);
   const plural = partida.impostores.length > 1;
 
-  useEffect(() => { tocar(grupoVenceu ? 'vitoria' : 'derrota'); }, []); // eslint-disable-line
+  useEffect(() => { tocar(grupoVenceu || desfecho === 'palhaco' ? 'vitoria' : 'derrota'); }, []); // eslint-disable-line
 
-  let emoji: string;
-  let titulo: string;
-  if (grupoVenceu) [emoji, titulo] = ['🎉', 'O grupo venceu!'];
-  else if (impostorAcertou) [emoji, titulo] = ['😎', `${acusado} adivinhou a palavra!`];
-  else if (acusado) [emoji, titulo] = ['😱', `${acusado} era inocente!`];
-  else [emoji, titulo] = ['🕵️', `${plural ? 'Os impostores escaparam' : 'O impostor escapou'}!`];
+  let quemEra: string;
+  if (partida.surpresa === 'nenhum') quemEra = 'Ninguém era impostor!';
+  else if (partida.surpresa === 'todos') quemEra = 'TODOS eram impostores!';
+  else quemEra = `${plural ? 'Impostores' : 'Impostor'}: ${partida.impostores.join(', ')}`;
 
   return (
     <div className="tela">
-      {grupoVenceu && <Confete />}
-      <div style={{ textAlign: 'center' }}>
+      {(grupoVenceu || desfecho === 'palhaco') && <Confete />}
+      <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', gap: 6 }}>
         <div className="emoji-grande aparecer">{emoji}</div>
         <h1 className="aparecer" style={{ animationDelay: '.1s' }}>{titulo}</h1>
+        {partida.surpresa && <p className="selo aparecer" style={{ animationDelay: '.2s' }}>🎲 Rodada surpresa!</p>}
       </div>
 
       <div className="papel aparecer" style={{ animationDelay: '.25s' }}>
         <p className="sutil">A palavra era</p>
         <p className="gigante">{partida.palavra.palavra}</p>
-        <p className="sutil">{plural ? 'Impostores' : 'Impostor'}: <strong>{partida.impostores.join(', ')}</strong></p>
+        {partida.palavraImpostor && partida.impostores.length > 0 && (
+          <p>A do impostor era <strong>{partida.palavraImpostor}</strong></p>
+        )}
+        <p className="sutil"><strong>{quemEra}</strong></p>
+        {partida.palhaco && <p className="sutil">🤡 Palhaço: <strong>{partida.palhaco}</strong></p>}
       </div>
 
-      {Object.keys(ganhos).length > 0 && (
+      {Object.keys(ganhos).length > 0 ? (
         <p className="aviso" style={{ textAlign: 'center' }}>
           Pontos nesta partida: {Object.entries(ganhos).map(([n, p]) => `${n} +${p}`).join(' · ')}
         </p>
+      ) : (
+        <p className="aviso" style={{ textAlign: 'center' }}>Ninguém pontuou nesta partida.</p>
       )}
 
       <h2>🏆 Placar</h2>

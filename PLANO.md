@@ -9,10 +9,10 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   carta de segurar/tocar, sons e vibração, ajustes, suspense, confete, regras, tela acesa.
 - **Fase 2 (jogadores e placar):** avatar (emoji + cor), editar e reordenar jogadores,
   histórico de partidas e destaques (melhor detetive, melhor impostor...).
+- **Fase 3 (modos do Impostor):** Palavra parecida, Perguntas, Cúmplices,
+  Rodada surpresa (rara) e Palhaço.
 
 ## 🔜 Próximas fases
-- **Fase 3 (modos do Impostor):** Palavra parecida, Cúmplices, Rodada surpresa,
-  Perguntas e o papel extra Palhaço.
 - **Fase 4 (conteúdo):** categorias personalizadas, novas categorias, revisão das dicas.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
@@ -26,3 +26,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   - chance de ~1 em 12 partidas (≈ 8%);
   - nunca duas seguidas: depois de uma, as próximas 3 partidas são normais com certeza;
   - vem desligada; o grupo liga se quiser.
+  - (implementado: `CHANCE_SURPRESA` e `PARTIDAS_ENTRE_SURPRESAS` em `src/games/impostor/logic.ts`)
+- **Palhaço:** só com 5+ jogadores; ganha +3 se for votado; não aparece em rodada surpresa.
+- **Palavra parecida:** sem dica (o impostor nem sabe que é); sem cúmplices; surpresa só "ninguém".
+- **"Ninguém é impostor" na votação:** aparece em TODA partida quando a surpresa está ligada,
+  para não entregar quando é uma rodada surpresa.

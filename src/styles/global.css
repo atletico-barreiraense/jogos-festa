@@ -324,3 +324,22 @@ p  { margin: 0; line-height: 1.4; }
   background: linear-gradient(to top, #d81fae 70%, rgba(216,31,174,0));
 }
 .rodape-janela > * { flex: 1; }
+
+/* Escolha grande entre opções (Modo, Rodadas) */
+.escolhas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.escolha {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;
+  padding: 14px 10px; border-radius: 18px; border: 3px solid transparent;
+  background: rgba(255,255,255,.18); color: var(--branco); font: inherit; cursor: pointer;
+}
+.escolha strong { font-size: 1.1rem; }
+.escolha small { font-size: .85rem; opacity: .9; line-height: 1.25; }
+.escolha-icone { font-size: 2rem; }
+.escolha.ativa { background: var(--branco); color: var(--texto-escuro); border-color: var(--amarelo); }
+
+/* Selo "Rodada surpresa" */
+.selo {
+  align-self: center; background: var(--amarelo); color: var(--texto-escuro);
+  font-weight: 800; padding: 6px 14px; border-radius: 999px; font-size: 1rem;
+}
+.ajuste:disabled { cursor: not-allowed; }

@@ -1,4 +1,5 @@
 import Topo from '../components/Topo';
+import Interruptor from '../components/Interruptor';
 import { useAjustes } from '../lib/ajustes';
 import { tocar } from '../lib/sons';
 
@@ -53,26 +54,5 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
         Jogos de Festa · feito com 💜
       </p>
     </div>
-  );
-}
-
-type PropsInterruptor = {
-  icone: string;
-  titulo: string;
-  descricao: string;
-  ligado: boolean;
-  aoMudar: (ligado: boolean) => void;
-};
-
-function Interruptor({ icone, titulo, descricao, ligado, aoMudar }: PropsInterruptor) {
-  return (
-    <button className="ajuste" role="switch" aria-checked={ligado} onClick={() => aoMudar(!ligado)}>
-      <span style={{ fontSize: '1.8rem' }}>{icone}</span>
-      <span className="texto">
-        {titulo}
-        <small>{descricao}</small>
-      </span>
-      <span className={`interruptor ${ligado ? 'ligado' : ''}`} />
-    </button>
   );
 }

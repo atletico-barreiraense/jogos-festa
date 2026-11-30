@@ -18,6 +18,22 @@ export default function Regras() {
         <li>✋ Votou no impostor que foi pego: <strong>+1</strong></li>
         <li>🕵️ Impostor que escapou: <strong>+2</strong></li>
         <li>😎 Impostor pego que adivinhou a palavra: <strong>+2</strong></li>
+        <li>🤡 Palhaço que foi votado: <strong>+3</strong></li>
+        <li>🙅 Rodada sem impostor: quem votou "Ninguém é impostor": <strong>+1</strong></li>
+      </ul>
+
+      <h3>🎭 Modos</h3>
+      <ul>
+        <li><strong>Clássico:</strong> o impostor sabe que é o impostor (e pode receber uma dica).</li>
+        <li><strong>🔀 Palavra parecida:</strong> o impostor recebe uma palavra <em>parecida</em> (ex.: Praia × Piscina) e <strong>não sabe que é o impostor</strong>. Todo mundo desconfia de todo mundo!</li>
+        <li><strong>❓ Perguntas:</strong> em vez de falas, o app sorteia quem pergunta para quem. Cada um pergunta e responde uma vez por rodada.</li>
+      </ul>
+
+      <h3>✨ Extras</h3>
+      <ul>
+        <li><strong>🤝 Cúmplices:</strong> com 2 ou mais impostores, eles sabem quem são os parceiros.</li>
+        <li><strong>🎲 Rodada surpresa:</strong> rara! De vez em quando ninguém é impostor (ou todos são). Na votação aparece a opção "Ninguém é impostor".</li>
+        <li><strong>🤡 Palhaço:</strong> um inocente sabe a palavra, mas ganha se for votado. Ele tenta parecer suspeito, sem exagerar!</li>
       </ul>
 
       <h3>💡 Dicas</h3>

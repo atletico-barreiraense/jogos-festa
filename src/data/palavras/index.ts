@@ -9,6 +9,7 @@ import animais from './animais.json';
 import profissoes from './profissoes.json';
 import objetos from './objetos.json';
 import famosos from './famosos.json';
+import parecidas from './parecidas.json';
 
 export type Palavra = { palavra: string; dica: string };
 
@@ -27,3 +28,7 @@ export const CATEGORIAS: Categoria[] = [
   { id: 'objetos', ...objetos },
   { id: 'famosos', ...famosos },
 ];
+
+// Pares de palavras parecidas, usados no modo "Palavra parecida".
+// Para cada categoria (pelo id), uma lista de pares: [palavra, palavra parecida].
+export const PARECIDAS: Record<string, [string, string][]> = parecidas as unknown as Record<string, [string, string][]>;

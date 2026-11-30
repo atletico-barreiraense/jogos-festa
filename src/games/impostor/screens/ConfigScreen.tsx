@@ -1,8 +1,9 @@
 import Botao from '../../../components/Botao';
 import Topo from '../../../components/Topo';
+import Interruptor from '../../../components/Interruptor';
 import { CATEGORIAS } from '../../../data/palavras';
-import { maxImpostores } from '../logic';
-import type { Config, TipoDica } from '../types';
+import { maxImpostores, MIN_JOGADORES_PALHACO } from '../logic';
+import type { Config, Modo, Rodadas, TipoDica } from '../types';
 
 type Props = {
   totalJogadores: number;
@@ -13,6 +14,16 @@ type Props = {
   aoVerPlacar: () => void;
   aoVerRegras: () => void;
 };
+
+const MODOS: { valor: Modo; icone: string; titulo: string; texto: string }[] = [
+  { valor: 'classico', icone: '🎭', titulo: 'Clássico', texto: 'O impostor sabe que é o impostor.' },
+  { valor: 'parecida', icone: '🔀', titulo: 'Palavra parecida', texto: 'O impostor recebe outra palavra e nem sabe!' },
+];
+
+const RODADAS: { valor: Rodadas; icone: string; titulo: string; texto: string }[] = [
+  { valor: 'falas', icone: '🗣️', titulo: 'Falas', texto: 'Cada um diz algo sobre a palavra, na roda.' },
+  { valor: 'perguntas', icone: '❓', titulo: 'Perguntas', texto: 'O app sorteia quem pergunta para quem.' },
+];
 
 const OPCOES_DICA: { valor: TipoDica; texto: string; explica: string }[] = [
   { valor: 'nenhuma', texto: '😈 Sem dica', explica: 'O impostor não recebe nenhuma pista. Modo difícil!' },
@@ -27,6 +38,13 @@ export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComeca
   const maximo = maxImpostores(totalJogadores);
   const impostores = Math.min(config.numImpostores, maximo);
   const mudar = (parte: Partial<Config>) => aoMudar({ ...config, ...parte });
+
+  // Quando um extra não pode ser usado agora, explicamos o porquê.
+  const motivoCumplices =
+    config.modo === 'parecida' ? 'Só no modo Clássico (no Parecida o impostor nem sabe que é)'
+    : impostores < 2 ? (maximo < 2 ? 'Precisa de 7 jogadores ou mais (2 impostores)' : 'Escolha 2 impostores ou mais')
+    : undefined;
+  const motivoPalhaco = totalJogadores < MIN_JOGADORES_PALHACO ? `Precisa de ${MIN_JOGADORES_PALHACO} jogadores ou mais` : undefined;
 
   return (
     <div className="tela">
@@ -45,6 +63,32 @@ export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComeca
         </span>
         <span aria-hidden style={{ fontSize: '1.4rem' }}>›</span>
       </button>
+
+      <section className="cartao">
+        <span className="rotulo">Modo</span>
+        <div className="escolhas">
+          {MODOS.map((m) => (
+            <button key={m.valor} className={`escolha ${config.modo === m.valor ? 'ativa' : ''}`} onClick={() => mudar({ modo: m.valor })}>
+              <span className="escolha-icone">{m.icone}</span>
+              <strong>{m.titulo}</strong>
+              <small>{m.texto}</small>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="cartao">
+        <span className="rotulo">Rodadas</span>
+        <div className="escolhas">
+          {RODADAS.map((r) => (
+            <button key={r.valor} className={`escolha ${config.rodadas === r.valor ? 'ativa' : ''}`} onClick={() => mudar({ rodadas: r.valor })}>
+              <span className="escolha-icone">{r.icone}</span>
+              <strong>{r.titulo}</strong>
+              <small>{r.texto}</small>
+            </button>
+          ))}
+        </div>
+      </section>
 
       <section className="cartao">
         <span className="rotulo">Quantos impostores?</span>
@@ -79,20 +123,23 @@ export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComeca
         </div>
       </section>
 
-      <section className="cartao">
-        <span className="rotulo">Dica para o impostor</span>
-        <div className="opcoes">
-          {OPCOES_DICA.map((o) => (
-            <button key={o.valor} className={`opcao ${config.dica === o.valor ? 'ativa' : ''}`} onClick={() => mudar({ dica: o.valor })}>
-              {o.texto}
-            </button>
-          ))}
-        </div>
-        <p className="sutil" style={{ marginTop: 8 }}>{OPCOES_DICA.find((o) => o.valor === config.dica)?.explica}</p>
-      </section>
+      {/* A dica só existe no Clássico: no Parecida o impostor nem sabe que é impostor */}
+      {config.modo === 'classico' && (
+        <section className="cartao">
+          <span className="rotulo">Dica para o impostor</span>
+          <div className="opcoes">
+            {OPCOES_DICA.map((o) => (
+              <button key={o.valor} className={`opcao ${config.dica === o.valor ? 'ativa' : ''}`} onClick={() => mudar({ dica: o.valor })}>
+                {o.texto}
+              </button>
+            ))}
+          </div>
+          <p className="sutil" style={{ marginTop: 8 }}>{OPCOES_DICA.find((o) => o.valor === config.dica)?.explica}</p>
+        </section>
+      )}
 
       <section className="cartao">
-        <span className="rotulo">⏱️ Tempo por fala</span>
+        <span className="rotulo">⏱️ Tempo por {config.rodadas === 'perguntas' ? 'pergunta' : 'fala'}</span>
         <div className="opcoes">
           {OPCOES_TEMPO.map((t) => (
             <button key={t} className={`opcao ${config.tempoFala === t ? 'ativa' : ''}`} onClick={() => mudar({ tempoFala: t })}>
@@ -101,6 +148,33 @@ export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComeca
           ))}
         </div>
       </section>
+
+      <span className="rotulo" style={{ margin: '4px 0 -6px' }}>✨ Extras</span>
+      <Interruptor
+        icone="🤝"
+        titulo="Cúmplices"
+        descricao="Os impostores sabem quem são os parceiros."
+        ligado={config.cumplices}
+        aoMudar={(cumplices) => mudar({ cumplices })}
+        desativado={!!motivoCumplices}
+        motivo={motivoCumplices}
+      />
+      <Interruptor
+        icone="🎲"
+        titulo="Rodada surpresa"
+        descricao="Rara: de vez em quando, ninguém (ou todo mundo) é impostor!"
+        ligado={config.surpresa}
+        aoMudar={(surpresa) => mudar({ surpresa })}
+      />
+      <Interruptor
+        icone="🤡"
+        titulo="Palhaço"
+        descricao="Um inocente sabe a palavra, mas ganha se for votado."
+        ligado={config.palhaco}
+        aoMudar={(palhaco) => mudar({ palhaco })}
+        desativado={!!motivoPalhaco}
+        motivo={motivoPalhaco}
+      />
 
       <Botao cor="verde" onClick={aoComecar}>▶️ Sortear e começar</Botao>
       <Botao cor="fantasma" onClick={aoVerRegras}>❓ Como jogar</Botao>

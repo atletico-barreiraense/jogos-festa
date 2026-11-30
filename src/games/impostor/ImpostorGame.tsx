@@ -8,7 +8,11 @@ import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
-import { calcularPontos, maisVotados, MAX_HISTORICO, novaPartida, registrarPartida, somarPlacar } from './logic';
+import {
+  calcularPontos, CONFIG_PADRAO, cumplicesValem, maisVotados, maxImpostores, MAX_HISTORICO, NINGUEM, novaPartida,
+  PARTIDAS_ENTRE_SURPRESAS, registrarPartida, somarPlacar,
+} from './logic';
+import { nomeCandidato } from './screens/Candidato';
 import type { Config, Decisao, Partida, Placar, RegistroPartida, Resultado, Votos } from './types';
 import ConfigScreen from './screens/ConfigScreen';
 import RevealScreen from './screens/RevealScreen';
@@ -34,11 +38,13 @@ type Fase =
 // Janelas que podem aparecer por cima da tela
 type JanelaAberta = null | 'pausa' | 'regras' | 'confirmar-sair' | 'confirmar-recomecar';
 
-const CONFIG_PADRAO: Config = { numImpostores: 1, categoriaId: 'aleatoria', dica: 'palavra', tempoFala: 0 };
-
 export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   // Coisas salvas no aparelho:
-  const [config, setConfig] = useSalvo<Config>('impostor:config', CONFIG_PADRAO);
+  const [configSalva, setConfig] = useSalvo<Config>('impostor:config', CONFIG_PADRAO);
+  // Configurações salvas por versões antigas não têm os campos novos: completamos com o padrão.
+  const config: Config = { ...CONFIG_PADRAO, ...configSalva };
+  // Rodada surpresa: quantas partidas normais desde a última (começa liberada).
+  const [desdeSurpresa, setDesdeSurpresa] = useSalvo<number>('impostor:desde-surpresa', PARTIDAS_ENTRE_SURPRESAS);
   const [usadas, setUsadas] = useSalvo<string[]>('impostor:usadas', []);
   const [placar, setPlacar] = useSalvo<Placar>('impostor:placar', {});
   const [historico, setHistorico] = useSalvo<RegistroPartida[]>('impostor:historico', []);
@@ -61,7 +67,8 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   });
 
   function comecar() {
-    const nova = novaPartida(jogadores, config, usadas);
+    const nova = novaPartida(jogadores, config, usadas, { podeSurpresa: desdeSurpresa >= PARTIDAS_ENTRE_SURPRESAS });
+    setDesdeSurpresa(nova.surpresa ? 0 : desdeSurpresa + 1);
     setUsadas([...usadas, nova.palavra.palavra].slice(-150)); // guarda só as últimas 150
     setPartida(nova);
     setDecisao(null);
@@ -174,20 +181,46 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
     if (!partida) return null;
     switch (fase.nome) {
       case 'revelar':
-        return <RevealScreen partida={partida} dica={config.dica} aoTerminar={() => setFase({ nome: 'falas' })} />;
+        return (
+          <RevealScreen
+            partida={partida}
+            dica={config.dica}
+            cumplices={cumplicesValem(config, jogadores.length)}
+            numImpostores={Math.min(config.numImpostores, maxImpostores(jogadores.length))}
+            aoTerminar={() => setFase({ nome: 'falas' })}
+          />
+        );
 
       case 'falas':
-        return <TalkScreen ordemFala={partida.ordemFala} tempoFala={config.tempoFala} pausado={janela !== null} aoVotar={() => setFase({ nome: 'votacao' })} />;
+        return (
+          <TalkScreen
+            ordemFala={partida.ordemFala}
+            rodadas={config.rodadas}
+            tempoFala={config.tempoFala}
+            pausado={janela !== null}
+            aoVotar={() => setFase({ nome: 'votacao' })}
+          />
+        );
 
       case 'votacao':
-        return <VoteScreen key="votacao" eleitores={partida.jogadores} candidatos={partida.jogadores} desempate={false} aoTerminar={fimDaVotacao} />;
+        return (
+          <VoteScreen
+            key="votacao"
+            eleitores={partida.jogadores}
+            // Com a rodada surpresa ligada, sempre existe a opção "Ninguém é impostor"
+            // (em toda partida, para não entregar quando é surpresa).
+            candidatos={config.surpresa ? [...partida.jogadores, NINGUEM] : partida.jogadores}
+            desempate={false}
+            aoTerminar={fimDaVotacao}
+          />
+        );
 
       case 'aviso-empate':
         return (
           <div className="tela tela-centro">
             <div className="emoji-grande balancar">⚖️</div>
             <h1>Empate!</h1>
-            <p style={{ fontSize: '1.3rem' }}>Ficaram empatados: <strong>{fase.empatados.join(', ')}</strong></p>
+            <p style={{ fontSize: '1.3rem' }}>Ficaram empatados: <strong>{fase.empatados.map(nomeCandidato).join(', ')}</strong></p>
             <p>Vamos votar de novo, só entre eles. Se empatar outra vez, ninguém é acusado.</p>
             <Botao className="empurra" onClick={() => setFase({ nome: 'desempate', empatados: fase.empatados })}>
               Começar desempate

@@ -3,6 +3,8 @@ import Botao from '../../../components/Botao';
 import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
 import type { Votos } from '../types';
+import { AvatarCandidato, nomeCandidato } from './Candidato';
+import { NINGUEM } from '../logic';
 
 type Props = {
   eleitores: string[];     // quem vota (todos)
@@ -57,11 +59,14 @@ export default function VoteScreen({ eleitores, candidatos, desempate, aoTermina
           <button
             key={nome}
             className={`opcao ${escolhido === nome ? 'ativa' : ''}`}
-            style={{ fontSize: '1.3rem', display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left' }}
+            style={{
+              fontSize: '1.3rem', display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left',
+              ...(nome === NINGUEM ? { marginTop: 8, borderStyle: 'dashed', borderColor: 'rgba(255,255,255,.6)' } : {}),
+            }}
             onClick={() => setEscolhido(nome)}
           >
-            <Avatar nome={nome} tamanho={40} />
-            <span style={{ flex: 1 }}>{nome}</span>
+            <AvatarCandidato nome={nome} tamanho={40} />
+            <span style={{ flex: 1 }}>{nomeCandidato(nome)}</span>
             {escolhido === nome && <span>👈</span>}
           </button>
         ))}

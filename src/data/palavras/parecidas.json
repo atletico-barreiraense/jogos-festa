@@ -1,0 +1,550 @@
+{
+ "comida": [
+  [
+   "Pizza",
+   "Esfiha"
+  ],
+  [
+   "Brigadeiro",
+   "Beijinho"
+  ],
+  [
+   "Coxinha",
+   "Kibe"
+  ],
+  [
+   "Pastel",
+   "Empada"
+  ],
+  [
+   "Açaí",
+   "Sorvete"
+  ],
+  [
+   "Hambúrguer",
+   "Cachorro-quente"
+  ],
+  [
+   "Sushi",
+   "Temaki"
+  ],
+  [
+   "Pipoca",
+   "Amendoim"
+  ],
+  [
+   "Tapioca",
+   "Crepe"
+  ],
+  [
+   "Moqueca",
+   "Bobó de camarão"
+  ],
+  [
+   "Lasanha",
+   "Macarrão"
+  ],
+  [
+   "Pudim",
+   "Quindim"
+  ],
+  [
+   "Pão de queijo",
+   "Biscoito de polvilho"
+  ],
+  [
+   "Feijoada",
+   "Feijão tropeiro"
+  ],
+  [
+   "Churrasco",
+   "Espetinho"
+  ],
+  [
+   "Bolo de cenoura",
+   "Bolo de chocolate"
+  ],
+  [
+   "Melancia",
+   "Melão"
+  ],
+  [
+   "Café",
+   "Chá"
+  ],
+  [
+   "Batata frita",
+   "Mandioca frita"
+  ],
+  [
+   "Omelete",
+   "Ovo frito"
+  ]
+ ],
+ "lugares": [
+  [
+   "Praia",
+   "Piscina"
+  ],
+  [
+   "Escola",
+   "Faculdade"
+  ],
+  [
+   "Hospital",
+   "Posto de saúde"
+  ],
+  [
+   "Shopping",
+   "Feira"
+  ],
+  [
+   "Cinema",
+   "Teatro"
+  ],
+  [
+   "Aeroporto",
+   "Rodoviária"
+  ],
+  [
+   "Supermercado",
+   "Padaria"
+  ],
+  [
+   "Estádio",
+   "Ginásio"
+  ],
+  [
+   "Biblioteca",
+   "Livraria"
+  ],
+  [
+   "Academia",
+   "Parque"
+  ],
+  [
+   "Zoológico",
+   "Fazenda"
+  ],
+  [
+   "Parque de diversões",
+   "Circo"
+  ],
+  [
+   "Hotel",
+   "Pousada"
+  ],
+  [
+   "Museu",
+   "Galeria de arte"
+  ],
+  [
+   "Cachoeira",
+   "Rio"
+  ],
+  [
+   "Montanha",
+   "Vulcão"
+  ],
+  [
+   "Restaurante",
+   "Lanchonete"
+  ],
+  [
+   "Banco",
+   "Lotérica"
+  ],
+  [
+   "Prisão",
+   "Delegacia"
+  ],
+  [
+   "Camping",
+   "Sítio"
+  ]
+ ],
+ "animais": [
+  [
+   "Cachorro",
+   "Lobo"
+  ],
+  [
+   "Leão",
+   "Tigre"
+  ],
+  [
+   "Cavalo",
+   "Zebra"
+  ],
+  [
+   "Vaca",
+   "Búfalo"
+  ],
+  [
+   "Galinha",
+   "Pato"
+  ],
+  [
+   "Tubarão",
+   "Golfinho"
+  ],
+  [
+   "Cobra",
+   "Minhoca"
+  ],
+  [
+   "Jacaré",
+   "Lagarto"
+  ],
+  [
+   "Tartaruga",
+   "Caracol"
+  ],
+  [
+   "Papagaio",
+   "Arara"
+  ],
+  [
+   "Coruja",
+   "Morcego"
+  ],
+  [
+   "Pinguim",
+   "Foca"
+  ],
+  [
+   "Urso",
+   "Panda"
+  ],
+  [
+   "Formiga",
+   "Cupim"
+  ],
+  [
+   "Abelha",
+   "Vespa"
+  ],
+  [
+   "Borboleta",
+   "Mariposa"
+  ],
+  [
+   "Sapo",
+   "Perereca"
+  ],
+  [
+   "Macaco",
+   "Gorila"
+  ],
+  [
+   "Rato",
+   "Hamster"
+  ],
+  [
+   "Camelo",
+   "Lhama"
+  ],
+  [
+   "Polvo",
+   "Lula"
+  ],
+  [
+   "Ovelha",
+   "Cabra"
+  ],
+  [
+   "Onça",
+   "Leopardo"
+  ]
+ ],
+ "profissoes": [
+  [
+   "Médico",
+   "Enfermeiro"
+  ],
+  [
+   "Bombeiro",
+   "Salva-vidas"
+  ],
+  [
+   "Policial",
+   "Segurança"
+  ],
+  [
+   "Cozinheiro",
+   "Confeiteiro"
+  ],
+  [
+   "Motorista",
+   "Motoboy"
+  ],
+  [
+   "Piloto de avião",
+   "Comissário de bordo"
+  ],
+  [
+   "Advogado",
+   "Juiz"
+  ],
+  [
+   "Pedreiro",
+   "Pintor de paredes"
+  ],
+  [
+   "Cabeleireiro",
+   "Manicure"
+  ],
+  [
+   "Veterinário",
+   "Biólogo"
+  ],
+  [
+   "Jogador de futebol",
+   "Técnico de futebol"
+  ],
+  [
+   "Cantor",
+   "DJ"
+  ],
+  [
+   "Ator",
+   "Dublador"
+  ],
+  [
+   "Jornalista",
+   "Apresentador de TV"
+  ],
+  [
+   "Programador",
+   "Designer"
+  ],
+  [
+   "Garçom",
+   "Barman"
+  ],
+  [
+   "Carteiro",
+   "Entregador"
+  ],
+  [
+   "Padeiro",
+   "Açougueiro"
+  ],
+  [
+   "Astronauta",
+   "Cientista"
+  ],
+  [
+   "Fotógrafo",
+   "Cinegrafista"
+  ],
+  [
+   "Palhaço",
+   "Mágico"
+  ],
+  [
+   "Mecânico",
+   "Eletricista"
+  ],
+  [
+   "Agricultor",
+   "Jardineiro"
+  ],
+  [
+   "Detetive",
+   "Espião"
+  ]
+ ],
+ "objetos": [
+  [
+   "Celular",
+   "Tablet"
+  ],
+  [
+   "Guarda-chuva",
+   "Capa de chuva"
+  ],
+  [
+   "Relógio",
+   "Despertador"
+  ],
+  [
+   "Chave",
+   "Cadeado"
+  ],
+  [
+   "Óculos",
+   "Lupa"
+  ],
+  [
+   "Escova de dentes",
+   "Fio dental"
+  ],
+  [
+   "Travesseiro",
+   "Almofada"
+  ],
+  [
+   "Cadeira",
+   "Banco"
+  ],
+  [
+   "Geladeira",
+   "Freezer"
+  ],
+  [
+   "Televisão",
+   "Computador"
+  ],
+  [
+   "Controle remoto",
+   "Videogame"
+  ],
+  [
+   "Espelho",
+   "Janela"
+  ],
+  [
+   "Mochila",
+   "Mala"
+  ],
+  [
+   "Tesoura",
+   "Faca"
+  ],
+  [
+   "Lápis",
+   "Caneta"
+  ],
+  [
+   "Vela",
+   "Lanterna"
+  ],
+  [
+   "Panela",
+   "Frigideira"
+  ],
+  [
+   "Garrafa",
+   "Copo"
+  ],
+  [
+   "Livro",
+   "Revista"
+  ],
+  [
+   "Carteira",
+   "Bolsa"
+  ],
+  [
+   "Sapato",
+   "Chinelo"
+  ],
+  [
+   "Martelo",
+   "Chave de fenda"
+  ],
+  [
+   "Ventilador",
+   "Ar-condicionado"
+  ],
+  [
+   "Toalha",
+   "Lençol"
+  ],
+  [
+   "Bicicleta",
+   "Patinete"
+  ],
+  [
+   "Fone de ouvido",
+   "Caixa de som"
+  ],
+  [
+   "Violão",
+   "Guitarra"
+  ]
+ ],
+ "famosos": [
+  [
+   "Pelé",
+   "Garrincha"
+  ],
+  [
+   "Neymar",
+   "Vinícius Júnior"
+  ],
+  [
+   "Anitta",
+   "Ludmilla"
+  ],
+  [
+   "Xuxa",
+   "Angélica"
+  ],
+  [
+   "Silvio Santos",
+   "Faustão"
+  ],
+  [
+   "Ivete Sangalo",
+   "Claudia Leitte"
+  ],
+  [
+   "Ayrton Senna",
+   "Nelson Piquet"
+  ],
+  [
+   "Roberto Carlos",
+   "Erasmo Carlos"
+  ],
+  [
+   "Ronaldinho Gaúcho",
+   "Ronaldo Fenômeno"
+  ],
+  [
+   "Gilberto Gil",
+   "Caetano Veloso"
+  ],
+  [
+   "Michael Jackson",
+   "Elvis Presley"
+  ],
+  [
+   "Albert Einstein",
+   "Isaac Newton"
+  ],
+  [
+   "Lionel Messi",
+   "Cristiano Ronaldo"
+  ],
+  [
+   "Shakira",
+   "Jennifer Lopez"
+  ],
+  [
+   "Charlie Chaplin",
+   "Mr. Bean"
+  ],
+  [
+   "Papai Noel",
+   "Coelhinho da Páscoa"
+  ],
+  [
+   "Chaves",
+   "Chapolin"
+  ],
+  [
+   "Ana Maria Braga",
+   "Fátima Bernardes"
+  ],
+  [
+   "Luan Santana",
+   "Gusttavo Lima"
+  ],
+  [
+   "Taylor Swift",
+   "Beyoncé"
+  ]
+ ]
+}

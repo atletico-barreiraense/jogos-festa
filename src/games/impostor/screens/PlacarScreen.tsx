@@ -41,6 +41,8 @@ export default function PlacarScreen({ jogadores, placar, historico, aoZerar, ao
             <p>✋ Votou no impostor que foi pego: <strong>+1</strong></p>
             <p>🕵️ Impostor que escapou: <strong>+2</strong></p>
             <p>😎 Impostor pego que adivinhou a palavra: <strong>+2</strong></p>
+            <p>🤡 Palhaço que foi votado: <strong>+3</strong></p>
+            <p>🙅 Acertou que não tinha impostor: <strong>+1</strong></p>
           </div>
         </>
       )}
@@ -69,6 +71,8 @@ const TEXTO_DESFECHO: Record<Desfecho, string> = {
   adivinhou: '😎 Impostor adivinhou',
   inocente: '😱 Acusaram um inocente',
   escapou: '🕵️ Impostor escapou',
+  semImpostor: '🎲 Sem impostor: acertaram!',
+  palhaco: '🤡 Palhaço venceu',
 };
 
 // "há 5 min", "ontem", "12/03"...
@@ -95,10 +99,16 @@ function Historico({ historico }: { historico: RegistroPartida[] }) {
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 400, fontSize: '1rem', flexWrap: 'wrap' }}>
             <span>{TEXTO_DESFECHO[r.desfecho]}</span>
-            <span className="sutil">· impostor:</span>
-            {r.impostores.map((n) => (
-              <span key={n} className="nome-avatar" style={{ gap: 4 }}><Avatar nome={n} tamanho={24} /> {n}</span>
-            ))}
+            {r.surpresa === 'nenhum' && <span className="sutil">· ninguém era impostor</span>}
+            {r.surpresa === 'todos' && <span className="sutil">· todos eram impostores</span>}
+            {!r.surpresa && (
+              <>
+                <span className="sutil">· {r.impostores.length > 1 ? 'impostores' : 'impostor'}:</span>
+                {r.impostores.map((n) => (
+                  <span key={n} className="nome-avatar" style={{ gap: 4 }}><Avatar nome={n} tamanho={24} /> {n}</span>
+                ))}
+              </>
+            )}
           </div>
         </li>
       ))}

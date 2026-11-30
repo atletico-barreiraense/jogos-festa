@@ -6,18 +6,23 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIAS } from '../../data/palavras';
 import {
-  calcularPontos, contarVotos, estatisticas, maisVotados, maxImpostores, novaPartida,
-  registrarPartida, renomearPlacar, renomearRegistro, somarPlacar,
+  calcularPontos, CHANCE_SURPRESA, CONFIG_PADRAO, contarVotos, cumplicesValem, desfechoDe, estatisticas,
+  maisVotados, maxImpostores, NINGUEM, novaPartida, PARTIDAS_ENTRE_SURPRESAS, registrarPartida,
+  renomearPlacar, renomearRegistro, somarPlacar, sortearPerguntas,
 } from './logic';
+import { PARECIDAS } from '../../data/palavras';
 import type { Config, Partida } from './types';
 
 const JOGADORES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu'];
-const CONFIG: Config = { numImpostores: 1, categoriaId: 'comida', dica: 'palavra', tempoFala: 0 };
+const CONFIG: Config = { ...CONFIG_PADRAO, categoriaId: 'comida' };
 
 // Uma partida "de mentira" com o impostor já escolhido, para testar pontos.
-function partidaCom(impostores: string[]): Partida {
+function partidaCom(impostores: string[], extra: Partial<Partida> = {}): Partida {
   const categoria = CATEGORIAS[0];
-  return { jogadores: JOGADORES, impostores, categoria, palavra: categoria.palavras[0], ordemFala: JOGADORES };
+  return {
+    modo: 'classico', jogadores: JOGADORES, impostores, categoria, palavra: categoria.palavras[0],
+    palavraImpostor: null, palhaco: null, surpresa: null, ordemFala: JOGADORES, ...extra,
+  };
 }
 
 describe('maxImpostores', () => {
@@ -146,5 +151,127 @@ describe('renomear', () => {
     expect(novo.acusado).toBe('Aninha');
     expect(novo.jogadores).toContain('Aninha');
     expect(novo.jogadores).not.toContain('Ana');
+  });
+});
+
+// ============================================================
+// Fase 3: modos e extras
+// ============================================================
+
+describe('modo palavra parecida', () => {
+  it('impostor recebe a outra palavra do par', () => {
+    const p = novaPartida(JOGADORES, { ...CONFIG, modo: 'parecida' }, []);
+    expect(p.palavraImpostor).not.toBeNull();
+    const par = PARECIDAS.comida.find(([a, b]) => [a, b].includes(p.palavra.palavra));
+    expect(par).toBeDefined();
+    expect(par).toContain(p.palavraImpostor);
+    expect(p.palavraImpostor).not.toBe(p.palavra.palavra);
+  });
+
+  it('no modo clássico não há palavra do impostor', () => {
+    expect(novaPartida(JOGADORES, CONFIG, []).palavraImpostor).toBeNull();
+  });
+});
+
+describe('rodada surpresa', () => {
+  const ligada = { ...CONFIG, surpresa: true };
+
+  it('desligada, nunca acontece (mesmo com sorteio favorável)', () => {
+    const p = novaPartida(JOGADORES, CONFIG, [], { aleatorio: () => 0 });
+    expect(p.surpresa).toBeNull();
+  });
+
+  it('não acontece se ainda não deu o intervalo mínimo', () => {
+    const p = novaPartida(JOGADORES, ligada, [], { podeSurpresa: false, aleatorio: () => 0 });
+    expect(p.surpresa).toBeNull();
+  });
+
+  it('"nenhum": ninguém é impostor; "todos": todo mundo é', () => {
+    const nenhum = novaPartida(JOGADORES, ligada, [], { aleatorio: () => 0 });
+    expect(nenhum.surpresa).toBe('nenhum');
+    expect(nenhum.impostores).toEqual([]);
+    const sequencia = [0, 0.9]; // 1º: acontece; 2º: escolhe "todos"
+    const todos = novaPartida(JOGADORES, ligada, [], { aleatorio: () => sequencia.shift()! });
+    expect(todos.surpresa).toBe('todos');
+    expect(todos.impostores).toHaveLength(JOGADORES.length);
+  });
+
+  it('no modo parecida, só existe a surpresa "ninguém"', () => {
+    const sequencia = [0, 0.9];
+    const p = novaPartida(JOGADORES, { ...ligada, modo: 'parecida' }, [], { aleatorio: () => sequencia.shift()! });
+    expect(p.surpresa).toBe('nenhum');
+  });
+
+  it('é RARA e nunca acontece duas vezes perto (simulando 6.000 partidas)', () => {
+    let desde = PARTIDAS_ENTRE_SURPRESAS; // partidas normais desde a última surpresa
+    let surpresas = 0;
+    let menorIntervalo = Infinity;
+    for (let i = 0; i < 6000; i++) {
+      const p = novaPartida(JOGADORES, ligada, [], { podeSurpresa: desde >= PARTIDAS_ENTRE_SURPRESAS });
+      if (p.surpresa) {
+        surpresas++;
+        menorIntervalo = Math.min(menorIntervalo, desde);
+        desde = 0;
+      } else desde++;
+    }
+    const taxa = surpresas / 6000;
+    expect(taxa).toBeLessThan(CHANCE_SURPRESA); // menos de 1 em 12 por causa do intervalo
+    expect(taxa).toBeGreaterThan(0.04);
+    expect(menorIntervalo).toBeGreaterThanOrEqual(PARTIDAS_ENTRE_SURPRESAS);
+  });
+
+  it('quem votou "ninguém" numa rodada sem impostor ganha +1', () => {
+    const p = partidaCom([], { surpresa: 'nenhum' });
+    const votos = { Ana: NINGUEM, Bia: NINGUEM, Caio: 'Ana' };
+    expect(calcularPontos(p, votos, NINGUEM, false)).toEqual({ Ana: 1, Bia: 1 });
+    expect(desfechoDe(p, NINGUEM, false)).toBe('semImpostor');
+    expect(desfechoDe(p, 'Ana', false)).toBe('inocente');
+  });
+
+  it('votar "ninguém" quando tinha impostor: impostor escapa', () => {
+    const p = partidaCom(['Edu']);
+    expect(calcularPontos(p, { Ana: NINGUEM, Bia: NINGUEM }, NINGUEM, false)).toEqual({ Edu: 2 });
+    expect(desfechoDe(p, NINGUEM, false)).toBe('escapou');
+  });
+});
+
+describe('palhaço', () => {
+  it('é sorteado entre os inocentes, a partir de 5 jogadores', () => {
+    const p = novaPartida(JOGADORES, { ...CONFIG, palhaco: true }, []);
+    expect(p.palhaco).not.toBeNull();
+    expect(p.impostores).not.toContain(p.palhaco);
+    expect(novaPartida(['A', 'B', 'C', 'D'], { ...CONFIG, palhaco: true }, []).palhaco).toBeNull();
+  });
+
+  it('palhaço votado ganha +3 e o impostor escapa', () => {
+    const p = partidaCom(['Edu'], { palhaco: 'Bia' });
+    expect(calcularPontos(p, { Ana: 'Bia', Caio: 'Bia' }, 'Bia', false)).toEqual({ Edu: 2, Bia: 3 });
+    expect(desfechoDe(p, 'Bia', false)).toBe('palhaco');
+  });
+
+  it('não aparece em rodada surpresa', () => {
+    const p = novaPartida(JOGADORES, { ...CONFIG, palhaco: true, surpresa: true }, [], { aleatorio: () => 0 });
+    expect(p.palhaco).toBeNull();
+  });
+});
+
+describe('cúmplices', () => {
+  it('só valem no clássico com 2+ impostores possíveis', () => {
+    const muitos = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+    expect(cumplicesValem({ ...CONFIG, cumplices: true, numImpostores: 2 }, muitos.length)).toBe(true);
+    expect(cumplicesValem({ ...CONFIG, cumplices: true, numImpostores: 1 }, muitos.length)).toBe(false);
+    expect(cumplicesValem({ ...CONFIG, cumplices: true, numImpostores: 2 }, 5)).toBe(false); // máximo 1
+    expect(cumplicesValem({ ...CONFIG, cumplices: true, numImpostores: 2, modo: 'parecida' }, muitos.length)).toBe(false);
+  });
+});
+
+describe('modo perguntas', () => {
+  it('cada um pergunta e responde exatamente uma vez, nunca para si mesmo', () => {
+    for (let i = 0; i < 50; i++) {
+      const pares = sortearPerguntas(JOGADORES);
+      expect(pares.map((p) => p.quem)).toEqual(JOGADORES);
+      expect([...pares.map((p) => p.para)].sort()).toEqual([...JOGADORES].sort());
+      expect(pares.every((p) => p.quem !== p.para)).toBe(true);
+    }
   });
 });

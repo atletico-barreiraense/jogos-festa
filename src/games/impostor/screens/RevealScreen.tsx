@@ -1,19 +1,35 @@
-import { useState, type PointerEvent } from 'react';
+import { useMemo, useState, type PointerEvent } from 'react';
 import Botao from '../../../components/Botao';
 import Avatar from '../../../components/Avatar';
 import { useAjustes } from '../../../lib/ajustes';
 import { tocar, vibrar } from '../../../lib/sons';
+import { embaralhar } from '../../../lib/sorteio';
 import type { Config, Partida } from '../types';
 
 type Props = {
   partida: Partida;
   dica: Config['dica'];
+  cumplices: boolean;      // impostores veem os parceiros?
+  numImpostores: number;   // quantos impostores foram configurados
   aoTerminar: () => void;
 };
 
 // Passa o celular de mão em mão: cada um vê o próprio papel em segredo.
-export default function RevealScreen({ partida, dica, aoTerminar }: Props) {
+export default function RevealScreen({ partida, dica, cumplices, numImpostores, aoTerminar }: Props) {
   const [indice, setIndice] = useState(0);
+
+  // 🤝 Parceiros de cada impostor (calculado uma vez só por partida).
+  const parceiros = useMemo(() => {
+    const mapa: Record<string, string[]> = {};
+    if (!cumplices) return mapa;
+    for (const imp of partida.impostores) {
+      const outros = partida.impostores.filter((i) => i !== imp);
+      // Rodada surpresa "todos": todo mundo é impostor; mostramos alguns parceiros
+      // (é verdade: qualquer outro jogador também é impostor!).
+      mapa[imp] = partida.surpresa === 'todos' ? embaralhar(outros).slice(0, numImpostores - 1) : outros;
+    }
+    return mapa;
+  }, [partida, cumplices, numImpostores]);
   const jogador = partida.jogadores[indice];
   const ehUltimo = indice === partida.jogadores.length - 1;
 
@@ -23,7 +39,7 @@ export default function RevealScreen({ partida, dica, aoTerminar }: Props) {
   }
 
   // A "key" faz o React criar uma carta nova (e animar) para cada jogador.
-  return <CartaDoJogador key={jogador} {...{ partida, dica, jogador, indice, ehUltimo }} aoPassar={proximo} />;
+  return <CartaDoJogador key={jogador} {...{ partida, dica, jogador, indice, ehUltimo }} parceiros={parceiros[jogador] ?? []} aoPassar={proximo} />;
 }
 
 type PropsCarta = {
@@ -32,10 +48,11 @@ type PropsCarta = {
   jogador: string;
   indice: number;
   ehUltimo: boolean;
+  parceiros: string[];
   aoPassar: () => void;
 };
 
-function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, aoPassar }: PropsCarta) {
+function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, parceiros, aoPassar }: PropsCarta) {
   const { ajustes } = useAjustes();
   const segurar = ajustes.revelar === 'segurar';
   const [virada, setVirada] = useState(false); // papel visível agora?
@@ -63,6 +80,9 @@ function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, aoPassar }: 
   const eventosTocar = { onClick: () => (virada ? setVirada(false) : mostrar()) };
 
   const ehImpostor = partida.impostores.includes(jogador);
+  // No modo "palavra parecida" o impostor vê uma carta normal, só que com outra palavra.
+  const impostorDisfarcado = ehImpostor && partida.modo === 'parecida';
+  const ehPalhaco = partida.palhaco === jogador;
 
   return (
     <div className="tela tela-centro">
@@ -89,13 +109,30 @@ function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, aoPassar }: 
           </div>
 
           {/* Verso: o papel secreto */}
-          {ehImpostor ? (
+          {ehImpostor && !impostorDisfarcado ? (
             <div className="carta-face carta-verso impostor">
               <div className="emoji-grande">🤫</div>
               <p className="gigante">Você é o IMPOSTOR</p>
               {dica === 'categoria' && <p>Categoria: <strong>{partida.categoria.icone} {partida.categoria.nome}</strong></p>}
               {dica === 'palavra' && <p>Dica: <strong>"{partida.palavra.dica}"</strong></p>}
+              {parceiros.length > 0 && (
+                <p>🤝 {parceiros.length > 1 ? 'Seus parceiros' : 'Seu parceiro'}: <strong>{parceiros.join(', ')}</strong></p>
+              )}
               <p className="sutil">Disfarce e tente descobrir a palavra!</p>
+            </div>
+          ) : ehPalhaco ? (
+            <div className="carta-face carta-verso">
+              <div className="emoji-grande">🤡</div>
+              <p style={{ fontSize: '1.6rem', fontWeight: 800 }}>Você é o PALHAÇO</p>
+              <p className="sutil">{partida.categoria.icone} {partida.categoria.nome}</p>
+              <p className="gigante">{partida.palavra.palavra}</p>
+              <p className="sutil">Você sabe a palavra, mas <strong>ganha se for votado</strong>. Pareça suspeito sem exagerar!</p>
+            </div>
+          ) : impostorDisfarcado ? (
+            <div className="carta-face carta-verso">
+              <p className="sutil">{partida.categoria.icone} {partida.categoria.nome}</p>
+              <p className="gigante">{partida.palavraImpostor}</p>
+              <p className="sutil">Fale sobre ela sem entregar demais!</p>
             </div>
           ) : (
             <div className="carta-face carta-verso">
