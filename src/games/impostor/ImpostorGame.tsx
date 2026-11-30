@@ -208,6 +208,7 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
             aoDecidir={(acertou) => decidir(fase.resultado, acertou)}
             aoJogarDeNovo={comecar}
             aoSair={() => setFase({ nome: 'config' })}
+            aoVerPlacar={() => setFase({ nome: 'placar' })}
           />
         );
       default:

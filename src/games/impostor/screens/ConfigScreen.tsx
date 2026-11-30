@@ -36,6 +36,16 @@ export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComeca
         direita={<button className="botao-redondo" onClick={aoVerRegras} aria-label="Como jogar">❓</button>}
       />
 
+      {/* Acesso bem visível ao placar, histórico e destaques */}
+      <button className="cartao-jogo" style={{ padding: '14px 18px' }} onClick={aoVerPlacar}>
+        <span className="icone" style={{ fontSize: '2.2rem' }}>🏆</span>
+        <span style={{ flex: 1 }}>
+          <strong style={{ fontSize: '1.15rem' }}>Placar, histórico e destaques</strong>
+          <span className="sutil">Quem está ganhando e como foram as partidas</span>
+        </span>
+        <span aria-hidden style={{ fontSize: '1.4rem' }}>›</span>
+      </button>
+
       <section className="cartao">
         <span className="rotulo">Quantos impostores?</span>
         <div className="contador">
@@ -93,10 +103,7 @@ export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComeca
       </section>
 
       <Botao cor="verde" onClick={aoComecar}>▶️ Sortear e começar</Botao>
-      <div className="linha-botoes">
-        <Botao cor="fantasma" onClick={aoVerRegras}>❓ Regras</Botao>
-        <Botao cor="fantasma" onClick={aoVerPlacar}>🏆 Placar</Botao>
-      </div>
+      <Botao cor="fantasma" onClick={aoVerRegras}>❓ Como jogar</Botao>
     </div>
   );
 }

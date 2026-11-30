@@ -15,13 +15,14 @@ type Props = {
   aoDecidir: (impostorAcertou: boolean) => void;
   aoJogarDeNovo: () => void;
   aoSair: () => void;
+  aoVerPlacar: () => void;
 };
 
 type Etapa = 'votos' | 'suspense' | 'revelado';
 const TEMPO_SUSPENSE = 1800; // milissegundos
 
 // Revelação em etapas: votos -> suspense -> (última chance do impostor) -> palavra e placar.
-export default function ResultScreen({ partida, resultado, decisao, placar, aoDecidir, aoJogarDeNovo, aoSair }: Props) {
+export default function ResultScreen({ partida, resultado, decisao, placar, aoDecidir, aoJogarDeNovo, aoSair, aoVerPlacar }: Props) {
   const [etapa, setEtapa] = useState<Etapa>('votos');
   const { acusado, votos } = resultado;
   const acusadoEhImpostor = acusado !== null && partida.impostores.includes(acusado);
@@ -81,7 +82,7 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
     );
   }
 
-  return <TelaFinal {...{ partida, acusado, acusadoEhImpostor, decisao, placar, aoJogarDeNovo, aoSair }} />;
+  return <TelaFinal {...{ partida, acusado, acusadoEhImpostor, decisao, placar, aoJogarDeNovo, aoSair, aoVerPlacar }} />;
 }
 
 // ---------- Etapa 1: contagem dos votos ----------
@@ -120,9 +121,10 @@ type PropsFinal = {
   placar: Placar;
   aoJogarDeNovo: () => void;
   aoSair: () => void;
+  aoVerPlacar: () => void;
 };
 
-function TelaFinal({ partida, acusado, acusadoEhImpostor, decisao, placar, aoJogarDeNovo, aoSair }: PropsFinal) {
+function TelaFinal({ partida, acusado, acusadoEhImpostor, decisao, placar, aoJogarDeNovo, aoSair, aoVerPlacar }: PropsFinal) {
   const impostorAcertou = decisao?.impostorAcertou ?? false;
   const ganhos = decisao?.ganhos ?? {};
   const grupoVenceu = acusadoEhImpostor && !impostorAcertou;
@@ -162,6 +164,7 @@ function TelaFinal({ partida, acusado, acusadoEhImpostor, decisao, placar, aoJog
 
       <div className="empurra" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <Botao cor="verde" onClick={aoJogarDeNovo}>🔁 Jogar de novo</Botao>
+        <Botao cor="branco" onClick={aoVerPlacar}>📊 Ver histórico e destaques</Botao>
         <Botao cor="fantasma" onClick={aoSair}>⚙️ Mudar configurações</Botao>
       </div>
     </div>
