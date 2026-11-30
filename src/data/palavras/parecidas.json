@@ -546,5 +546,363 @@
    "Taylor Swift",
    "Beyoncé"
   ]
+ ],
+ "esportes": [
+  [
+   "Futebol",
+   "Futsal"
+  ],
+  [
+   "Vôlei",
+   "Handebol"
+  ],
+  [
+   "Tênis",
+   "Pingue-pongue"
+  ],
+  [
+   "Boxe",
+   "Karatê"
+  ],
+  [
+   "Judô",
+   "Jiu-jítsu"
+  ],
+  [
+   "Surfe",
+   "Skate"
+  ],
+  [
+   "Corrida",
+   "Ciclismo"
+  ],
+  [
+   "Natação",
+   "Mergulho"
+  ],
+  [
+   "Xadrez",
+   "Dama"
+  ],
+  [
+   "Boliche",
+   "Sinuca"
+  ],
+  [
+   "Ginástica",
+   "Balé"
+  ],
+  [
+   "Esgrima",
+   "Arco e flecha"
+  ],
+  [
+   "Remo",
+   "Canoagem"
+  ],
+  [
+   "Fórmula 1",
+   "Kart"
+  ],
+  [
+   "Paraquedismo",
+   "Asa-delta"
+  ],
+  [
+   "Escalada",
+   "Rapel"
+  ],
+  [
+   "Patinação",
+   "Esqui"
+  ],
+  [
+   "Atletismo",
+   "Maratona"
+  ],
+  [
+   "Hipismo",
+   "Rodeio"
+  ]
+ ],
+ "filmes": [
+  [
+   "Toy Story",
+   "Carros"
+  ],
+  [
+   "Frozen",
+   "Moana"
+  ],
+  [
+   "Rei Leão",
+   "Madagascar"
+  ],
+  [
+   "Homem-Aranha",
+   "Batman"
+  ],
+  [
+   "Star Wars",
+   "Star Trek"
+  ],
+  [
+   "Harry Potter",
+   "O Senhor dos Anéis"
+  ],
+  [
+   "Cinderela",
+   "Branca de Neve"
+  ],
+  [
+   "Os Simpsons",
+   "Bob Esponja"
+  ],
+  [
+   "Tropa de Elite",
+   "Cidade de Deus"
+  ],
+  [
+   "Pokémon",
+   "Digimon"
+  ],
+  [
+   "Dragon Ball",
+   "Naruto"
+  ],
+  [
+   "Titanic",
+   "Piratas do Caribe"
+  ],
+  [
+   "La Casa de Papel",
+   "Round 6"
+  ],
+  [
+   "Jurassic Park",
+   "King Kong"
+  ],
+  [
+   "Minions",
+   "Smurfs"
+  ],
+  [
+   "Turma da Mônica",
+   "Sítio do Picapau Amarelo"
+  ],
+  [
+   "Rocky",
+   "Karatê Kid"
+  ]
+ ],
+ "corpo": [
+  [
+   "Mão",
+   "Pé"
+  ],
+  [
+   "Olho",
+   "Orelha"
+  ],
+  [
+   "Joelho",
+   "Cotovelo"
+  ],
+  [
+   "Coração",
+   "Pulmão"
+  ],
+  [
+   "Cabelo",
+   "Barba"
+  ],
+  [
+   "Unha",
+   "Dente"
+  ],
+  [
+   "Nariz",
+   "Boca"
+  ],
+  [
+   "Estômago",
+   "Intestino"
+  ],
+  [
+   "Ombro",
+   "Quadril"
+  ],
+  [
+   "Pescoço",
+   "Cintura"
+  ],
+  [
+   "Sobrancelha",
+   "Cílios"
+  ],
+  [
+   "Bochecha",
+   "Testa"
+  ],
+  [
+   "Fígado",
+   "Rim"
+  ],
+  [
+   "Osso",
+   "Músculo"
+  ],
+  [
+   "Sangue",
+   "Suor"
+  ],
+  [
+   "Calcanhar",
+   "Tornozelo"
+  ],
+  [
+   "Língua",
+   "Lábio"
+  ]
+ ],
+ "brasil": [
+  [
+   "Carnaval",
+   "Festa Junina"
+  ],
+  [
+   "Samba",
+   "Pagode"
+  ],
+  [
+   "Forró",
+   "Frevo"
+  ],
+  [
+   "Caipirinha",
+   "Batida"
+  ],
+  [
+   "Cristo Redentor",
+   "Pão de Açúcar"
+  ],
+  [
+   "Amazônia",
+   "Pantanal"
+  ],
+  [
+   "Copacabana",
+   "Ipanema"
+  ],
+  [
+   "Maracanã",
+   "Mineirão"
+  ],
+  [
+   "Saci",
+   "Curupira"
+  ],
+  [
+   "Iara",
+   "Boto cor-de-rosa"
+  ],
+  [
+   "Guaraná",
+   "Tubaína"
+  ],
+  [
+   "Chimarrão",
+   "Tereré"
+  ],
+  [
+   "Jangada",
+   "Canoa"
+  ],
+  [
+   "Novela",
+   "Reality show"
+  ],
+  [
+   "Fernando de Noronha",
+   "Jericoacoara"
+  ],
+  [
+   "Lençóis Maranhenses",
+   "Chapada Diamantina"
+  ],
+  [
+   "Bossa Nova",
+   "MPB"
+  ]
+ ],
+ "escola": [
+  [
+   "Lousa",
+   "Mural"
+  ],
+  [
+   "Caderno",
+   "Fichário"
+  ],
+  [
+   "Borracha",
+   "Corretivo"
+  ],
+  [
+   "Estojo",
+   "Mochila"
+  ],
+  [
+   "Recreio",
+   "Educação física"
+  ],
+  [
+   "Prova",
+   "Trabalho em grupo"
+  ],
+  [
+   "Boletim",
+   "Agenda"
+  ],
+  [
+   "Régua",
+   "Esquadro"
+  ],
+  [
+   "Calculadora",
+   "Ábaco"
+  ],
+  [
+   "Mapa",
+   "Globo terrestre"
+  ],
+  [
+   "Matemática",
+   "Física"
+  ],
+  [
+   "Português",
+   "Inglês"
+  ],
+  [
+   "História",
+   "Geografia"
+  ],
+  [
+   "Excursão",
+   "Acampamento"
+  ],
+  [
+   "Diretor",
+   "Coordenador"
+  ],
+  [
+   "Sinal",
+   "Apito"
+  ],
+  [
+   "Cantina",
+   "Refeitório"
+  ]
  ]
 }

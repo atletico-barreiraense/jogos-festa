@@ -9,6 +9,11 @@ import animais from './animais.json';
 import profissoes from './profissoes.json';
 import objetos from './objetos.json';
 import famosos from './famosos.json';
+import esportes from './esportes.json';
+import filmes from './filmes.json';
+import corpo from './corpo.json';
+import brasil from './brasil.json';
+import escola from './escola.json';
 import parecidas from './parecidas.json';
 
 export type Palavra = { palavra: string; dica: string };
@@ -27,6 +32,11 @@ export const CATEGORIAS: Categoria[] = [
   { id: 'profissoes', ...profissoes },
   { id: 'objetos', ...objetos },
   { id: 'famosos', ...famosos },
+  { id: 'esportes', ...esportes },
+  { id: 'filmes', ...filmes },
+  { id: 'corpo', ...corpo },
+  { id: 'brasil', ...brasil },
+  { id: 'escola', ...escola },
 ];
 
 // Pares de palavras parecidas, usados no modo "Palavra parecida".
