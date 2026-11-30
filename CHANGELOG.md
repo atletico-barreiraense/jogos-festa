@@ -9,6 +9,17 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.23.0 — 30/11/2026 (Termômetro)
+- 🌡️ **Nova brincadeira: Termômetro!** (2 a 15 pessoas)
+  - Escala entre dois opostos e um alvo secreto; quem dá a dica vê o alvo sozinho e fala UMA dica.
+  - O grupo arrasta o ponteiro de um medidor em meia-lua (com "tiques" de vibração ao arrastar).
+  - 🎯 Na mosca: 4 pontos; perto: 3; quase: 2. Revelação animada das faixas, confete na mosca.
+  - 🔄 Escala difícil? Dá para trocar uma vez por dica.
+  - Modos: todos juntos (com avaliação e recorde por perfil) ou em times.
+  - 80 escalas; tempo opcional para o grupo decidir.
+- 🧪 7 testes novos de regras e 1 teste no navegador que arrasta o ponteiro (22 no total);
+  teste da Mímica mais estável (espera a brincadeira carregar).
+
 ## 0.22.0 — 30/11/2026 (Telefone sem fio desenhado)
 - ✏️ **Nova brincadeira: Telefone sem fio desenhado!** (4 a 12 pessoas)
   - Frase → desenho → palpite → desenho… cada um vê só o passo anterior.

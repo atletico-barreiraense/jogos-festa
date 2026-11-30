@@ -17,6 +17,7 @@ test('Mímica e times', async ({ browser }) => {
   await p.reload();
   ok(await p.locator('.cartao-mini:has-text("Mímica")').isVisible(), 'Mímica aparece no menu');
   await p.click('.cartao-mini:has-text("Mímica")');
+  await p.locator('.cartao-time').first().waitFor({ timeout: 5000 }); // espera a brincadeira carregar
   const times0 = await p.locator('.cartao-time').allInnerTexts();
   ok(times0.length===2 && times0.every(t => (t.match(/Ana|Bia|Caio|Duda/g)||[]).length===2), 'times montados sozinhos: 2 times de 2');
   await p.screenshot({ path: S+'m1-config.png', fullPage: true });

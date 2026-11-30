@@ -1,0 +1,324 @@
+{
+ "escalas": [
+  {
+   "esquerda": "Comida ruim",
+   "direita": "Comida boa"
+  },
+  {
+   "esquerda": "Barato",
+   "direita": "Caro"
+  },
+  {
+   "esquerda": "Inútil",
+   "direita": "Essencial"
+  },
+  {
+   "esquerda": "Fácil de desenhar",
+   "direita": "Difícil de desenhar"
+  },
+  {
+   "esquerda": "Pouco famoso",
+   "direita": "Muito famoso"
+  },
+  {
+   "esquerda": "Filme chato",
+   "direita": "Filme incrível"
+  },
+  {
+   "esquerda": "Cheiro ruim",
+   "direita": "Cheiro bom"
+  },
+  {
+   "esquerda": "Frio",
+   "direita": "Quente"
+  },
+  {
+   "esquerda": "Pequeno",
+   "direita": "Enorme"
+  },
+  {
+   "esquerda": "Assustador",
+   "direita": "Fofo"
+  },
+  {
+   "esquerda": "Saudável",
+   "direita": "Nada saudável"
+  },
+  {
+   "esquerda": "Silencioso",
+   "direita": "Barulhento"
+  },
+  {
+   "esquerda": "Fácil de aprender",
+   "direita": "Difícil de aprender"
+  },
+  {
+   "esquerda": "Esporte chato de assistir",
+   "direita": "Esporte emocionante"
+  },
+  {
+   "esquerda": "Lento",
+   "direita": "Rápido"
+  },
+  {
+   "esquerda": "Mole",
+   "direita": "Duro"
+  },
+  {
+   "esquerda": "Antigo",
+   "direita": "Moderno"
+  },
+  {
+   "esquerda": "Leve",
+   "direita": "Pesado"
+  },
+  {
+   "esquerda": "Comum",
+   "direita": "Raro"
+  },
+  {
+   "esquerda": "Feio",
+   "direita": "Bonito"
+  },
+  {
+   "esquerda": "Tranquilo",
+   "direita": "Estressante"
+  },
+  {
+   "esquerda": "Doce",
+   "direita": "Salgado"
+  },
+  {
+   "esquerda": "Perigoso",
+   "direita": "Seguro"
+  },
+  {
+   "esquerda": "Bagunçado",
+   "direita": "Organizado"
+  },
+  {
+   "esquerda": "Sem graça",
+   "direita": "Muito engraçado"
+  },
+  {
+   "esquerda": "Coisa de criança",
+   "direita": "Coisa de adulto"
+  },
+  {
+   "esquerda": "Natural",
+   "direita": "Artificial"
+  },
+  {
+   "esquerda": "Fácil de cozinhar",
+   "direita": "Difícil de cozinhar"
+  },
+  {
+   "esquerda": "Dura pouco",
+   "direita": "Dura muito"
+  },
+  {
+   "esquerda": "Super-herói fraco",
+   "direita": "Super-herói forte"
+  },
+  {
+   "esquerda": "Lugar ruim para férias",
+   "direita": "Lugar perfeito para férias"
+  },
+  {
+   "esquerda": "Presente ruim",
+   "direita": "Presente ótimo"
+  },
+  {
+   "esquerda": "Animal de estimação ruim",
+   "direita": "Animal de estimação ótimo"
+  },
+  {
+   "esquerda": "Música para dormir",
+   "direita": "Música para dançar"
+  },
+  {
+   "esquerda": "Ninguém gosta",
+   "direita": "Todo mundo gosta"
+  },
+  {
+   "esquerda": "Fácil de esconder",
+   "direita": "Difícil de esconder"
+  },
+  {
+   "esquerda": "Programa de sábado ruim",
+   "direita": "Programa de sábado perfeito"
+  },
+  {
+   "esquerda": "Superestimado",
+   "direita": "Subestimado"
+  },
+  {
+   "esquerda": "Pouco útil na ilha deserta",
+   "direita": "Muito útil na ilha deserta"
+  },
+  {
+   "esquerda": "Mau hábito",
+   "direita": "Bom hábito"
+  },
+  {
+   "esquerda": "Fácil de soletrar",
+   "direita": "Difícil de soletrar"
+  },
+  {
+   "esquerda": "Normal",
+   "direita": "Esquisito"
+  },
+  {
+   "esquerda": "Combina com inverno",
+   "direita": "Combina com verão"
+  },
+  {
+   "esquerda": "Sobremesa ruim",
+   "direita": "Sobremesa perfeita"
+  },
+  {
+   "esquerda": "Profissão fácil",
+   "direita": "Profissão difícil"
+  },
+  {
+   "esquerda": "Vilão fraco",
+   "direita": "Vilão aterrorizante"
+  },
+  {
+   "esquerda": "Molhado",
+   "direita": "Seco"
+  },
+  {
+   "esquerda": "Coisa do passado",
+   "direita": "Coisa do futuro"
+  },
+  {
+   "esquerda": "Fácil de carregar",
+   "direita": "Difícil de carregar"
+  },
+  {
+   "esquerda": "Desenho animado ruim",
+   "direita": "Desenho animado ótimo"
+  },
+  {
+   "esquerda": "Pouco romântico",
+   "direita": "Muito romântico"
+  },
+  {
+   "esquerda": "Nojento",
+   "direita": "Delicioso"
+  },
+  {
+   "esquerda": "Faz bem para a saúde",
+   "direita": "Faz mal para a saúde"
+  },
+  {
+   "esquerda": "Liso",
+   "direita": "Áspero"
+  },
+  {
+   "esquerda": "Escuro",
+   "direita": "Claro"
+  },
+  {
+   "esquerda": "Brinquedo chato",
+   "direita": "Brinquedo divertido"
+  },
+  {
+   "esquerda": "Ninguém sabe fazer",
+   "direita": "Todo mundo sabe fazer"
+  },
+  {
+   "esquerda": "Pouco calórico",
+   "direita": "Muito calórico"
+  },
+  {
+   "esquerda": "Coisa que dá sono",
+   "direita": "Coisa que dá energia"
+  },
+  {
+   "esquerda": "Fácil de perder",
+   "direita": "Difícil de perder"
+  },
+  {
+   "esquerda": "Lugar calmo",
+   "direita": "Lugar agitado"
+  },
+  {
+   "esquerda": "Pouco perigoso para um gato",
+   "direita": "Muito perigoso para um gato"
+  },
+  {
+   "esquerda": "Bom para um primeiro encontro",
+   "direita": "Péssimo para um primeiro encontro"
+  },
+  {
+   "esquerda": "Habilidade inútil",
+   "direita": "Superpoder"
+  },
+  {
+   "esquerda": "Raramente usado",
+   "direita": "Usado todo dia"
+  },
+  {
+   "esquerda": "Fácil de fingir",
+   "direita": "Impossível de fingir"
+  },
+  {
+   "esquerda": "Comida de festa ruim",
+   "direita": "Comida de festa ótima"
+  },
+  {
+   "esquerda": "Mais para cachorro",
+   "direita": "Mais para gato"
+  },
+  {
+   "esquerda": "Fácil de ganhar",
+   "direita": "Difícil de ganhar"
+  },
+  {
+   "esquerda": "Nome feio para um pet",
+   "direita": "Nome lindo para um pet"
+  },
+  {
+   "esquerda": "Coisa simples",
+   "direita": "Coisa complicada"
+  },
+  {
+   "esquerda": "Fruta sem graça",
+   "direita": "Fruta deliciosa"
+  },
+  {
+   "esquerda": "Pouco brasileiro",
+   "direita": "Muito brasileiro"
+  },
+  {
+   "esquerda": "Mais para manhã",
+   "direita": "Mais para noite"
+  },
+  {
+   "esquerda": "Fácil de imitar",
+   "direita": "Difícil de imitar"
+  },
+  {
+   "esquerda": "Aguenta pouco tempo na geladeira",
+   "direita": "Aguenta muito tempo na geladeira"
+  },
+  {
+   "esquerda": "Jogo de tabuleiro chato",
+   "direita": "Jogo de tabuleiro divertido"
+  },
+  {
+   "esquerda": "Profissão sem graça",
+   "direita": "Profissão dos sonhos"
+  },
+  {
+   "esquerda": "Coisa que se faz sozinho",
+   "direita": "Coisa que se faz em grupo"
+  },
+  {
+   "esquerda": "Vale pouco a pena",
+   "direita": "Vale muito a pena"
+  }
+ ]
+}

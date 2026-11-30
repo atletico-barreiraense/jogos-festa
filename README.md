@@ -52,6 +52,11 @@ Quem começa escreve uma frase (ou sorteia uma pronta). O próximo vê só a fra
 o seguinte vê só o desenho e escreve o que acha que é; e assim vai, alternando. No final, a corrente
 inteira é revelada passo a passo. De 4 a 12 pessoas, de 1 a 3 correntes, com tempo para desenhar.
 
+### 🌡️ Termômetro
+O app sorteia uma escala entre dois opostos (ex.: "Comida ruim ↔ Comida boa") e um alvo secreto nela.
+Quem dá a dica vê o alvo sozinho e fala UMA dica; o grupo arrasta o ponteiro do medidor tentando acertar.
+Na mosca: 4 pontos; perto: 3; quase: 2. Todos juntos (com recorde por perfil) ou em times.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -108,6 +113,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/games/provavel/` | Tudo do Quem é mais provável… (perguntas em `src/data/provavel/perguntas.json`) |
 | `src/games/cidade/` | Tudo do Cidade dorme: regras (`logic.ts`) e telas (noite, amanhecer, votação, fim) |
 | `src/games/telefone/` + `src/components/QuadroDesenho.tsx` | Tudo do Telefone sem fio desenhado e o quadro de desenho (frases em `src/data/telefone/frases.json`) |
+| `src/games/termometro/` | Tudo do Termômetro: regras, medidor (`Medidor.tsx`) e telas (escalas em `src/data/termometro/escalas.json`) |
 | `src/games/proibidas/` | Tudo do Palavras proibidas (cartas em `src/data/proibidas/cartas.json`) |
 | `src/lib/times.ts` + `src/components/TimesEditor.tsx` | Sistema de times (reaproveitável) |
 | `src/lib/baralho.ts` | Baralho de palavras (Quem sou eu?, Mímica) |

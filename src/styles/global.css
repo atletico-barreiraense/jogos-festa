@@ -849,3 +849,20 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
   font-size: 1.4rem; font-weight: 850; line-height: 1.25; text-align: center;
   padding: 16px; border-radius: 22px; background: var(--vidro-claro); color: var(--texto-escuro);
 }
+
+/* ============================================================
+   Termômetro
+   ============================================================ */
+.medidor { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+.medidor svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 14px 22px rgba(6,0,28,.45)); }
+.medidor.editavel svg { touch-action: none; cursor: grab; }
+.medidor-rotulos { display: flex; justify-content: space-between; gap: 12px; font-weight: 850; font-size: .98rem; line-height: 1.2; }
+.medidor-rotulos span:last-child { text-align: right; }
+.numero-faixa { font: 900 15px 'Nunito Variable', system-ui, sans-serif; fill: #1c1336; }
+.faixas.revelando { transform-origin: 160px 168px; animation: revelar-faixas .7s cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes revelar-faixas { from { opacity: 0; transform: scale(.6) rotate(-25deg); } to { opacity: 1; transform: none; } }
+.ponteiro line, .ponteiro circle { transition: all .08s linear; }
+.pontos-rodada {
+  font-size: 1.6rem; font-weight: 900; padding: 4px 18px; border-radius: 999px;
+  background: var(--vidro-claro); color: var(--texto-escuro);
+}

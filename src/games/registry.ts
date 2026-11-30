@@ -22,6 +22,7 @@ const ProvavelGame = lazy(() => import('./provavel/ProvavelGame'));
 const VerdadeGame = lazy(() => import('./verdade/VerdadeGame'));
 const CidadeGame = lazy(() => import('./cidade/CidadeGame'));
 const TelefoneGame = lazy(() => import('./telefone/TelefoneGame'));
+const TermometroGame = lazy(() => import('./termometro/TermometroGame'));
 import { renomearNaCidade } from './cidade/dados';
 
 export const JOGOS: FichaDoJogo[] = [
@@ -119,6 +120,16 @@ export const JOGOS: FichaDoJogo[] = [
     etiqueta: '🎨 desenho',
     Componente: TelefoneGame,
   },
+  {
+    id: 'termometro',
+    cor: '#f43f5e',
+    nome: 'Termômetro',
+    icone: '🌡️',
+    descricao: 'Uma dica, um ponteiro: acertem o alvo secreto na escala!',
+    minJogadores: 2,
+    etiqueta: '🤝 juntos ou times',
+    Componente: TermometroGame,
+  },
 ];
 
 /** Baixa todas as brincadeiras em segundo plano (para abrirem na hora, mesmo offline). */
@@ -127,7 +138,7 @@ export function preCarregarJogos() {
     for (const caminho of [
       () => import('./impostor/ImpostorGame'), () => import('./batata/BatataGame'), () => import('./quemsou/QuemSouGame'),
       () => import('./mimica/MimicaGame'), () => import('./proibidas/ProibidasGame'), () => import('./provavel/ProvavelGame'),
-      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'),
+      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'),
     ]) void caminho().catch(() => {});
   };
   if ('requestIdleCallback' in window) (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(carregar);

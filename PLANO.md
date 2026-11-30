@@ -32,6 +32,7 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Abertura do app** em vidro líquido, com o vidro voando até a logo da tela inicial (v0.20.0).
 - **Cidade dorme** (v0.21.0): lobisomem, vidente, anjo da guarda e aldeia; noite passando o celular por todos.
 - **Telefone sem fio desenhado** (v0.22.0), com quadro de desenho reaproveitável (`QuadroDesenho.tsx`).
+- **Termômetro** (v0.23.0): escala, alvo secreto, uma dica e o ponteiro; juntos ou em times.
 - **Todas as brincadeiras planejadas estão prontas.** Próximo: testar com amigos, polir, e pensar
   no lançamento 1.0 (Play Store: chave secreta, conta de desenvolvedor, página da loja).
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
