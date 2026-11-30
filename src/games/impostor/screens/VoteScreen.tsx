@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Botao from '../../../components/Botao';
 import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
@@ -22,10 +22,13 @@ export default function VoteScreen({ eleitores, candidatos, desempate, aoTermina
 
   const eleitor = eleitores[indice];
 
+  // "Passe o celular" a cada novo eleitor
+  useEffect(() => { if (!votando) vibrar('passar'); }, [indice, votando]);
+
   function confirmar() {
     if (!escolhido) return;
     tocar('voto');
-    vibrar(40);
+    vibrar('confirmar');
     const novos = { ...votos, [eleitor]: escolhido };
     setVotos(novos);
     setEscolhido(null);
@@ -63,7 +66,7 @@ export default function VoteScreen({ eleitores, candidatos, desempate, aoTermina
               fontSize: '1.3rem', display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left',
               ...(nome === NINGUEM ? { marginTop: 8, borderStyle: 'dashed', borderColor: 'rgba(255,255,255,.6)' } : {}),
             }}
-            onClick={() => setEscolhido(nome)}
+            onClick={() => { setEscolhido(nome); vibrar('leve'); }}
           >
             <AvatarCandidato nome={nome} tamanho={40} />
             <span style={{ flex: 1 }}>{nomeCandidato(nome)}</span>

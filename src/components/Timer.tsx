@@ -25,9 +25,10 @@ export default function Timer({ segundos, pausadoDeFora = false }: Props) {
   useEffect(() => {
     if (restante === 0) {
       tocar('tempo');
-      vibrar([300, 100, 300]);
+      vibrar('alarme');
     } else if (restante <= 5 && restante < segundos && !pausado) {
       tocar('tique');
+      vibrar('tique');
     }
   }, [restante]); // eslint-disable-line
 

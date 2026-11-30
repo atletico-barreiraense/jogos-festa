@@ -17,9 +17,50 @@ export function configurarSons(opcoes: { som: boolean; vibracao: boolean }) {
   vibracaoLigada = opcoes.vibracao;
 }
 
-/** Vibra o celular (se ele tiver e a vibração estiver ligada). Números = milissegundos. */
-export function vibrar(padrao: number | number[]) {
-  if (vibracaoLigada) navigator.vibrate?.(padrao);
+// ============================================================
+// Vocabulário de vibrações: cada momento tem um padrão próprio.
+// Os números são milissegundos: [vibra, pausa, vibra, pausa, ...].
+// Todos curtos, para dar imersão sem incomodar.
+// ============================================================
+
+// "Rufar de tambor": batidinhas cada vez mais rápidas (dura ~1,8 s, igual ao suspense)
+function rufar(): number[] {
+  const padrao: number[] = [];
+  for (let pausa = 150; pausa >= 30; pausa -= 12) padrao.push(18, pausa);
+  return [...padrao, 18, 25, 18, 25, 18];
+}
+
+export const VIBRACOES = {
+  leve: 10,                         // escolher uma opção, ligar/desligar
+  toque: 22,                        // encostar na carta, passar a vez
+  passar: [35, 70, 35],             // "passe o celular para…"
+  confirmar: [30, 50, 60],          // voto confirmado
+  tique: 14,                        // últimos segundos do cronômetro
+  alarme: [300, 100, 300],          // tempo esgotado
+  alerta: [50, 60, 50, 60, 50],     // momento importante (última chance, fim da rodada)
+  suspense: rufar(),                // antes de revelar o acusado
+  pegou: [70, 50, 70, 50, 160],     // acertaram: era impostor
+  errou: [380],                     // erraram: era inocente
+  empate: [120, 90, 120],           // empate na votação
+  vitoria: [60, 40, 60, 40, 60, 40, 220], // grupo venceu
+  derrota: [200, 120, 450],         // impostores venceram
+} satisfies Record<string, number | number[]>;
+
+export type NomeVibracao = keyof typeof VIBRACOES;
+
+/**
+ * Vibra o celular (se ele tiver e a vibração estiver ligada).
+ * Use um nome do vocabulário (vibrar('passar')) ou um padrão em milissegundos.
+ * Obs.: o iPhone não deixa sites e PWAs vibrarem; lá simplesmente não acontece nada.
+ */
+export function vibrar(padrao: NomeVibracao | number | number[]) {
+  if (!vibracaoLigada) return;
+  const ms = typeof padrao === 'string' ? VIBRACOES[padrao] : padrao;
+  try {
+    navigator.vibrate?.(ms);
+  } catch {
+    /* navegador sem vibração */
+  }
 }
 
 // Toca uma nota: frequência (Hz), quando começa, quanto dura, tipo de onda e volume.

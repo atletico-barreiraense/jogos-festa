@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState, type PointerEvent } from 'react';
+import { Fragment, useEffect, useMemo, useState, type PointerEvent } from 'react';
 import Botao from '../../../components/Botao';
 import Avatar, { NomeComAvatar } from '../../../components/Avatar';
 import { useAjustes } from '../../../lib/ajustes';
@@ -58,12 +58,13 @@ function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, parceiros, a
   const [virada, setVirada] = useState(false); // papel visível agora?
   const [jaViu, setJaViu] = useState(false);   // já viu pelo menos uma vez?
 
+  // Vibração de "passe o celular" quando chega a vez de um novo jogador
+  useEffect(() => { vibrar('passar'); }, []);
+
   function mostrar() {
     setVirada(true);
-    if (!jaViu) {
-      tocar('revelar');
-      vibrar(40);
-    }
+    vibrar('toque'); // a cada toque na carta (igual para todos os papéis, para não entregar nada)
+    if (!jaViu) tocar('revelar');
     setJaViu(true);
   }
 

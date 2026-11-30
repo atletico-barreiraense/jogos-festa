@@ -1,7 +1,7 @@
 import Topo from '../components/Topo';
 import Interruptor from '../components/Interruptor';
 import { useAjustes } from '../lib/ajustes';
-import { tocar } from '../lib/sons';
+import { tocar, VIBRACOES } from '../lib/sons';
 
 // Ajustes gerais: som, vibração e jeito de revelar o papel secreto.
 export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
@@ -25,11 +25,11 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
       <Interruptor
         icone="📳"
         titulo="Vibração"
-        descricao="O celular vibra em momentos importantes"
+        descricao="O celular vibra ao passar a vez, no suspense, no fim do tempo e nos resultados (só Android)"
         ligado={ajustes.vibracao}
         aoMudar={(vibracao) => {
           mudarAjustes({ vibracao });
-          if (vibracao) navigator.vibrate?.(120);
+          if (vibracao) setTimeout(() => navigator.vibrate?.(VIBRACOES.vitoria), 50); // amostra
         }}
       />
 

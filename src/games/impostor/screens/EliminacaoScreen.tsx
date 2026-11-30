@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import Botao from '../../../components/Botao';
 import Avatar from '../../../components/Avatar';
-import { tocar } from '../../../lib/sons';
+import { tocar, vibrar } from '../../../lib/sons';
 import { plural } from '../../../lib/texto';
 import { vivos } from '../logic';
 import type { Partida } from '../types';
@@ -20,7 +20,12 @@ export default function EliminacaoScreen({ partida, eliminado, eliminados, numVo
   const restantes = vivos(partida, eliminados);
   const impostoresRestantes = restantes.filter((j) => partida.impostores.includes(j)).length;
 
-  useEffect(() => { tocar(eraImpostor ? 'vitoria' : 'derrota'); }, []); // eslint-disable-line
+  useEffect(() => {
+    tocar(eraImpostor ? 'vitoria' : 'derrota');
+    // (inocente: a vibração "errou" já tocou na revelação, logo antes desta tela)
+    if (eliminado === null) vibrar('empate');
+    else if (eraImpostor) vibrar('pegou');
+  }, []); // eslint-disable-line
 
   return (
     <div className="tela tela-centro">

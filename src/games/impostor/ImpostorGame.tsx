@@ -8,6 +8,7 @@ import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { vibrar } from '../../lib/sons';
 import {
   avaliarRodada, calcularPontos, CONFIG_PADRAO, cumplicesValem, desfechoDe, ELIMINACAO_INICIAL, maisVotados,
   maxImpostores, MAX_HISTORICO, NINGUEM, novaPartida, PARTIDAS_ENTRE_SURPRESAS, registrarPartida, somarPlacar,
@@ -88,7 +89,10 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   function fimDaVotacao(votos: Votos) {
     const topo = maisVotados(votos);
     if (topo.length === 1) setFase({ nome: 'resultado', resultado: { votos, acusado: topo[0] } });
-    else setFase({ nome: 'aviso-empate', empatados: topo });
+    else {
+      vibrar('empate');
+      setFase({ nome: 'aviso-empate', empatados: topo });
+    }
   }
 
   // Desempate: se empatar de novo, ninguém é acusado.

@@ -1,3 +1,5 @@
+import { vibrar } from '../lib/sons';
+
 // Linha com ícone, título, descrição e um botão de liga/desliga.
 type Props = {
   icone: string;
@@ -18,7 +20,7 @@ export default function Interruptor({ icone, titulo, descricao, ligado, aoMudar,
       aria-checked={ativo}
       disabled={desativado}
       style={desativado ? { opacity: 0.55 } : undefined}
-      onClick={() => aoMudar(!ligado)}
+      onClick={() => { vibrar('leve'); aoMudar(!ligado); }}
     >
       <span style={{ fontSize: '1.8rem' }}>{icone}</span>
       <span className="texto">

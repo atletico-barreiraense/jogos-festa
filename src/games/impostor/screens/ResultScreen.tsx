@@ -37,6 +37,7 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
     }
     setEtapa('suspense');
     tocar('suspense');
+    vibrar('suspense'); // rufar de tambor também na mão
   }
 
   // Depois do suspense, mostra a resposta.
@@ -44,7 +45,8 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
     if (etapa !== 'suspense') return;
     const id = setTimeout(() => {
       setEtapa('revelado');
-      vibrar(acusadoEhImpostor ? [80, 60, 80] : 200);
+      const acertaram = acusadoEhImpostor || (acusado === NINGUEM && partida.impostores.length === 0);
+      vibrar(acertaram ? 'pegou' : 'errou');
       if (!acusadoEhImpostor) aoDecidir(false); // sem "última chance": já dá para pontuar
     }, TEMPO_SUSPENSE);
     return () => clearTimeout(id);
@@ -164,7 +166,12 @@ function TelaFinal({ partida, acusado, decisao, placar, aoJogarDeNovo, aoSair, a
   const [emoji, titulo] = tituloDoFinal(desfecho, partida, acusado);
   const plural = partida.impostores.length > 1;
 
-  useEffect(() => { tocar(grupoVenceu || desfecho === 'palhaco' ? 'vitoria' : 'derrota'); }, []); // eslint-disable-line
+  useEffect(() => {
+    tocar(grupoVenceu || desfecho === 'palhaco' ? 'vitoria' : 'derrota');
+    // Espera um pouco para não "atropelar" a vibração da revelação
+    const id = setTimeout(() => vibrar(grupoVenceu || desfecho === 'palhaco' ? 'vitoria' : 'derrota'), 700);
+    return () => clearTimeout(id);
+  }, []); // eslint-disable-line
 
   let quemEra: string;
   if (partida.surpresa === 'nenhum') quemEra = 'Ninguém era impostor!';

@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { vibrar } from '../../../lib/sons';
 import Botao from '../../../components/Botao';
 import Timer from '../../../components/Timer';
 import Avatar from '../../../components/Avatar';
@@ -21,6 +22,12 @@ export default function TalkScreen({ ordemFala, rodadas, tempoFala, pausado, aoV
   // No modo perguntas, sorteia "quem pergunta para quem" a cada rodada nova.
   const pares = useMemo(() => sortearPerguntas(ordemFala), [ordemFala, rodada]); // eslint-disable-line
   const fimDaRodada = vez >= ordemFala.length;
+
+  // Vibra quando passa a vez (e um alerta no fim da rodada)
+  useEffect(() => {
+    if (fimDaRodada) vibrar('alerta');
+    else if (vez > 0 || rodada > 1) vibrar('toque');
+  }, [vez, rodada]); // eslint-disable-line
 
   if (fimDaRodada) {
     return (
