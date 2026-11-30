@@ -542,3 +542,41 @@ p  { margin: 0; line-height: 1.4; }
 .carta-vd.desafio { border-top-color: var(--laranja); }
 .carta-vd-tipo { font-weight: 800; font-size: 1.1rem; opacity: .8; margin-bottom: 10px; }
 .carta-vd-texto { font-size: 1.6rem; font-weight: 800; line-height: 1.25; }
+
+/* ============================================================
+   Polimento: menu em grade, boas-vindas e botão "Começar" fixo
+   ============================================================ */
+.grade-jogos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cartao-mini {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left;
+  padding: 14px 12px 12px; border: none; border-radius: var(--raio);
+  background: var(--branco); color: var(--texto-escuro); font: inherit; cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0,0,0,.2); min-height: 170px;
+}
+.cartao-mini:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+.cartao-mini-icone { font-size: 2.6rem; line-height: 1; margin-bottom: 4px; }
+.cartao-mini strong { font-size: 1.08rem; line-height: 1.15; }
+.cartao-mini-desc {
+  font-size: .82rem; line-height: 1.25; opacity: .75;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.etiquetas { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 6px; }
+.etiqueta { font-size: .72rem; font-weight: 800; background: #f1eafe; border-radius: 999px; padding: 3px 8px; }
+.etiqueta.falta { background: #ffe8ee; color: var(--vermelho); }
+
+.boas-vindas, .faixa-jogadores {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+  border: none; border-radius: var(--raio); font: inherit; cursor: pointer; color: var(--texto-escuro);
+}
+.boas-vindas { background: var(--amarelo); padding: 14px 16px; box-shadow: 0 5px 0 rgba(0,0,0,.2); font-size: 1.05rem; }
+.boas-vindas small { display: block; font-size: .85rem; opacity: .8; }
+.faixa-jogadores { background: rgba(255,255,255,.2); color: var(--branco); padding: 10px 16px; font-size: 1rem; }
+
+/* Botão de começar preso no rodapé da tela de configuração */
+.rodape-fixo {
+  position: sticky; bottom: calc(8px + var(--inset-base)); z-index: 5;
+  padding-top: 10px;
+}
+.rodape-fixo .botao { box-shadow: 0 5px 0 rgba(0,0,0,.25), 0 8px 24px rgba(40,0,80,.45); }
+/* Se sobrar um cartão sozinho na última linha, ele ocupa a linha inteira */
+.grade-jogos > .cartao-mini:last-child:nth-child(odd) { grid-column: span 2; min-height: 0; }

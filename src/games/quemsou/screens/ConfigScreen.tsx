@@ -87,7 +87,10 @@ export default function ConfigScreen({ jogadores, categorias, config, placar, ao
         </div>
       </section>
 
-      <Botao cor="verde" disabled={escolhidas.length === 0} onClick={aoComecar}>▶️ Começar</Botao>
+      {/* Botão de começar fixo no rodapé: sempre à mão, mesmo com a tela comprida */}
+      <div className="rodape-fixo">
+        <Botao cor="verde" disabled={escolhidas.length === 0} onClick={aoComecar}>▶️ Começar</Botao>
+      </div>
       <Botao cor="fantasma" onClick={aoVerRegras}>❓ Como jogar</Botao>
     </div>
   );

@@ -220,7 +220,10 @@ export default function ConfigScreen({
         motivo={motivoPalhaco}
       />
 
-      <Botao cor="verde" onClick={aoComecar}>▶️ Sortear e começar</Botao>
+      {/* Botão de começar fixo no rodapé: sempre à mão, mesmo com a tela comprida */}
+      <div className="rodape-fixo">
+        <Botao cor="verde" onClick={aoComecar}>▶️ Sortear e começar</Botao>
+      </div>
       <Botao cor="fantasma" onClick={aoVerRegras}>❓ Como jogar</Botao>
     </div>
   );

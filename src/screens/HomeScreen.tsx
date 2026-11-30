@@ -11,7 +11,7 @@ type Props = {
   aoAbrirAjustes: () => void;
 };
 
-// Tela inicial: um cartão para cada brincadeira do cardápio.
+// Tela inicial: as brincadeiras em grade, e o acesso aos jogadores e ajustes.
 export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes }: Props) {
   const versaoNova = useVersaoNova();
   return (
@@ -24,37 +24,61 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
           </span> ➜
         </button>
       )}
-      <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <span style={{ fontSize: '2.4rem' }} className="balancar">🎉</span>
+        <div style={{ flex: 1 }}>
+          <h1 style={{ textAlign: 'left', margin: 0, fontSize: '1.9rem' }}>Jogos de Festa</h1>
+          <p className="sutil" style={{ fontSize: '.9rem' }}>Um celular só, passando de mão em mão</p>
+        </div>
         <button className="botao-redondo" onClick={aoAbrirAjustes} aria-label="Ajustes">⚙️</button>
       </div>
 
-      <div style={{ textAlign: 'center' }}>
-        <div className="emoji-grande balancar">🎉</div>
-        <h1>Jogos de Festa</h1>
-        <p className="sutil">Um celular só, passando de mão em mão</p>
-      </div>
-
-      <h2>Escolha a brincadeira</h2>
-      {JOGOS.map((jogo, i) => (
-        <button
-          key={jogo.id}
-          className="cartao-jogo aparecer"
-          style={{ animationDelay: `${0.1 + i * 0.08}s` }}
-          onClick={() => aoEscolherJogo(jogo)}
-        >
-          <span className="icone">{jogo.icone}</span>
-          <span>
-            <strong>{jogo.nome}</strong>
-            <span>{jogo.descricao}</span>
+      {/* Primeira vez: ninguém cadastrado ainda */}
+      {totalJogadores === 0 ? (
+        <button className="boas-vindas aparecer" onClick={aoAbrirJogadores}>
+          <span style={{ fontSize: '2.4rem' }}>👋</span>
+          <span style={{ flex: 1 }}>
+            <strong>Primeiro, cadastre quem vai jogar!</strong>
+            <small>Os nomes ficam salvos para as próximas vezes.</small>
           </span>
+          <span aria-hidden>➜</span>
         </button>
-      ))}
+      ) : (
+        <button className="faixa-jogadores" onClick={aoAbrirJogadores}>
+          👥 <strong>{totalJogadores} {totalJogadores === 1 ? 'jogador' : 'jogadores'}</strong>
+          <span className="sutil" style={{ marginLeft: 'auto' }}>editar ✏️</span>
+        </button>
+      )}
+
+      <div className="grade-jogos">
+        {JOGOS.map((jogo, i) => {
+          const faltam = Math.max(0, jogo.minJogadores - totalJogadores);
+          return (
+            <button
+              key={jogo.id}
+              className="cartao-mini aparecer"
+              style={{ animationDelay: `${0.05 + i * 0.05}s` }}
+              onClick={() => aoEscolherJogo(jogo)}
+              aria-label={jogo.nome}
+            >
+              <span className="cartao-mini-icone">{jogo.icone}</span>
+              <strong>{jogo.nome}</strong>
+              <small className="cartao-mini-desc">{jogo.descricao}</small>
+              <span className="etiquetas">
+                <span className={`etiqueta ${faltam > 0 ? 'falta' : ''}`}>
+                  {faltam > 0 ? `faltam ${faltam}` : `👥 ${jogo.minJogadores}+`}
+                </span>
+                {jogo.etiqueta && <span className="etiqueta">{jogo.etiqueta}</span>}
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
       <div className="empurra" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <BotaoInstalar />
-        <Botao cor="branco" onClick={aoAbrirJogadores}>
-          👥 Jogadores ({totalJogadores})
-        </Botao>
+        {totalJogadores > 0 && <Botao cor="branco" onClick={aoAbrirJogadores}>👥 Jogadores ({totalJogadores})</Botao>}
       </div>
     </div>
   );

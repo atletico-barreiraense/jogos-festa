@@ -55,7 +55,10 @@ export default function ConfigScreen({ config, aoMudar, aoComecar, aoVoltar, aoV
         <p className="sutil" style={{ marginTop: 8 }}>Dá para encerrar antes pelo menu de pausa.</p>
       </section>
 
-      <Botao cor="verde" onClick={aoComecar}>▶️ Começar</Botao>
+      {/* Botão de começar fixo no rodapé: sempre à mão, mesmo com a tela comprida */}
+      <div className="rodape-fixo">
+        <Botao cor="verde" onClick={aoComecar}>▶️ Começar</Botao>
+      </div>
       <Botao cor="fantasma" onClick={aoVerRegras}>❓ Como jogar</Botao>
     </div>
   );
