@@ -37,9 +37,12 @@ test('Impostor: cúmplices', async ({ browser }) => {
     const box = await p.locator('.carta').boundingBox();
     await p.mouse.move(box.x+box.width/2, box.y+box.height/2); await p.mouse.down(); await p.waitForTimeout(450);
     if (await p.locator('.carta-verso.impostor:not(.carta-fantasma)').count()) {
-      const verso = await p.locator('.carta-verso.impostor:not(.carta-fantasma)').boundingBox();
-      const carta = await p.locator('.carta').boundingBox();
-      ok(verso.y >= carta.y - 1 && verso.y+verso.height <= carta.y+carta.height+1, `conteúdo cabe dentro da carta (${Math.round(verso.height)}px)`);
+      // Medidas de layout (sem as animações de virar/entrar atrapalharem)
+      const [hVerso, hCarta] = await p.evaluate(() => [
+        (document.querySelector('.carta-verso.impostor:not(.carta-fantasma)') as HTMLElement).offsetHeight,
+        (document.querySelector('.carta-miolo') as HTMLElement).offsetHeight,
+      ]);
+      ok(hVerso <= hCarta + 1, `conteúdo cabe dentro da carta (${hVerso}px de ${hCarta}px)`);
       await p.screenshot({ path: S+'c3-carta-cheia.png', fullPage: true });
       break;
     }

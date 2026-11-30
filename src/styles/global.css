@@ -721,3 +721,46 @@ p  { margin: 0; line-height: 1.45; }
 .rodape-fixo .botao { box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 14px 32px -8px var(--brilho), 0 10px 30px rgba(10,0,30,.5); }
 /* Se sobrar um cartão sozinho na última linha, ele ocupa a linha inteira */
 .grade-jogos > .cartao-mini:last-child:nth-child(odd) { grid-column: span 2; min-height: 0; }
+
+/* ============================================================
+   Animações fluidas (o "motor" fica em src/lib/animacoes.ts)
+   ============================================================ */
+/* Com o motor ligado, a entrada das telas é feita por ele (com direção e cascata) */
+.com-animacoes .tela { animation: none; }
+/* "Carregando…" só aparece se demorar de verdade (evita piscar na troca de tela) */
+.tela.carregando { animation: surgir-tarde .3s .35s both; }
+@keyframes surgir-tarde { from { opacity: 0; } to { opacity: 1; } }
+
+/* Efeito de mola: aperta rápido ao tocar e volta "quicando" ao soltar */
+.botao, .opcao, .escolha, .cartao-mini, .cartao-jogo, .botao-redondo, .botao-passar, .lista li.clicavel,
+.contador button, .botao-mini, .botao-remover, .abas button, .grade button, .ajuste, .aviso-versao,
+.boas-vindas, .faixa-jogadores, .chip-jogador {
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), filter .2s ease, color .2s ease, box-shadow .3s ease, opacity .2s ease;
+}
+:is(.botao, .opcao, .escolha, .cartao-mini, .cartao-jogo, .botao-redondo, .botao-passar, .lista li.clicavel,
+.contador button, .botao-mini, .botao-remover, .abas button, .grade button, .ajuste, .aviso-versao,
+.boas-vindas, .faixa-jogadores, .chip-jogador):active:not(:disabled) {
+  transform: scale(.95);
+  transition-duration: .08s;
+}
+
+/* Seleção que desliza: uma "lente de vidro" passa por baixo dos itens até a nova escolha */
+.pilula-sel {
+  position: absolute; z-index: 0; pointer-events: none; box-sizing: border-box;
+  background: linear-gradient(150deg, rgba(255,255,255,.42), rgba(255,255,255,.16));
+  border: 1.5px solid rgba(255,255,255,.8);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 3px rgba(167,139,250,.5), 0 12px 28px -8px rgba(139,92,246,.8);
+}
+.grupo-deslizando { isolation: isolate; }
+.grupo-deslizando > :not(.pilula-sel) { position: relative; z-index: 1; }
+.deslizando-ativa > .ativa:not(.pilula-sel) {
+  background: var(--vidro) !important;
+  color: var(--branco) !important;
+  border-color: var(--vidro-borda) !important;
+  box-shadow: var(--vidro-brilho) !important;
+}
+.abas.deslizando-ativa > .ativa { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+.deslizando-na-vez > .na-vez { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+
+/* Cópias do que saiu da tela (só enfeite, enquanto desaparecem) */
+.fantasma-saida, .fantasma-saida * { animation: none !important; transition: none !important; pointer-events: none !important; }

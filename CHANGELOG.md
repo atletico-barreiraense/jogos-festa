@@ -9,6 +9,19 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.17.0 — 30/11/2026 (Animações fluidas)
+- 🎬 **Troca de telas animada:** a tela velha sai deslizando e a nova entra, com os itens
+  chegando em cascata. Ao voltar, o movimento vai para o outro lado.
+- 🔍 **Seleção que desliza:** ao escolher uma opção, modo ou aba, uma "lente de vidro" viaja
+  até a nova escolha. Na Batata quente, o destaque da vez passa de um jogador para o outro.
+- 📋 **Listas vivas:** jogadores que entram, saem ou mudam de ordem (Organizar, placar)
+  deslizam até o lugar novo.
+- 🪟 Janelas somem suavemente; números do placar dão um pulinho ao mudar;
+  botões com efeito de mola ao tocar.
+- 🤐 Segredos protegidos: a carta do papel e os votos somem na hora, sem animação de saída,
+  para ninguém ver de relance.
+- ♿ Quem ativou "reduzir movimento" no celular continua sem animações.
+
 ## 0.16.0 — 30/11/2026 (Visual novo: vidro líquido)
 - ✨ **Visual repaginado** no estilo "vidro líquido": fundo escuro com manchas de cor que flutuam
   devagar, cartões e botões de vidro fosco com brilho nas bordas, botões em formato de pílula.

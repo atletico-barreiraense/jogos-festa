@@ -54,8 +54,9 @@ export default function VoteScreen({ eleitores, candidatos, desempate, aoTermina
 
   // Ninguém vota em si mesmo.
   const opcoes = candidatos.filter((c) => c !== eleitor);
+  // data-segredo: a animação de saída não mostra o voto para quem pega o celular depois
   return (
-    <div className="tela">
+    <div className="tela" data-segredo>
       <h2 style={{ textAlign: 'center' }}>{eleitor}, quem é o impostor?</h2>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {opcoes.map((nome) => (

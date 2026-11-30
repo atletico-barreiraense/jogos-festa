@@ -140,7 +140,7 @@ export default function PerguntaScreen({ pergunta, numero, total, jogadores, mod
       );
     }
     return (
-      <div className="tela">
+      <div className="tela" data-segredo>
         <p className="sutil" style={{ textAlign: 'center' }}>{eleitor}, em quem você vota? (pode ser você!)</p>
         {cartaoPergunta}
         <div className="grade-jogadores">

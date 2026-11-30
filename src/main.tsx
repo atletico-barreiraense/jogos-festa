@@ -6,11 +6,13 @@ import App from './App';
 import ProtecaoErro from './components/ProtecaoErro';
 import { iniciarAtualizacao } from './lib/atualizacao';
 import { iniciarNativo } from './lib/nativo';
+import { iniciarAnimacoes } from './lib/animacoes';
 import '@fontsource-variable/nunito'; // fonte moderna, guardada no app (funciona offline)
 import './styles/global.css';
 
 iniciarNativo();      // app Android: barras do sistema transparentes
 iniciarAtualizacao(); // procura versões novas do app
+iniciarAnimacoes(document.getElementById('root')); // anima trocas de tela, seleções e listas
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

@@ -112,7 +112,7 @@ function Telas() {
 // Enquanto uma brincadeira carrega (quase sempre é instantâneo)
 function Carregando() {
   return (
-    <div className="tela tela-centro">
+    <div className="tela tela-centro carregando">
       <div className="emoji-grande balancar">🎲</div>
       <p>Carregando…</p>
     </div>
