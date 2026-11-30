@@ -1,25 +1,16 @@
 // ============================================================
 // Regras do Quem sou eu? (sem nada de tela).
 // ============================================================
-import type { Categoria } from '../../data/palavras';
-import { embaralhar } from '../../lib/sorteio';
-import type { Carta, ConfigQuemSou, Totais } from './types';
+import type { ConfigQuemSou, Totais } from './types';
+
+// O baralho fica em src/lib/baralho.ts (é usado também pela Mímica)
+export { montarBaralho } from '../../lib/baralho';
 
 export const CONFIG_PADRAO_QUEMSOU: ConfigQuemSou = {
   categorias: ['famosos', 'animais', 'filmes', 'profissoes'],
   tempo: 60,
   rodadas: 1,
 };
-
-/** Junta as palavras das categorias escolhidas e embaralha (as usadas há pouco vão para o fim). */
-export function montarBaralho(categorias: Categoria[], escolhidas: string[], usadas: string[] = []): Carta[] {
-  const cartas: Carta[] = categorias
-    .filter((c) => escolhidas.includes(c.id))
-    .flatMap((c) => c.palavras.map((p) => ({ palavra: p.palavra, categoria: c.nome, icone: c.icone })));
-  const novas = embaralhar(cartas.filter((c) => !usadas.includes(c.palavra)));
-  const repetidas = embaralhar(cartas.filter((c) => usadas.includes(c.palavra)));
-  return [...novas, ...repetidas];
-}
 
 // ------------------------------------------------------------
 // Sensor de movimento

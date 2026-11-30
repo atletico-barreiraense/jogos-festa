@@ -18,8 +18,9 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **App Android (Capacitor):** APK gerado no GitHub; vibração com resposta tátil do sistema. (v0.8.0)
 - **Batata quente** (v0.9.0), com detector de celular jogado e modo Na mesa.
 - **Quem sou eu?** (v0.10.0), com gestos de cabeça pelo sensor e palavra que gira sozinha.
-- **Próximas brincadeiras (ordem combinada):** 🎭 Mímica (com times) →
-  depois Palavras proibidas, Quem é mais provável…, Verdade ou desafio.
+- **Mímica** (v0.11.0) e **sistema de times** reaproveitável.
+- **Próximas brincadeiras (sugestão):** 🚫 Palavras proibidas (usa os times) →
+  🙋 Quem é mais provável… → 🔥 Verdade ou desafio.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões
@@ -55,6 +56,9 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Quem sou eu?:** abaixar a cabeça (tela para o chão, z < −6,5) = acertou; levantar
   (z > 6,5) = pulou; precisa voltar à posição normal (|z| < 4) antes do próximo gesto.
   A carta na tela quando o tempo acaba aparece no resumo (⏰) e não volta para o baralho.
+- **Times:** 2 a 4, mínimo 2 pessoas por time, salvos na chave `times` (servem para todos os
+  jogos em equipe). Mímica: os times se alternam e o ator gira dentro do time; vitória conta
+  para cada jogador do time vencedor.
 - **Categorias personalizadas:** mínimo 5 palavras para jogar; 3 palavras parecidas para o modo
   Palavra parecida; sem dica escrita, o impostor recebe o nome da categoria. "Aleatória" sorteia
   só entre as prontas.

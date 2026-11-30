@@ -6,8 +6,8 @@ export type ConfigQuemSou = {
   rodadas: number;       // quantas vezes cada um joga
 };
 
-// Uma carta do baralho
-export type Carta = { palavra: string; categoria: string; icone: string };
+import type { Carta } from '../../lib/baralho';
+export type { Carta };
 
 // O que aconteceu com cada carta numa vez
 export type Jogada = { carta: Carta; acertou: boolean; tempo?: boolean }; // tempo = estava na tela quando acabou

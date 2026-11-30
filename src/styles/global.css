@@ -448,3 +448,30 @@ p  { margin: 0; line-height: 1.4; }
   flex: 1; min-height: 12vmin; border: none; border-radius: 4vmin; font: inherit; font-weight: 800; font-size: 5vmin;
   background: rgba(255,255,255,.25); color: var(--branco); cursor: pointer;
 }
+
+/* ============================================================
+   Times
+   ============================================================ */
+.cartao-time {
+  background: var(--branco); color: var(--texto-escuro);
+  border-radius: 16px; padding: 10px 12px; border-left: 8px solid;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.chips-time { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip-jogador {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: none; border-radius: 999px; padding: 4px 12px 4px 4px;
+  background: #f1eafe; color: var(--texto-escuro); font: inherit; font-weight: 700; cursor: pointer;
+}
+.faixa-time {
+  border-radius: var(--raio); padding: 10px 16px; color: var(--branco); font-weight: 800; font-size: 1.2rem;
+  text-align: center; box-shadow: 0 4px 0 rgba(0,0,0,.18);
+}
+
+/* Piscar a tela inteira (acerto/pulo na Mímica) */
+.piscar-verde::before, .piscar-laranja::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  animation: clarao .5s ease-out forwards;
+}
+.piscar-verde::before { background: #06b67a; }
+.piscar-laranja::before { background: var(--laranja); }

@@ -9,6 +9,15 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.11.0 — 30/11/2026 (Mímica e times)
+- 🎭 **Nova brincadeira: Mímica!** Em times, faça seu time adivinhar só com gestos.
+  - Os times se alternam; dentro do time, quem faz a mímica vai mudando a cada vez.
+  - ✅ Acertaram! / ⏭️ Pular, tela piscando, contagem 3-2-1, resumo da vez e placar dos times.
+  - Usa as categorias de palavras (várias de uma vez, inclusive as personalizadas).
+- 👥 **Sistema de times** (vai servir para os próximos jogos em equipe):
+  2 a 4 times sorteados de forma equilibrada, tocar no jogador para trocar de time,
+  times salvos para a próxima vez.
+
 ## 0.10.1 — 30/11/2026
 - 📱 **App Android de ponta a ponta:** as barras do sistema (hora/bateria e navegação) ficam
   transparentes e o jogo ocupa a tela inteira, então as cores do jogo (como o verde do acerto)

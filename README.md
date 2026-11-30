@@ -24,6 +24,10 @@ Em um momento secreto, a batata explode: quem estiver na vez perde uma vida. O �
 Na sua vez, coloque o celular na testa (deitado, tela para os amigos). Os amigos dão dicas:
 **abaixe a cabeça** quando acertar e **levante** para pular. Quem acertar mais vence.
 
+### 🎭 Mímica
+Em times: quem faz a mímica vê a palavra e faz o próprio time adivinhar só com gestos,
+contra o relógio. Cada acerto vale 1 ponto; o time com mais pontos vence.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -75,6 +79,9 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/games/impostor/` | Tudo do Impostor: regras (`logic.ts`) e telas (`screens/`) |
 | `src/games/batata/` | Tudo da Batata quente (temas em `src/data/batata/temas.json`) |
 | `src/games/quemsou/` | Tudo do Quem sou eu? (sensor em `useSensor.ts`) |
+| `src/games/mimica/` | Tudo da Mímica |
+| `src/lib/times.ts` + `src/components/TimesEditor.tsx` | Sistema de times (reaproveitável) |
+| `src/lib/baralho.ts` | Baralho de palavras (Quem sou eu?, Mímica) |
 | `src/data/palavras/` | Listas de palavras em JSON (fácil de editar) |
 | `src/components/` | Peças reutilizáveis (botão, topo, cronômetro) |
 | `src/lib/` | Salvar no aparelho e funções de sorteio |

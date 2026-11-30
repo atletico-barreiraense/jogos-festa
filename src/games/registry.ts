@@ -11,6 +11,8 @@ import BatataGame from './batata/BatataGame';
 import { renomearNaBatata } from './batata/dados';
 import QuemSouGame from './quemsou/QuemSouGame';
 import { renomearNoQuemSou } from './quemsou/dados';
+import MimicaGame from './mimica/MimicaGame';
+import { renomearNaMimica } from './mimica/dados';
 
 export const JOGOS: FichaDoJogo[] = [
   {
@@ -39,5 +41,14 @@ export const JOGOS: FichaDoJogo[] = [
     minJogadores: 2,
     Componente: QuemSouGame,
     aoRenomearJogador: renomearNoQuemSou,
+  },
+  {
+    id: 'mimica',
+    nome: 'Mímica',
+    icone: '🎭',
+    descricao: 'Em times: faça seu time adivinhar só com gestos!',
+    minJogadores: 4,
+    Componente: MimicaGame,
+    aoRenomearJogador: renomearNaMimica,
   },
 ];
