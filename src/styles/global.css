@@ -13,6 +13,11 @@
   --texto-escuro: #2b1a4a;
   --cartao: rgba(255, 255, 255, 0.16);
   --raio: 20px;
+  /* Altura das barras do sistema (o app Android preenche; no navegador, ficam em 0) */
+  --inset-topo: 0px;
+  --inset-base: 0px;
+  --inset-esq: 0px;
+  --inset-dir: 0px;
 }
 
 * { box-sizing: border-box; }
@@ -47,7 +52,12 @@ body::before {
   margin: 0 auto;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  /* Espaço de segurança: as barras do sistema ficam por cima do jogo no app Android */
+  padding:
+    calc(16px + max(var(--inset-topo), env(safe-area-inset-top)))
+    calc(16px + max(var(--inset-dir), env(safe-area-inset-right)))
+    calc(24px + max(var(--inset-base), env(safe-area-inset-bottom)))
+    calc(16px + max(var(--inset-esq), env(safe-area-inset-left)));
   display: flex;
   flex-direction: column;
 }
@@ -237,7 +247,7 @@ p  { margin: 0; line-height: 1.4; }
   background: rgba(30, 10, 60, .7);
   backdrop-filter: blur(6px);
   display: flex; align-items: center; justify-content: center;
-  padding: 16px;
+  padding: calc(16px + var(--inset-topo)) 16px calc(16px + var(--inset-base));
   animation: entrar .2s ease-out;
 }
 .janela {
@@ -247,7 +257,7 @@ p  { margin: 0; line-height: 1.4; }
   display: flex; flex-direction: column; gap: 12px;
   box-shadow: 0 20px 50px rgba(0,0,0,.35);
   animation: aparecer .3s cubic-bezier(.2,1.4,.5,1) both;
-  max-height: calc(100dvh - 32px); overflow-y: auto;
+  max-height: calc(100dvh - 32px - var(--inset-topo) - var(--inset-base)); overflow-y: auto;
 }
 .janela h2 { text-align: center; }
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { tocar, vibrar } from '../../../lib/sons';
 import { useSensorTesta } from '../useSensor';
+import { ehAppNativo, Tatil } from '../../../lib/nativo';
 import type { Carta, Jogada } from '../types';
 
 type Props = {
@@ -24,6 +25,13 @@ export default function JogandoScreen({ cartas, tempo, pausado, aoPausar, aoTerm
   const acabou = useRef(false);
   const restanteMs = useRef(tempo * 1000);
   const jogando = contagem === 0 && !pausado && !acabou.current;
+
+  // App Android: tela cheia (esconde as barras do sistema) enquanto o celular está na testa
+  useEffect(() => {
+    if (!ehAppNativo) return;
+    void Tatil.telaCheia({ ligar: true }).catch(() => {});
+    return () => { void Tatil.telaCheia({ ligar: false }).catch(() => {}); };
+  }, []);
 
   // Contagem regressiva antes de começar
   useEffect(() => {

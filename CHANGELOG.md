@@ -9,6 +9,12 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.10.1 — 30/11/2026
+- 📱 **App Android de ponta a ponta:** as barras do sistema (hora/bateria e navegação) ficam
+  transparentes e o jogo ocupa a tela inteira, então as cores do jogo (como o verde do acerto)
+  pegam a tela toda. O app informa a altura das barras para nada ficar escondido.
+- 🙈 No Quem sou eu?, as barras do sistema somem enquanto o celular está na testa (tela cheia).
+
 ## 0.10.0 — 30/11/2026 (Quem sou eu?)
 - 🙈 **Nova brincadeira: Quem sou eu?** Celular na testa, os amigos dão dicas.
   - **Abaixe a cabeça** = acertou ✅, **levante** = pulou ⏭️ (sensor de movimento),

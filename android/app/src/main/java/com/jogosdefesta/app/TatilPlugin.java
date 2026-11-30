@@ -7,7 +7,12 @@ import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.WindowManager;
 
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
+
 import com.getcapacitor.JSArray;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -23,6 +28,8 @@ import org.json.JSONObject;
  *    silencioso (se a "resposta ao toque" estiver ligada nas configurações).
  *
  * 2) Manter a tela acesa durante a partida.
+ *
+ * 3) Informar a altura das barras do sistema e esconder as barras (tela cheia).
  *
  * O lado JavaScript fica em src/lib/nativo.ts.
  */
@@ -88,6 +95,37 @@ public class TatilPlugin extends Plugin {
                 getActivity().getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             } else {
                 getActivity().getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            }
+        });
+        call.resolve();
+    }
+
+    /** Devolve a altura das barras do sistema (em px de CSS). */
+    @PluginMethod
+    public void obterInsets(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("topo", MainActivity.insetTopo);
+        r.put("base", MainActivity.insetBase);
+        r.put("esquerda", MainActivity.insetEsquerda);
+        r.put("direita", MainActivity.insetDireita);
+        call.resolve(r);
+    }
+
+    /**
+     * Tela cheia: esconde as barras do sistema (elas voltam ao deslizar da borda).
+     * Exemplo: { ligar: true }
+     */
+    @PluginMethod
+    public void telaCheia(PluginCall call) {
+        final boolean ligar = Boolean.TRUE.equals(call.getBoolean("ligar", false));
+        getActivity().runOnUiThread(() -> {
+            WindowInsetsControllerCompat controle =
+                WindowCompat.getInsetsController(getActivity().getWindow(), getActivity().getWindow().getDecorView());
+            if (ligar) {
+                controle.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                controle.hide(WindowInsetsCompat.Type.systemBars());
+            } else {
+                controle.show(WindowInsetsCompat.Type.systemBars());
             }
         });
         call.resolve();
