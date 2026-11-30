@@ -1,0 +1,3124 @@
+{
+ "perguntas": [
+  {
+   "id": "brasil-facil-1",
+   "categoria": "brasil",
+   "nivel": "facil",
+   "pergunta": "Qual é a capital do Brasil?",
+   "certa": "Brasília",
+   "erradas": [
+    "Rio de Janeiro",
+    "São Paulo",
+    "Salvador"
+   ],
+   "curiosidade": "Brasília foi inaugurada em 1960 e foi planejada do zero."
+  },
+  {
+   "id": "brasil-facil-2",
+   "categoria": "brasil",
+   "nivel": "facil",
+   "pergunta": "Qual é o maior estado do Brasil em área?",
+   "certa": "Amazonas",
+   "erradas": [
+    "Pará",
+    "Mato Grosso",
+    "Minas Gerais"
+   ],
+   "curiosidade": "O Amazonas tem mais de 1,5 milhão de km², maior que muitos países."
+  },
+  {
+   "id": "brasil-facil-3",
+   "categoria": "brasil",
+   "nivel": "facil",
+   "pergunta": "Em que cidade fica o Cristo Redentor?",
+   "certa": "Rio de Janeiro",
+   "erradas": [
+    "São Paulo",
+    "Salvador",
+    "Belo Horizonte"
+   ],
+   "curiosidade": "A estátua fica no alto do morro do Corcovado e foi inaugurada em 1931."
+  },
+  {
+   "id": "brasil-facil-4",
+   "categoria": "brasil",
+   "nivel": "facil",
+   "pergunta": "Qual é a moeda do Brasil?",
+   "certa": "Real",
+   "erradas": [
+    "Peso",
+    "Cruzeiro",
+    "Dólar"
+   ],
+   "curiosidade": "O Real começou a circular em 1994."
+  },
+  {
+   "id": "brasil-facil-5",
+   "categoria": "brasil",
+   "nivel": "facil",
+   "pergunta": "Qual é o idioma oficial do Brasil?",
+   "certa": "Português",
+   "erradas": [
+    "Espanhol",
+    "Inglês",
+    "Tupi"
+   ],
+   "curiosidade": "O Brasil é o país com mais falantes de português do mundo."
+  },
+  {
+   "id": "brasil-facil-6",
+   "categoria": "brasil",
+   "nivel": "facil",
+   "pergunta": "Que frase está escrita na bandeira do Brasil?",
+   "certa": "Ordem e Progresso",
+   "erradas": [
+    "Independência ou Morte",
+    "Paz e Amor",
+    "Pátria Amada"
+   ],
+   "curiosidade": "A frase fica na faixa branca que atravessa o globo azul."
+  },
+  {
+   "id": "brasil-facil-7",
+   "categoria": "brasil",
+   "nivel": "facil",
+   "pergunta": "Qual festa brasileira é famosa pelos desfiles de escolas de samba?",
+   "certa": "Carnaval",
+   "erradas": [
+    "Festa Junina",
+    "Réveillon",
+    "Oktoberfest"
+   ],
+   "curiosidade": "O Sambódromo do Rio foi projetado por Oscar Niemeyer."
+  },
+  {
+   "id": "brasil-facil-8",
+   "categoria": "brasil",
+   "nivel": "facil",
+   "pergunta": "Em que região do Brasil fica a maior parte da Floresta Amazônica?",
+   "certa": "Norte",
+   "erradas": [
+    "Sul",
+    "Sudeste",
+    "Nordeste"
+   ],
+   "curiosidade": "A Floresta Amazônica se espalha por nove países da América do Sul."
+  },
+  {
+   "id": "brasil-facil-9",
+   "categoria": "brasil",
+   "nivel": "facil",
+   "pergunta": "Qual prato típico é feito com feijão-preto e carnes de porco?",
+   "certa": "Feijoada",
+   "erradas": [
+    "Moqueca",
+    "Acarajé",
+    "Vatapá"
+   ],
+   "curiosidade": "Tradicionalmente, a feijoada é servida com arroz, couve, farofa e laranja."
+  },
+  {
+   "id": "brasil-facil-10",
+   "categoria": "brasil",
+   "nivel": "facil",
+   "pergunta": "Em que estado ficam as Cataratas do Iguaçu (do lado brasileiro)?",
+   "certa": "Paraná",
+   "erradas": [
+    "Santa Catarina",
+    "Mato Grosso do Sul",
+    "São Paulo"
+   ],
+   "curiosidade": "As cataratas ficam na divisa entre o Brasil e a Argentina."
+  },
+  {
+   "id": "brasil-medio-1",
+   "categoria": "brasil",
+   "nivel": "medio",
+   "pergunta": "Em que ano o Brasil declarou sua independência?",
+   "certa": "1822",
+   "erradas": [
+    "1500",
+    "1889",
+    "1922"
+   ],
+   "curiosidade": "A independência foi declarada por Dom Pedro I, às margens do riacho Ipiranga."
+  },
+  {
+   "id": "brasil-medio-2",
+   "categoria": "brasil",
+   "nivel": "medio",
+   "pergunta": "Quem foi o primeiro imperador do Brasil?",
+   "certa": "Dom Pedro I",
+   "erradas": [
+    "Dom Pedro II",
+    "Dom João VI",
+    "Tiradentes"
+   ],
+   "curiosidade": "Dom Pedro I também foi rei de Portugal, como Dom Pedro IV."
+  },
+  {
+   "id": "brasil-medio-3",
+   "categoria": "brasil",
+   "nivel": "medio",
+   "pergunta": "Qual é o estado brasileiro com mais habitantes?",
+   "certa": "São Paulo",
+   "erradas": [
+    "Minas Gerais",
+    "Rio de Janeiro",
+    "Bahia"
+   ],
+   "curiosidade": "A cidade de São Paulo é a maior cidade do Brasil."
+  },
+  {
+   "id": "brasil-medio-4",
+   "categoria": "brasil",
+   "nivel": "medio",
+   "pergunta": "Qual rio é conhecido como \"Velho Chico\"?",
+   "certa": "Rio São Francisco",
+   "erradas": [
+    "Rio Paraná",
+    "Rio Tocantins",
+    "Rio Amazonas"
+   ],
+   "curiosidade": "O São Francisco nasce em Minas Gerais e deságua entre Alagoas e Sergipe."
+  },
+  {
+   "id": "brasil-medio-5",
+   "categoria": "brasil",
+   "nivel": "medio",
+   "pergunta": "Qual arquiteto projetou os principais prédios de Brasília?",
+   "certa": "Oscar Niemeyer",
+   "erradas": [
+    "Lina Bo Bardi",
+    "Paulo Mendes da Rocha",
+    "Ruy Ohtake"
+   ],
+   "curiosidade": "O plano da cidade (o Plano Piloto) foi feito por Lúcio Costa."
+  },
+  {
+   "id": "brasil-medio-6",
+   "categoria": "brasil",
+   "nivel": "medio",
+   "pergunta": "Qual é a capital da Bahia?",
+   "certa": "Salvador",
+   "erradas": [
+    "Recife",
+    "Fortaleza",
+    "Ilhéus"
+   ],
+   "curiosidade": "Salvador foi a primeira capital do Brasil."
+  },
+  {
+   "id": "brasil-medio-7",
+   "categoria": "brasil",
+   "nivel": "medio",
+   "pergunta": "Qual bioma brasileiro é uma das maiores planícies alagáveis do mundo?",
+   "certa": "Pantanal",
+   "erradas": [
+    "Cerrado",
+    "Caatinga",
+    "Pampa"
+   ],
+   "curiosidade": "O Pantanal fica principalmente em Mato Grosso do Sul e Mato Grosso."
+  },
+  {
+   "id": "brasil-medio-8",
+   "categoria": "brasil",
+   "nivel": "medio",
+   "pergunta": "Qual escritor criou o Sítio do Picapau Amarelo?",
+   "certa": "Monteiro Lobato",
+   "erradas": [
+    "Machado de Assis",
+    "Jorge Amado",
+    "Ziraldo"
+   ],
+   "curiosidade": "A boneca Emília é uma das personagens mais famosas do sítio."
+  },
+  {
+   "id": "brasil-medio-9",
+   "categoria": "brasil",
+   "nivel": "medio",
+   "pergunta": "Em que estado ficam os Lençóis Maranhenses?",
+   "certa": "Maranhão",
+   "erradas": [
+    "Piauí",
+    "Ceará",
+    "Rio Grande do Norte"
+   ],
+   "curiosidade": "Entre as dunas brancas, a chuva forma lagoas de água cristalina."
+  },
+  {
+   "id": "brasil-medio-10",
+   "categoria": "brasil",
+   "nivel": "medio",
+   "pergunta": "Qual é o ponto mais alto do Brasil?",
+   "certa": "Pico da Neblina",
+   "erradas": [
+    "Pico da Bandeira",
+    "Monte Roraima",
+    "Pedra da Gávea"
+   ],
+   "curiosidade": "O Pico da Neblina fica no Amazonas, perto da fronteira com a Venezuela."
+  },
+  {
+   "id": "brasil-dificil-1",
+   "categoria": "brasil",
+   "nivel": "dificil",
+   "pergunta": "Em que ano foi proclamada a República no Brasil?",
+   "certa": "1889",
+   "erradas": [
+    "1822",
+    "1888",
+    "1891"
+   ],
+   "curiosidade": "A República foi proclamada em 15 de novembro de 1889 por Deodoro da Fonseca."
+  },
+  {
+   "id": "brasil-dificil-2",
+   "categoria": "brasil",
+   "nivel": "dificil",
+   "pergunta": "Qual lei aboliu a escravidão no Brasil, em 1888?",
+   "certa": "Lei Áurea",
+   "erradas": [
+    "Lei do Ventre Livre",
+    "Lei dos Sexagenários",
+    "Lei Eusébio de Queirós"
+   ],
+   "curiosidade": "A Lei Áurea foi assinada pela Princesa Isabel em 13 de maio de 1888."
+  },
+  {
+   "id": "brasil-dificil-3",
+   "categoria": "brasil",
+   "nivel": "dificil",
+   "pergunta": "Quem escreveu \"Dom Casmurro\"?",
+   "certa": "Machado de Assis",
+   "erradas": [
+    "José de Alencar",
+    "Graciliano Ramos",
+    "Clarice Lispector"
+   ],
+   "curiosidade": "Até hoje se discute se Capitu traiu ou não Bentinho."
+  },
+  {
+   "id": "brasil-dificil-4",
+   "categoria": "brasil",
+   "nivel": "dificil",
+   "pergunta": "Qual foi a primeira capital do Brasil?",
+   "certa": "Salvador",
+   "erradas": [
+    "Rio de Janeiro",
+    "Recife",
+    "São Vicente"
+   ],
+   "curiosidade": "Salvador foi a capital de 1549 a 1763."
+  },
+  {
+   "id": "brasil-dificil-5",
+   "categoria": "brasil",
+   "nivel": "dificil",
+   "pergunta": "Quantos estados tem o Brasil, sem contar o Distrito Federal?",
+   "certa": "26",
+   "erradas": [
+    "25",
+    "27",
+    "24"
+   ],
+   "curiosidade": "Somando o Distrito Federal, são 27 unidades da federação."
+  },
+  {
+   "id": "brasil-dificil-6",
+   "categoria": "brasil",
+   "nivel": "dificil",
+   "pergunta": "Qual navegador português chegou ao Brasil em 1500?",
+   "certa": "Pedro Álvares Cabral",
+   "erradas": [
+    "Vasco da Gama",
+    "Bartolomeu Dias",
+    "Fernão de Magalhães"
+   ],
+   "curiosidade": "A esquadra de Cabral chegou ao litoral do sul da Bahia."
+  },
+  {
+   "id": "brasil-dificil-7",
+   "categoria": "brasil",
+   "nivel": "dificil",
+   "pergunta": "Qual inconfidente mineiro é lembrado no feriado de 21 de abril?",
+   "certa": "Tiradentes",
+   "erradas": [
+    "Cláudio Manuel da Costa",
+    "Tomás Antônio Gonzaga",
+    "Zumbi dos Palmares"
+   ],
+   "curiosidade": "Tiradentes ganhou esse apelido porque também trabalhava como dentista."
+  },
+  {
+   "id": "brasil-dificil-8",
+   "categoria": "brasil",
+   "nivel": "dificil",
+   "pergunta": "Qual arquipélago de Pernambuco é famoso pelos golfinhos-rotadores?",
+   "certa": "Fernando de Noronha",
+   "erradas": [
+    "Abrolhos",
+    "Anavilhanas",
+    "Ilhabela"
+   ],
+   "curiosidade": "A Baía dos Golfinhos é um dos pontos mais famosos da ilha."
+  },
+  {
+   "id": "brasil-dificil-9",
+   "categoria": "brasil",
+   "nivel": "dificil",
+   "pergunta": "Qual cidade foi capital do Brasil antes de Brasília?",
+   "certa": "Rio de Janeiro",
+   "erradas": [
+    "Salvador",
+    "São Paulo",
+    "Belo Horizonte"
+   ],
+   "curiosidade": "O Rio de Janeiro foi capital de 1763 a 1960."
+  },
+  {
+   "id": "brasil-dificil-10",
+   "categoria": "brasil",
+   "nivel": "dificil",
+   "pergunta": "Quem pintou o quadro \"Abaporu\"?",
+   "certa": "Tarsila do Amaral",
+   "erradas": [
+    "Anita Malfatti",
+    "Candido Portinari",
+    "Di Cavalcanti"
+   ],
+   "curiosidade": "O nome vem do tupi e quer dizer \"homem que come gente\"."
+  },
+  {
+   "id": "geografia-facil-1",
+   "categoria": "geografia",
+   "nivel": "facil",
+   "pergunta": "Qual é o maior oceano do mundo?",
+   "certa": "Pacífico",
+   "erradas": [
+    "Atlântico",
+    "Índico",
+    "Ártico"
+   ],
+   "curiosidade": "O Pacífico cobre cerca de um terço da superfície da Terra."
+  },
+  {
+   "id": "geografia-facil-2",
+   "categoria": "geografia",
+   "nivel": "facil",
+   "pergunta": "Qual é a capital da França?",
+   "certa": "Paris",
+   "erradas": [
+    "Londres",
+    "Roma",
+    "Madri"
+   ],
+   "curiosidade": "Paris é cortada pelo rio Sena."
+  },
+  {
+   "id": "geografia-facil-3",
+   "categoria": "geografia",
+   "nivel": "facil",
+   "pergunta": "Em que continente fica a maior parte do Egito?",
+   "certa": "África",
+   "erradas": [
+    "Ásia",
+    "Europa",
+    "Oceania"
+   ],
+   "curiosidade": "A península do Sinai, no Egito, fica na Ásia."
+  },
+  {
+   "id": "geografia-facil-4",
+   "categoria": "geografia",
+   "nivel": "facil",
+   "pergunta": "Qual é o maior país do mundo em área?",
+   "certa": "Rússia",
+   "erradas": [
+    "Canadá",
+    "China",
+    "Estados Unidos"
+   ],
+   "curiosidade": "A Rússia tem 11 fusos horários."
+  },
+  {
+   "id": "geografia-facil-5",
+   "categoria": "geografia",
+   "nivel": "facil",
+   "pergunta": "Qual é a capital da Argentina?",
+   "certa": "Buenos Aires",
+   "erradas": [
+    "Montevidéu",
+    "Santiago",
+    "Lima"
+   ],
+   "curiosidade": "Buenos Aires fica às margens do Rio da Prata."
+  },
+  {
+   "id": "geografia-facil-6",
+   "categoria": "geografia",
+   "nivel": "facil",
+   "pergunta": "Em que país fica a Torre Eiffel?",
+   "certa": "França",
+   "erradas": [
+    "Itália",
+    "Inglaterra",
+    "Alemanha"
+   ],
+   "curiosidade": "A torre foi construída para a Exposição Universal de 1889."
+  },
+  {
+   "id": "geografia-facil-7",
+   "categoria": "geografia",
+   "nivel": "facil",
+   "pergunta": "Qual é o continente mais frio da Terra?",
+   "certa": "Antártida",
+   "erradas": [
+    "Europa",
+    "Ásia",
+    "América do Norte"
+   ],
+   "curiosidade": "A Antártida guarda a maior parte da água doce do planeta, em forma de gelo."
+  },
+  {
+   "id": "geografia-facil-8",
+   "categoria": "geografia",
+   "nivel": "facil",
+   "pergunta": "Em que país ficam as pirâmides de Gizé?",
+   "certa": "Egito",
+   "erradas": [
+    "México",
+    "Peru",
+    "Sudão"
+   ],
+   "curiosidade": "A Grande Pirâmide é a única das Sete Maravilhas do Mundo Antigo que ainda existe."
+  },
+  {
+   "id": "geografia-facil-9",
+   "categoria": "geografia",
+   "nivel": "facil",
+   "pergunta": "Qual é a capital do Japão?",
+   "certa": "Tóquio",
+   "erradas": [
+    "Pequim",
+    "Seul",
+    "Osaka"
+   ],
+   "curiosidade": "Tóquio é uma das maiores regiões metropolitanas do mundo."
+  },
+  {
+   "id": "geografia-facil-10",
+   "categoria": "geografia",
+   "nivel": "facil",
+   "pergunta": "Qual país tem o formato de uma bota?",
+   "certa": "Itália",
+   "erradas": [
+    "Espanha",
+    "Grécia",
+    "Portugal"
+   ],
+   "curiosidade": "A \"ponta da bota\" fica bem pertinho da ilha da Sicília."
+  },
+  {
+   "id": "geografia-medio-1",
+   "categoria": "geografia",
+   "nivel": "medio",
+   "pergunta": "Qual rio tem o maior volume de água do mundo?",
+   "certa": "Amazonas",
+   "erradas": [
+    "Nilo",
+    "Mississippi",
+    "Yangtzé"
+   ],
+   "curiosidade": "O Amazonas despeja no oceano mais água do que os sete rios seguintes juntos."
+  },
+  {
+   "id": "geografia-medio-2",
+   "categoria": "geografia",
+   "nivel": "medio",
+   "pergunta": "Qual é a capital da Austrália?",
+   "certa": "Camberra",
+   "erradas": [
+    "Sydney",
+    "Melbourne",
+    "Perth"
+   ],
+   "curiosidade": "Muita gente acha que é Sydney, mas Camberra foi escolhida como meio-termo entre Sydney e Melbourne."
+  },
+  {
+   "id": "geografia-medio-3",
+   "categoria": "geografia",
+   "nivel": "medio",
+   "pergunta": "Qual é a montanha mais alta do mundo?",
+   "certa": "Monte Everest",
+   "erradas": [
+    "K2",
+    "Aconcágua",
+    "Kilimanjaro"
+   ],
+   "curiosidade": "O Everest fica no Himalaia, entre o Nepal e a China."
+  },
+  {
+   "id": "geografia-medio-4",
+   "categoria": "geografia",
+   "nivel": "medio",
+   "pergunta": "Qual é o maior deserto quente do mundo?",
+   "certa": "Saara",
+   "erradas": [
+    "Atacama",
+    "Gobi",
+    "Kalahari"
+   ],
+   "curiosidade": "Contando os desertos gelados, o maior de todos é a Antártida."
+  },
+  {
+   "id": "geografia-medio-5",
+   "categoria": "geografia",
+   "nivel": "medio",
+   "pergunta": "Em que país fica Machu Picchu?",
+   "certa": "Peru",
+   "erradas": [
+    "Bolívia",
+    "Chile",
+    "Equador"
+   ],
+   "curiosidade": "A cidade inca fica no alto dos Andes, a cerca de 2.400 metros."
+  },
+  {
+   "id": "geografia-medio-6",
+   "categoria": "geografia",
+   "nivel": "medio",
+   "pergunta": "Qual é a capital do Canadá?",
+   "certa": "Ottawa",
+   "erradas": [
+    "Toronto",
+    "Vancouver",
+    "Montreal"
+   ],
+   "curiosidade": "Toronto é a maior cidade, mas a capital é Ottawa."
+  },
+  {
+   "id": "geografia-medio-7",
+   "categoria": "geografia",
+   "nivel": "medio",
+   "pergunta": "Qual estreito separa a Europa da África?",
+   "certa": "Estreito de Gibraltar",
+   "erradas": [
+    "Estreito de Bósforo",
+    "Estreito de Magalhães",
+    "Estreito de Ormuz"
+   ],
+   "curiosidade": "Em seu ponto mais estreito, tem cerca de 14 km."
+  },
+  {
+   "id": "geografia-medio-8",
+   "categoria": "geografia",
+   "nivel": "medio",
+   "pergunta": "Qual é o maior país da América do Sul?",
+   "certa": "Brasil",
+   "erradas": [
+    "Argentina",
+    "Peru",
+    "Colômbia"
+   ],
+   "curiosidade": "O Brasil faz fronteira com quase todos os países da América do Sul (menos Chile e Equador)."
+  },
+  {
+   "id": "geografia-medio-9",
+   "categoria": "geografia",
+   "nivel": "medio",
+   "pergunta": "Qual é a capital de Portugal?",
+   "certa": "Lisboa",
+   "erradas": [
+    "Porto",
+    "Coimbra",
+    "Braga"
+   ],
+   "curiosidade": "Lisboa fica às margens do rio Tejo."
+  },
+  {
+   "id": "geografia-medio-10",
+   "categoria": "geografia",
+   "nivel": "medio",
+   "pergunta": "Em que oceano fica a ilha de Madagascar?",
+   "certa": "Índico",
+   "erradas": [
+    "Atlântico",
+    "Pacífico",
+    "Ártico"
+   ],
+   "curiosidade": "Madagascar é famosa pelos lêmures, que na natureza vivem praticamente só lá."
+  },
+  {
+   "id": "geografia-dificil-1",
+   "categoria": "geografia",
+   "nivel": "dificil",
+   "pergunta": "Qual é a capital da Turquia?",
+   "certa": "Ancara",
+   "erradas": [
+    "Istambul",
+    "Esmirna",
+    "Antália"
+   ],
+   "curiosidade": "Istambul é a maior cidade, mas a capital é Ancara desde 1923."
+  },
+  {
+   "id": "geografia-dificil-2",
+   "categoria": "geografia",
+   "nivel": "dificil",
+   "pergunta": "Qual lago fica entre o Peru e a Bolívia, a mais de 3.800 metros de altitude?",
+   "certa": "Titicaca",
+   "erradas": [
+    "Vitória",
+    "Baikal",
+    "Tanganica"
+   ],
+   "curiosidade": "É considerado o lago navegável mais alto do mundo."
+  },
+  {
+   "id": "geografia-dificil-3",
+   "categoria": "geografia",
+   "nivel": "dificil",
+   "pergunta": "Qual é o lago mais profundo do mundo?",
+   "certa": "Baikal",
+   "erradas": [
+    "Titicaca",
+    "Superior",
+    "Tanganica"
+   ],
+   "curiosidade": "O Baikal, na Sibéria, tem mais de 1.600 metros de profundidade."
+  },
+  {
+   "id": "geografia-dificil-4",
+   "categoria": "geografia",
+   "nivel": "dificil",
+   "pergunta": "Qual é o menor país do mundo?",
+   "certa": "Vaticano",
+   "erradas": [
+    "Mônaco",
+    "San Marino",
+    "Liechtenstein"
+   ],
+   "curiosidade": "O Vaticano fica dentro da cidade de Roma."
+  },
+  {
+   "id": "geografia-dificil-5",
+   "categoria": "geografia",
+   "nivel": "dificil",
+   "pergunta": "Qual é o deserto mais seco do mundo (fora os polares)?",
+   "certa": "Atacama",
+   "erradas": [
+    "Saara",
+    "Gobi",
+    "Namibe"
+   ],
+   "curiosidade": "Há lugares no Atacama onde quase nunca se registrou chuva."
+  },
+  {
+   "id": "geografia-dificil-6",
+   "categoria": "geografia",
+   "nivel": "dificil",
+   "pergunta": "Qual é a capital da Nova Zelândia?",
+   "certa": "Wellington",
+   "erradas": [
+    "Auckland",
+    "Christchurch",
+    "Sydney"
+   ],
+   "curiosidade": "Auckland é a maior cidade, mas a capital é Wellington."
+  },
+  {
+   "id": "geografia-dificil-7",
+   "categoria": "geografia",
+   "nivel": "dificil",
+   "pergunta": "Qual rio atravessa a cidade de Londres?",
+   "certa": "Tâmisa",
+   "erradas": [
+    "Sena",
+    "Danúbio",
+    "Reno"
+   ],
+   "curiosidade": "A famosa Tower Bridge cruza o Tâmisa."
+  },
+  {
+   "id": "geografia-dificil-8",
+   "categoria": "geografia",
+   "nivel": "dificil",
+   "pergunta": "Qual é a capital do Marrocos?",
+   "certa": "Rabat",
+   "erradas": [
+    "Casablanca",
+    "Marrakech",
+    "Fez"
+   ],
+   "curiosidade": "Casablanca é a maior cidade, mas a capital é Rabat."
+  },
+  {
+   "id": "geografia-dificil-9",
+   "categoria": "geografia",
+   "nivel": "dificil",
+   "pergunta": "Qual é a montanha mais alta das Américas?",
+   "certa": "Aconcágua",
+   "erradas": [
+    "Denali",
+    "Pico da Neblina",
+    "Chimborazo"
+   ],
+   "curiosidade": "O Aconcágua fica na Argentina e tem quase 7.000 metros."
+  },
+  {
+   "id": "geografia-dificil-10",
+   "categoria": "geografia",
+   "nivel": "dificil",
+   "pergunta": "Qual país tem mais ilhas do que qualquer outro (dezenas de milhares)?",
+   "certa": "Suécia",
+   "erradas": [
+    "Japão",
+    "Grécia",
+    "Filipinas"
+   ],
+   "curiosidade": "Calcula-se que a Suécia tenha mais de 200 mil ilhas, a maioria bem pequena."
+  },
+  {
+   "id": "ciencia-facil-1",
+   "categoria": "ciencia",
+   "nivel": "facil",
+   "pergunta": "Qual planeta é conhecido como \"planeta vermelho\"?",
+   "certa": "Marte",
+   "erradas": [
+    "Júpiter",
+    "Vênus",
+    "Saturno"
+   ],
+   "curiosidade": "A cor vem do óxido de ferro (a ferrugem) espalhado pelo solo."
+  },
+  {
+   "id": "ciencia-facil-2",
+   "categoria": "ciencia",
+   "nivel": "facil",
+   "pergunta": "Qual é o maior planeta do Sistema Solar?",
+   "certa": "Júpiter",
+   "erradas": [
+    "Saturno",
+    "Terra",
+    "Netuno"
+   ],
+   "curiosidade": "Caberiam mais de mil planetas Terra dentro de Júpiter."
+  },
+  {
+   "id": "ciencia-facil-3",
+   "categoria": "ciencia",
+   "nivel": "facil",
+   "pergunta": "Qual gás as plantas tiram do ar para fazer fotossíntese?",
+   "certa": "Gás carbônico",
+   "erradas": [
+    "Oxigênio",
+    "Nitrogênio",
+    "Hélio"
+   ],
+   "curiosidade": "Na fotossíntese, as plantas liberam oxigênio."
+  },
+  {
+   "id": "ciencia-facil-4",
+   "categoria": "ciencia",
+   "nivel": "facil",
+   "pergunta": "Qual é o maior órgão do corpo humano?",
+   "certa": "Pele",
+   "erradas": [
+    "Fígado",
+    "Coração",
+    "Intestino"
+   ],
+   "curiosidade": "A pele de um adulto pesa alguns quilos."
+  },
+  {
+   "id": "ciencia-facil-5",
+   "categoria": "ciencia",
+   "nivel": "facil",
+   "pergunta": "A quantos graus Celsius a água ferve, ao nível do mar?",
+   "certa": "100 °C",
+   "erradas": [
+    "50 °C",
+    "80 °C",
+    "120 °C"
+   ],
+   "curiosidade": "No alto de montanhas, a água ferve com menos de 100 °C."
+  },
+  {
+   "id": "ciencia-facil-6",
+   "categoria": "ciencia",
+   "nivel": "facil",
+   "pergunta": "Qual é a estrela mais próxima da Terra?",
+   "certa": "Sol",
+   "erradas": [
+    "Sirius",
+    "Estrela Polar",
+    "Alfa Centauri"
+   ],
+   "curiosidade": "A luz do Sol leva cerca de 8 minutos para chegar até nós."
+  },
+  {
+   "id": "ciencia-facil-7",
+   "categoria": "ciencia",
+   "nivel": "facil",
+   "pergunta": "Quantas patas tem um inseto?",
+   "certa": "6",
+   "erradas": [
+    "4",
+    "8",
+    "10"
+   ],
+   "curiosidade": "Aranhas têm 8 patas e por isso não são insetos."
+  },
+  {
+   "id": "ciencia-facil-8",
+   "categoria": "ciencia",
+   "nivel": "facil",
+   "pergunta": "Qual destes animais é um mamífero?",
+   "certa": "Baleia",
+   "erradas": [
+    "Tubarão",
+    "Pinguim",
+    "Jacaré"
+   ],
+   "curiosidade": "As baleias respiram ar e amamentam os filhotes."
+  },
+  {
+   "id": "ciencia-facil-9",
+   "categoria": "ciencia",
+   "nivel": "facil",
+   "pergunta": "Qual órgão bombeia o sangue pelo corpo?",
+   "certa": "Coração",
+   "erradas": [
+    "Pulmão",
+    "Rim",
+    "Estômago"
+   ],
+   "curiosidade": "O coração bate cerca de 100 mil vezes por dia."
+  },
+  {
+   "id": "ciencia-facil-10",
+   "categoria": "ciencia",
+   "nivel": "facil",
+   "pergunta": "Qual é o satélite natural da Terra?",
+   "certa": "Lua",
+   "erradas": [
+    "Sol",
+    "Marte",
+    "Titã"
+   ],
+   "curiosidade": "A Lua está sempre com a mesma face virada para a Terra."
+  },
+  {
+   "id": "ciencia-medio-1",
+   "categoria": "ciencia",
+   "nivel": "medio",
+   "pergunta": "Qual é a fórmula química da água?",
+   "certa": "H₂O",
+   "erradas": [
+    "CO₂",
+    "O₂",
+    "NaCl"
+   ],
+   "curiosidade": "Cada molécula de água tem dois átomos de hidrogênio e um de oxigênio."
+  },
+  {
+   "id": "ciencia-medio-2",
+   "categoria": "ciencia",
+   "nivel": "medio",
+   "pergunta": "Quantos ossos tem o corpo de um adulto?",
+   "certa": "206",
+   "erradas": [
+    "150",
+    "300",
+    "186"
+   ],
+   "curiosidade": "Os bebês nascem com mais ossos, que depois se juntam."
+  },
+  {
+   "id": "ciencia-medio-3",
+   "categoria": "ciencia",
+   "nivel": "medio",
+   "pergunta": "Qual planeta tem os anéis mais famosos?",
+   "certa": "Saturno",
+   "erradas": [
+    "Júpiter",
+    "Urano",
+    "Marte"
+   ],
+   "curiosidade": "Os anéis são feitos principalmente de pedaços de gelo e rocha."
+  },
+  {
+   "id": "ciencia-medio-4",
+   "categoria": "ciencia",
+   "nivel": "medio",
+   "pergunta": "Qual metal é líquido em temperatura ambiente?",
+   "certa": "Mercúrio",
+   "erradas": [
+    "Chumbo",
+    "Alumínio",
+    "Ferro"
+   ],
+   "curiosidade": "O mercúrio era muito usado em termômetros antigos."
+  },
+  {
+   "id": "ciencia-medio-5",
+   "categoria": "ciencia",
+   "nivel": "medio",
+   "pergunta": "Quem criou a teoria da relatividade?",
+   "certa": "Albert Einstein",
+   "erradas": [
+    "Isaac Newton",
+    "Galileu Galilei",
+    "Nikola Tesla"
+   ],
+   "curiosidade": "A famosa fórmula E = mc² é de Einstein."
+  },
+  {
+   "id": "ciencia-medio-6",
+   "categoria": "ciencia",
+   "nivel": "medio",
+   "pergunta": "Qual é o planeta mais próximo do Sol?",
+   "certa": "Mercúrio",
+   "erradas": [
+    "Vênus",
+    "Marte",
+    "Terra"
+   ],
+   "curiosidade": "Apesar disso, o planeta mais quente é Vênus, por causa da atmosfera densa."
+  },
+  {
+   "id": "ciencia-medio-7",
+   "categoria": "ciencia",
+   "nivel": "medio",
+   "pergunta": "Em qual parte da planta acontece a maior parte da fotossíntese?",
+   "certa": "Folha",
+   "erradas": [
+    "Raiz",
+    "Caule",
+    "Flor"
+   ],
+   "curiosidade": "As folhas são verdes por causa da clorofila."
+  },
+  {
+   "id": "ciencia-medio-8",
+   "categoria": "ciencia",
+   "nivel": "medio",
+   "pergunta": "Qual é o símbolo químico do ouro?",
+   "certa": "Au",
+   "erradas": [
+    "Ag",
+    "Go",
+    "Or"
+   ],
+   "curiosidade": "Vem do latim \"aurum\". Ag é a prata."
+  },
+  {
+   "id": "ciencia-medio-9",
+   "categoria": "ciencia",
+   "nivel": "medio",
+   "pergunta": "Qual vitamina o corpo produz com a luz do sol?",
+   "certa": "Vitamina D",
+   "erradas": [
+    "Vitamina C",
+    "Vitamina A",
+    "Vitamina B12"
+   ],
+   "curiosidade": "A vitamina D ajuda o corpo a absorver o cálcio."
+  },
+  {
+   "id": "ciencia-medio-10",
+   "categoria": "ciencia",
+   "nivel": "medio",
+   "pergunta": "Qual é o animal terrestre mais rápido?",
+   "certa": "Guepardo",
+   "erradas": [
+    "Leão",
+    "Cavalo",
+    "Galgo"
+   ],
+   "curiosidade": "O guepardo pode passar de 100 km/h em pequenas corridas."
+  },
+  {
+   "id": "ciencia-dificil-1",
+   "categoria": "ciencia",
+   "nivel": "dificil",
+   "pergunta": "Qual é o elemento químico mais abundante no universo?",
+   "certa": "Hidrogênio",
+   "erradas": [
+    "Oxigênio",
+    "Hélio",
+    "Carbono"
+   ],
+   "curiosidade": "As estrelas são feitas principalmente de hidrogênio e hélio."
+  },
+  {
+   "id": "ciencia-dificil-2",
+   "categoria": "ciencia",
+   "nivel": "dificil",
+   "pergunta": "Quantos cromossomos tem uma célula humana comum?",
+   "certa": "46",
+   "erradas": [
+    "23",
+    "44",
+    "48"
+   ],
+   "curiosidade": "São 23 pares: metade vem da mãe e metade do pai."
+  },
+  {
+   "id": "ciencia-dificil-3",
+   "categoria": "ciencia",
+   "nivel": "dificil",
+   "pergunta": "Quem descobriu a penicilina?",
+   "certa": "Alexander Fleming",
+   "erradas": [
+    "Louis Pasteur",
+    "Marie Curie",
+    "Charles Darwin"
+   ],
+   "curiosidade": "Fleming percebeu, em 1928, que um mofo matava bactérias."
+  },
+  {
+   "id": "ciencia-dificil-4",
+   "categoria": "ciencia",
+   "nivel": "dificil",
+   "pergunta": "Qual é a velocidade aproximada da luz no vácuo?",
+   "certa": "300 mil km por segundo",
+   "erradas": [
+    "30 mil km por segundo",
+    "3 mil km por segundo",
+    "3 milhões de km por segundo"
+   ],
+   "curiosidade": "A luz daria mais de 7 voltas na Terra em um segundo."
+  },
+  {
+   "id": "ciencia-dificil-5",
+   "categoria": "ciencia",
+   "nivel": "dificil",
+   "pergunta": "Qual é o osso mais longo do corpo humano?",
+   "certa": "Fêmur",
+   "erradas": [
+    "Tíbia",
+    "Úmero",
+    "Rádio"
+   ],
+   "curiosidade": "O fêmur fica na coxa."
+  },
+  {
+   "id": "ciencia-dificil-6",
+   "categoria": "ciencia",
+   "nivel": "dificil",
+   "pergunta": "Qual planeta gira praticamente \"deitado\"?",
+   "certa": "Urano",
+   "erradas": [
+    "Netuno",
+    "Vênus",
+    "Saturno"
+   ],
+   "curiosidade": "O eixo de Urano é inclinado quase 98 graus."
+  },
+  {
+   "id": "ciencia-dificil-7",
+   "categoria": "ciencia",
+   "nivel": "dificil",
+   "pergunta": "Qual gás existe em maior quantidade no ar que respiramos?",
+   "certa": "Nitrogênio",
+   "erradas": [
+    "Oxigênio",
+    "Gás carbônico",
+    "Argônio"
+   ],
+   "curiosidade": "O nitrogênio é cerca de 78% do ar; o oxigênio, cerca de 21%."
+  },
+  {
+   "id": "ciencia-dificil-8",
+   "categoria": "ciencia",
+   "nivel": "dificil",
+   "pergunta": "Quem foi a primeira pessoa a ganhar dois Prêmios Nobel?",
+   "certa": "Marie Curie",
+   "erradas": [
+    "Albert Einstein",
+    "Linus Pauling",
+    "Niels Bohr"
+   ],
+   "curiosidade": "Ela ganhou o de Física (1903) e o de Química (1911)."
+  },
+  {
+   "id": "ciencia-dificil-9",
+   "categoria": "ciencia",
+   "nivel": "dificil",
+   "pergunta": "Qual é a unidade de medida de força no Sistema Internacional?",
+   "certa": "Newton",
+   "erradas": [
+    "Joule",
+    "Watt",
+    "Pascal"
+   ],
+   "curiosidade": "O nome homenageia o cientista Isaac Newton."
+  },
+  {
+   "id": "ciencia-dificil-10",
+   "categoria": "ciencia",
+   "nivel": "dificil",
+   "pergunta": "Qual é o menor osso do corpo humano?",
+   "certa": "Estribo",
+   "erradas": [
+    "Martelo",
+    "Bigorna",
+    "Falange"
+   ],
+   "curiosidade": "O estribo fica dentro do ouvido e tem só alguns milímetros."
+  },
+  {
+   "id": "historia-facil-1",
+   "categoria": "historia",
+   "nivel": "facil",
+   "pergunta": "Quem foi o primeiro ser humano a pisar na Lua?",
+   "certa": "Neil Armstrong",
+   "erradas": [
+    "Buzz Aldrin",
+    "Yuri Gagarin",
+    "Michael Collins"
+   ],
+   "curiosidade": "Foi em 1969, na missão Apollo 11."
+  },
+  {
+   "id": "historia-facil-2",
+   "categoria": "historia",
+   "nivel": "facil",
+   "pergunta": "Que povo antigo construiu as pirâmides de Gizé?",
+   "certa": "Egípcios",
+   "erradas": [
+    "Romanos",
+    "Gregos",
+    "Maias"
+   ],
+   "curiosidade": "As pirâmides eram túmulos dos faraós."
+  },
+  {
+   "id": "historia-facil-3",
+   "categoria": "historia",
+   "nivel": "facil",
+   "pergunta": "Qual navegador chegou à América em 1492?",
+   "certa": "Cristóvão Colombo",
+   "erradas": [
+    "Pedro Álvares Cabral",
+    "Vasco da Gama",
+    "Américo Vespúcio"
+   ],
+   "curiosidade": "Colombo achava que tinha chegado às Índias."
+  },
+  {
+   "id": "historia-facil-4",
+   "categoria": "historia",
+   "nivel": "facil",
+   "pergunta": "Em que cidade fica o Coliseu, onde lutavam os gladiadores?",
+   "certa": "Roma",
+   "erradas": [
+    "Atenas",
+    "Paris",
+    "Cairo"
+   ],
+   "curiosidade": "O Coliseu tinha lugar para dezenas de milhares de pessoas."
+  },
+  {
+   "id": "historia-facil-5",
+   "categoria": "historia",
+   "nivel": "facil",
+   "pergunta": "Quem pintou a Mona Lisa?",
+   "certa": "Leonardo da Vinci",
+   "erradas": [
+    "Michelangelo",
+    "Van Gogh",
+    "Picasso"
+   ],
+   "curiosidade": "O quadro fica no Museu do Louvre, em Paris."
+  },
+  {
+   "id": "historia-facil-6",
+   "categoria": "historia",
+   "nivel": "facil",
+   "pergunta": "Que povo navegava em barcos chamados drakkars?",
+   "certa": "Vikings",
+   "erradas": [
+    "Romanos",
+    "Egípcios",
+    "Astecas"
+   ],
+   "curiosidade": "Os vikings vinham da Escandinávia."
+  },
+  {
+   "id": "historia-facil-7",
+   "categoria": "historia",
+   "nivel": "facil",
+   "pergunta": "Em que país fica a Grande Muralha?",
+   "certa": "China",
+   "erradas": [
+    "Japão",
+    "Índia",
+    "Mongólia"
+   ],
+   "curiosidade": "A muralha foi construída e reconstruída durante muitos séculos."
+  },
+  {
+   "id": "historia-facil-8",
+   "categoria": "historia",
+   "nivel": "facil",
+   "pergunta": "Que guerra terminou em 1945?",
+   "certa": "Segunda Guerra Mundial",
+   "erradas": [
+    "Primeira Guerra Mundial",
+    "Guerra do Vietnã",
+    "Guerra da Coreia"
+   ],
+   "curiosidade": "A Segunda Guerra começou em 1939."
+  },
+  {
+   "id": "historia-facil-9",
+   "categoria": "historia",
+   "nivel": "facil",
+   "pergunta": "Com qual invenção Santos Dumont voou em Paris, em 1906?",
+   "certa": "14-Bis",
+   "erradas": [
+    "Zepelim",
+    "Helicóptero",
+    "Foguete"
+   ],
+   "curiosidade": "Santos Dumont também ajudou a popularizar o relógio de pulso."
+  },
+  {
+   "id": "historia-facil-10",
+   "categoria": "historia",
+   "nivel": "facil",
+   "pergunta": "Em que país começaram os Jogos Olímpicos da Antiguidade?",
+   "certa": "Grécia",
+   "erradas": [
+    "Itália",
+    "Egito",
+    "China"
+   ],
+   "curiosidade": "Os jogos aconteciam na cidade de Olímpia."
+  },
+  {
+   "id": "historia-medio-1",
+   "categoria": "historia",
+   "nivel": "medio",
+   "pergunta": "Em que ano caiu o Muro de Berlim?",
+   "certa": "1989",
+   "erradas": [
+    "1961",
+    "1975",
+    "1991"
+   ],
+   "curiosidade": "O muro dividiu a cidade de Berlim por 28 anos."
+  },
+  {
+   "id": "historia-medio-2",
+   "categoria": "historia",
+   "nivel": "medio",
+   "pergunta": "Qual navio afundou em 1912 depois de bater num iceberg?",
+   "certa": "Titanic",
+   "erradas": [
+    "Lusitânia",
+    "Britannic",
+    "Queen Mary"
+   ],
+   "curiosidade": "O Titanic afundou na sua primeira viagem."
+  },
+  {
+   "id": "historia-medio-3",
+   "categoria": "historia",
+   "nivel": "medio",
+   "pergunta": "Quem liderou a luta não violenta pela independência da Índia?",
+   "certa": "Mahatma Gandhi",
+   "erradas": [
+    "Jawaharlal Nehru",
+    "Buda",
+    "Dalai Lama"
+   ],
+   "curiosidade": "A Índia ficou independente em 1947."
+  },
+  {
+   "id": "historia-medio-4",
+   "categoria": "historia",
+   "nivel": "medio",
+   "pergunta": "Napoleão Bonaparte foi imperador de qual país?",
+   "certa": "França",
+   "erradas": [
+    "Rússia",
+    "Espanha",
+    "Áustria"
+   ],
+   "curiosidade": "Napoleão nasceu na ilha de Córsega."
+  },
+  {
+   "id": "historia-medio-5",
+   "categoria": "historia",
+   "nivel": "medio",
+   "pergunta": "Qual cidade romana foi coberta pela erupção do Vesúvio no ano 79?",
+   "certa": "Pompeia",
+   "erradas": [
+    "Atenas",
+    "Cartago",
+    "Troia"
+   ],
+   "curiosidade": "As cinzas preservaram a cidade, que hoje pode ser visitada."
+  },
+  {
+   "id": "historia-medio-6",
+   "categoria": "historia",
+   "nivel": "medio",
+   "pergunta": "Qual país mandou o primeiro ser humano ao espaço?",
+   "certa": "União Soviética",
+   "erradas": [
+    "Estados Unidos",
+    "China",
+    "França"
+   ],
+   "curiosidade": "Yuri Gagarin foi ao espaço em 1961."
+  },
+  {
+   "id": "historia-medio-7",
+   "categoria": "historia",
+   "nivel": "medio",
+   "pergunta": "Quem escreveu \"Os Lusíadas\"?",
+   "certa": "Luís de Camões",
+   "erradas": [
+    "Fernando Pessoa",
+    "Eça de Queirós",
+    "José Saramago"
+   ],
+   "curiosidade": "O poema conta a viagem de Vasco da Gama às Índias."
+  },
+  {
+   "id": "historia-medio-8",
+   "categoria": "historia",
+   "nivel": "medio",
+   "pergunta": "Em que século aconteceu a Revolução Francesa?",
+   "certa": "Século XVIII",
+   "erradas": [
+    "Século XVI",
+    "Século XVII",
+    "Século XIX"
+   ],
+   "curiosidade": "A Revolução começou em 1789, com a queda da Bastilha."
+  },
+  {
+   "id": "historia-medio-9",
+   "categoria": "historia",
+   "nivel": "medio",
+   "pergunta": "Que povo construiu Machu Picchu?",
+   "certa": "Incas",
+   "erradas": [
+    "Maias",
+    "Astecas",
+    "Olmecas"
+   ],
+   "curiosidade": "A cidade só ficou famosa no mundo todo em 1911."
+  },
+  {
+   "id": "historia-medio-10",
+   "categoria": "historia",
+   "nivel": "medio",
+   "pergunta": "Qual foi o primeiro animal a dar voltas em torno da Terra?",
+   "certa": "A cadela Laika",
+   "erradas": [
+    "O macaco Albert",
+    "A gata Félicette",
+    "O chimpanzé Ham"
+   ],
+   "curiosidade": "Laika foi ao espaço em 1957, na nave soviética Sputnik 2."
+  },
+  {
+   "id": "historia-dificil-1",
+   "categoria": "historia",
+   "nivel": "dificil",
+   "pergunta": "Qual faraó ficou famoso pela tumba encontrada quase intacta em 1922?",
+   "certa": "Tutancâmon",
+   "erradas": [
+    "Ramsés II",
+    "Quéops",
+    "Akhenaton"
+   ],
+   "curiosidade": "A máscara de ouro de Tutancâmon é um dos objetos mais famosos do Egito."
+  },
+  {
+   "id": "historia-dificil-2",
+   "categoria": "historia",
+   "nivel": "dificil",
+   "pergunta": "Quem foi o primeiro presidente dos Estados Unidos?",
+   "certa": "George Washington",
+   "erradas": [
+    "Abraham Lincoln",
+    "Thomas Jefferson",
+    "John Adams"
+   ],
+   "curiosidade": "A capital Washington recebeu esse nome em sua homenagem."
+  },
+  {
+   "id": "historia-dificil-3",
+   "categoria": "historia",
+   "nivel": "dificil",
+   "pergunta": "Em que ano começou a Primeira Guerra Mundial?",
+   "certa": "1914",
+   "erradas": [
+    "1918",
+    "1939",
+    "1905"
+   ],
+   "curiosidade": "A guerra durou até 1918."
+  },
+  {
+   "id": "historia-dificil-4",
+   "categoria": "historia",
+   "nivel": "dificil",
+   "pergunta": "Qual líder romano ficou famoso pela frase \"Vim, vi e venci\"?",
+   "certa": "Júlio César",
+   "erradas": [
+    "Nero",
+    "Augusto",
+    "Marco Aurélio"
+   ],
+   "curiosidade": "Ele teria dito a frase depois de uma vitória muito rápida."
+  },
+  {
+   "id": "historia-dificil-5",
+   "categoria": "historia",
+   "nivel": "dificil",
+   "pergunta": "Zumbi foi líder de qual quilombo?",
+   "certa": "Palmares",
+   "erradas": [
+    "Canudos",
+    "Contestado",
+    "Farroupilha"
+   ],
+   "curiosidade": "O Dia da Consciência Negra, 20 de novembro, lembra a morte de Zumbi."
+  },
+  {
+   "id": "historia-dificil-6",
+   "categoria": "historia",
+   "nivel": "dificil",
+   "pergunta": "Que invenção de Gutenberg, por volta de 1450, mudou a Europa?",
+   "certa": "A prensa de tipos móveis",
+   "erradas": [
+    "O telescópio",
+    "A bússola",
+    "O relógio mecânico"
+   ],
+   "curiosidade": "Com ela, os livros ficaram muito mais baratos e fáceis de fazer."
+  },
+  {
+   "id": "historia-dificil-7",
+   "categoria": "historia",
+   "nivel": "dificil",
+   "pergunta": "Qual missão levou os primeiros seres humanos à Lua?",
+   "certa": "Apollo 11",
+   "erradas": [
+    "Apollo 13",
+    "Gemini 4",
+    "Vostok 1"
+   ],
+   "curiosidade": "A Apollo 11 pousou na Lua em julho de 1969."
+  },
+  {
+   "id": "historia-dificil-8",
+   "categoria": "historia",
+   "nivel": "dificil",
+   "pergunta": "Que guerra colocou Brasil, Argentina e Uruguai contra o Paraguai?",
+   "certa": "Guerra da Tríplice Aliança",
+   "erradas": [
+    "Guerra dos Farrapos",
+    "Guerra de Canudos",
+    "Guerra da Cisplatina"
+   ],
+   "curiosidade": "No Brasil ela é mais conhecida como Guerra do Paraguai (1864 a 1870)."
+  },
+  {
+   "id": "historia-dificil-9",
+   "categoria": "historia",
+   "nivel": "dificil",
+   "pergunta": "Que rainha governou o Reino Unido por cerca de 63 anos, no século XIX?",
+   "certa": "Rainha Vitória",
+   "erradas": [
+    "Elizabeth I",
+    "Maria Antonieta",
+    "Rainha Ana"
+   ],
+   "curiosidade": "Esse período ficou conhecido como \"Era Vitoriana\"."
+  },
+  {
+   "id": "historia-dificil-10",
+   "categoria": "historia",
+   "nivel": "dificil",
+   "pergunta": "Qual cidade foi a capital do Império Bizantino?",
+   "certa": "Constantinopla",
+   "erradas": [
+    "Roma",
+    "Atenas",
+    "Alexandria"
+   ],
+   "curiosidade": "Hoje a cidade se chama Istambul, na Turquia."
+  },
+  {
+   "id": "esportes-facil-1",
+   "categoria": "esportes",
+   "nivel": "facil",
+   "pergunta": "Quantos jogadores um time de futebol tem em campo?",
+   "certa": "11",
+   "erradas": [
+    "10",
+    "9",
+    "12"
+   ],
+   "curiosidade": "Um deles é o goleiro, o único que pode pegar a bola com as mãos na área."
+  },
+  {
+   "id": "esportes-facil-2",
+   "categoria": "esportes",
+   "nivel": "facil",
+   "pergunta": "Qual esporte se joga com raquete e peteca?",
+   "certa": "Badminton",
+   "erradas": [
+    "Tênis",
+    "Squash",
+    "Pingue-pongue"
+   ],
+   "curiosidade": "A peteca do badminton pode passar de 300 km/h."
+  },
+  {
+   "id": "esportes-facil-3",
+   "categoria": "esportes",
+   "nivel": "facil",
+   "pergunta": "Qual jogador brasileiro ficou conhecido como \"Rei do Futebol\"?",
+   "certa": "Pelé",
+   "erradas": [
+    "Zico",
+    "Ronaldo",
+    "Garrincha"
+   ],
+   "curiosidade": "Pelé ganhou três Copas do Mundo com o Brasil."
+  },
+  {
+   "id": "esportes-facil-4",
+   "categoria": "esportes",
+   "nivel": "facil",
+   "pergunta": "Em qual esporte se faz uma \"cesta\"?",
+   "certa": "Basquete",
+   "erradas": [
+    "Vôlei",
+    "Handebol",
+    "Futebol"
+   ],
+   "curiosidade": "O basquete foi inventado nos Estados Unidos em 1891."
+  },
+  {
+   "id": "esportes-facil-5",
+   "categoria": "esportes",
+   "nivel": "facil",
+   "pergunta": "Qual esporte é jogado na piscina, com bola e gols?",
+   "certa": "Polo aquático",
+   "erradas": [
+    "Nado artístico",
+    "Remo",
+    "Surfe"
+   ],
+   "curiosidade": "Os jogadores não podem encostar no fundo da piscina."
+  },
+  {
+   "id": "esportes-facil-6",
+   "categoria": "esportes",
+   "nivel": "facil",
+   "pergunta": "De quantos em quantos anos acontecem os Jogos Olímpicos de Verão?",
+   "certa": "4",
+   "erradas": [
+    "2",
+    "3",
+    "5"
+   ],
+   "curiosidade": "Os Jogos de Inverno também acontecem a cada 4 anos, intercalados."
+  },
+  {
+   "id": "esportes-facil-7",
+   "categoria": "esportes",
+   "nivel": "facil",
+   "pergunta": "Quantos anéis tem o símbolo dos Jogos Olímpicos?",
+   "certa": "5",
+   "erradas": [
+    "4",
+    "6",
+    "7"
+   ],
+   "curiosidade": "Os anéis representam a união dos continentes."
+  },
+  {
+   "id": "esportes-facil-8",
+   "categoria": "esportes",
+   "nivel": "facil",
+   "pergunta": "Em que categoria de corrida Ayrton Senna foi campeão mundial?",
+   "certa": "Fórmula 1",
+   "erradas": [
+    "MotoGP",
+    "Rali",
+    "Stock Car"
+   ],
+   "curiosidade": "Senna foi tricampeão mundial de Fórmula 1."
+  },
+  {
+   "id": "esportes-facil-9",
+   "categoria": "esportes",
+   "nivel": "facil",
+   "pergunta": "Em que esporte se usa um taco para acertar a bola em buracos no gramado?",
+   "certa": "Golfe",
+   "erradas": [
+    "Críquete",
+    "Hóquei",
+    "Beisebol"
+   ],
+   "curiosidade": "Acertar o buraco com uma tacada só se chama \"hole in one\"."
+  },
+  {
+   "id": "esportes-facil-10",
+   "categoria": "esportes",
+   "nivel": "facil",
+   "pergunta": "Quantos jogadores de cada time ficam em quadra no vôlei?",
+   "certa": "6",
+   "erradas": [
+    "5",
+    "7",
+    "8"
+   ],
+   "curiosidade": "O líbero usa uma camisa de cor diferente."
+  },
+  {
+   "id": "esportes-medio-1",
+   "categoria": "esportes",
+   "nivel": "medio",
+   "pergunta": "Em que ano o Brasil ganhou sua primeira Copa do Mundo?",
+   "certa": "1958",
+   "erradas": [
+    "1950",
+    "1962",
+    "1970"
+   ],
+   "curiosidade": "Foi na Suécia, e Pelé tinha só 17 anos."
+  },
+  {
+   "id": "esportes-medio-2",
+   "categoria": "esportes",
+   "nivel": "medio",
+   "pergunta": "Que país sediou a Copa do Mundo de 2014?",
+   "certa": "Brasil",
+   "erradas": [
+    "Alemanha",
+    "África do Sul",
+    "Rússia"
+   ],
+   "curiosidade": "O Brasil também sediou a Copa de 1950."
+  },
+  {
+   "id": "esportes-medio-3",
+   "categoria": "esportes",
+   "nivel": "medio",
+   "pergunta": "Quantos minutos dura uma partida de futebol, sem acréscimos?",
+   "certa": "90",
+   "erradas": [
+    "80",
+    "100",
+    "120"
+   ],
+   "curiosidade": "São dois tempos de 45 minutos."
+  },
+  {
+   "id": "esportes-medio-4",
+   "categoria": "esportes",
+   "nivel": "medio",
+   "pergunta": "Qual é a distância de uma maratona?",
+   "certa": "42,195 km",
+   "erradas": [
+    "21 km",
+    "40 km",
+    "50 km"
+   ],
+   "curiosidade": "Uma \"meia maratona\" tem pouco mais de 21 km."
+  },
+  {
+   "id": "esportes-medio-5",
+   "categoria": "esportes",
+   "nivel": "medio",
+   "pergunta": "Qual tenista brasileiro foi número 1 do mundo e ganhou Roland Garros três vezes?",
+   "certa": "Gustavo Kuerten",
+   "erradas": [
+    "Fernando Meligeni",
+    "Thomaz Bellucci",
+    "Marcelo Melo"
+   ],
+   "curiosidade": "Guga desenhou um coração no saibro de Roland Garros em 2001."
+  },
+  {
+   "id": "esportes-medio-6",
+   "categoria": "esportes",
+   "nivel": "medio",
+   "pergunta": "Em que país nasceu o judô?",
+   "certa": "Japão",
+   "erradas": [
+    "China",
+    "Coreia do Sul",
+    "Brasil"
+   ],
+   "curiosidade": "Judô quer dizer \"caminho suave\" em japonês."
+  },
+  {
+   "id": "esportes-medio-7",
+   "categoria": "esportes",
+   "nivel": "medio",
+   "pergunta": "Qual arte brasileira mistura luta, música e movimentos de dança?",
+   "certa": "Capoeira",
+   "erradas": [
+    "Jiu-jítsu",
+    "Muay thai",
+    "Esgrima"
+   ],
+   "curiosidade": "A capoeira é Patrimônio Cultural Imaterial da Humanidade."
+  },
+  {
+   "id": "esportes-medio-8",
+   "categoria": "esportes",
+   "nivel": "medio",
+   "pergunta": "No basquete, quanto vale uma cesta feita de trás da linha mais distante?",
+   "certa": "3 pontos",
+   "erradas": [
+    "2 pontos",
+    "1 ponto",
+    "4 pontos"
+   ],
+   "curiosidade": "O lance livre vale 1 ponto."
+  },
+  {
+   "id": "esportes-medio-9",
+   "categoria": "esportes",
+   "nivel": "medio",
+   "pergunta": "Qual nadador ganhou 23 medalhas de ouro olímpicas?",
+   "certa": "Michael Phelps",
+   "erradas": [
+    "Mark Spitz",
+    "Ryan Lochte",
+    "Caeleb Dressel"
+   ],
+   "curiosidade": "Phelps é o atleta com mais medalhas olímpicas da história."
+  },
+  {
+   "id": "esportes-medio-10",
+   "categoria": "esportes",
+   "nivel": "medio",
+   "pergunta": "Qual país ganhou a primeira Copa do Mundo, em 1930?",
+   "certa": "Uruguai",
+   "erradas": [
+    "Brasil",
+    "Argentina",
+    "Itália"
+   ],
+   "curiosidade": "O Uruguai também foi o país-sede dessa primeira Copa."
+  },
+  {
+   "id": "esportes-dificil-1",
+   "categoria": "esportes",
+   "nivel": "dificil",
+   "pergunta": "Em que cidade aconteceram os Jogos Olímpicos de 2016?",
+   "certa": "Rio de Janeiro",
+   "erradas": [
+    "Londres",
+    "Tóquio",
+    "Pequim"
+   ],
+   "curiosidade": "Foram os primeiros Jogos Olímpicos na América do Sul."
+  },
+  {
+   "id": "esportes-dificil-2",
+   "categoria": "esportes",
+   "nivel": "dificil",
+   "pergunta": "Contra qual seleção o Brasil jogou a final da Copa de 1970?",
+   "certa": "Itália",
+   "erradas": [
+    "Alemanha",
+    "Uruguai",
+    "Holanda"
+   ],
+   "curiosidade": "O Brasil venceu por 4 a 1 e ficou com a taça Jules Rimet para sempre."
+  },
+  {
+   "id": "esportes-dificil-3",
+   "categoria": "esportes",
+   "nivel": "dificil",
+   "pergunta": "Qual foi o primeiro brasileiro campeão mundial de Fórmula 1?",
+   "certa": "Emerson Fittipaldi",
+   "erradas": [
+    "Nelson Piquet",
+    "Ayrton Senna",
+    "Rubens Barrichello"
+   ],
+   "curiosidade": "Emerson foi campeão em 1972 e 1974."
+  },
+  {
+   "id": "esportes-dificil-4",
+   "categoria": "esportes",
+   "nivel": "dificil",
+   "pergunta": "Quantos jogadores de cada time ficam em campo no rúgbi union?",
+   "certa": "15",
+   "erradas": [
+    "11",
+    "13",
+    "12"
+   ],
+   "curiosidade": "O rúgbi de sete, mais rápido, entrou nas Olimpíadas em 2016."
+  },
+  {
+   "id": "esportes-dificil-5",
+   "categoria": "esportes",
+   "nivel": "dificil",
+   "pergunta": "Em que país nasceu o críquete?",
+   "certa": "Inglaterra",
+   "erradas": [
+    "Índia",
+    "Austrália",
+    "Jamaica"
+   ],
+   "curiosidade": "Hoje o críquete é paixão nacional na Índia."
+  },
+  {
+   "id": "esportes-dificil-6",
+   "categoria": "esportes",
+   "nivel": "dificil",
+   "pergunta": "Quem correu os 100 metros rasos em 9,58 segundos, em 2009?",
+   "certa": "Usain Bolt",
+   "erradas": [
+    "Yohan Blake",
+    "Asafa Powell",
+    "Carl Lewis"
+   ],
+   "curiosidade": "Bolt é jamaicano e foi campeão olímpico dos 100 m três vezes seguidas."
+  },
+  {
+   "id": "esportes-dificil-7",
+   "categoria": "esportes",
+   "nivel": "dificil",
+   "pergunta": "Quem marcou o famoso gol de mão na Copa de 1986?",
+   "certa": "Diego Maradona",
+   "erradas": [
+    "Lionel Messi",
+    "Pelé",
+    "Zinedine Zidane"
+   ],
+   "curiosidade": "Maradona chamou o lance de \"a mão de Deus\"."
+  },
+  {
+   "id": "esportes-dificil-8",
+   "categoria": "esportes",
+   "nivel": "dificil",
+   "pergunta": "No tênis, como se chama o placar de 40 a 40?",
+   "certa": "Iguais",
+   "erradas": [
+    "Vantagem",
+    "Zero",
+    "Tie-break"
+   ],
+   "curiosidade": "Em inglês, esse placar é chamado de \"deuce\"."
+  },
+  {
+   "id": "esportes-dificil-9",
+   "categoria": "esportes",
+   "nivel": "dificil",
+   "pergunta": "Qual ginasta brasileira ganhou ouro no salto nos Jogos de Tóquio?",
+   "certa": "Rebeca Andrade",
+   "erradas": [
+    "Daiane dos Santos",
+    "Jade Barbosa",
+    "Flávia Saraiva"
+   ],
+   "curiosidade": "Foi o primeiro ouro olímpico de uma ginasta brasileira."
+  },
+  {
+   "id": "esportes-dificil-10",
+   "categoria": "esportes",
+   "nivel": "dificil",
+   "pergunta": "Em que modalidade se usam florete, espada e sabre?",
+   "certa": "Esgrima",
+   "erradas": [
+    "Tiro com arco",
+    "Pentatlo",
+    "Kendô"
+   ],
+   "curiosidade": "A esgrima está em todos os Jogos Olímpicos modernos desde 1896."
+  },
+  {
+   "id": "cinema-facil-1",
+   "categoria": "cinema",
+   "nivel": "facil",
+   "pergunta": "Qual é o boneco de madeira cujo nariz cresce quando ele mente?",
+   "certa": "Pinóquio",
+   "erradas": [
+    "Peter Pan",
+    "Aladdin",
+    "Woody"
+   ],
+   "curiosidade": "A história de Pinóquio foi escrita pelo italiano Carlo Collodi."
+  },
+  {
+   "id": "cinema-facil-2",
+   "categoria": "cinema",
+   "nivel": "facil",
+   "pergunta": "Em \"O Rei Leão\", qual é o nome do leãozinho?",
+   "certa": "Simba",
+   "erradas": [
+    "Mufasa",
+    "Scar",
+    "Nala"
+   ],
+   "curiosidade": "\"Simba\" quer dizer \"leão\" em suaíli."
+  },
+  {
+   "id": "cinema-facil-3",
+   "categoria": "cinema",
+   "nivel": "facil",
+   "pergunta": "Qual super-herói é conhecido como \"o Homem-Morcego\"?",
+   "certa": "Batman",
+   "erradas": [
+    "Super-Homem",
+    "Homem-Aranha",
+    "Flash"
+   ],
+   "curiosidade": "O Batman protege a cidade de Gotham."
+  },
+  {
+   "id": "cinema-facil-4",
+   "categoria": "cinema",
+   "nivel": "facil",
+   "pergunta": "Qual princesa perdeu um sapatinho de cristal?",
+   "certa": "Cinderela",
+   "erradas": [
+    "Branca de Neve",
+    "Bela",
+    "Rapunzel"
+   ],
+   "curiosidade": "O encanto acabava à meia-noite."
+  },
+  {
+   "id": "cinema-facil-5",
+   "categoria": "cinema",
+   "nivel": "facil",
+   "pergunta": "Em \"Toy Story\", qual é o nome do boneco astronauta?",
+   "certa": "Buzz Lightyear",
+   "erradas": [
+    "Woody",
+    "Rex",
+    "Slinky"
+   ],
+   "curiosidade": "O bordão dele é \"Ao infinito e além!\"."
+  },
+  {
+   "id": "cinema-facil-6",
+   "categoria": "cinema",
+   "nivel": "facil",
+   "pergunta": "Qual é o nome do ogro verde que mora num pântano?",
+   "certa": "Shrek",
+   "erradas": [
+    "Grinch",
+    "Hulk",
+    "Gru"
+   ],
+   "curiosidade": "O melhor amigo dele é um burro que não para de falar."
+  },
+  {
+   "id": "cinema-facil-7",
+   "categoria": "cinema",
+   "nivel": "facil",
+   "pergunta": "Qual bruxo tem uma cicatriz em forma de raio na testa?",
+   "certa": "Harry Potter",
+   "erradas": [
+    "Rony Weasley",
+    "Gandalf",
+    "Merlin"
+   ],
+   "curiosidade": "Harry estuda na escola de magia de Hogwarts."
+  },
+  {
+   "id": "cinema-facil-8",
+   "categoria": "cinema",
+   "nivel": "facil",
+   "pergunta": "Como se chama o peixe-palhaço que se perde no oceano?",
+   "certa": "Nemo",
+   "erradas": [
+    "Dory",
+    "Marlin",
+    "Gill"
+   ],
+   "curiosidade": "Marlin, o pai de Nemo, atravessa o oceano para encontrá-lo."
+  },
+  {
+   "id": "cinema-facil-9",
+   "categoria": "cinema",
+   "nivel": "facil",
+   "pergunta": "Na Turma da Mônica, quem é a dona do coelho Sansão?",
+   "certa": "Mônica",
+   "erradas": [
+    "Magali",
+    "Cebolinha",
+    "Cascão"
+   ],
+   "curiosidade": "A Turma da Mônica foi criada por Mauricio de Sousa."
+  },
+  {
+   "id": "cinema-facil-10",
+   "categoria": "cinema",
+   "nivel": "facil",
+   "pergunta": "Qual personagem de \"Frozen\" tem poderes de gelo?",
+   "certa": "Elsa",
+   "erradas": [
+    "Anna",
+    "Olaf",
+    "Moana"
+   ],
+   "curiosidade": "A música \"Livre estou\" ficou famosa no mundo todo."
+  },
+  {
+   "id": "cinema-medio-1",
+   "categoria": "cinema",
+   "nivel": "medio",
+   "pergunta": "Quem dirigiu o filme \"Tubarão\", de 1975?",
+   "certa": "Steven Spielberg",
+   "erradas": [
+    "George Lucas",
+    "James Cameron",
+    "Martin Scorsese"
+   ],
+   "curiosidade": "O tubarão mecânico quebrava tanto que aparece pouco no filme."
+  },
+  {
+   "id": "cinema-medio-2",
+   "categoria": "cinema",
+   "nivel": "medio",
+   "pergunta": "Em que filme se diz \"Que a Força esteja com você\"?",
+   "certa": "Star Wars",
+   "erradas": [
+    "Star Trek",
+    "Matrix",
+    "Avatar"
+   ],
+   "curiosidade": "No Brasil, a saga também é chamada de \"Guerra nas Estrelas\"."
+  },
+  {
+   "id": "cinema-medio-3",
+   "categoria": "cinema",
+   "nivel": "medio",
+   "pergunta": "Em qual filme brasileiro aparece o personagem Zé Pequeno?",
+   "certa": "Cidade de Deus",
+   "erradas": [
+    "Tropa de Elite",
+    "Central do Brasil",
+    "O Auto da Compadecida"
+   ],
+   "curiosidade": "O filme foi indicado a quatro prêmios Oscar."
+  },
+  {
+   "id": "cinema-medio-4",
+   "categoria": "cinema",
+   "nivel": "medio",
+   "pergunta": "Em \"O Auto da Compadecida\", quem é o grande amigo de Chicó?",
+   "certa": "João Grilo",
+   "erradas": [
+    "Zé Pequeno",
+    "Lampião",
+    "Jeca Tatu"
+   ],
+   "curiosidade": "\"Não sei, só sei que foi assim\" é a frase famosa do Chicó."
+  },
+  {
+   "id": "cinema-medio-5",
+   "categoria": "cinema",
+   "nivel": "medio",
+   "pergunta": "Qual é o vilão de \"Harry Potter\" cujo nome muitos têm medo de dizer?",
+   "certa": "Voldemort",
+   "erradas": [
+    "Draco Malfoy",
+    "Sirius Black",
+    "Dumbledore"
+   ],
+   "curiosidade": "Muitos personagens o chamam de \"Você-Sabe-Quem\"."
+  },
+  {
+   "id": "cinema-medio-6",
+   "categoria": "cinema",
+   "nivel": "medio",
+   "pergunta": "Quem interpretou Jack no filme \"Titanic\", de 1997?",
+   "certa": "Leonardo DiCaprio",
+   "erradas": [
+    "Brad Pitt",
+    "Tom Cruise",
+    "Johnny Depp"
+   ],
+   "curiosidade": "\"Titanic\" ganhou 11 prêmios Oscar."
+  },
+  {
+   "id": "cinema-medio-7",
+   "categoria": "cinema",
+   "nivel": "medio",
+   "pergunta": "Qual robozinho da Pixar limpa a Terra sozinho?",
+   "certa": "WALL·E",
+   "erradas": [
+    "EVA",
+    "R2-D2",
+    "Baymax"
+   ],
+   "curiosidade": "O WALL·E quase não fala no filme."
+  },
+  {
+   "id": "cinema-medio-8",
+   "categoria": "cinema",
+   "nivel": "medio",
+   "pergunta": "Qual desenho mostra uma família amarela que mora em Springfield?",
+   "certa": "Os Simpsons",
+   "erradas": [
+    "Family Guy",
+    "Futurama",
+    "South Park"
+   ],
+   "curiosidade": "\"Os Simpsons\" estreou como série em 1989."
+  },
+  {
+   "id": "cinema-medio-9",
+   "categoria": "cinema",
+   "nivel": "medio",
+   "pergunta": "Qual estúdio fez \"Toy Story\", o primeiro longa feito todo no computador?",
+   "certa": "Pixar",
+   "erradas": [
+    "DreamWorks",
+    "Studio Ghibli",
+    "Warner Bros."
+   ],
+   "curiosidade": "\"Toy Story\" foi lançado em 1995."
+  },
+  {
+   "id": "cinema-medio-10",
+   "categoria": "cinema",
+   "nivel": "medio",
+   "pergunta": "Em \"Procurando Nemo\", qual peixe esquece tudo rapidinho?",
+   "certa": "Dory",
+   "erradas": [
+    "Marlin",
+    "Nemo",
+    "Bruce"
+   ],
+   "curiosidade": "Anos depois, ela ganhou um filme só dela: \"Procurando Dory\"."
+  },
+  {
+   "id": "cinema-dificil-1",
+   "categoria": "cinema",
+   "nivel": "dificil",
+   "pergunta": "Qual foi o primeiro longa-metragem animado da Disney, de 1937?",
+   "certa": "Branca de Neve e os Sete Anões",
+   "erradas": [
+    "Cinderela",
+    "Pinóquio",
+    "Fantasia"
+   ],
+   "curiosidade": "Muita gente achava que ninguém aguentaria ver um desenho tão longo."
+  },
+  {
+   "id": "cinema-dificil-2",
+   "categoria": "cinema",
+   "nivel": "dificil",
+   "pergunta": "Qual foi o primeiro filme falado em outra língua (não inglês) a ganhar o Oscar de Melhor Filme?",
+   "certa": "Parasita",
+   "erradas": [
+    "Roma",
+    "Amélie",
+    "O Tigre e o Dragão"
+   ],
+   "curiosidade": "O filme é sul-coreano e ganhou o prêmio em 2020."
+  },
+  {
+   "id": "cinema-dificil-3",
+   "categoria": "cinema",
+   "nivel": "dificil",
+   "pergunta": "Qual atriz brasileira foi indicada ao Oscar de Melhor Atriz por \"Central do Brasil\"?",
+   "certa": "Fernanda Montenegro",
+   "erradas": [
+    "Fernanda Torres",
+    "Sônia Braga",
+    "Regina Casé"
+   ],
+   "curiosidade": "Foi a primeira indicação de uma atriz brasileira nessa categoria."
+  },
+  {
+   "id": "cinema-dificil-4",
+   "categoria": "cinema",
+   "nivel": "dificil",
+   "pergunta": "Quem dirigiu \"Cidade de Deus\"?",
+   "certa": "Fernando Meirelles",
+   "erradas": [
+    "Walter Salles",
+    "José Padilha",
+    "Glauber Rocha"
+   ],
+   "curiosidade": "Ele dividiu a direção com Kátia Lund."
+  },
+  {
+   "id": "cinema-dificil-5",
+   "categoria": "cinema",
+   "nivel": "dificil",
+   "pergunta": "Qual estúdio japonês fez \"A Viagem de Chihiro\"?",
+   "certa": "Studio Ghibli",
+   "erradas": [
+    "Toei Animation",
+    "Pixar",
+    "Madhouse"
+   ],
+   "curiosidade": "O filme ganhou o Oscar de Melhor Animação."
+  },
+  {
+   "id": "cinema-dificil-6",
+   "categoria": "cinema",
+   "nivel": "dificil",
+   "pergunta": "Em que ano foi lançado o primeiro filme de \"Star Wars\"?",
+   "certa": "1977",
+   "erradas": [
+    "1980",
+    "1983",
+    "1971"
+   ],
+   "curiosidade": "O primeiro filme lançado é, na história, o \"Episódio IV\"."
+  },
+  {
+   "id": "cinema-dificil-7",
+   "categoria": "cinema",
+   "nivel": "dificil",
+   "pergunta": "Como se chama o famoso personagem de Charlie Chaplin, com chapéu-coco e bengala?",
+   "certa": "Carlitos",
+   "erradas": [
+    "O Gordo",
+    "O Magro",
+    "Mr. Bean"
+   ],
+   "curiosidade": "Em inglês, o personagem é chamado de \"The Tramp\" (o Vagabundo)."
+  },
+  {
+   "id": "cinema-dificil-8",
+   "categoria": "cinema",
+   "nivel": "dificil",
+   "pergunta": "Em qual filme de 1939 Dorothy segue a estrada de tijolos amarelos?",
+   "certa": "O Mágico de Oz",
+   "erradas": [
+    "Alice no País das Maravilhas",
+    "E o Vento Levou",
+    "Peter Pan"
+   ],
+   "curiosidade": "A música \"Over the Rainbow\" é desse filme."
+  },
+  {
+   "id": "cinema-dificil-9",
+   "categoria": "cinema",
+   "nivel": "dificil",
+   "pergunta": "Quem interpretou o Coringa em \"Batman: O Cavaleiro das Trevas\", de 2008?",
+   "certa": "Heath Ledger",
+   "erradas": [
+    "Joaquin Phoenix",
+    "Jack Nicholson",
+    "Jared Leto"
+   ],
+   "curiosidade": "Ele ganhou o Oscar de Melhor Ator Coadjuvante pelo papel."
+  },
+  {
+   "id": "cinema-dificil-10",
+   "categoria": "cinema",
+   "nivel": "dificil",
+   "pergunta": "Em qual novela brasileira aparece a vilã Odete Roitman?",
+   "certa": "Vale Tudo",
+   "erradas": [
+    "Roque Santeiro",
+    "O Clone",
+    "Avenida Brasil"
+   ],
+   "curiosidade": "A pergunta \"Quem matou Odete Roitman?\" parou o país no fim dos anos 1980."
+  },
+  {
+   "id": "musica-facil-1",
+   "categoria": "musica",
+   "nivel": "facil",
+   "pergunta": "Quantas são as notas musicais básicas (dó, ré, mi…)?",
+   "certa": "7",
+   "erradas": [
+    "5",
+    "8",
+    "12"
+   ],
+   "curiosidade": "Dó, ré, mi, fá, sol, lá, si."
+  },
+  {
+   "id": "musica-facil-2",
+   "categoria": "musica",
+   "nivel": "facil",
+   "pergunta": "Qual instrumento tem teclas brancas e pretas?",
+   "certa": "Piano",
+   "erradas": [
+    "Violão",
+    "Bateria",
+    "Flauta"
+   ],
+   "curiosidade": "Um piano comum tem 88 teclas."
+  },
+  {
+   "id": "musica-facil-3",
+   "categoria": "musica",
+   "nivel": "facil",
+   "pergunta": "Qual ritmo não pode faltar nas festas juninas?",
+   "certa": "Forró",
+   "erradas": [
+    "Samba",
+    "Axé",
+    "Funk"
+   ],
+   "curiosidade": "Luiz Gonzaga é chamado de \"Rei do Baião\"."
+  },
+  {
+   "id": "musica-facil-4",
+   "categoria": "musica",
+   "nivel": "facil",
+   "pergunta": "Quantas cordas tem um violão comum?",
+   "certa": "6",
+   "erradas": [
+    "4",
+    "5",
+    "7"
+   ],
+   "curiosidade": "O violão de 7 cordas é muito usado no choro e no samba."
+  },
+  {
+   "id": "musica-facil-5",
+   "categoria": "musica",
+   "nivel": "facil",
+   "pergunta": "Qual banda inglesa era formada por John, Paul, George e Ringo?",
+   "certa": "The Beatles",
+   "erradas": [
+    "Rolling Stones",
+    "Queen",
+    "The Who"
+   ],
+   "curiosidade": "Os Beatles vieram da cidade de Liverpool."
+  },
+  {
+   "id": "musica-facil-6",
+   "categoria": "musica",
+   "nivel": "facil",
+   "pergunta": "Qual instrumento se toca com baquetas?",
+   "certa": "Bateria",
+   "erradas": [
+    "Violino",
+    "Trompete",
+    "Harpa"
+   ],
+   "curiosidade": "Uma bateria tem bumbo, caixa, tons e pratos."
+  },
+  {
+   "id": "musica-facil-7",
+   "categoria": "musica",
+   "nivel": "facil",
+   "pergunta": "Qual apresentadora ficou conhecida como \"Rainha dos Baixinhos\"?",
+   "certa": "Xuxa",
+   "erradas": [
+    "Angélica",
+    "Eliana",
+    "Mara Maravilha"
+   ],
+   "curiosidade": "Seus discos infantis venderam milhões de cópias."
+  },
+  {
+   "id": "musica-facil-8",
+   "categoria": "musica",
+   "nivel": "facil",
+   "pergunta": "A flauta é um instrumento de quê?",
+   "certa": "Sopro",
+   "erradas": [
+    "Corda",
+    "Percussão",
+    "Teclado"
+   ],
+   "curiosidade": "Também são de sopro o saxofone, o trompete e a gaita."
+  },
+  {
+   "id": "musica-facil-9",
+   "categoria": "musica",
+   "nivel": "facil",
+   "pergunta": "Qual é o ritmo de \"Aquarela do Brasil\", de Ary Barroso?",
+   "certa": "Samba",
+   "erradas": [
+    "Rock",
+    "Forró",
+    "Sertanejo"
+   ],
+   "curiosidade": "A música apareceu em um desenho da Disney com o Zé Carioca."
+  },
+  {
+   "id": "musica-facil-10",
+   "categoria": "musica",
+   "nivel": "facil",
+   "pergunta": "Quem ficou conhecido como o \"Rei do Pop\"?",
+   "certa": "Michael Jackson",
+   "erradas": [
+    "Elvis Presley",
+    "Prince",
+    "Freddie Mercury"
+   ],
+   "curiosidade": "\"Thriller\" é um dos discos mais vendidos da história."
+  },
+  {
+   "id": "musica-medio-1",
+   "categoria": "musica",
+   "nivel": "medio",
+   "pergunta": "Quem ficou conhecido como o \"Rei do Rock\"?",
+   "certa": "Elvis Presley",
+   "erradas": [
+    "Chuck Berry",
+    "Mick Jagger",
+    "Little Richard"
+   ],
+   "curiosidade": "Elvis era famoso pelo topete e pela dança."
+  },
+  {
+   "id": "musica-medio-2",
+   "categoria": "musica",
+   "nivel": "medio",
+   "pergunta": "Quem compôs \"Garota de Ipanema\" com Vinicius de Moraes?",
+   "certa": "Tom Jobim",
+   "erradas": [
+    "Chico Buarque",
+    "Caetano Veloso",
+    "João Gilberto"
+   ],
+   "curiosidade": "É uma das músicas mais gravadas do mundo."
+  },
+  {
+   "id": "musica-medio-3",
+   "categoria": "musica",
+   "nivel": "medio",
+   "pergunta": "Qual estilo musical nasceu no Rio no fim dos anos 1950, com João Gilberto?",
+   "certa": "Bossa nova",
+   "erradas": [
+    "Tropicália",
+    "Axé",
+    "Samba-enredo"
+   ],
+   "curiosidade": "\"Chega de Saudade\" é considerada a primeira bossa nova."
+  },
+  {
+   "id": "musica-medio-4",
+   "categoria": "musica",
+   "nivel": "medio",
+   "pergunta": "Que instrumento Luiz Gonzaga tocava?",
+   "certa": "Sanfona",
+   "erradas": [
+    "Violão",
+    "Pandeiro",
+    "Cavaquinho"
+   ],
+   "curiosidade": "A sanfona também é chamada de acordeão."
+  },
+  {
+   "id": "musica-medio-5",
+   "categoria": "musica",
+   "nivel": "medio",
+   "pergunta": "Quem compôs \"As Quatro Estações\"?",
+   "certa": "Antonio Vivaldi",
+   "erradas": [
+    "Mozart",
+    "Beethoven",
+    "Bach"
+   ],
+   "curiosidade": "Vivaldi era italiano, da cidade de Veneza."
+  },
+  {
+   "id": "musica-medio-6",
+   "categoria": "musica",
+   "nivel": "medio",
+   "pergunta": "Freddie Mercury era o vocalista de qual banda?",
+   "certa": "Queen",
+   "erradas": [
+    "The Beatles",
+    "Rolling Stones",
+    "Led Zeppelin"
+   ],
+   "curiosidade": "\"Bohemian Rhapsody\" é uma das músicas mais famosas do Queen."
+  },
+  {
+   "id": "musica-medio-7",
+   "categoria": "musica",
+   "nivel": "medio",
+   "pergunta": "Que cantor é chamado de \"o Rei\" da música brasileira?",
+   "certa": "Roberto Carlos",
+   "erradas": [
+    "Erasmo Carlos",
+    "Tim Maia",
+    "Gilberto Gil"
+   ],
+   "curiosidade": "Roberto Carlos fez especiais de fim de ano na TV por décadas."
+  },
+  {
+   "id": "musica-medio-8",
+   "categoria": "musica",
+   "nivel": "medio",
+   "pergunta": "Quantas linhas tem uma pauta musical?",
+   "certa": "5",
+   "erradas": [
+    "4",
+    "6",
+    "7"
+   ],
+   "curiosidade": "As notas são escritas nas linhas e nos espaços entre elas."
+  },
+  {
+   "id": "musica-medio-9",
+   "categoria": "musica",
+   "nivel": "medio",
+   "pergunta": "Qual compositor continuou criando músicas mesmo depois de ficar surdo?",
+   "certa": "Beethoven",
+   "erradas": [
+    "Mozart",
+    "Chopin",
+    "Bach"
+   ],
+   "curiosidade": "A Nona Sinfonia foi composta quando ele já estava praticamente surdo."
+  },
+  {
+   "id": "musica-medio-10",
+   "categoria": "musica",
+   "nivel": "medio",
+   "pergunta": "De que país vem o reggae?",
+   "certa": "Jamaica",
+   "erradas": [
+    "Cuba",
+    "Brasil",
+    "Estados Unidos"
+   ],
+   "curiosidade": "Bob Marley é o cantor de reggae mais famoso do mundo."
+  },
+  {
+   "id": "musica-dificil-1",
+   "categoria": "musica",
+   "nivel": "dificil",
+   "pergunta": "Qual movimento musical dos anos 1960 teve Caetano Veloso e Gilberto Gil?",
+   "certa": "Tropicália",
+   "erradas": [
+    "Bossa nova",
+    "Jovem Guarda",
+    "Clube da Esquina"
+   ],
+   "curiosidade": "O movimento misturava música brasileira com rock e arte de vanguarda."
+  },
+  {
+   "id": "musica-dificil-2",
+   "categoria": "musica",
+   "nivel": "dificil",
+   "pergunta": "Qual compositor brasileiro criou as \"Bachianas Brasileiras\"?",
+   "certa": "Heitor Villa-Lobos",
+   "erradas": [
+    "Carlos Gomes",
+    "Pixinguinha",
+    "Tom Jobim"
+   ],
+   "curiosidade": "Villa-Lobos misturou a música de Bach com ritmos brasileiros."
+  },
+  {
+   "id": "musica-dificil-3",
+   "categoria": "musica",
+   "nivel": "dificil",
+   "pergunta": "Qual movimento musical dos anos 1960 teve Roberto Carlos e Erasmo Carlos?",
+   "certa": "Jovem Guarda",
+   "erradas": [
+    "Tropicália",
+    "Bossa nova",
+    "Clube da Esquina"
+   ],
+   "curiosidade": "O nome veio de um programa de TV apresentado por eles."
+  },
+  {
+   "id": "musica-dificil-4",
+   "categoria": "musica",
+   "nivel": "dificil",
+   "pergunta": "Quem compôs \"Carinhoso\", um clássico do choro?",
+   "certa": "Pixinguinha",
+   "erradas": [
+    "Noel Rosa",
+    "Cartola",
+    "Ernesto Nazareth"
+   ],
+   "curiosidade": "O Dia Nacional do Choro, 23 de abril, é o dia do nascimento de Pixinguinha."
+  },
+  {
+   "id": "musica-dificil-5",
+   "categoria": "musica",
+   "nivel": "dificil",
+   "pergunta": "Qual ópera foi composta pelo brasileiro Carlos Gomes?",
+   "certa": "O Guarani",
+   "erradas": [
+    "Carmen",
+    "Aida",
+    "La Traviata"
+   ],
+   "curiosidade": "A abertura de \"O Guarani\" toca na abertura do programa \"A Voz do Brasil\"."
+  },
+  {
+   "id": "musica-dificil-6",
+   "categoria": "musica",
+   "nivel": "dificil",
+   "pergunta": "Quantas sinfonias Beethoven completou?",
+   "certa": "9",
+   "erradas": [
+    "5",
+    "7",
+    "12"
+   ],
+   "curiosidade": "O final da Nona Sinfonia, \"Ode à Alegria\", é o hino da União Europeia."
+  },
+  {
+   "id": "musica-dificil-7",
+   "categoria": "musica",
+   "nivel": "dificil",
+   "pergunta": "Quem gravou o disco \"Clube da Esquina\", de 1972, junto com Lô Borges?",
+   "certa": "Milton Nascimento",
+   "erradas": [
+    "Gilberto Gil",
+    "Djavan",
+    "Chico Buarque"
+   ],
+   "curiosidade": "O Clube da Esquina reuniu músicos de Minas Gerais."
+  },
+  {
+   "id": "musica-dificil-8",
+   "categoria": "musica",
+   "nivel": "dificil",
+   "pergunta": "Qual compositor austríaco escreveu a ópera \"A Flauta Mágica\"?",
+   "certa": "Wolfgang Amadeus Mozart",
+   "erradas": [
+    "Joseph Haydn",
+    "Franz Schubert",
+    "Johann Strauss"
+   ],
+   "curiosidade": "Mozart começou a compor quando ainda era criança."
+  },
+  {
+   "id": "musica-dificil-9",
+   "categoria": "musica",
+   "nivel": "dificil",
+   "pergunta": "Qual instrumento pequeno, de quatro cordas, é essencial nas rodas de samba?",
+   "certa": "Cavaquinho",
+   "erradas": [
+    "Bandolim",
+    "Viola caipira",
+    "Violoncelo"
+   ],
+   "curiosidade": "O cavaquinho veio de Portugal."
+  },
+  {
+   "id": "musica-dificil-10",
+   "categoria": "musica",
+   "nivel": "dificil",
+   "pergunta": "Qual cantora ficou conhecida pelo apelido de \"Pimentinha\"?",
+   "certa": "Elis Regina",
+   "erradas": [
+    "Gal Costa",
+    "Maria Bethânia",
+    "Clara Nunes"
+   ],
+   "curiosidade": "O apelido foi dado por Vinicius de Moraes, por causa do temperamento forte."
+  },
+  {
+   "id": "comidas-facil-1",
+   "categoria": "comidas",
+   "nivel": "facil",
+   "pergunta": "Qual é o maior animal do mundo?",
+   "certa": "Baleia-azul",
+   "erradas": [
+    "Elefante-africano",
+    "Tubarão-baleia",
+    "Girafa"
+   ],
+   "curiosidade": "A língua de uma baleia-azul pode pesar tanto quanto um elefante."
+  },
+  {
+   "id": "comidas-facil-2",
+   "categoria": "comidas",
+   "nivel": "facil",
+   "pergunta": "De qual fruta se faz o guacamole?",
+   "certa": "Abacate",
+   "erradas": [
+    "Limão",
+    "Tomate",
+    "Manga"
+   ],
+   "curiosidade": "O guacamole é uma receita tradicional do México."
+  },
+  {
+   "id": "comidas-facil-3",
+   "categoria": "comidas",
+   "nivel": "facil",
+   "pergunta": "Qual animal é chamado de \"rei da selva\"?",
+   "certa": "Leão",
+   "erradas": [
+    "Tigre",
+    "Elefante",
+    "Gorila"
+   ],
+   "curiosidade": "Na verdade, os leões vivem principalmente nas savanas, não nas selvas."
+  },
+  {
+   "id": "comidas-facil-4",
+   "categoria": "comidas",
+   "nivel": "facil",
+   "pergunta": "O que as abelhas fabricam a partir do néctar das flores?",
+   "certa": "Mel",
+   "erradas": [
+    "Seda",
+    "Leite",
+    "Açúcar"
+   ],
+   "curiosidade": "Uma abelha visita centenas de flores numa única saída."
+  },
+  {
+   "id": "comidas-facil-5",
+   "categoria": "comidas",
+   "nivel": "facil",
+   "pergunta": "Qual é o principal ingrediente do pão de queijo, além do queijo?",
+   "certa": "Polvilho",
+   "erradas": [
+    "Farinha de trigo",
+    "Fubá",
+    "Aveia"
+   ],
+   "curiosidade": "O polvilho é feito de mandioca, por isso o pão de queijo não leva trigo."
+  },
+  {
+   "id": "comidas-facil-6",
+   "categoria": "comidas",
+   "nivel": "facil",
+   "pergunta": "Qual animal tem uma tromba?",
+   "certa": "Elefante",
+   "erradas": [
+    "Rinoceronte",
+    "Hipopótamo",
+    "Girafa"
+   ],
+   "curiosidade": "A tromba é o nariz e o lábio de cima, juntos."
+  },
+  {
+   "id": "comidas-facil-7",
+   "categoria": "comidas",
+   "nivel": "facil",
+   "pergunta": "Quais são os ingredientes principais do brigadeiro?",
+   "certa": "Chocolate e leite condensado",
+   "erradas": [
+    "Coco e açúcar",
+    "Amendoim e mel",
+    "Doce de leite e canela"
+   ],
+   "curiosidade": "O brigadeiro é uma invenção brasileira."
+  },
+  {
+   "id": "comidas-facil-8",
+   "categoria": "comidas",
+   "nivel": "facil",
+   "pergunta": "Qual ave não voa e vive na Antártida?",
+   "certa": "Pinguim",
+   "erradas": [
+    "Gaivota",
+    "Avestruz",
+    "Albatroz"
+   ],
+   "curiosidade": "Os pinguins \"voam\" debaixo d'água quando nadam."
+  },
+  {
+   "id": "comidas-facil-9",
+   "categoria": "comidas",
+   "nivel": "facil",
+   "pergunta": "Qual animal muda de cor para se camuflar?",
+   "certa": "Camaleão",
+   "erradas": [
+    "Tartaruga",
+    "Coelho",
+    "Cavalo"
+   ],
+   "curiosidade": "O camaleão também muda de cor conforme o humor e a temperatura."
+  },
+  {
+   "id": "comidas-facil-10",
+   "categoria": "comidas",
+   "nivel": "facil",
+   "pergunta": "Em que país nasceu a pizza?",
+   "certa": "Itália",
+   "erradas": [
+    "Estados Unidos",
+    "Grécia",
+    "França"
+   ],
+   "curiosidade": "A pizza margherita tem as cores da bandeira italiana."
+  },
+  {
+   "id": "comidas-medio-1",
+   "categoria": "comidas",
+   "nivel": "medio",
+   "pergunta": "Qual destes é um mamífero que voa?",
+   "certa": "Morcego",
+   "erradas": [
+    "Beija-flor",
+    "Pinguim",
+    "Coruja"
+   ],
+   "curiosidade": "O morcego é o único mamífero que voa de verdade."
+  },
+  {
+   "id": "comidas-medio-2",
+   "categoria": "comidas",
+   "nivel": "medio",
+   "pergunta": "Qual comida baiana é um bolinho de feijão-fradinho frito no azeite de dendê?",
+   "certa": "Acarajé",
+   "erradas": [
+    "Vatapá",
+    "Moqueca",
+    "Caruru"
+   ],
+   "curiosidade": "O ofício das baianas de acarajé é patrimônio cultural do Brasil."
+  },
+  {
+   "id": "comidas-medio-3",
+   "categoria": "comidas",
+   "nivel": "medio",
+   "pergunta": "Quantas patas tem uma aranha?",
+   "certa": "8",
+   "erradas": [
+    "6",
+    "10",
+    "4"
+   ],
+   "curiosidade": "Aranhas são aracnídeos, não insetos."
+  },
+  {
+   "id": "comidas-medio-4",
+   "categoria": "comidas",
+   "nivel": "medio",
+   "pergunta": "Qual animal australiano pula e carrega o filhote numa bolsa na barriga?",
+   "certa": "Canguru",
+   "erradas": [
+    "Ornitorrinco",
+    "Emu",
+    "Dingo"
+   ],
+   "curiosidade": "O filhote do canguru se chama joey."
+  },
+  {
+   "id": "comidas-medio-5",
+   "categoria": "comidas",
+   "nivel": "medio",
+   "pergunta": "Qual fruta roxa do Pará é comida com farinha e peixe?",
+   "certa": "Açaí",
+   "erradas": [
+    "Cupuaçu",
+    "Bacuri",
+    "Graviola"
+   ],
+   "curiosidade": "No Pará, o açaí é comida do dia a dia, e não sobremesa."
+  },
+  {
+   "id": "comidas-medio-6",
+   "categoria": "comidas",
+   "nivel": "medio",
+   "pergunta": "Qual é o maior felino do mundo?",
+   "certa": "Tigre",
+   "erradas": [
+    "Leão",
+    "Onça-pintada",
+    "Leopardo"
+   ],
+   "curiosidade": "Não existem dois tigres com as listras iguais."
+  },
+  {
+   "id": "comidas-medio-7",
+   "categoria": "comidas",
+   "nivel": "medio",
+   "pergunta": "Qual animal tem três corações?",
+   "certa": "Polvo",
+   "erradas": [
+    "Estrela-do-mar",
+    "Água-viva",
+    "Caranguejo"
+   ],
+   "curiosidade": "O sangue do polvo é azulado."
+  },
+  {
+   "id": "comidas-medio-8",
+   "categoria": "comidas",
+   "nivel": "medio",
+   "pergunta": "Qual é o ingrediente principal do sushi, além do peixe?",
+   "certa": "Arroz",
+   "erradas": [
+    "Macarrão",
+    "Batata",
+    "Feijão"
+   ],
+   "curiosidade": "O arroz do sushi é temperado com vinagre."
+  },
+  {
+   "id": "comidas-medio-9",
+   "categoria": "comidas",
+   "nivel": "medio",
+   "pergunta": "Qual ave brasileira tem um bico enorme e colorido?",
+   "certa": "Tucano",
+   "erradas": [
+    "Arara",
+    "Papagaio",
+    "Beija-flor"
+   ],
+   "curiosidade": "Apesar do tamanho, o bico do tucano é bem leve."
+  },
+  {
+   "id": "comidas-medio-10",
+   "categoria": "comidas",
+   "nivel": "medio",
+   "pergunta": "Qual queijo é o mais tradicional de Minas Gerais?",
+   "certa": "Queijo minas",
+   "erradas": [
+    "Parmesão",
+    "Gorgonzola",
+    "Brie"
+   ],
+   "curiosidade": "O modo artesanal de fazer queijo minas é patrimônio cultural do Brasil."
+  },
+  {
+   "id": "comidas-dificil-1",
+   "categoria": "comidas",
+   "nivel": "dificil",
+   "pergunta": "Qual é o animal terrestre mais pesado do mundo?",
+   "certa": "Elefante-africano",
+   "erradas": [
+    "Hipopótamo",
+    "Rinoceronte-branco",
+    "Girafa"
+   ],
+   "curiosidade": "Um elefante-africano adulto pode passar de 6 toneladas."
+  },
+  {
+   "id": "comidas-dificil-2",
+   "categoria": "comidas",
+   "nivel": "dificil",
+   "pergunta": "Qual tempero é considerado o mais caro do mundo?",
+   "certa": "Açafrão",
+   "erradas": [
+    "Canela",
+    "Pimenta-do-reino",
+    "Cravo"
+   ],
+   "curiosidade": "São precisas milhares de flores para fazer um pouquinho de açafrão."
+  },
+  {
+   "id": "comidas-dificil-3",
+   "categoria": "comidas",
+   "nivel": "dificil",
+   "pergunta": "Qual é o maior felino das Américas?",
+   "certa": "Onça-pintada",
+   "erradas": [
+    "Onça-parda",
+    "Jaguatirica",
+    "Gato-do-mato"
+   ],
+   "curiosidade": "A onça-pintada tem uma das mordidas mais fortes entre os felinos."
+  },
+  {
+   "id": "comidas-dificil-4",
+   "categoria": "comidas",
+   "nivel": "dificil",
+   "pergunta": "Qual destes mamíferos bota ovos?",
+   "certa": "Ornitorrinco",
+   "erradas": [
+    "Canguru",
+    "Coala",
+    "Tatu"
+   ],
+   "curiosidade": "O ornitorrinco também tem bico de pato e um esporão venenoso."
+  },
+  {
+   "id": "comidas-dificil-5",
+   "categoria": "comidas",
+   "nivel": "dificil",
+   "pergunta": "Que povos antigos já preparavam uma bebida com cacau há milhares de anos?",
+   "certa": "Maias e astecas",
+   "erradas": [
+    "Gregos e romanos",
+    "Vikings",
+    "Egípcios"
+   ],
+   "curiosidade": "A palavra \"chocolate\" vem do náuatle, a língua dos astecas."
+  },
+  {
+   "id": "comidas-dificil-6",
+   "categoria": "comidas",
+   "nivel": "dificil",
+   "pergunta": "Qual prato do Paraná é cozido por horas numa panela de barro lacrada?",
+   "certa": "Barreado",
+   "erradas": [
+    "Pato no tucupi",
+    "Arrumadinho",
+    "Galinhada"
+   ],
+   "curiosidade": "O nome vem de \"barrear\": lacrar a tampa da panela com uma massa de farinha."
+  },
+  {
+   "id": "comidas-dificil-7",
+   "categoria": "comidas",
+   "nivel": "dificil",
+   "pergunta": "Qual erva da Amazônia deixa a boca formigando e dormente?",
+   "certa": "Jambu",
+   "erradas": [
+    "Coentro",
+    "Chicória",
+    "Manjericão"
+   ],
+   "curiosidade": "O jambu aparece no tacacá e no pato no tucupi."
+  },
+  {
+   "id": "comidas-dificil-8",
+   "categoria": "comidas",
+   "nivel": "dificil",
+   "pergunta": "Em quantas partes é dividido o estômago de uma vaca?",
+   "certa": "4",
+   "erradas": [
+    "1",
+    "2",
+    "3"
+   ],
+   "curiosidade": "A vaca engole o capim e depois volta a mastigá-lo: é o \"ruminar\"."
+  },
+  {
+   "id": "comidas-dificil-9",
+   "categoria": "comidas",
+   "nivel": "dificil",
+   "pergunta": "Qual é o maior roedor do mundo?",
+   "certa": "Capivara",
+   "erradas": [
+    "Castor",
+    "Porco-espinho",
+    "Marmota"
+   ],
+   "curiosidade": "A capivara é uma ótima nadadora."
+  },
+  {
+   "id": "comidas-dificil-10",
+   "categoria": "comidas",
+   "nivel": "dificil",
+   "pergunta": "Qual país é o maior produtor de café do mundo há mais de um século?",
+   "certa": "Brasil",
+   "erradas": [
+    "Colômbia",
+    "Vietnã",
+    "Etiópia"
+   ],
+   "curiosidade": "O café chegou ao Brasil no século XVIII, pelo Pará."
+  }
+ ]
+}

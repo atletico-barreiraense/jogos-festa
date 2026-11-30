@@ -23,6 +23,7 @@ const VerdadeGame = lazy(() => import('./verdade/VerdadeGame'));
 const CidadeGame = lazy(() => import('./cidade/CidadeGame'));
 const TelefoneGame = lazy(() => import('./telefone/TelefoneGame'));
 const TermometroGame = lazy(() => import('./termometro/TermometroGame'));
+const QuizGame = lazy(() => import('./quiz/QuizGame'));
 import { renomearNaCidade } from './cidade/dados';
 
 export const JOGOS: FichaDoJogo[] = [
@@ -130,6 +131,16 @@ export const JOGOS: FichaDoJogo[] = [
     etiqueta: '🤝 juntos ou times',
     Componente: TermometroGame,
   },
+  {
+    id: 'quiz',
+    cor: '#14b8a6',
+    nome: 'Quiz',
+    icone: '🧠',
+    descricao: 'Perguntas, roleta e uma trilha até a chegada!',
+    minJogadores: 2,
+    etiqueta: '⚔️ times',
+    Componente: QuizGame,
+  },
 ];
 
 /** Baixa todas as brincadeiras em segundo plano (para abrirem na hora, mesmo offline). */
@@ -138,7 +149,7 @@ export function preCarregarJogos() {
     for (const caminho of [
       () => import('./impostor/ImpostorGame'), () => import('./batata/BatataGame'), () => import('./quemsou/QuemSouGame'),
       () => import('./mimica/MimicaGame'), () => import('./proibidas/ProibidasGame'), () => import('./provavel/ProvavelGame'),
-      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'),
+      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'), () => import('./quiz/QuizGame'),
     ]) void caminho().catch(() => {});
   };
   if ('requestIdleCallback' in window) (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(carregar);

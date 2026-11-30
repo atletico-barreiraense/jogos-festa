@@ -9,6 +9,17 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.24.0 — 30/11/2026 (Quiz)
+- 🧠 **Nova brincadeira: Quiz!** (2 a 15 pessoas)
+  - Em times (2 a 4) ou cada um por si (até 8), cada um na sua pista da trilha.
+  - 🎡 Roleta sorteia a categoria; o time escolhe a dificuldade: fácil +1 casa, médio +2, difícil +3.
+  - 4 alternativas, tempo opcional (20 s, 30 s ou livre) e um "💡 Você sabia?" depois de cada pergunta.
+  - 🔁 Errou? O próximo pode roubar (a errada fica bloqueada) e anda 1 casa se acertar.
+  - 240 perguntas em 8 categorias (Brasil, Geografia, Ciência, História, Esportes, Cinema e TV,
+    Música, Comidas e animais), só com fatos que não mudam; sem repetir no mesmo perfil.
+  - 🏆 Placar de vitórias por perfil.
+- 🧪 9 testes novos (incluindo um que confere todas as 240 perguntas) e 1 teste no navegador (23 no total).
+
 ## 0.23.0 — 30/11/2026 (Termômetro)
 - 🌡️ **Nova brincadeira: Termômetro!** (2 a 15 pessoas)
   - Escala entre dois opostos e um alvo secreto; quem dá a dica vê o alvo sozinho e fala UMA dica.

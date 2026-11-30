@@ -57,6 +57,11 @@ O app sorteia uma escala entre dois opostos (ex.: "Comida ruim ↔ Comida boa") 
 Quem dá a dica vê o alvo sozinho e fala UMA dica; o grupo arrasta o ponteiro do medidor tentando acertar.
 Na mosca: 4 pontos; perto: 3; quase: 2. Todos juntos (com recorde por perfil) ou em times.
 
+### 🧠 Quiz
+Perguntas de conhecimentos gerais com 4 alternativas, em times ou cada um por si. Na sua vez, a roleta
+sorteia a categoria e vocês escolhem a dificuldade (fácil anda 1 casa, médio 2, difícil 3). Errou? O próximo
+pode roubar a pergunta. Quem chegar primeiro ao fim da trilha vence. 240 perguntas em 8 categorias.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -114,6 +119,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/games/cidade/` | Tudo do Cidade dorme: regras (`logic.ts`) e telas (noite, amanhecer, votação, fim) |
 | `src/games/telefone/` + `src/components/QuadroDesenho.tsx` | Tudo do Telefone sem fio desenhado e o quadro de desenho (frases em `src/data/telefone/frases.json`) |
 | `src/games/termometro/` | Tudo do Termômetro: regras, medidor (`Medidor.tsx`) e telas (escalas em `src/data/termometro/escalas.json`) |
+| `src/games/quiz/` | Tudo do Quiz: regras, trilha (`Trilha.tsx`) e telas (perguntas em `src/data/quiz/perguntas.json`) |
 | `src/games/proibidas/` | Tudo do Palavras proibidas (cartas em `src/data/proibidas/cartas.json`) |
 | `src/lib/times.ts` + `src/components/TimesEditor.tsx` | Sistema de times (reaproveitável) |
 | `src/lib/baralho.ts` | Baralho de palavras (Quem sou eu?, Mímica) |

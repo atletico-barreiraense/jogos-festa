@@ -12,6 +12,11 @@ export function JogadoresProvider({ jogadores, children }: { jogadores: Jogador[
   return <Contexto.Provider value={jogadores}>{children}</Contexto.Provider>;
 }
 
+/** Todos os jogadores cadastrados, com emoji e cor. */
+export function useTodosJogadores(): Jogador[] {
+  return useContext(Contexto);
+}
+
 /** Acha o jogador pelo nome (ou um avatar neutro, se não achar). */
 export function useJogador(nome: string): Jogador {
   const lista = useContext(Contexto);
