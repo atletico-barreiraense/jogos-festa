@@ -16,6 +16,7 @@ import { renomearNaMimica } from './mimica/dados';
 import ProibidasGame from './proibidas/ProibidasGame';
 import { renomearNasProibidas } from './proibidas/dados';
 import ProvavelGame from './provavel/ProvavelGame';
+import VerdadeGame from './verdade/VerdadeGame';
 
 export const JOGOS: FichaDoJogo[] = [
   {
@@ -70,5 +71,13 @@ export const JOGOS: FichaDoJogo[] = [
     descricao: 'Todo mundo aponta para quem combina com a frase!',
     minJogadores: 3,
     Componente: ProvavelGame,
+  },
+  {
+    id: 'verdade',
+    nome: 'Verdade ou desafio',
+    icone: '🔥',
+    descricao: 'Gire a garrafa: responda a verdade ou encare o desafio!',
+    minJogadores: 2,
+    Componente: VerdadeGame,
   },
 ];

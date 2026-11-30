@@ -9,6 +9,15 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.14.0 — 30/11/2026 (Verdade ou desafio)
+- 🔥 **Nova brincadeira: Verdade ou desafio!**
+  - 🍾 Garrafa que gira numa roda com os avatares e para em alguém (nunca a mesma pessoa duas vezes seguidas).
+  - 🗣️ Verdade ou 🎯 Desafio; depois de 2 verdades seguidas, desafio obrigatório.
+  - Cartas com o nome de outro jogador ("Imite a Bia…") e cronômetro nos desafios com tempo.
+  - ✅ Cumpriu (+1) ou 🐔 Arregou; no final, 🦁 o mais corajoso e 🐔 a galinha da noite.
+  - Níveis 😇 Família, 😄 Amigos e 🌶️ Ousado (cada um inclui os anteriores); sem bebida,
+    sem nada perigoso e sem mandar mensagem para quem está fora do jogo.
+
 ## 0.13.0 — 30/11/2026 (Quem é mais provável…)
 - 🙋 **Nova brincadeira: Quem é mais provável…** O app mostra uma frase e todo mundo
   aponta para quem combina com ela.

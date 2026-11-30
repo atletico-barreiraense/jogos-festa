@@ -21,7 +21,9 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Mímica** (v0.11.0) e **sistema de times** reaproveitável.
 - **Palavras proibidas** (v0.12.0), com fiscal do outro time e 126 cartas.
 - **Quem é mais provável…** (v0.13.0), com apontar juntos ou voto secreto.
-- **Próxima brincadeira (sugestão):** 🔥 Verdade ou desafio.
+- **Verdade ou desafio** (v0.14.0): garrafa desenhada, 3 níveis, desafio obrigatório após 2 verdades.
+- **Todas as brincadeiras planejadas estão prontas.** Próximo: testar com amigos, polir, e pensar
+  no lançamento 1.0 (Play Store: chave secreta, conta de desenvolvedor, página da loja).
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões
@@ -63,6 +65,9 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Palavras proibidas:** acertou +1, proibida −1, pular 0 (ou −1 com a regra ligada); a vez
   pode dar pontos negativos. O fiscal sugerido é quem vai explicar na próxima vez (outro time).
 - **Textos neutros:** o app não sabe o gênero de ninguém; evitar "pronto/pronta" e afins.
+- **Verdade ou desafio:** nada de bebida, nada perigoso, nada de mandar mensagem/ligar para
+  quem está fora do jogo (um teste confere palavras como "cerveja"). Garrafa desenhada em CSS
+  (o emoji 🍾 aponta para lados diferentes em cada celular).
 - **Categorias personalizadas:** mínimo 5 palavras para jogar; 3 palavras parecidas para o modo
   Palavra parecida; sem dica escrita, o impostor recebe o nome da categoria. "Aleatória" sorteia
   só entre as prontas.

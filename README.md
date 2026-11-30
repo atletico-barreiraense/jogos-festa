@@ -36,6 +36,10 @@ olha a tela e aperta "Falou proibida!" (−1 ponto). Cada acerto vale +1.
 O app mostra uma frase ("…de esquecer o próprio aniversário?") e todo mundo aponta para alguém
 ao mesmo tempo (ou vota em segredo). Quem recebe mais votos ganha o título.
 
+### 🔥 Verdade ou desafio
+Gire a garrafa: quem ela apontar escolhe responder uma verdade ou cumprir um desafio.
+Três níveis (Família, Amigos, Ousado). No final, o mais corajoso e a galinha da noite.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -88,6 +92,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/games/batata/` | Tudo da Batata quente (temas em `src/data/batata/temas.json`) |
 | `src/games/quemsou/` | Tudo do Quem sou eu? (sensor em `useSensor.ts`) |
 | `src/games/mimica/` | Tudo da Mímica |
+| `src/games/verdade/` | Tudo do Verdade ou desafio (cartas em `src/data/verdade/cartas.json`) |
 | `src/games/provavel/` | Tudo do Quem é mais provável… (perguntas em `src/data/provavel/perguntas.json`) |
 | `src/games/proibidas/` | Tudo do Palavras proibidas (cartas em `src/data/proibidas/cartas.json`) |
 | `src/lib/times.ts` + `src/components/TimesEditor.tsx` | Sistema de times (reaproveitável) |

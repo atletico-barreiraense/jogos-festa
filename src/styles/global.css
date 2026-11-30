@@ -498,3 +498,47 @@ p  { margin: 0; line-height: 1.4; }
 /* Grade de jogadores para escolher (Quem é mais provável…) */
 .grade-jogadores { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
 .grade-jogadores .opcao { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px; }
+
+/* ============================================================
+   Verdade ou desafio
+   ============================================================ */
+.roda {
+  --raio-roda: min(36vw, 150px);
+  position: relative; width: calc(var(--raio-roda) * 2 + 70px); height: calc(var(--raio-roda) * 2 + 70px);
+  margin: 8px auto;
+}
+.roda-jogador {
+  position: absolute; top: 50%; left: 50%; margin: -32px 0 0 -35px; width: 70px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.roda-jogador small { font-weight: 700; font-size: .75rem; max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.garrafa {
+  position: absolute; top: 50%; left: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px;
+  display: flex; align-items: center; justify-content: center;
+}
+/* Garrafa desenhada com CSS: o gargalo aponta para cima quando não está girada */
+.garrafa-desenho { display: flex; flex-direction: column; align-items: center; filter: drop-shadow(0 6px 6px rgba(0,0,0,.3)); }
+.garrafa-gargalo {
+  width: 16px; height: 34px; border-radius: 6px 6px 2px 2px;
+  background: linear-gradient(90deg, #0b6b3a, #23b26b 45%, #0b6b3a);
+  border-top: 6px solid #c98a3a; /* rolha */
+}
+.garrafa-corpo {
+  width: 44px; height: 74px; margin-top: -2px; border-radius: 18px 18px 12px 12px;
+  background: linear-gradient(90deg, #0b6b3a, #2fd27f 40%, #0b6b3a);
+  display: flex; align-items: center; justify-content: center;
+}
+.garrafa-rotulo { width: 44px; height: 22px; background: var(--amarelo); opacity: .9; }
+
+.escolha-verdade.escolha, .escolha-desafio.escolha { min-height: 150px; justify-content: center; color: var(--texto-escuro); }
+.escolha-verdade.escolha { background: #7bdff2; }
+.escolha-desafio.escolha { background: var(--laranja); }
+
+.carta-vd {
+  width: 100%; border-radius: 28px; padding: 26px 20px; text-align: center;
+  background: var(--branco); color: var(--texto-escuro); box-shadow: 0 8px 0 rgba(0,0,0,.2);
+  border-top: 14px solid #7bdff2;
+}
+.carta-vd.desafio { border-top-color: var(--laranja); }
+.carta-vd-tipo { font-weight: 800; font-size: 1.1rem; opacity: .8; margin-bottom: 10px; }
+.carta-vd-texto { font-size: 1.6rem; font-weight: 800; line-height: 1.25; }
