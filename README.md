@@ -28,6 +28,10 @@ Na sua vez, coloque o celular na testa (deitado, tela para os amigos). Os amigos
 Em times: quem faz a mímica vê a palavra e faz o próprio time adivinhar só com gestos,
 contra o relógio. Cada acerto vale 1 ponto; o time com mais pontos vence.
 
+### 🚫 Palavras proibidas
+Em times: explique a palavra sem dizer as 4 palavras proibidas. Um fiscal do outro time
+olha a tela e aperta "Falou proibida!" (−1 ponto). Cada acerto vale +1.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -80,6 +84,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/games/batata/` | Tudo da Batata quente (temas em `src/data/batata/temas.json`) |
 | `src/games/quemsou/` | Tudo do Quem sou eu? (sensor em `useSensor.ts`) |
 | `src/games/mimica/` | Tudo da Mímica |
+| `src/games/proibidas/` | Tudo do Palavras proibidas (cartas em `src/data/proibidas/cartas.json`) |
 | `src/lib/times.ts` + `src/components/TimesEditor.tsx` | Sistema de times (reaproveitável) |
 | `src/lib/baralho.ts` | Baralho de palavras (Quem sou eu?, Mímica) |
 | `src/data/palavras/` | Listas de palavras em JSON (fácil de editar) |

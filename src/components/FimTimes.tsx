@@ -1,22 +1,21 @@
 import { useEffect } from 'react';
-import Botao from '../../../components/Botao';
-import Avatar from '../../../components/Avatar';
-import Confete from '../../../components/Confete';
-import { tocar, vibrar } from '../../../lib/sons';
-import type { Time } from '../../../lib/times';
-import type { PontosTimes } from '../types';
+import Botao from './Botao';
+import Avatar from './Avatar';
+import Confete from './Confete';
 import PlacarTimes from './PlacarTimes';
+import { tocar, vibrar } from '../lib/sons';
+import type { Time } from '../lib/times';
 
 type Props = {
   times: Time[];
-  pontos: PontosTimes;
+  pontos: number[];
   vencedores: number[];   // índices dos times vencedores
   aoJogarDeNovo: () => void;
   aoSair: () => void;
 };
 
-// 🏆 Fim da partida: o time com mais pontos.
-export default function FimScreen({ times, pontos, vencedores, aoJogarDeNovo, aoSair }: Props) {
+// 🏆 Fim de uma partida em times: o time com mais pontos (usado pelos jogos em equipe).
+export default function FimTimes({ times, pontos, vencedores, aoJogarDeNovo, aoSair }: Props) {
   useEffect(() => {
     tocar('vitoria');
     const id = setTimeout(() => vibrar('vitoria'), 300);

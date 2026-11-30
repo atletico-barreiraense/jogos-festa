@@ -21,7 +21,7 @@ import ConfigScreen from './screens/ConfigScreen';
 import VezScreen from './screens/VezScreen';
 import AtuandoScreen from './screens/AtuandoScreen';
 import ResumoScreen from './screens/ResumoScreen';
-import FimScreen from './screens/FimScreen';
+import FimTimes from '../../components/FimTimes';
 
 type Fase =
   | { nome: 'config' }
@@ -199,7 +199,7 @@ export default function MimicaGame({ jogadores, aoSair }: PropsDoJogo) {
         />
       )}
       {fase.nome === 'fim' && (
-        <FimScreen
+        <FimTimes
           times={timesDaPartida}
           pontos={pontos}
           vencedores={fase.vencedores}

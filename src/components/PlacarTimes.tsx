@@ -1,8 +1,7 @@
-import type { Time } from '../../../lib/times';
-import type { PontosTimes } from '../types';
+import type { Time } from '../lib/times';
 
-// Placar dos times, lado a lado.
-export default function PlacarTimes({ times, pontos }: { times: Time[]; pontos: PontosTimes }) {
+// Placar dos times, lado a lado (usado pelos jogos em equipe).
+export default function PlacarTimes({ times, pontos }: { times: Time[]; pontos: number[] }) {
   return (
     <div style={{ display: 'grid', gridTemplateColumns: `repeat(${times.length}, 1fr)`, gap: 8, width: '100%' }}>
       {times.map((t, i) => (

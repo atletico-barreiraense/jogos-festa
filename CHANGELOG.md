@@ -9,6 +9,14 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.12.0 — 30/11/2026 (Palavras proibidas)
+- 🚫 **Nova brincadeira: Palavras proibidas!** Em times, explique a palavra sem dizer
+  as 4 proibidas que aparecem embaixo dela.
+  - 126 cartas; um **fiscal** do outro time olha a tela e aperta **🚨 Falou proibida!** (−1).
+  - ✅ Acertaram (+1), ⏭️ Pular (grátis, ou −1 com a regra "pular custa 1 ponto").
+  - Usa os mesmos times da Mímica.
+- 🗣️ Botões "Sou Ana, vamos lá!" (antes "estou pronto", no masculino) nos jogos com vez.
+
 ## 0.11.0 — 30/11/2026 (Mímica e times)
 - 🎭 **Nova brincadeira: Mímica!** Em times, faça seu time adivinhar só com gestos.
   - Os times se alternam; dentro do time, quem faz a mímica vai mudando a cada vez.

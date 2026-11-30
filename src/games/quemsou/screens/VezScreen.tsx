@@ -34,7 +34,7 @@ export default function VezScreen({ jogador, rodada, totalRodadas, totais, jogad
         </p>
       )}
 
-      <Botao cor="verde" className="empurra" onClick={aoComecar}>🙈 Estou pronto!</Botao>
+      <Botao cor="verde" className="empurra" onClick={aoComecar}>🙈 Sou {jogador}, vamos lá!</Botao>
     </div>
   );
 }

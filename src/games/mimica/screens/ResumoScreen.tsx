@@ -3,7 +3,7 @@ import Botao from '../../../components/Botao';
 import { vibrar } from '../../../lib/sons';
 import type { Time } from '../../../lib/times';
 import type { Jogada, PontosTimes } from '../types';
-import PlacarTimes from './PlacarTimes';
+import PlacarTimes from '../../../components/PlacarTimes';
 
 type Props = {
   time: Time;

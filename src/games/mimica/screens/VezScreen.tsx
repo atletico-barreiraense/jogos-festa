@@ -2,7 +2,7 @@ import Botao from '../../../components/Botao';
 import Avatar from '../../../components/Avatar';
 import type { Time } from '../../../lib/times';
 import type { PontosTimes } from '../types';
-import PlacarTimes from './PlacarTimes';
+import PlacarTimes from '../../../components/PlacarTimes';
 
 type Props = {
   times: Time[];
@@ -30,7 +30,7 @@ export default function VezScreen({ times, pontos, indiceTime, ator, rodada, tot
       </div>
       <p className="aviso">📱 Passe o celular para {ator}. Só {ator} pode ver a tela!</p>
 
-      <Botao cor="verde" className="empurra" onClick={aoComecar}>🎭 Sou {ator}, estou pronto!</Botao>
+      <Botao cor="verde" className="empurra" onClick={aoComecar}>🎭 Sou {ator}, vamos lá!</Botao>
     </div>
   );
 }

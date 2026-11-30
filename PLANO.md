@@ -19,8 +19,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Batata quente** (v0.9.0), com detector de celular jogado e modo Na mesa.
 - **Quem sou eu?** (v0.10.0), com gestos de cabeça pelo sensor e palavra que gira sozinha.
 - **Mímica** (v0.11.0) e **sistema de times** reaproveitável.
-- **Próximas brincadeiras (sugestão):** 🚫 Palavras proibidas (usa os times) →
-  🙋 Quem é mais provável… → 🔥 Verdade ou desafio.
+- **Palavras proibidas** (v0.12.0), com fiscal do outro time e 126 cartas.
+- **Próximas brincadeiras (sugestão):** 🙋 Quem é mais provável… → 🔥 Verdade ou desafio.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões
@@ -59,6 +59,9 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Times:** 2 a 4, mínimo 2 pessoas por time, salvos na chave `times` (servem para todos os
   jogos em equipe). Mímica: os times se alternam e o ator gira dentro do time; vitória conta
   para cada jogador do time vencedor.
+- **Palavras proibidas:** acertou +1, proibida −1, pular 0 (ou −1 com a regra ligada); a vez
+  pode dar pontos negativos. O fiscal sugerido é quem vai explicar na próxima vez (outro time).
+- **Textos neutros:** o app não sabe o gênero de ninguém; evitar "pronto/pronta" e afins.
 - **Categorias personalizadas:** mínimo 5 palavras para jogar; 3 palavras parecidas para o modo
   Palavra parecida; sem dica escrita, o impostor recebe o nome da categoria. "Aleatória" sorteia
   só entre as prontas.

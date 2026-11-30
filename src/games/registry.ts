@@ -13,6 +13,8 @@ import QuemSouGame from './quemsou/QuemSouGame';
 import { renomearNoQuemSou } from './quemsou/dados';
 import MimicaGame from './mimica/MimicaGame';
 import { renomearNaMimica } from './mimica/dados';
+import ProibidasGame from './proibidas/ProibidasGame';
+import { renomearNasProibidas } from './proibidas/dados';
 
 export const JOGOS: FichaDoJogo[] = [
   {
@@ -50,5 +52,14 @@ export const JOGOS: FichaDoJogo[] = [
     minJogadores: 4,
     Componente: MimicaGame,
     aoRenomearJogador: renomearNaMimica,
+  },
+  {
+    id: 'proibidas',
+    nome: 'Palavras proibidas',
+    icone: '🚫',
+    descricao: 'Em times: explique a palavra sem dizer as proibidas!',
+    minJogadores: 4,
+    Componente: ProibidasGame,
+    aoRenomearJogador: renomearNasProibidas,
   },
 ];
