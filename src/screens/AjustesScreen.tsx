@@ -2,6 +2,7 @@ import Topo from '../components/Topo';
 import Interruptor from '../components/Interruptor';
 import { useAjustes } from '../lib/ajustes';
 import Botao from '../components/Botao';
+import SeusDados from '../components/SeusDados';
 import { useState } from 'react';
 import { ajustarForca, configurarSons, diagnosticarVibracao, tocar, vibrar, VIBRACOES } from '../lib/sons';
 import { COMMIT, DATA_BUILD, VERSAO } from '../lib/atualizacao';
@@ -110,6 +111,8 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
           No <strong>app Android</strong>, ela usa a resposta tátil do sistema e funciona no silencioso.
         </p>
       )}
+
+      <SeusDados />
 
       <p className="sutil empurra" style={{ textAlign: 'center' }}>
         Jogos de Festa · feito com 💜

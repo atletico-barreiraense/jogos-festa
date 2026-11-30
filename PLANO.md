@@ -22,6 +22,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Palavras proibidas** (v0.12.0), com fiscal do outro time e 126 cartas.
 - **Quem é mais provável…** (v0.13.0), com apontar juntos ou voto secreto.
 - **Verdade ou desafio** (v0.14.0): garrafa desenhada, 3 níveis, desafio obrigatório após 2 verdades.
+- **Polimento 1** (v0.15.0): menu em grade, Começar fixo, carregamento por brincadeira,
+  tela de erro, dados corrompidos tratados, backup/restaurar/apagar.
 - **Todas as brincadeiras planejadas estão prontas.** Próximo: testar com amigos, polir, e pensar
   no lançamento 1.0 (Play Store: chave secreta, conta de desenvolvedor, página da loja).
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).

@@ -9,6 +9,14 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.15.0 — 30/11/2026 (Polimento)
+- 🏠 **Menu novo em grade**, com etiquetas (👥 3+, 📱 sensor, 🤝 times…) e "faltam N" quando
+  falta gente; aviso de boas-vindas para cadastrar os jogadores na primeira vez.
+- ▶️ **Botão "Começar" fixo** no rodapé de todas as configurações.
+- ⚡ **App mais rápido:** cada brincadeira carrega só quando é aberta (arquivo principal 40% menor).
+- 😵 **Tela de "Ops!"** em vez de tela branca se algo der errado; dados corrompidos não quebram mais as telas.
+- 💾 **Backup:** copiar e restaurar todos os dados (site ↔ app ↔ outro celular) e apagar tudo, nos Ajustes.
+
 ## 0.14.0 — 30/11/2026 (Verdade ou desafio)
 - 🔥 **Nova brincadeira: Verdade ou desafio!**
   - 🍾 Garrafa que gira numa roda com os avatares e para em alguém (nunca a mesma pessoa duas vezes seguidas).
