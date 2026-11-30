@@ -38,7 +38,7 @@ export default function PlacarScreen({ jogadores, placar, historico, aoZerar, ao
           <PlacarLista jogadores={jogadores} placar={placar} />
           <div className="cartao">
             <p className="rotulo">Como pontuar</p>
-            <p>✋ Votou no impostor que foi pego: <strong>+1</strong></p>
+            <p>✋ Votou no impostor que foi pego: <strong>+1</strong> (com 2+ impostores, +1 a cada acerto)</p>
             <p>🕵️ Impostor que escapou: <strong>+2</strong></p>
             <p>😎 Impostor pego que adivinhou a palavra: <strong>+2</strong></p>
             <p>🤡 Palhaço que foi votado: <strong>+3</strong></p>
@@ -73,6 +73,7 @@ const TEXTO_DESFECHO: Record<Desfecho, string> = {
   escapou: '🕵️ Impostor escapou',
   semImpostor: '🎲 Sem impostor: acertaram!',
   palhaco: '🤡 Palhaço venceu',
+  maioria: '🕵️ Impostores dominaram',
 };
 
 // "há 5 min", "ontem", "12/03"...

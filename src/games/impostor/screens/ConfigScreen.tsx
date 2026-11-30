@@ -100,6 +100,11 @@ export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComeca
         <p className="sutil" style={{ textAlign: 'center', marginTop: 8 }}>
           Com {totalJogadores} jogadores, o máximo é {maximo}.
         </p>
+        {impostores >= 2 && (
+          <p className="aviso" style={{ textAlign: 'center', marginTop: 8 }}>
+            🎯 Com 2 ou mais, o jogo continua até eliminarem <strong>todos</strong> os impostores!
+          </p>
+        )}
       </section>
 
       <section className="cartao">

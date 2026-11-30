@@ -9,6 +9,7 @@ import {
   calcularPontos, CHANCE_SURPRESA, CONFIG_PADRAO, contarVotos, cumplicesValem, desfechoDe, estatisticas,
   maisVotados, maxImpostores, NINGUEM, novaPartida, PARTIDAS_ENTRE_SURPRESAS, registrarPartida,
   renomearPlacar, renomearRegistro, somarPlacar, sortearPerguntas,
+  avaliarRodada, ELIMINACAO_INICIAL, usaEliminacao, vivos,
 } from './logic';
 import { PARECIDAS } from '../../data/palavras';
 import type { Config, Partida } from './types';
@@ -273,5 +274,66 @@ describe('modo perguntas', () => {
       expect([...pares.map((p) => p.para)].sort()).toEqual([...JOGADORES].sort());
       expect(pares.every((p) => p.quem !== p.para)).toBe(true);
     }
+  });
+});
+
+describe('modo eliminação (2+ impostores)', () => {
+  // 7 jogadores, impostores Edu e Fer
+  const J7 = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fer', 'Gabi'];
+  const p = partidaCom(['Edu', 'Fer'], { jogadores: J7 });
+
+  it('vale só com 2+ impostores e fora das rodadas surpresa', () => {
+    expect(usaEliminacao(p)).toBe(true);
+    expect(usaEliminacao(partidaCom(['Edu']))).toBe(false);
+    expect(usaEliminacao(partidaCom(J7, { jogadores: J7, surpresa: 'todos' }))).toBe(false);
+  });
+
+  it('pegar só um impostor NÃO acaba o jogo', () => {
+    const r = avaliarRodada(p, ELIMINACAO_INICIAL, { Ana: 'Edu', Bia: 'Edu', Caio: 'Edu' }, 'Edu', false);
+    expect(r.fim).toBe(false);
+    if (!r.fim) {
+      expect(r.eliminado).toBe('Edu');
+      expect(r.estado.acertos).toEqual({ Ana: 1, Bia: 1, Caio: 1 });
+      expect(vivos(p, r.estado.eliminados)).not.toContain('Edu');
+    }
+  });
+
+  it('eliminando todos os impostores, o grupo vence (votos certos somam)', () => {
+    const r1 = avaliarRodada(p, ELIMINACAO_INICIAL, { Ana: 'Edu', Bia: 'Edu' }, 'Edu', false);
+    const r2 = avaliarRodada(p, r1.estado, { Ana: 'Fer', Caio: 'Fer' }, 'Fer', false);
+    expect(r2.fim).toBe(true);
+    if (r2.fim) {
+      expect(r2.desfecho).toBe('grupo');
+      expect(r2.ganhos).toEqual({ Ana: 2, Bia: 1, Caio: 1 });
+    }
+  });
+
+  it('impostor pego que adivinha a palavra: impostores vencem (+2 cada)', () => {
+    const r = avaliarRodada(p, ELIMINACAO_INICIAL, { Ana: 'Edu' }, 'Edu', true);
+    expect(r).toMatchObject({ fim: true, desfecho: 'adivinhou', ganhos: { Edu: 2, Fer: 2 } });
+  });
+
+  it('impostores em número igual aos inocentes: impostores vencem', () => {
+    // 5 jogadores, 2 impostores: elimina um inocente -> 2 impostores x 2 inocentes
+    const J5 = ['Ana', 'Bia', 'Caio', 'Edu', 'Fer'];
+    const p5 = partidaCom(['Edu', 'Fer'], { jogadores: J5 });
+    const r = avaliarRodada(p5, ELIMINACAO_INICIAL, { Edu: 'Ana', Fer: 'Ana' }, 'Ana', false);
+    expect(r).toMatchObject({ fim: true, desfecho: 'maioria', ganhos: { Edu: 2, Fer: 2 } });
+  });
+
+  it('inocente acusado sai, mas o jogo continua se ainda dá', () => {
+    const r = avaliarRodada(p, ELIMINACAO_INICIAL, { Edu: 'Ana' }, 'Ana', false);
+    expect(r).toMatchObject({ fim: false, eliminado: 'Ana' });
+  });
+
+  it('empate: ninguém sai e o jogo continua', () => {
+    const r = avaliarRodada(p, ELIMINACAO_INICIAL, {}, null, false);
+    expect(r).toMatchObject({ fim: false, eliminado: null });
+  });
+
+  it('palhaço votado vence (+3) e os impostores pontuam', () => {
+    const pp = partidaCom(['Edu', 'Fer'], { jogadores: J7, palhaco: 'Gabi' });
+    const r = avaliarRodada(pp, ELIMINACAO_INICIAL, { Ana: 'Gabi' }, 'Gabi', false);
+    expect(r).toMatchObject({ fim: true, desfecho: 'palhaco', ganhos: { Gabi: 3, Edu: 2, Fer: 2 } });
   });
 });

@@ -9,11 +9,13 @@ import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import {
-  calcularPontos, CONFIG_PADRAO, cumplicesValem, maisVotados, maxImpostores, MAX_HISTORICO, NINGUEM, novaPartida,
-  PARTIDAS_ENTRE_SURPRESAS, registrarPartida, somarPlacar,
+  avaliarRodada, calcularPontos, CONFIG_PADRAO, cumplicesValem, desfechoDe, ELIMINACAO_INICIAL, maisVotados,
+  maxImpostores, MAX_HISTORICO, NINGUEM, novaPartida, PARTIDAS_ENTRE_SURPRESAS, registrarPartida, somarPlacar,
+  usaEliminacao, vivos,
 } from './logic';
+import EliminacaoScreen from './screens/EliminacaoScreen';
 import { nomeCandidato } from './screens/Candidato';
-import type { Config, Decisao, Partida, Placar, RegistroPartida, Resultado, Votos } from './types';
+import type { Config, Decisao, Desfecho, EstadoEliminacao, Partida, Placar, RegistroPartida, Resultado, Votos } from './types';
 import ConfigScreen from './screens/ConfigScreen';
 import RevealScreen from './screens/RevealScreen';
 import TalkScreen from './screens/TalkScreen';
@@ -33,7 +35,8 @@ type Fase =
   | { nome: 'votacao' }
   | { nome: 'aviso-empate'; empatados: string[] }
   | { nome: 'desempate'; empatados: string[] }
-  | { nome: 'resultado'; resultado: Resultado };
+  | { nome: 'resultado'; resultado: Resultado }
+  | { nome: 'eliminacao'; eliminado: string | null };   // modo eliminação: entre uma votação e outra
 
 // Janelas que podem aparecer por cima da tela
 type JanelaAberta = null | 'pausa' | 'regras' | 'confirmar-sair' | 'confirmar-recomecar';
@@ -53,6 +56,9 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   const [partida, setPartida] = useState<Partida | null>(null);
   const [decisao, setDecisao] = useState<Decisao | null>(null);
   const [janela, setJanela] = useState<JanelaAberta>(null);
+  // Modo eliminação (2+ impostores): quem já saiu e os votos certos até agora
+  const [eliminacao, setEliminacao] = useState<EstadoEliminacao>(ELIMINACAO_INICIAL);
+  const [numVotacao, setNumVotacao] = useState(1); // 1ª votação, 2ª votação...
 
   const emPartida = fase.nome !== 'config' && fase.nome !== 'placar';
   useTelaAcesa(emPartida);
@@ -72,6 +78,8 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
     setUsadas([...usadas, nova.palavra.palavra].slice(-150)); // guarda só as últimas 150
     setPartida(nova);
     setDecisao(null);
+    setEliminacao(ELIMINACAO_INICIAL);
+    setNumVotacao(1);
     setJanela(null);
     setFase({ nome: 'revelar' });
   }
@@ -91,12 +99,35 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
 
   function decidir(resultado: Resultado, impostorAcertou: boolean) {
     if (!partida || decisao) return; // garante que os pontos só entram uma vez
-    const ganhos = calcularPontos(partida, resultado.votos, resultado.acusado, impostorAcertou);
-    setDecisao({ impostorAcertou, ganhos });
+
+    let ganhos: Placar;
+    let desfecho: Desfecho;
+    let eliminados: string[] = [];
+
+    if (usaEliminacao(partida)) {
+      // 2+ impostores: a partida só acaba quando eliminarem todos (ou os impostores vencerem)
+      const rodada = avaliarRodada(partida, eliminacao, resultado.votos, resultado.acusado, impostorAcertou);
+      setEliminacao(rodada.estado);
+      if (!rodada.fim) {
+        setNumVotacao(numVotacao + 1);
+        setFase({ nome: 'eliminacao', eliminado: rodada.eliminado });
+        return;
+      }
+      ({ ganhos, desfecho } = rodada);
+      eliminados = rodada.estado.eliminados;
+    } else {
+      ganhos = calcularPontos(partida, resultado.votos, resultado.acusado, impostorAcertou);
+      desfecho = desfechoDe(partida, resultado.acusado, impostorAcertou);
+    }
+
+    setDecisao({ impostorAcertou, ganhos, desfecho, eliminados });
     setPlacar(somarPlacar(placar, ganhos));
-    const registro = registrarPartida(partida, resultado.acusado, impostorAcertou, ganhos);
+    const registro = registrarPartida(partida, resultado.acusado, impostorAcertou, ganhos, { desfecho, eliminados });
     setHistorico([...historico, registro].slice(-MAX_HISTORICO)); // guarda só as últimas partidas
   }
+
+  // Quem ainda está no jogo (no modo eliminação, quem já saiu não fala nem vota)
+  const noJogo = partida ? vivos(partida, eliminacao.eliminados) : [];
 
   // Janelas por cima da tela (pausa, regras, confirmações)
   const janelas = (
@@ -194,7 +225,8 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
       case 'falas':
         return (
           <TalkScreen
-            ordemFala={partida.ordemFala}
+            key={numVotacao}
+            ordemFala={partida.ordemFala.filter((j) => noJogo.includes(j))}
             rodadas={config.rodadas}
             tempoFala={config.tempoFala}
             pausado={janela !== null}
@@ -206,10 +238,10 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
         return (
           <VoteScreen
             key="votacao"
-            eleitores={partida.jogadores}
+            eleitores={noJogo}
             // Com a rodada surpresa ligada, sempre existe a opção "Ninguém é impostor"
-            // (em toda partida, para não entregar quando é surpresa).
-            candidatos={config.surpresa ? [...partida.jogadores, NINGUEM] : partida.jogadores}
+            // (em toda partida, para não entregar quando é surpresa). Só na 1ª votação.
+            candidatos={config.surpresa && numVotacao === 1 ? [...noJogo, NINGUEM] : noJogo}
             desempate={false}
             aoTerminar={fimDaVotacao}
           />
@@ -221,7 +253,10 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
             <div className="emoji-grande balancar">⚖️</div>
             <h1>Empate!</h1>
             <p style={{ fontSize: '1.3rem' }}>Ficaram empatados: <strong>{fase.empatados.map(nomeCandidato).join(', ')}</strong></p>
-            <p>Vamos votar de novo, só entre eles. Se empatar outra vez, ninguém é acusado.</p>
+            <p>
+              Vamos votar de novo, só entre eles. Se empatar outra vez,{' '}
+              {usaEliminacao(partida) ? 'ninguém sai e o jogo continua.' : 'ninguém é acusado.'}
+            </p>
             <Botao className="empurra" onClick={() => setFase({ nome: 'desempate', empatados: fase.empatados })}>
               Começar desempate
             </Botao>
@@ -229,7 +264,18 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
         );
 
       case 'desempate':
-        return <VoteScreen key="desempate" eleitores={partida.jogadores} candidatos={fase.empatados} desempate aoTerminar={fimDoDesempate} />;
+        return <VoteScreen key="desempate" eleitores={noJogo} candidatos={fase.empatados} desempate aoTerminar={fimDoDesempate} />;
+
+      case 'eliminacao':
+        return (
+          <EliminacaoScreen
+            partida={partida}
+            eliminado={fase.eliminado}
+            eliminados={eliminacao.eliminados}
+            numVotacao={numVotacao}
+            aoContinuar={() => setFase({ nome: 'falas' })}
+          />
+        );
 
       case 'resultado':
         return (

@@ -4,7 +4,7 @@
 // ============================================================
 import { CATEGORIAS, PARECIDAS, type Categoria, type Palavra } from '../../data/palavras';
 import { embaralhar, sortearUm } from '../../lib/sorteio';
-import type { Config, Desfecho, Partida, Placar, RegistroPartida, Surpresa, Votos } from './types';
+import type { Config, Desfecho, EstadoEliminacao, Partida, Placar, RegistroPartida, Surpresa, Votos } from './types';
 
 export const CONFIG_PADRAO: Config = {
   modo: 'classico',
@@ -160,6 +160,74 @@ export function calcularPontos(partida: Partida, votos: Votos, acusado: string |
   return pontos;
 }
 
+// ============================================================
+// Modo eliminação: com 2+ impostores, o jogo continua até eliminarem todos.
+// ============================================================
+
+/** A eliminação vale quando há 2 ou mais impostores (fora das rodadas surpresa). */
+export function usaEliminacao(partida: Partida): boolean {
+  return partida.impostores.length >= 2 && !partida.surpresa;
+}
+
+export const ELIMINACAO_INICIAL: EstadoEliminacao = { eliminados: [], acertos: {} };
+
+/** Quem ainda está no jogo. */
+export function vivos(partida: Partida, eliminados: string[]): string[] {
+  return partida.jogadores.filter((j) => !eliminados.includes(j));
+}
+
+export type ResultadoRodada =
+  | { fim: false; eliminado: string | null; estado: EstadoEliminacao }
+  | { fim: true; desfecho: Desfecho; ganhos: Placar; estado: EstadoEliminacao };
+
+/**
+ * Avalia uma votação no modo eliminação e diz se o jogo acabou.
+ * - Impostor pego que adivinha a palavra: impostores vencem.
+ * - Palhaço votado: palhaço vence (+3) e impostores também pontuam.
+ * - Empate: ninguém sai, o jogo continua.
+ * - Senão, o acusado sai. Acabaram os impostores: grupo vence.
+ *   Impostores em número igual ou maior que inocentes: impostores vencem.
+ * Pontos: +1 por voto certo (em cada rodada); se os impostores vencem, cada um ganha +2.
+ */
+export function avaliarRodada(
+  partida: Partida,
+  estado: EstadoEliminacao,
+  votos: Votos,
+  acusado: string | null,
+  impostorAcertou: boolean,
+): ResultadoRodada {
+  const ehImpostor = (n: string) => partida.impostores.includes(n);
+  const acertos = { ...estado.acertos };
+
+  // Votos certos desta rodada (impostor pego que NÃO adivinhou a palavra)
+  if (acusado !== null && ehImpostor(acusado) && !impostorAcertou) {
+    for (const [eleitor, suspeito] of Object.entries(votos)) {
+      if (suspeito === acusado && !ehImpostor(eleitor)) acertos[eleitor] = (acertos[eleitor] ?? 0) + 1;
+    }
+  }
+
+  const impostoresVencem = (desfecho: Desfecho, eliminados = estado.eliminados): ResultadoRodada => {
+    const ganhos = { ...acertos };
+    for (const imp of partida.impostores) ganhos[imp] = (ganhos[imp] ?? 0) + 2;
+    if (desfecho === 'palhaco' && acusado) ganhos[acusado] = (ganhos[acusado] ?? 0) + 3;
+    return { fim: true, desfecho, ganhos, estado: { eliminados, acertos } };
+  };
+
+  if (acusado !== null && acusado === partida.palhaco) return impostoresVencem('palhaco');
+  if (acusado === NINGUEM) return impostoresVencem('escapou');
+  if (acusado === null) return { fim: false, eliminado: null, estado: { ...estado, acertos } };
+  if (ehImpostor(acusado) && impostorAcertou) return impostoresVencem('adivinhou');
+
+  const eliminados = [...estado.eliminados, acusado];
+  const restantes = vivos(partida, eliminados);
+  const impostoresVivos = restantes.filter(ehImpostor).length;
+  const inocentesVivos = restantes.length - impostoresVivos;
+
+  if (impostoresVivos === 0) return { fim: true, desfecho: 'grupo', ganhos: acertos, estado: { eliminados, acertos } };
+  if (impostoresVivos >= inocentesVivos) return impostoresVencem('maioria', eliminados);
+  return { fim: false, eliminado: acusado, estado: { eliminados, acertos } };
+}
+
 /** Soma os pontos de uma partida ao placar acumulado. */
 export function somarPlacar(placar: Placar, ganhos: Placar): Placar {
   const novo = { ...placar };
@@ -174,7 +242,13 @@ export function somarPlacar(placar: Placar, ganhos: Placar): Placar {
 export const MAX_HISTORICO = 100;
 
 /** Monta a linha do histórico de uma partida que acabou de terminar. */
-export function registrarPartida(partida: Partida, acusado: string | null, impostorAcertou: boolean, ganhos: Placar): RegistroPartida {
+export function registrarPartida(
+  partida: Partida,
+  acusado: string | null,
+  impostorAcertou: boolean,
+  ganhos: Placar,
+  extra: { desfecho?: Desfecho; eliminados?: string[] } = {},
+): RegistroPartida {
   return {
     data: Date.now(),
     palavra: partida.palavra.palavra,
@@ -186,7 +260,8 @@ export function registrarPartida(partida: Partida, acusado: string | null, impos
     palhaco: partida.palhaco,
     surpresa: partida.surpresa,
     acusado,
-    desfecho: desfechoDe(partida, acusado, impostorAcertou),
+    eliminados: extra.eliminados,
+    desfecho: extra.desfecho ?? desfechoDe(partida, acusado, impostorAcertou),
     ganhos,
   };
 }
@@ -218,7 +293,7 @@ export function estatisticas(historico: RegistroPartida[]): Estatisticas {
 
   for (const r of historico) {
     if (r.desfecho === 'grupo' || r.desfecho === 'semImpostor') vitoriasGrupo++;
-    if (r.desfecho === 'adivinhou' || r.desfecho === 'escapou' || (r.desfecho === 'inocente' && r.impostores.length > 0)) vitoriasImpostor++;
+    if (r.desfecho === 'adivinhou' || r.desfecho === 'escapou' || r.desfecho === 'maioria' || (r.desfecho === 'inocente' && r.impostores.length > 0)) vitoriasImpostor++;
     if (r.desfecho === 'inocente' && r.acusado && r.acusado !== NINGUEM) acusadoInocente[r.acusado] = (acusadoInocente[r.acusado] ?? 0) + 1;
     // Rodada "todos impostores" não conta para os destaques de impostor (seria injusto).
     if (r.surpresa !== 'todos') {
@@ -259,6 +334,7 @@ export function renomearRegistro(r: RegistroPartida, antigo: string, novo: strin
     jogadores: r.jogadores.map(troca),
     impostores: r.impostores.map(troca),
     palhaco: r.palhaco ? troca(r.palhaco) : r.palhaco,
+    eliminados: r.eliminados?.map(troca),
     acusado: r.acusado === null ? null : troca(r.acusado),
     ganhos: renomearPlacar(r.ganhos, antigo, novo),
   };

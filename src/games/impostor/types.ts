@@ -55,6 +55,8 @@ export type Placar = Record<string, number>;
 export type Decisao = {
   impostorAcertou: boolean;  // impostor pego adivinhou a palavra?
   ganhos: Placar;            // pontos ganhos nesta partida
+  desfecho: Desfecho;        // como a partida terminou
+  eliminados: string[];      // modo eliminação: quem saiu, em ordem
 };
 
 // Como a partida terminou
@@ -64,7 +66,8 @@ export type Desfecho =
   | 'inocente'     // grupo acusou um inocente
   | 'escapou'      // impostor escapou (empate ou votaram em "ninguém")
   | 'semImpostor'  // rodada surpresa: grupo acertou que não tinha impostor
-  | 'palhaco';     // o palhaço foi votado e venceu
+  | 'palhaco'      // o palhaço foi votado e venceu
+  | 'maioria';     // eliminação: impostores ficaram em número igual ou maior que os inocentes
 
 // Uma linha do histórico de partidas
 export type RegistroPartida = {
@@ -78,6 +81,13 @@ export type RegistroPartida = {
   palhaco?: string | null;
   surpresa?: Surpresa | null;
   acusado: string | null;
+  eliminados?: string[];
   desfecho: Desfecho;
   ganhos: Placar;
+};
+
+// Modo eliminação (2+ impostores): o que já aconteceu nas votações anteriores.
+export type EstadoEliminacao = {
+  eliminados: string[];  // quem já saiu, em ordem
+  acertos: Placar;       // votos certos de cada um (cada voto num impostor eliminado = +1)
 };

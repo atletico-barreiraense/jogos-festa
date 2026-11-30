@@ -22,6 +22,14 @@ export default function Regras() {
         <li>🙅 Rodada sem impostor: quem votou "Ninguém é impostor": <strong>+1</strong></li>
       </ul>
 
+      <h3>🕵️🕵️ Com 2 ou mais impostores</h3>
+      <p>Pegar um só não basta! O mais votado <strong>sai do jogo</strong> e o app revela se era impostor ou inocente. Enquanto sobrar impostor, tem nova rodada de falas e nova votação (quem saiu só assiste).</p>
+      <ul>
+        <li>🎉 O grupo vence quando <strong>todos</strong> os impostores forem eliminados.</li>
+        <li>🕵️ Os impostores vencem se um deles <strong>adivinhar a palavra</strong> ao ser pego, ou se ficarem <strong>em número igual ou maior</strong> que os inocentes.</li>
+        <li>✋ Cada voto certo vale <strong>+1</strong>; se os impostores vencerem, <strong>cada impostor</strong> ganha +2.</li>
+      </ul>
+
       <h3>🎭 Modos</h3>
       <ul>
         <li><strong>Clássico:</strong> o impostor sabe que é o impostor (e pode receber uma dica).</li>

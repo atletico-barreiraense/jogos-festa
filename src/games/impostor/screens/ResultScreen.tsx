@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import Botao from '../../../components/Botao';
 import Confete from '../../../components/Confete';
 import { tocar, vibrar } from '../../../lib/sons';
-import { contarVotos, desfechoDe, NINGUEM } from '../logic';
+import { contarVotos, desfechoDe, NINGUEM, usaEliminacao } from '../logic';
+import Avatar from '../../../components/Avatar';
 import type { Decisao, Desfecho, Partida, Placar, Resultado } from '../types';
 import PlacarLista from './PlacarLista';
 import { AvatarCandidato, nomeCandidato } from './Candidato';
@@ -83,6 +84,9 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
               : 'diga em voz alta qual você acha que é a palavra secreta.'}
           </p>
         </div>
+        {usaEliminacao(partida) && (
+          <p className="sutil">Se acertar, os impostores vencem na hora! Se errar, {acusado} sai do jogo.</p>
+        )}
         <p>O grupo decide: acertou?</p>
         <div className="linha-botoes empurra">
           <Botao cor="verde" onClick={() => aoDecidir(true)}>✅ Acertou</Botao>
@@ -147,12 +151,15 @@ function tituloDoFinal(desfecho: Desfecho, partida: Partida, acusado: string | n
     case 'escapou':
       if (acusado === NINGUEM) return ['🕵️', 'Tinha impostor, sim!'];
       return ['🕵️', `${plural ? 'Os impostores escaparam' : 'O impostor escapou'}!`];
+    case 'maioria':
+      return ['🕵️', 'Os impostores dominaram!'];
   }
 }
 
 function TelaFinal({ partida, acusado, decisao, placar, aoJogarDeNovo, aoSair, aoVerPlacar }: PropsFinal) {
   const ganhos = decisao?.ganhos ?? {};
-  const desfecho = desfechoDe(partida, acusado, decisao?.impostorAcertou ?? false);
+  const desfecho = decisao?.desfecho ?? desfechoDe(partida, acusado, decisao?.impostorAcertou ?? false);
+  const eliminados = decisao?.eliminados ?? [];
   const grupoVenceu = desfecho === 'grupo' || desfecho === 'semImpostor';
   const [emoji, titulo] = tituloDoFinal(desfecho, partida, acusado);
   const plural = partida.impostores.length > 1;
@@ -182,6 +189,23 @@ function TelaFinal({ partida, acusado, decisao, placar, aoJogarDeNovo, aoSair, a
         <p className="sutil"><strong>{quemEra}</strong></p>
         {partida.palhaco && <p className="sutil">🤡 Palhaço: <strong>{partida.palhaco}</strong></p>}
       </div>
+
+      {desfecho === 'maioria' && (
+        <p className="aviso" style={{ textAlign: 'center' }}>Os impostores ficaram em número igual ou maior que os inocentes. Não dá mais para ganhar no voto!</p>
+      )}
+
+      {eliminados.length > 0 && (
+        <div className="cartao">
+          <p className="rotulo">Eliminados, em ordem:</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+            {eliminados.map((n, i) => (
+              <span key={n} className="nome-avatar" style={{ gap: 6 }}>
+                {i + 1}. <Avatar nome={n} tamanho={28} /> {n} {partida.impostores.includes(n) ? '🕵️' : '😇'}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
 
       {Object.keys(ganhos).length > 0 ? (
         <p className="aviso" style={{ textAlign: 'center' }}>

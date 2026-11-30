@@ -29,5 +29,10 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   - (implementado: `CHANCE_SURPRESA` e `PARTIDAS_ENTRE_SURPRESAS` em `src/games/impostor/logic.ts`)
 - **Palhaço:** só com 5+ jogadores; ganha +3 se for votado; não aparece em rodada surpresa.
 - **Palavra parecida:** sem dica (o impostor nem sabe que é); sem cúmplices; surpresa só "ninguém".
+- **Eliminação (2+ impostores):** pegar um só não basta. O mais votado sai e o app revela o papel;
+  o jogo continua até eliminarem todos (grupo vence) ou até os impostores ficarem em número
+  igual/maior que os inocentes, ou um impostor pego adivinhar a palavra (impostores vencem).
+  Pontos: +1 por voto certo em cada rodada; impostores vencendo, +2 para cada impostor.
+  Com 1 impostor continua como antes (uma votação só).
 - **"Ninguém é impostor" na votação:** aparece em TODA partida quando a surpresa está ligada,
   para não entregar quando é uma rodada surpresa.
