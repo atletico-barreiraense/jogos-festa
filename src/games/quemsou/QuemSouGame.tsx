@@ -1,0 +1,201 @@
+// ============================================================
+// Quem sou eu?: controla as fases do jogo.
+// configurar -> vez de alguém -> celular na testa -> resumo -> (próxima vez | fim)
+// ============================================================
+import { useEffect, useState } from 'react';
+import type { PropsDoJogo } from '../tipos';
+import { useSalvo } from '../../lib/useSalvo';
+import { useVoltar } from '../../lib/voltar';
+import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { pedirPermissaoMovimento } from '../../lib/queda';
+import { CATEGORIAS } from '../../data/palavras';
+import { paraCategoria, podeJogar, useCategoriasPersonalizadas } from '../../lib/categoriasPersonalizadas';
+import Botao from '../../components/Botao';
+import Janela from '../../components/Janela';
+import Confirmar from '../../components/Confirmar';
+import { CONFIG_PADRAO_QUEMSOU, montarBaralho, vencedores } from './logic';
+import type { Carta, ConfigQuemSou, Jogada, PlacarQuemSou, Totais } from './types';
+import RegrasQuemSou from './Regras';
+import ConfigScreen from './screens/ConfigScreen';
+import VezScreen from './screens/VezScreen';
+import JogandoScreen from './screens/JogandoScreen';
+import ResumoScreen from './screens/ResumoScreen';
+import FimScreen from './screens/FimScreen';
+
+type Fase =
+  | { nome: 'config' }
+  | { nome: 'vez' }
+  | { nome: 'jogando' }
+  | { nome: 'resumo'; jogadas: Jogada[] }
+  | { nome: 'fim'; vencedores: string[] };
+
+type JanelaAberta = null | 'pausa' | 'regras' | 'confirmar-sair';
+
+export default function QuemSouGame({ jogadores, aoSair }: PropsDoJogo) {
+  const [configSalva, setConfig] = useSalvo<ConfigQuemSou>('quemsou:config', CONFIG_PADRAO_QUEMSOU);
+  const config: ConfigQuemSou = { ...CONFIG_PADRAO_QUEMSOU, ...configSalva };
+  const [placar, setPlacar] = useSalvo<PlacarQuemSou>('quemsou:placar', {});
+  const [usadas, setUsadas] = useSalvo<string[]>('quemsou:usadas', []);
+  const [minhas] = useCategoriasPersonalizadas();
+  const categorias = [...CATEGORIAS, ...minhas.filter(podeJogar).map(paraCategoria)];
+
+  const [fase, setFase] = useState<Fase>({ nome: 'config' });
+  const [janela, setJanela] = useState<JanelaAberta>(null);
+  const [baralho, setBaralho] = useState<Carta[]>([]);
+  const [posicao, setPosicao] = useState(0);     // próxima carta do baralho
+  const [vez, setVez] = useState(0);             // 0, 1, 2… (todas as vezes de todas as rodadas)
+  const [totais, setTotais] = useState<Totais>({});
+
+  const totalVezes = jogadores.length * config.rodadas;
+  const jogador = jogadores[vez % jogadores.length];
+  const rodada = Math.floor(vez / jogadores.length) + 1;
+
+  const emPartida = fase.nome !== 'config';
+  useTelaAcesa(emPartida);
+  useVoltar(() => {
+    if (janela) setJanela(null);
+    else if (emPartida) setJanela('pausa');
+    else aoSair();
+  });
+
+  // App em segundo plano no meio da vez: pausa
+  useEffect(() => {
+    const aoSumir = () => { if (document.visibilityState === 'hidden' && fase.nome === 'jogando') setJanela('pausa'); };
+    document.addEventListener('visibilitychange', aoSumir);
+    return () => document.removeEventListener('visibilitychange', aoSumir);
+  }, [fase.nome]);
+
+  function novaPartida() {
+    void pedirPermissaoMovimento();
+    setBaralho(montarBaralho(categorias, config.categorias, usadas));
+    setPosicao(0);
+    setVez(0);
+    setTotais(Object.fromEntries(jogadores.map((j) => [j, 0])));
+    setJanela(null);
+    setFase({ nome: 'vez' });
+  }
+
+  function comecarVez() {
+    void pedirPermissaoMovimento();
+    // Se o baralho estiver acabando, embaralha de novo
+    if (baralho.length - posicao < 40) {
+      setBaralho(montarBaralho(categorias, config.categorias, usadas));
+      setPosicao(0);
+    }
+    setFase({ nome: 'jogando' });
+  }
+
+  function fimDaVez(jogadas: Jogada[]) {
+    setPosicao(posicao + jogadas.length);
+    setUsadas([...usadas, ...jogadas.map((j) => j.carta.palavra)].slice(-200));
+    setTotais({ ...totais, [jogador]: (totais[jogador] ?? 0) + jogadas.filter((j) => j.acertou).length });
+    setFase({ nome: 'resumo', jogadas });
+  }
+
+  function depoisDoResumo() {
+    if (vez + 1 >= totalVezes) {
+      const ganharam = vencedores(totais);
+      if (ganharam.length > 0) {
+        const novo = { ...placar };
+        for (const g of ganharam) novo[g] = (novo[g] ?? 0) + 1;
+        setPlacar(novo);
+      }
+      setFase({ nome: 'fim', vencedores: ganharam });
+      return;
+    }
+    setVez(vez + 1);
+    setFase({ nome: 'vez' });
+  }
+
+  const janelas = (
+    <>
+      {janela === 'regras' && (
+        <Janela titulo="❓ Como jogar" aoFechar={() => setJanela(emPartida ? 'pausa' : null)}>
+          <RegrasQuemSou />
+          <Botao onClick={() => setJanela(emPartida ? 'pausa' : null)}>Entendi!</Botao>
+        </Janela>
+      )}
+      {janela === 'pausa' && (
+        <Janela titulo="⏸️ Pausa" aoFechar={() => setJanela(null)}>
+          <Botao cor="verde" onClick={() => setJanela(null)}>▶️ Continuar</Botao>
+          <Botao cor="branco" onClick={() => setJanela('regras')}>❓ Como jogar</Botao>
+          <Botao cor="vermelho" onClick={() => setJanela('confirmar-sair')}>🚪 Sair da partida</Botao>
+        </Janela>
+      )}
+      {janela === 'confirmar-sair' && (
+        <Confirmar
+          titulo="🚪 Sair da partida?"
+          mensagem="A partida atual será perdida (as vitórias continuam salvas)."
+          textoSim="Sim, sair"
+          aoConfirmar={() => { setJanela(null); setFase({ nome: 'config' }); }}
+          aoCancelar={() => setJanela('pausa')}
+        />
+      )}
+    </>
+  );
+
+  if (fase.nome === 'config') {
+    return (
+      <>
+        <ConfigScreen
+          jogadores={jogadores}
+          categorias={categorias}
+          config={config}
+          placar={placar}
+          aoMudar={setConfig}
+          aoComecar={novaPartida}
+          aoVoltar={aoSair}
+          aoVerRegras={() => setJanela('regras')}
+        />
+        {janelas}
+      </>
+    );
+  }
+
+  if (fase.nome === 'jogando') {
+    return (
+      <>
+        <JogandoScreen
+          key={vez}
+          cartas={baralho.slice(posicao)}
+          tempo={config.tempo}
+          pausado={janela !== null}
+          aoPausar={() => setJanela('pausa')}
+          aoTerminar={fimDaVez}
+        />
+        {janelas}
+      </>
+    );
+  }
+
+  return (
+    <>
+      <div className="topo">
+        <span className="sutil">🙈 Quem sou eu?</span>
+        <button className="botao-redondo acao-direita" onClick={() => setJanela('pausa')} aria-label="Pausar">⏸️</button>
+      </div>
+      {fase.nome === 'vez' && (
+        <VezScreen jogador={jogador} rodada={rodada} totalRodadas={config.rodadas} totais={totais} jogadores={jogadores} aoComecar={comecarVez} />
+      )}
+      {fase.nome === 'resumo' && (
+        <ResumoScreen
+          jogador={jogador}
+          jogadas={fase.jogadas}
+          textoContinuar={vez + 1 >= totalVezes ? '🏆 Ver resultado' : `▶️ Próximo: ${jogadores[(vez + 1) % jogadores.length]}`}
+          aoContinuar={depoisDoResumo}
+        />
+      )}
+      {fase.nome === 'fim' && (
+        <FimScreen
+          vencedores={fase.vencedores}
+          jogadores={jogadores}
+          totais={totais}
+          placar={placar}
+          aoJogarDeNovo={novaPartida}
+          aoSair={() => setFase({ nome: 'config' })}
+        />
+      )}
+      {janelas}
+    </>
+  );
+}

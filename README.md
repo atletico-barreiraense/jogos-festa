@@ -20,6 +20,10 @@ Em um momento secreto, a batata explode: quem estiver na vez perde uma vida. O �
 - **Mão em mão:** se o celular for **jogado**, o sensor percebe e a batata explode em quem jogou.
 - **Na mesa:** o celular fica parado no meio; cada um toca nele na sua vez.
 
+### 🙈 Quem sou eu?
+Na sua vez, coloque o celular na testa (deitado, tela para os amigos). Os amigos dão dicas:
+**abaixe a cabeça** quando acertar e **levante** para pular. Quem acertar mais vence.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -70,6 +74,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/games/registry.ts` | Lista de brincadeiras do menu (adicione jogos novos aqui) |
 | `src/games/impostor/` | Tudo do Impostor: regras (`logic.ts`) e telas (`screens/`) |
 | `src/games/batata/` | Tudo da Batata quente (temas em `src/data/batata/temas.json`) |
+| `src/games/quemsou/` | Tudo do Quem sou eu? (sensor em `useSensor.ts`) |
 | `src/data/palavras/` | Listas de palavras em JSON (fácil de editar) |
 | `src/components/` | Peças reutilizáveis (botão, topo, cronômetro) |
 | `src/lib/` | Salvar no aparelho e funções de sorteio |

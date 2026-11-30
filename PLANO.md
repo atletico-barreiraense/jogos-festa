@@ -17,7 +17,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 ## 🔜 Próximas fases
 - **App Android (Capacitor):** APK gerado no GitHub; vibração com resposta tátil do sistema. (v0.8.0)
 - **Batata quente** (v0.9.0), com detector de celular jogado e modo Na mesa.
-- **Próximas brincadeiras (ordem combinada):** 🙈 Quem sou eu? → 🎭 Mímica (com times) →
+- **Quem sou eu?** (v0.10.0), com gestos de cabeça pelo sensor e palavra que gira sozinha.
+- **Próximas brincadeiras (ordem combinada):** 🎭 Mímica (com times) →
   depois Palavras proibidas, Quem é mais provável…, Verdade ou desafio.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
@@ -51,6 +52,9 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Batata quente:** a vez só passa pelo botão (jogar o celular não adianta); celular jogado
   (queda livre detectada pelo sensor) = batata explode em quem jogou. Quem perde começa a
   próxima rodada. App em segundo plano = pausa automática.
+- **Quem sou eu?:** abaixar a cabeça (tela para o chão, z < −6,5) = acertou; levantar
+  (z > 6,5) = pulou; precisa voltar à posição normal (|z| < 4) antes do próximo gesto.
+  A carta na tela quando o tempo acaba aparece no resumo (⏰) e não volta para o baralho.
 - **Categorias personalizadas:** mínimo 5 palavras para jogar; 3 palavras parecidas para o modo
   Palavra parecida; sem dica escrita, o impostor recebe o nome da categoria. "Aleatória" sorteia
   só entre as prontas.

@@ -9,6 +9,8 @@ import ImpostorGame from './impostor/ImpostorGame';
 import { renomearNoImpostor } from './impostor/dados';
 import BatataGame from './batata/BatataGame';
 import { renomearNaBatata } from './batata/dados';
+import QuemSouGame from './quemsou/QuemSouGame';
+import { renomearNoQuemSou } from './quemsou/dados';
 
 export const JOGOS: FichaDoJogo[] = [
   {
@@ -28,5 +30,14 @@ export const JOGOS: FichaDoJogo[] = [
     minJogadores: 3,
     Componente: BatataGame,
     aoRenomearJogador: renomearNaBatata,
+  },
+  {
+    id: 'quemsou',
+    nome: 'Quem sou eu?',
+    icone: '🙈',
+    descricao: 'Celular na testa: os amigos dão dicas e você adivinha!',
+    minJogadores: 2,
+    Componente: QuemSouGame,
+    aoRenomearJogador: renomearNoQuemSou,
   },
 ];

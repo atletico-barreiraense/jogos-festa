@@ -7,7 +7,7 @@
 
 import { ehAppNativo, Tatil, type EfeitoTatil, type PassoTatil } from './nativo';
 
-export type NomeSom = 'toque' | 'revelar' | 'tique' | 'tempo' | 'vitoria' | 'derrota' | 'suspense' | 'voto' | 'tictac' | 'explosao';
+export type NomeSom = 'toque' | 'revelar' | 'tique' | 'tempo' | 'vitoria' | 'derrota' | 'suspense' | 'voto' | 'tictac' | 'explosao' | 'acerto' | 'pulo';
 
 let somLigado = true;
 let vibracaoLigada = true;
@@ -234,6 +234,15 @@ export function tocar(nome: NomeSom) {
       break;
     case 'explosao':
       explosao();
+      break;
+    case 'acerto':
+      // "plim-plim!" alegre
+      nota(880, 0, 0.12, 'triangle', 0.14);
+      nota(1320, 0.09, 0.22, 'triangle', 0.14);
+      break;
+    case 'pulo':
+      // "fuuu" descendo
+      [520, 390, 290].forEach((f, i) => nota(f, i * 0.07, 0.12, 'sine', 0.09));
       break;
   }
 }

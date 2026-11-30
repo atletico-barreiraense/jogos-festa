@@ -9,6 +9,15 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.10.0 — 30/11/2026 (Quem sou eu?)
+- 🙈 **Nova brincadeira: Quem sou eu?** Celular na testa, os amigos dão dicas.
+  - **Abaixe a cabeça** = acertou ✅, **levante** = pulou ⏭️ (sensor de movimento),
+    ou use os botões. Um movimento conta uma vez só.
+  - A palavra **gira sozinha** para ficar em pé, seja qual for o lado do celular.
+  - Usa as categorias de palavras (várias de uma vez, inclusive as personalizadas).
+  - Contagem 3-2-1, tempo de 1 a 2 minutos, 1 a 3 rodadas, resumo de cada vez,
+    vencedor por acertos e placar de vitórias.
+
 ## 0.9.0 — 30/11/2026 (Batata quente)
 - 🥔 **Nova brincadeira: Batata quente!** Fale algo do tema e passe adiante antes que exploda.
   - 82 temas, tempo da bomba secreto (curto/médio/longo), 1 a 3 vidas; o último que sobrar vence.

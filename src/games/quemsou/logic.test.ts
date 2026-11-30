@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { CATEGORIAS } from '../../data/palavras';
+import { anguloTexto, lerGesto, montarBaralho, vencedores } from './logic';
+
+describe('Quem sou eu?', () => {
+  it('monta o baralho só com as categorias escolhidas', () => {
+    const baralho = montarBaralho(CATEGORIAS, ['animais', 'famosos']);
+    const animais = CATEGORIAS.find((c) => c.id === 'animais')!.palavras.length;
+    const famosos = CATEGORIAS.find((c) => c.id === 'famosos')!.palavras.length;
+    expect(baralho).toHaveLength(animais + famosos);
+    expect(new Set(baralho.map((c) => c.categoria))).toEqual(new Set(['Animais', 'Famosos']));
+  });
+
+  it('palavras usadas há pouco vão para o fim do baralho', () => {
+    const usadas = CATEGORIAS.find((c) => c.id === 'animais')!.palavras.slice(0, 5).map((p) => p.palavra);
+    const baralho = montarBaralho(CATEGORIAS, ['animais'], usadas);
+    expect(baralho.slice(-5).map((c) => c.palavra).sort()).toEqual([...usadas].sort());
+  });
+
+  it('abaixar a cabeça = acertou; levantar = passou', () => {
+    expect(lerGesto(-8, true)).toEqual({ gesto: 'acertou', armado: false });
+    expect(lerGesto(8, true)).toEqual({ gesto: 'passou', armado: false });
+    expect(lerGesto(2, true)).toEqual({ gesto: null, armado: true });
+  });
+
+  it('um movimento só conta uma vez: precisa voltar para a posição normal', () => {
+    let estado = lerGesto(-8, true);           // acertou
+    estado = lerGesto(-8.5, estado.armado);    // ainda inclinado
+    expect(estado.gesto).toBeNull();
+    estado = lerGesto(-5, estado.armado);      // no meio do caminho: ainda não rearma
+    expect(estado.armado).toBe(false);
+    estado = lerGesto(1, estado.armado);       // voltou para a testa
+    expect(estado.armado).toBe(true);
+    expect(lerGesto(-8, estado.armado).gesto).toBe('acertou');
+  });
+
+  it('gira o texto para ficar em pé, de qualquer lado', () => {
+    expect(anguloTexto(0, 9.8)).toBe(0);      // celular em pé normal
+    expect(anguloTexto(9.8, 0)).toBe(90);     // deitado, lado direito para cima
+    expect(anguloTexto(-9.8, 0)).toBe(-90);   // deitado, lado esquerdo para cima
+    expect(anguloTexto(0, -9.8)).toBe(180);   // de cabeça para baixo
+    expect(anguloTexto(9, 2)).toBe(90);       // meio torto: arredonda
+    expect(anguloTexto(9.8, 0, 90)).toBe(0);  // o navegador já girou a tela: não gira de novo
+  });
+
+  it('quem acertou mais vence (empate: todos os empatados)', () => {
+    expect(vencedores({ Ana: 5, Bia: 3 })).toEqual(['Ana']);
+    expect(vencedores({ Ana: 4, Bia: 4, Caio: 1 }).sort()).toEqual(['Ana', 'Bia']);
+    expect(vencedores({ Ana: 0, Bia: 0 })).toEqual([]);
+  });
+});

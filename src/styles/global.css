@@ -405,3 +405,36 @@ p  { margin: 0; line-height: 1.4; }
 @keyframes clarao { from { opacity: 1; } to { opacity: 0; } }
 .explosao-emoji { font-size: 6rem; line-height: 1; animation: explodir .6s cubic-bezier(.2,1.6,.4,1) both; }
 @keyframes explodir { from { transform: scale(.2) rotate(-20deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+
+/* ============================================================
+   Quem sou eu? (celular na testa)
+   ============================================================ */
+.tela-testa {
+  position: fixed; inset: 0; z-index: 30; overflow: hidden;
+  background: linear-gradient(160deg, var(--roxo), var(--rosa));
+  transition: background .2s;
+}
+.tela-testa.testa-acertou { background: #06b67a; }
+.tela-testa.testa-passou { background: var(--laranja); }
+.testa-conteudo {
+  position: absolute; top: 50%; left: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4vmin;
+  padding: 6vmin; text-align: center; transition: transform .25s ease;
+}
+.testa-topo {
+  position: absolute; top: 3vmin; left: 6vmin; right: 6vmin;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 3vmin;
+  font-size: 5vmin; font-weight: 700;
+}
+.testa-topo > span:first-child { text-align: left; opacity: .9; }
+.testa-topo > span:last-child { text-align: right; opacity: .9; }
+.testa-topo .botao-redondo { opacity: .7; }
+.testa-tempo.acabando { color: var(--amarelo); }
+.testa-palavra { font-size: 13vmin; font-weight: 800; line-height: 1.05; word-break: break-word; text-shadow: 0 4px 0 rgba(0,0,0,.18); }
+.testa-contagem { font-size: 35vmin; font-weight: 800; line-height: 1; }
+.testa-dica { font-size: 6vmin; font-weight: 700; }
+.testa-botoes { position: absolute; bottom: 4vmin; left: 6vmin; right: 6vmin; display: flex; gap: 4vmin; }
+.testa-botoes button {
+  flex: 1; min-height: 12vmin; border: none; border-radius: 4vmin; font: inherit; font-weight: 800; font-size: 5vmin;
+  background: rgba(255,255,255,.25); color: var(--branco); cursor: pointer;
+}

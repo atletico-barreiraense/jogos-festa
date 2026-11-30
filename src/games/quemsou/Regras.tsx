@@ -1,0 +1,25 @@
+// "Como jogar" do Quem sou eu?
+export default function RegrasQuemSou() {
+  return (
+    <div className="regras">
+      <h3>🎯 Objetivo</h3>
+      <p>Adivinhar o máximo de palavras antes do tempo acabar, com a ajuda dos amigos.</p>
+
+      <h3>🙈 Como funciona</h3>
+      <ol>
+        <li>Na sua vez, coloque o celular <strong>na testa, deitado de lado</strong>, com a tela virada para os amigos. Você não pode ver a palavra!</li>
+        <li>Os amigos dão dicas (sem falar a palavra, nem pedaços dela).</li>
+        <li><strong>⬇️ Abaixe a cabeça</strong> quando acertar. <strong>⬆️ Levante a cabeça</strong> para pular.</li>
+        <li>Quando o tempo acabar, aparece a lista do que você acertou e pulou.</li>
+        <li>Todos jogam uma vez por rodada. Quem somar mais acertos vence!</li>
+      </ol>
+
+      <h3>💡 Dicas</h3>
+      <ul>
+        <li>A palavra se vira sozinha para ficar em pé, de qualquer lado que o celular estiver.</li>
+        <li>Também dá para tocar nos botões <strong>Pular</strong> e <strong>Acertou</strong>, se preferir.</li>
+        <li>Suas categorias personalizadas também aparecem aqui!</li>
+      </ul>
+    </div>
+  );
+}
