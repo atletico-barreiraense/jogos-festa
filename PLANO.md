@@ -27,6 +27,7 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Testes automáticos no repositório** (Playwright, rodam no GitHub antes de publicar) e
   **visual novo "vidro líquido"** com fonte Nunito e cor própria por brincadeira (v0.16.0).
 - **Animações fluidas** em todo o app por um motor único (`src/lib/animacoes.ts`) (v0.17.0).
+- **Logo nova** no estilo vidro líquido, gerada por `scripts/logo/gerar.py` (v0.18.0).
 - **Todas as brincadeiras planejadas estão prontas.** Próximo: testar com amigos, polir, e pensar
   no lançamento 1.0 (Play Store: chave secreta, conta de desenvolvedor, página da loja).
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).

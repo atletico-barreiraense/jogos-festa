@@ -660,6 +660,14 @@ p  { margin: 0; line-height: 1.45; }
 .carta-vd-tipo { font-weight: 850; font-size: 1.05rem; opacity: .7; margin-bottom: 10px; letter-spacing: .02em; }
 .carta-vd-texto { font-size: 1.55rem; font-weight: 850; line-height: 1.28; }
 
+/* Logo no topo da tela inicial (flutua devagar) */
+.logo-app {
+  width: 56px; height: 56px; border-radius: 16px; flex: none;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 10px 24px -8px rgba(139,92,246,.8);
+  animation: flutuar 4s ease-in-out infinite;
+}
+@keyframes flutuar { 50% { transform: translateY(-4px) rotate(-3deg); } }
+
 /* ============================================================
    Tela inicial: menu em grade, boas-vindas e botão "Começar" fixo
    ============================================================ */

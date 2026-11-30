@@ -9,6 +9,14 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.18.0 — 30/11/2026 (Logo nova)
+- 🎉 **Logo nova no estilo "vidro líquido":** fundo escuro com manchas de cor, um azulejo de
+  vidro fosco e um lança-confete desenhado (não depende mais do emoji do celular).
+- 📱 Atualizada em todo lugar: ícone do app Android (redondo, quadrado e em camadas),
+  ícone do site instalado (PWA), iPhone e a aba do navegador.
+- 🏠 A logo aparece no topo da tela inicial, flutuando de leve.
+- 🛠️ Gerador da logo guardado no projeto (`scripts/logo/`), para mudar o desenho no futuro.
+
 ## 0.17.0 — 30/11/2026 (Animações fluidas)
 - 🎬 **Troca de telas animada:** a tela velha sai deslizando e a nova entra, com os itens
   chegando em cascata. Ao voltar, o movimento vai para o outro lado.

@@ -26,7 +26,7 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
       )}
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-        <span style={{ fontSize: '2.4rem' }} className="balancar">🎉</span>
+        <img className="logo-app" src={`${import.meta.env.BASE_URL}icons/icon-192.png`} alt="" width={56} height={56} />
         <div style={{ flex: 1 }}>
           <h1 style={{ textAlign: 'left', margin: 0, fontSize: '1.9rem' }}>Jogos de Festa</h1>
           <p className="sutil" style={{ fontSize: '.9rem' }}>Um celular só, passando de mão em mão</p>

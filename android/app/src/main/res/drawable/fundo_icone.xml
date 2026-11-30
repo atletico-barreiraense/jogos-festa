@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Fundo do ícone do app: degradê roxo -> rosa -->
+<!-- Fundo da tela de abertura (Android antigo): o mesmo escuro do visual "vidro líquido" -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <gradient android:angle="315" android:startColor="@color/roxo" android:endColor="@color/rosa" />
+    <gradient android:angle="315" android:startColor="#2A1260" android:endColor="@color/fundo" />
 </shape>
