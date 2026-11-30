@@ -9,12 +9,14 @@ export type NomeSom = 'toque' | 'revelar' | 'tique' | 'tempo' | 'vitoria' | 'der
 
 let somLigado = true;
 let vibracaoLigada = true;
+let vibracaoForte = true;
 let audio: AudioContext | null = null;
 
 /** Chamado pelos Ajustes sempre que o usuário liga/desliga som ou vibração. */
-export function configurarSons(opcoes: { som: boolean; vibracao: boolean }) {
+export function configurarSons(opcoes: { som: boolean; vibracao: boolean; forcaVibracao?: 'suave' | 'forte' }) {
   somLigado = opcoes.som;
   vibracaoLigada = opcoes.vibracao;
+  vibracaoForte = opcoes.forcaVibracao !== 'suave';
 }
 
 // ============================================================
@@ -50,13 +52,24 @@ export const VIBRACOES = {
 export type NomeVibracao = keyof typeof VIBRACOES;
 
 /**
+ * Um site não consegue mudar a FORÇA do motor, só a DURAÇÃO.
+ * Pulsos mais longos parecem mais fortes: no modo "forte", cada pulso
+ * dura o dobro (as pausas continuam iguais).
+ */
+export function ajustarForca(padrao: number | number[], forte: boolean): number | number[] {
+  if (!forte) return padrao;
+  if (typeof padrao === 'number') return Math.min(padrao * 2, 500);
+  return padrao.map((ms, i) => (i % 2 === 0 ? Math.min(ms * 2, 500) : ms)); // posições pares = vibrar
+}
+
+/**
  * Vibra o celular (se ele tiver e a vibração estiver ligada).
  * Use um nome do vocabulário (vibrar('passar')) ou um padrão em milissegundos.
  * Obs.: o iPhone não deixa sites e PWAs vibrarem; lá simplesmente não acontece nada.
  */
 export function vibrar(padrao: NomeVibracao | number | number[]) {
   if (!vibracaoLigada) return;
-  const ms = typeof padrao === 'string' ? VIBRACOES[padrao] : padrao;
+  const ms = ajustarForca(typeof padrao === 'string' ? VIBRACOES[padrao] : padrao, vibracaoForte);
   try {
     navigator.vibrate?.(ms);
   } catch {

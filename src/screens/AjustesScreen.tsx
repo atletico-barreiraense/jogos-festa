@@ -2,8 +2,8 @@ import Topo from '../components/Topo';
 import Interruptor from '../components/Interruptor';
 import { useAjustes } from '../lib/ajustes';
 import Botao from '../components/Botao';
-import { tocar, vibrar, VIBRACOES } from '../lib/sons';
-import { DATA_BUILD, VERSAO } from '../lib/atualizacao';
+import { ajustarForca, configurarSons, tocar, vibrar, VIBRACOES } from '../lib/sons';
+import { COMMIT, DATA_BUILD, VERSAO } from '../lib/atualizacao';
 
 // Ajustes gerais: som, vibração e jeito de revelar o papel secreto.
 export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
@@ -31,7 +31,7 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
         ligado={ajustes.vibracao}
         aoMudar={(vibracao) => {
           mudarAjustes({ vibracao });
-          if (vibracao) setTimeout(() => navigator.vibrate?.(VIBRACOES.vitoria), 50); // amostra
+          if (vibracao) setTimeout(() => navigator.vibrate?.(ajustarForca(VIBRACOES.pegou, ajustes.forcaVibracao === 'forte')), 50); // amostra
         }}
       />
 
@@ -53,17 +53,41 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
       </section>
 
       {ajustes.vibracao && (
-        <Botao
-          cor="fantasma"
-          onClick={() => {
-            // Toca alguns padrões em sequência para sentir como são
-            vibrar('passar');
-            setTimeout(() => vibrar('toque'), 700);
-            setTimeout(() => vibrar('pegou'), 1300);
-          }}
-        >
-          📳 Testar vibração
-        </Botao>
+        <section className="cartao">
+          <span className="rotulo">📳 Força da vibração</span>
+          <div className="opcoes">
+            {(['suave', 'forte'] as const).map((f) => (
+              <button
+                key={f}
+                className={`opcao ${ajustes.forcaVibracao === f ? 'ativa' : ''}`}
+                data-sem-som
+                onClick={() => {
+                  mudarAjustes({ forcaVibracao: f });
+                  configurarSons({ ...ajustes, forcaVibracao: f }); // já vale para a amostra abaixo
+                  vibrar('pegou');
+                }}
+              >
+                {f === 'suave' ? '🪶 Suave' : '💪 Forte'}
+              </button>
+            ))}
+          </div>
+          <p className="sutil" style={{ marginTop: 8 }}>
+            Se você só ouve o zumbido mas não sente na mão, use <strong>Forte</strong>.
+          </p>
+          <Botao
+            cor="branco"
+            style={{ marginTop: 10 }}
+            data-sem-som // sem o "clique": assim dá para saber se o que você sente é só a vibração
+            onClick={() => {
+              // Toca alguns padrões em sequência para sentir como são
+              vibrar('passar');
+              setTimeout(() => vibrar('toque'), 800);
+              setTimeout(() => vibrar('pegou'), 1500);
+            }}
+          >
+            📳 Testar vibração
+          </Botao>
+        </section>
       )}
       <p className="sutil" style={{ textAlign: 'center', fontSize: '.85rem' }}>
         No iPhone, apps feitos para o navegador não conseguem vibrar (limitação da Apple).
@@ -72,7 +96,9 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
       <p className="sutil empurra" style={{ textAlign: 'center' }}>
         Jogos de Festa · feito com 💜
         <br />
-        <small>Versão {VERSAO} · {new Date(DATA_BUILD).toLocaleDateString('pt-BR')}</small>
+        <strong>Versão {VERSAO}</strong> · {new Date(DATA_BUILD).toLocaleDateString('pt-BR')}
+        <br />
+        <small style={{ opacity: 0.6 }}>compilação {COMMIT}</small>
       </p>
     </div>
   );

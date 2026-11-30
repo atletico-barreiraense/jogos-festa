@@ -16,12 +16,19 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Fase 4 (conteúdo):** categorias personalizadas, novas categorias, revisão das dicas.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
+## 🔢 Versões
+- Numeração `0.x.y` até o lançamento oficial (**1.0.0**). Novidade grande sobe o `x`;
+  correção pequena sobe o `y`. Histórico em `CHANGELOG.md`.
+- A cada publicação: aumentar `"version"` no `package.json` e anotar no `CHANGELOG.md`.
+
 ## 📌 Decisões
 - **Pontuação:** votou no impostor pego = +1; impostor que escapou = +2;
   impostor pego que adivinhou a palavra = +2.
 - **Dica do impostor:** três níveis — sem dica, categoria, dica vaga da palavra.
 - **Revelar papel:** segurar o dedo (padrão) ou tocar.
 - **Sons:** ligados por padrão, com opção de desligar.
+- **Vibração:** força "Forte" por padrão (pulsos mais longos); "Suave" nos Ajustes.
+  Um site só controla a duração, não a força do motor. iPhone não vibra em PWA.
 - **Rodada surpresa (Fase 3): tem que ser RARA.**
   - chance de ~1 em 12 partidas (≈ 8%);
   - nunca duas seguidas: depois de uma, as próximas 3 partidas são normais com certeza;

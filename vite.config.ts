@@ -2,10 +2,17 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { execSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 
-// Versão do app = código curto do commit do Git (aparece nos Ajustes).
+// Versão do app (ex.: "0.6.0"): vem do campo "version" do package.json.
+// A cada atualização publicada, aumente esse número e anote no CHANGELOG.md.
 function versao(): string {
   if (process.env.VERSAO_APP) return process.env.VERSAO_APP;
+  return JSON.parse(readFileSync('package.json', 'utf-8')).version;
+}
+
+// Código curto do commit do Git (ajuda a saber exatamente qual código está no celular).
+function commit(): string {
   try {
     return execSync('git rev-parse --short HEAD').toString().trim();
   } catch {
@@ -20,6 +27,7 @@ export default defineConfig({
   base: './',
   define: {
     __VERSAO__: JSON.stringify(versao()),
+    __COMMIT__: JSON.stringify(commit()),
     __DATA_BUILD__: JSON.stringify(new Date().toISOString()),
   },
   plugins: [

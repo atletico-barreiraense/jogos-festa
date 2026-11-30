@@ -1,0 +1,34 @@
+# 📝 Histórico de versões
+
+Como funciona a numeração (`MAIOR.MENOR.CORREÇÃO`):
+- **0.x.0** — novidade grande (uma fase nova, um modo novo…)
+- **0.x.y** — correção ou ajuste pequeno
+- **1.0.0** — lançamento oficial
+
+A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajustes**.
+
+---
+
+## 0.6.0 — 30/11/2026
+- 🎯 **Eliminação** com 2 ou mais impostores: o jogo continua até eliminarem todos.
+- 🤝 Cúmplices mais claros (quadro com avatar) e cartas sempre da mesma altura.
+- 📳 Vibração em muitos momentos (passar o celular, suspense, cronômetro, resultado),
+  com escolha de força **Suave / Forte** e botão **Testar vibração**.
+- ✨ Aviso de **nova versão disponível** na tela inicial.
+- 🔢 Versão com número nos Ajustes.
+
+## 0.5.0 — Modos do Impostor
+- 🔀 Palavra parecida, ❓ Perguntas, 🤝 Cúmplices, 🎲 Rodada surpresa (rara), 🤡 Palhaço.
+
+## 0.4.0 — Jogadores e placar
+- 🦊 Avatares, editar e reordenar jogadores, histórico de partidas e destaques.
+
+## 0.3.0 — Acabamento
+- 🃏 Carta de segurar, ⏸️ pausa, ◀️ botão voltar do Android, 🔊 sons, ⚙️ ajustes,
+  🥁 suspense, 🎉 confete, ❓ regras, testes automáticos.
+
+## 0.2.0 — App instalável
+- 📲 PWA (instala no celular e funciona sem internet) e publicação no GitHub Pages.
+
+## 0.1.0 — Primeira versão
+- 🕵️ Jogo do Impostor completo, cadastro de jogadores e 6 categorias de palavras.

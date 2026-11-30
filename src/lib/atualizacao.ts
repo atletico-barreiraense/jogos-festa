@@ -51,4 +51,5 @@ export function useVersaoNova(): boolean {
 
 /** Versão e data deste app, para mostrar nos Ajustes. */
 export const VERSAO = __VERSAO__;
+export const COMMIT = __COMMIT__;
 export const DATA_BUILD = __DATA_BUILD__;
