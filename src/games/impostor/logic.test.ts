@@ -12,6 +12,7 @@ import {
   avaliarRodada, ELIMINACAO_INICIAL, usaEliminacao, vivos,
 } from './logic';
 import { PARECIDAS } from '../../data/palavras';
+import { paraCategoria, paresDe, podeJogar } from '../../lib/categoriasPersonalizadas';
 import type { Config, Partida } from './types';
 
 const JOGADORES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu'];
@@ -335,5 +336,52 @@ describe('modo eliminação (2+ impostores)', () => {
     const pp = partidaCom(['Edu', 'Fer'], { jogadores: J7, palhaco: 'Gabi' });
     const r = avaliarRodada(pp, ELIMINACAO_INICIAL, { Ana: 'Gabi' }, 'Gabi', false);
     expect(r).toMatchObject({ fim: true, desfecho: 'palhaco', ganhos: { Gabi: 3, Edu: 2, Fer: 2 } });
+  });
+});
+
+describe('categorias personalizadas', () => {
+  const minha = {
+    id: 'minha-teste', nome: 'Família', icone: '👨‍👩‍👧',
+    palavras: [
+      { palavra: 'Vovó Lia', dica: 'Faz bolo', parecida: 'Vovô Zé' },
+      { palavra: 'Tio Beto' },
+      { palavra: 'Prima Duda', parecida: 'Prima Lu' },
+      { palavra: 'Cachorro Rex' },
+      { palavra: 'Sítio', parecida: 'Chácara' },
+    ],
+  };
+  const categorias = [...CATEGORIAS, paraCategoria(minha)];
+  const pares = { ...PARECIDAS, [minha.id]: paresDe(minha) };
+
+  it('pode ser escolhida no jogo', () => {
+    const p = novaPartida(JOGADORES, { ...CONFIG, categoriaId: minha.id }, [], { categorias, pares });
+    expect(p.categoria.nome).toBe('Família');
+    expect(minha.palavras.map((x) => x.palavra)).toContain(p.palavra.palavra);
+  });
+
+  it('sem dica escrita, a pista é o nome da categoria', () => {
+    expect(paraCategoria(minha).palavras[1].dica).toContain('Família');
+    expect(paraCategoria(minha).palavras[0].dica).toBe('Faz bolo');
+  });
+
+  it('modo parecida usa as palavras parecidas escritas', () => {
+    const p = novaPartida(JOGADORES, { ...CONFIG, modo: 'parecida', categoriaId: minha.id }, [], { categorias, pares });
+    expect(p.categoria.id).toBe(minha.id);
+    expect(paresDe(minha).some(([a, b]) => [a, b].includes(p.palavra.palavra) && [a, b].includes(p.palavraImpostor!))).toBe(true);
+  });
+
+  it('modo parecida com categoria sem pares: usa uma categoria pronta', () => {
+    const semPares = { ...minha, id: 'minha-sem', palavras: minha.palavras.map(({ palavra }) => ({ palavra })) };
+    const p = novaPartida(JOGADORES, { ...CONFIG, modo: 'parecida', categoriaId: semPares.id }, [], {
+      categorias: [...CATEGORIAS, paraCategoria(semPares)], pares: { ...PARECIDAS, [semPares.id]: [] },
+    });
+    expect(p.categoria.id).not.toBe(semPares.id);
+    expect(p.palavraImpostor).not.toBeNull();
+  });
+
+  it('precisa de 5 palavras e um nome para poder jogar', () => {
+    expect(podeJogar(minha)).toBe(true);
+    expect(podeJogar({ ...minha, palavras: minha.palavras.slice(0, 4) })).toBe(false);
+    expect(podeJogar({ ...minha, nome: '  ' })).toBe(false);
   });
 });

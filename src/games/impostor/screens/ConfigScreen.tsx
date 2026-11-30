@@ -1,7 +1,7 @@
 import Botao from '../../../components/Botao';
 import Topo from '../../../components/Topo';
 import Interruptor from '../../../components/Interruptor';
-import { CATEGORIAS } from '../../../data/palavras';
+import { CATEGORIAS, type Categoria } from '../../../data/palavras';
 import { maxImpostores, MIN_JOGADORES_PALHACO } from '../logic';
 import type { Config, Modo, Rodadas, TipoDica } from '../types';
 
@@ -13,6 +13,9 @@ type Props = {
   aoVoltar: () => void;
   aoVerPlacar: () => void;
   aoVerRegras: () => void;
+  minhasCategorias: Categoria[];   // personalizadas que já dá para jogar
+  comPares: Set<string>;           // ids das categorias que funcionam no modo parecida
+  aoAbrirCategorias: () => void;
 };
 
 const MODOS: { valor: Modo; icone: string; titulo: string; texto: string }[] = [
@@ -34,7 +37,13 @@ const OPCOES_DICA: { valor: TipoDica; texto: string; explica: string }[] = [
 const OPCOES_TEMPO = [0, 30, 60, 90];
 
 // Tela para escolher como vai ser a partida.
-export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComecar, aoVoltar, aoVerPlacar, aoVerRegras }: Props) {
+export default function ConfigScreen({
+  totalJogadores, config, aoMudar, aoComecar, aoVoltar, aoVerPlacar, aoVerRegras,
+  minhasCategorias, comPares, aoAbrirCategorias,
+}: Props) {
+  // No modo parecida, só aparecem as categorias suas que têm palavras parecidas suficientes
+  const minhasVisiveis = config.modo === 'parecida' ? minhasCategorias.filter((c) => comPares.has(c.id)) : minhasCategorias;
+  const escolhidaSumiu = config.categoriaId.startsWith('minha-') && !minhasVisiveis.some((c) => c.id === config.categoriaId);
   const maximo = maxImpostores(totalJogadores);
   const impostores = Math.min(config.numImpostores, maximo);
   const mudar = (parte: Partial<Config>) => aoMudar({ ...config, ...parte });
@@ -126,6 +135,31 @@ export default function ConfigScreen({ totalJogadores, config, aoMudar, aoComeca
             </button>
           ))}
         </div>
+
+        {minhasVisiveis.length > 0 && (
+          <>
+            <span className="rotulo" style={{ marginTop: 12 }}>Suas categorias</span>
+            <div className="opcoes">
+              {minhasVisiveis.map((c) => (
+                <button
+                  key={c.id}
+                  className={`opcao ${config.categoriaId === c.id ? 'ativa' : ''}`}
+                  onClick={() => mudar({ categoriaId: c.id })}
+                >
+                  {c.icone} {c.nome}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {escolhidaSumiu && (
+          <p className="aviso" style={{ marginTop: 8 }}>
+            ⚠️ A categoria que vocês escolheram não tem palavras parecidas suficientes (mínimo 3). Será sorteada uma pronta.
+          </p>
+        )}
+        <Botao cor="fantasma" style={{ marginTop: 12, minHeight: 50, fontSize: '1.05rem' }} onClick={aoAbrirCategorias}>
+          📝 Minhas categorias
+        </Botao>
       </section>
 
       {/* A dica só existe no Clássico: no Parecida o impostor nem sabe que é impostor */}

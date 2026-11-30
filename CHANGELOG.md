@@ -9,6 +9,14 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.7.0 — 30/11/2026 (Fase 4: conteúdo)
+- 📝 **Categorias personalizadas**: o grupo cria listas próprias pelo app
+  (palavra + dica opcional + palavra parecida opcional). Mínimo de 5 palavras;
+  com 3 palavras parecidas, a categoria também funciona no modo Palavra parecida.
+- ⚽🎬🫀🇧🇷🏫 **5 categorias novas**: Esportes, Filmes e séries, Corpo humano, Brasil e Escola
+  (agora são 11 prontas, todas com pares para o modo Palavra parecida).
+- 💡 Revisão das dicas que entregavam a palavra fácil demais.
+
 ## 0.6.1 — 30/11/2026
 - 🩺 Diagnóstico no botão **Testar vibração**: mostra se o navegador tem vibração,
   se recusou ou se aceitou (e o que conferir no celular).

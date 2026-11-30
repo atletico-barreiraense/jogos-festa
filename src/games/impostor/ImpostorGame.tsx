@@ -15,6 +15,11 @@ import {
   usaEliminacao, vivos,
 } from './logic';
 import EliminacaoScreen from './screens/EliminacaoScreen';
+import CategoriasScreen from '../../screens/CategoriasScreen';
+import { CATEGORIAS, PARECIDAS } from '../../data/palavras';
+import {
+  MIN_PARES, paraCategoria, paresDe, podeJogar, useCategoriasPersonalizadas,
+} from '../../lib/categoriasPersonalizadas';
 import { nomeCandidato } from './screens/Candidato';
 import type { Config, Decisao, Desfecho, EstadoEliminacao, Partida, Placar, RegistroPartida, Resultado, Votos } from './types';
 import ConfigScreen from './screens/ConfigScreen';
@@ -31,6 +36,7 @@ import Confirmar from '../../components/Confirmar';
 type Fase =
   | { nome: 'config' }
   | { nome: 'placar' }
+  | { nome: 'categorias' }   // "Minhas categorias"
   | { nome: 'revelar' }
   | { nome: 'falas' }
   | { nome: 'votacao' }
@@ -52,6 +58,14 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   const [usadas, setUsadas] = useSalvo<string[]>('impostor:usadas', []);
   const [placar, setPlacar] = useSalvo<Placar>('impostor:placar', {});
   const [historico, setHistorico] = useSalvo<RegistroPartida[]>('impostor:historico', []);
+  const [minhas, setMinhas] = useCategoriasPersonalizadas();
+  // Categorias que dá para jogar: as prontas + as personalizadas com palavras suficientes
+  const minhasJogaveis = minhas.filter(podeJogar);
+  const categorias = [...CATEGORIAS, ...minhasJogaveis.map(paraCategoria)];
+  const pares = {
+    ...PARECIDAS,
+    ...Object.fromEntries(minhasJogaveis.map((c) => [c.id, paresDe(c).length >= MIN_PARES ? paresDe(c) : []])),
+  };
   // Coisas só desta partida:
   const [fase, setFase] = useState<Fase>({ nome: 'config' });
   const [partida, setPartida] = useState<Partida | null>(null);
@@ -61,7 +75,7 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   const [eliminacao, setEliminacao] = useState<EstadoEliminacao>(ELIMINACAO_INICIAL);
   const [numVotacao, setNumVotacao] = useState(1); // 1ª votação, 2ª votação...
 
-  const emPartida = fase.nome !== 'config' && fase.nome !== 'placar';
+  const emPartida = fase.nome !== 'config' && fase.nome !== 'placar' && fase.nome !== 'categorias';
   useTelaAcesa(emPartida);
 
   // Botão voltar do celular: fecha janelas, abre a pausa no meio da partida
@@ -69,12 +83,16 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (emPartida) setJanela('pausa');
-    else if (fase.nome === 'placar') setFase({ nome: 'config' });
+    else if (fase.nome === 'placar' || fase.nome === 'categorias') setFase({ nome: 'config' });
     else aoSair();
   });
 
   function comecar() {
-    const nova = novaPartida(jogadores, config, usadas, { podeSurpresa: desdeSurpresa >= PARTIDAS_ENTRE_SURPRESAS });
+    const nova = novaPartida(jogadores, config, usadas, {
+      podeSurpresa: desdeSurpresa >= PARTIDAS_ENTRE_SURPRESAS,
+      categorias,
+      pares,
+    });
     setDesdeSurpresa(nova.surpresa ? 0 : desdeSurpresa + 1);
     setUsadas([...usadas, nova.palavra.palavra].slice(-150)); // guarda só as últimas 150
     setPartida(nova);
@@ -183,6 +201,22 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
     );
   }
 
+  if (fase.nome === 'categorias') {
+    return (
+      <CategoriasScreen
+        minhas={minhas}
+        setMinhas={(lista) => {
+          setMinhas(lista);
+          // Se a categoria escolhida foi apagada, volta para "Aleatória"
+          if (config.categoriaId.startsWith('minha-') && !lista.some((c) => c.id === config.categoriaId)) {
+            setConfig({ ...config, categoriaId: 'aleatoria' });
+          }
+        }}
+        aoVoltar={() => setFase({ nome: 'config' })}
+      />
+    );
+  }
+
   if (fase.nome === 'config' || !partida) {
     return (
       <>
@@ -194,6 +228,9 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
           aoVoltar={aoSair}
           aoVerPlacar={() => setFase({ nome: 'placar' })}
           aoVerRegras={() => setJanela('regras')}
+          minhasCategorias={minhasJogaveis.map(paraCategoria)}
+          comPares={new Set(Object.keys(pares).filter((id) => pares[id].length > 0))}
+          aoAbrirCategorias={() => setFase({ nome: 'categorias' })}
         />
         {janelas}
       </>

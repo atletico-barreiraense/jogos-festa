@@ -10,10 +10,12 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Fase 2 (jogadores e placar):** avatar (emoji + cor), editar e reordenar jogadores,
   histórico de partidas e destaques (melhor detetive, melhor impostor...).
 - **Fase 3 (modos do Impostor):** Palavra parecida, Perguntas, Cúmplices,
-  Rodada surpresa (rara) e Palhaço.
+  Rodada surpresa (rara) e Palhaço. Eliminação com 2+ impostores. (v0.5–0.6)
+- **Fase 4 (conteúdo):** categorias personalizadas, 5 categorias novas (11 no total),
+  revisão das dicas. (v0.7.0)
 
 ## 🔜 Próximas fases
-- **Fase 4 (conteúdo):** categorias personalizadas, novas categorias, revisão das dicas.
+- **Próximo:** testar bastante com amigos e polir o que aparecer.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões
@@ -41,5 +43,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   igual/maior que os inocentes, ou um impostor pego adivinhar a palavra (impostores vencem).
   Pontos: +1 por voto certo em cada rodada; impostores vencendo, +2 para cada impostor.
   Com 1 impostor continua como antes (uma votação só).
+- **Categorias personalizadas:** mínimo 5 palavras para jogar; 3 palavras parecidas para o modo
+  Palavra parecida; sem dica escrita, o impostor recebe o nome da categoria. "Aleatória" sorteia
+  só entre as prontas.
 - **"Ninguém é impostor" na votação:** aparece em TODA partida quando a surpresa está ligada,
   para não entregar quando é uma rodada surpresa.

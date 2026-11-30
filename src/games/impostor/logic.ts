@@ -41,6 +41,10 @@ export function cumplicesValem(config: Config, totalJogadores: number): boolean 
 type OpcoesSorteio = {
   /** Já passaram partidas normais suficientes desde a última surpresa? */
   podeSurpresa?: boolean;
+  /** Categorias disponíveis (as prontas + as personalizadas). Padrão: só as prontas. */
+  categorias?: Categoria[];
+  /** Pares de palavras parecidas por categoria. Padrão: os das categorias prontas. */
+  pares?: Record<string, [string, string][]>;
   /** Gerador de números aleatórios (os testes passam um "de mentira"). */
   aleatorio?: () => number;
 };
@@ -60,7 +64,9 @@ export function novaPartida(jogadores: string[], config: Config, usadas: string[
     surpresa = config.modo === 'parecida' || aleatorio() < 0.5 ? 'nenhum' : 'todos';
   }
 
-  const { categoria, palavra, palavraImpostor } = sortearPalavras(config, usadas);
+  const { categoria, palavra, palavraImpostor } = sortearPalavras(
+    config, usadas, opcoes.categorias ?? CATEGORIAS, opcoes.pares ?? PARECIDAS,
+  );
 
   let impostores: string[];
   if (surpresa === 'nenhum') impostores = [];
@@ -80,11 +86,22 @@ export function novaPartida(jogadores: string[], config: Config, usadas: string[
 }
 
 // Escolhe categoria e palavra(s), evitando as que saíram há pouco.
-function sortearPalavras(config: Config, usadas: string[]): { categoria: Categoria; palavra: Palavra; palavraImpostor: string | null } {
-  const categoria: Categoria = CATEGORIAS.find((c) => c.id === config.categoriaId) ?? sortearUm(CATEGORIAS);
+function sortearPalavras(
+  config: Config,
+  usadas: string[],
+  categorias: Categoria[],
+  todosPares: Record<string, [string, string][]>,
+): { categoria: Categoria; palavra: Palavra; palavraImpostor: string | null } {
+  const parecida = config.modo === 'parecida';
+  // "Aleatória" sorteia entre as categorias prontas.
+  // No modo parecida, só servem categorias que têm pares.
+  const servem = (c: Categoria) => !parecida || (todosPares[c.id]?.length ?? 0) > 0;
+  const escolhida = categorias.find((c) => c.id === config.categoriaId);
+  const categoria: Categoria =
+    escolhida && servem(escolhida) ? escolhida : sortearUm(CATEGORIAS.filter(servem));
 
-  if (config.modo === 'parecida') {
-    const pares = PARECIDAS[categoria.id] ?? [];
+  if (parecida) {
+    const pares = todosPares[categoria.id] ?? [];
     const novos = pares.filter(([a, b]) => !usadas.includes(a) && !usadas.includes(b));
     // Qual lado do par fica com o grupo e qual com o impostor é sorteado.
     const [a, b] = embaralhar(sortearUm(novos.length > 0 ? novos : pares));
