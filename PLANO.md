@@ -42,7 +42,9 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 
 ## 📌 Decisões
 - **Cidade dorme:** à noite TODOS fazem uma escolha (a aldeia marca uma desconfiança), para
-  ninguém ser descoberto pelo tempo com o celular. Empate na votação: ninguém sai.
+  ninguém ser descoberto pelo tempo com o celular. Todos os papéis têm os MESMOS passos,
+  som, cores e tamanho de tela (pedido do usuário: a Vidente se entregava pelo passo a mais).
+  Anjo não protege a si mesmo. Empate na votação: ninguém sai.
 - **Perfis:** jogadores, times, placares, históricos e palavras já sorteadas são de cada perfil;
   ajustes, categorias criadas e configurações dos jogos são de todos. O perfil "principal"
   usa as chaves antigas (quem já usava o app não perde nada).

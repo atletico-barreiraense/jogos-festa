@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Botao from '../../../components/Botao';
 import Avatar, { NomeComAvatar } from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
-import { alvosPossiveis, ehLobisomem, lobisomensVivos, PAPEIS } from '../logic';
+import { alvosPossiveis, ehLobisomem, lobisomensVivos, PAPEIS, pessoasNaNoite } from '../logic';
 import type { AcoesNoite, Partida } from '../types';
 
 type Props = {
@@ -49,13 +49,16 @@ export default function NoiteScreen({ partida, aoTerminar }: Props) {
 }
 
 // ---------- A vez de uma pessoa: vê o papel e faz a escolha ----------
+// IMPORTANTE: todos os papéis passam pelos MESMOS passos, com o mesmo som, as mesmas cores
+// e o mesmo desenho de tela (papel + um quadro + escolha; depois a tela de "sua escolha").
+// Assim ninguém descobre o papel de alguém olhando de longe ou contando os toques.
 type PropsAcao = { partida: Partida; quem: string; acoes: AcoesNoite; aoConcluir: (a: AcoesNoite) => void };
 
 function Acao({ partida, quem, acoes, aoConcluir }: PropsAcao) {
   const papel = partida.papeis[quem];
   const info = PAPEIS[papel];
   const [escolhido, setEscolhido] = useState<string | null>(null);
-  const [visao, setVisao] = useState<boolean | null>(null); // resultado da vidente, depois de confirmar
+  const [confirmado, setConfirmado] = useState(false);
   const alvos = alvosPossiveis(partida, quem);
   const parceiros = papel === 'lobisomem' ? lobisomensVivos(partida).filter((n) => n !== quem) : [];
 
@@ -63,45 +66,84 @@ function Acao({ partida, quem, acoes, aoConcluir }: PropsAcao) {
     lobisomem: 'Quem a matilha vai atacar esta noite?',
     vidente: 'De quem você quer descobrir o segredo?',
     anjo: 'Quem você vai proteger esta noite?',
-    aldeia: 'Boa noite! Antes de dormir: de quem você desconfia?',
+    aldeia: 'Antes de dormir: de quem você desconfia?',
   }[papel];
 
+  // Primeiro toque em "Confirmar": mostra a tela de resultado (igual para todos os papéis)
   function confirmar() {
     if (!escolhido) return;
     vibrar('confirmar');
-    if (papel === 'vidente' && visao === null) {
-      tocar('suspense');
-      setVisao(ehLobisomem(partida, escolhido));
-      return;
-    }
-    const novas: AcoesNoite = {
+    tocar('revelar');
+    setConfirmado(true);
+  }
+
+  // Segundo toque ("Entendi"): registra a escolha e passa o celular
+  function passar() {
+    if (!escolhido) return;
+    aoConcluir({
       ataques: papel === 'lobisomem' ? { ...acoes.ataques, [quem]: escolhido } : acoes.ataques,
       protegido: papel === 'anjo' ? escolhido : acoes.protegido,
       visao: papel === 'vidente' ? escolhido : acoes.visao,
       suspeitas: papel === 'aldeia' ? { ...acoes.suspeitas, [quem]: escolhido } : acoes.suspeitas,
-    };
-    aoConcluir(novas);
+    });
   }
 
-  // A vidente vê o resultado antes de passar o celular
-  if (visao !== null && escolhido) {
+  if (confirmado && escolhido) {
+    const lobo = ehLobisomem(partida, escolhido);
+    const resultado = {
+      lobisomem: { titulo: '🐺 Sua escolha', selo: '🐺 Alvo da matilha', texto: 'Se a matilha escolher pessoas diferentes, a sorte decide entre as mais escolhidas.' },
+      vidente: { titulo: '🔮 Sua visão', selo: lobo ? '🐺 É LOBISOMEM!' : '🙂 Não é lobisomem', texto: 'Guarde isso com você… e use bem durante o dia!' },
+      anjo: { titulo: '😇 Sua escolha', selo: '😇 Protegido esta noite', texto: 'Se os lobisomens atacarem essa pessoa, ela se salva.' },
+      aldeia: { titulo: '🏡 Sua escolha', selo: '🤔 Sua desconfiança', texto: 'Se muita gente desconfiar da mesma pessoa, a cidade vai saber de manhã.' },
+    }[papel];
     return (
       <div className="tela tela-centro" data-segredo>
-        <p className="sutil">🔮 Sua visão</p>
+        <p className="sutil">{resultado.titulo}</p>
         <div className="aparecer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10 }}>
           <Avatar nome={escolhido} tamanho={96} />
           <p className="gigante">{escolhido}</p>
-          <p className={`selo-visao ${visao ? 'lobo' : ''}`}>{visao ? '🐺 É LOBISOMEM!' : '🙂 Não é lobisomem'}</p>
+          <p className="selo-visao">{resultado.selo}</p>
         </div>
-        <p className="sutil">Guarde isso com você… e use bem durante o dia!</p>
-        <Botao cor="verde" className="empurra" onClick={confirmar}>Entendi, passar o celular ➜</Botao>
+        <p className="sutil">{resultado.texto}</p>
+        <Botao cor="verde" className="empurra" onClick={passar}>Entendi, passar o celular ➜</Botao>
       </div>
     );
   }
 
+  // Um quadro de informação para cada papel (todos têm um, para as telas ficarem parecidas)
+  const quadro = {
+    lobisomem: parceiros.length > 0 ? (
+      <>
+        <p style={{ fontWeight: 800, marginBottom: 6 }}>🐺 {parceiros.length > 1 ? 'Seus parceiros de matilha (não dá para atacá-los):' : 'Seu parceiro de matilha (não dá para atacar):'}</p>
+        <div className="parceiros" style={{ justifyContent: 'flex-start' }}>
+          {parceiros.map((n) => (
+            <span key={n} style={{ display: 'inline-flex', flexDirection: 'column', gap: 2 }}>
+              <NomeComAvatar nome={n} tamanho={30} />
+              {acoes.ataques[n] && <small className="sutil">escolheu {acoes.ataques[n]}</small>}
+            </span>
+          ))}
+        </div>
+      </>
+    ) : (
+      <p>🐺 Sem parceiros: a caçada é toda sua. Disfarce bem durante o dia!</p>
+    ),
+    vidente: partida.visoes.length > 0 ? (
+      <>
+        <p style={{ fontWeight: 800, marginBottom: 6 }}>🔮 O que você já viu</p>
+        {partida.visoes.map((v) => (
+          <p key={`${v.dia}-${v.alvo}`}>Noite {v.dia}: <strong>{v.alvo}</strong> {v.ehLobisomem ? 'é 🐺 lobisomem' : 'não é lobisomem'}</p>
+        ))}
+      </>
+    ) : (
+      <p>🔮 Toda noite você descobre se uma pessoa é lobisomem. Use isso com cuidado!</p>
+    ),
+    anjo: <p>😇 {partida.ultimoProtegido && partida.vivos.includes(partida.ultimoProtegido) ? <>Ontem você protegeu <strong>{partida.ultimoProtegido}</strong>: hoje precisa ser outra pessoa.</> : 'Proteja alguém do ataque dos lobisomens.'}</p>,
+    aldeia: <p>🏡 Você não tem poder à noite, mas seu voto de dia faz toda a diferença.</p>,
+  }[papel];
+
   return (
     <div className="tela" data-segredo>
-      <div className={`cartao papel-cidade papel-${papel}`}>
+      <div className="cartao papel-cidade">
         <span className="papel-icone">{info.icone}</span>
         <div>
           <p className="sutil">{quem}, seu papel é</p>
@@ -109,33 +151,12 @@ function Acao({ partida, quem, acoes, aoConcluir }: PropsAcao) {
         </div>
       </div>
 
-      {parceiros.length > 0 && (
-        <div className="cartao">
-          <p style={{ fontWeight: 800, marginBottom: 6 }}>🐺 {parceiros.length > 1 ? 'Seus parceiros de matilha:' : 'Seu parceiro de matilha:'}</p>
-          <div className="parceiros" style={{ justifyContent: 'flex-start' }}>
-            {parceiros.map((n) => (
-              <span key={n} style={{ display: 'inline-flex', flexDirection: 'column', gap: 2 }}>
-                <NomeComAvatar nome={n} tamanho={30} />
-                {acoes.ataques[n] && <small className="sutil">escolheu {acoes.ataques[n]}</small>}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {papel === 'vidente' && partida.visoes.length > 0 && (
-        <div className="cartao">
-          <p style={{ fontWeight: 800, marginBottom: 6 }}>🔮 O que você já viu</p>
-          {partida.visoes.map((v) => (
-            <p key={`${v.dia}-${v.alvo}`}>Noite {v.dia}: <strong>{v.alvo}</strong> {v.ehLobisomem ? 'é 🐺 lobisomem' : 'não é lobisomem'}</p>
-          ))}
-        </div>
-      )}
+      <div className="cartao">{quadro}</div>
 
       <p style={{ textAlign: 'center', fontWeight: 800, fontSize: '1.15rem' }}>{pergunta}</p>
       <div className="grade-jogadores">
-        {alvos.map((n) => {
-          const bloqueado = papel === 'anjo' && n === partida.ultimoProtegido;
+        {pessoasNaNoite(partida, quem).map((n) => {
+          const bloqueado = !alvos.includes(n); // parceiro de matilha, ou protegido na noite anterior
           return (
             <button
               key={n}
@@ -145,8 +166,7 @@ function Acao({ partida, quem, acoes, aoConcluir }: PropsAcao) {
               onClick={() => { setEscolhido(n); vibrar('leve'); }}
             >
               <Avatar nome={n} tamanho={44} />
-              <span>{n === quem ? `${n} (você)` : n}</span>
-              {bloqueado && <small className="sutil">protegido ontem</small>}
+              <span>{n}</span>
             </button>
           );
         })}

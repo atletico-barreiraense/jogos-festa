@@ -11,6 +11,8 @@ const nomeDaOpcao = (texto: string) => texto.split('\n').map((x) => x.trim()).fi
  * Joga uma noite inteira. Cada pessoa vê o papel (guardado em "papeis") e escolhe.
  * "escolha" decide em quem tocar (recebe o papel e os nomes possíveis).
  */
+const passos: Record<string, number> = {}; // quantas pessoas aparecem na grade de cada papel
+
 async function jogarNoite(p: Page, papeis: Record<string, string>, escolha: (papel: string, opcoes: string[]) => string) {
   for (let i = 0; i < 20; i++) {
     const botao = p.locator('button:has-text("ver meu papel")');
@@ -25,11 +27,12 @@ async function jogarNoite(p: Page, papeis: Record<string, string>, escolha: (pap
     const nomes = opcoes.map(nomeDaOpcao);
     const alvo = escolha(papel, nomes);
     await p.click(`.grade-jogadores .opcao:not([disabled]):has-text("${alvo}")`);
+    // Todo papel tem os MESMOS passos (ninguém se entrega pelo número de toques)
+    passos[papel] = (await p.locator('.grade-jogadores .opcao').count());
     await p.click('button:has-text("Confirmar")');
-    if (papel === 'Vidente') {
-      ok(await aparece(p.locator('.selo-visao')), 'vidente vê o resultado da visão');
-      await p.click('button:has-text("Entendi")');
-    }
+    ok(await aparece(p.locator('.selo-visao')), `${papel}: tela de resultado depois de confirmar`);
+    if (papel === 'Vidente') ok(/lobisomem/i.test(await p.locator('.selo-visao').innerText()), 'vidente vê se é lobisomem');
+    await p.click('button:has-text("Entendi")');
   }
 }
 
@@ -57,6 +60,7 @@ test('Cidade dorme: a cidade vence (votação aberta) e os lobisomens vencem (vo
   const lobo = Object.keys(papeis).find((n) => papeis[n] === 'Lobisomem')!;
   ok(Object.values(papeis).filter((x) => x === 'Lobisomem').length === 1, 'exatamente 1 lobisomem');
   ok(Object.values(papeis).includes('Vidente') && Object.values(papeis).includes('Anjo da guarda'), 'tem vidente e anjo');
+  ok(new Set(Object.values(passos)).size === 1, 'todos os papéis veem a grade do mesmo tamanho: ' + JSON.stringify(passos));
   ok(await aparece(p.locator('text=Amanheceu')), 'amanhece depois da noite');
   ok(!(await p.evaluate(() => document.documentElement.classList.contains('modo-noite'))), 'de dia o fundo clareia');
 

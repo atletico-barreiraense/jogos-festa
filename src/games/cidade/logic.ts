@@ -53,12 +53,18 @@ export function novaPartida(jogadores: string[], config: ConfigCidade): Partida 
 export const ehLobisomem = (p: Partida, nome: string) => p.papeis[nome] === 'lobisomem';
 export const lobisomensVivos = (p: Partida) => p.vivos.filter((n) => ehLobisomem(p, n));
 
-/** Em quem cada papel pode tocar à noite. */
+/** Quem aparece na tela de escolha à noite: todos menos a própria pessoa (a mesma lista para todos os papéis). */
+export function pessoasNaNoite(p: Partida, quem: string): string[] {
+  return p.vivos.filter((n) => n !== quem);
+}
+
+/** Em quem cada papel pode tocar à noite (os outros aparecem apagados). */
 export function alvosPossiveis(p: Partida, quem: string): string[] {
+  const outros = pessoasNaNoite(p, quem);
   switch (p.papeis[quem]) {
-    case 'lobisomem': return p.vivos.filter((n) => !ehLobisomem(p, n));
-    case 'anjo': return [...p.vivos]; // pode proteger a si mesmo (mas não a mesma pessoa duas noites seguidas)
-    default: return p.vivos.filter((n) => n !== quem);
+    case 'lobisomem': return outros.filter((n) => !ehLobisomem(p, n));           // não ataca parceiros
+    case 'anjo': return outros.filter((n) => n !== p.ultimoProtegido);           // não repete a noite anterior
+    default: return outros;
   }
 }
 

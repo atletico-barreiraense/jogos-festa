@@ -12,7 +12,7 @@ export default function RegrasCidade() {
       <ul>
         <li><strong>🐺 Lobisomem:</strong> à noite, escolhe alguém para atacar. Os lobisomens sabem quem são os parceiros.</li>
         <li><strong>🔮 Vidente:</strong> à noite, descobre se uma pessoa é lobisomem.</li>
-        <li><strong>😇 Anjo da guarda:</strong> à noite, protege alguém do ataque (não pode repetir a pessoa da noite anterior).</li>
+        <li><strong>😇 Anjo da guarda:</strong> à noite, protege alguém do ataque (não pode proteger a si mesmo nem repetir a pessoa da noite anterior).</li>
         <li><strong>🏡 Aldeia:</strong> não tem poder à noite, mas vota de dia. Marca de quem desconfia.</li>
       </ul>
 
@@ -20,7 +20,7 @@ export default function RegrasCidade() {
       <ol>
         <li>O celular passa por <strong>todo mundo</strong> que ainda está na cidade.</li>
         <li>Cada um vê o próprio papel e faz sua escolha escondido.</li>
-        <li>Todos fazem alguma escolha: assim ninguém descobre o papel de ninguém pelo tempo com o celular.</li>
+        <li>Todos passam pelos mesmos passos, com as mesmas telas: assim ninguém descobre o papel de ninguém pelo tempo com o celular.</li>
       </ol>
 
       <h3>☀️ O dia</h3>

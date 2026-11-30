@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   alvosPossiveis, apurarVotos, CONFIG_PADRAO_CIDADE, eliminarNaVotacao, lobisomensSugeridos, maxLobisomens,
-  NINGUEM_SAI, novaPartida, quantosLobisomens, registrarPartida, renomearPlacar, resolverNoite, vencedor,
+  NINGUEM_SAI, novaPartida, pessoasNaNoite, quantosLobisomens, registrarPartida, renomearPlacar, resolverNoite, vencedor,
 } from './logic';
 import type { AcoesNoite, Partida } from './types';
 
@@ -45,11 +45,13 @@ describe('sorteio dos papéis', () => {
 });
 
 describe('a noite', () => {
-  it('lobisomem não ataca lobisomem; vidente não vê a si mesma', () => {
-    const p = partida();
-    expect(alvosPossiveis(p, 'Ana')).not.toContain('Ana');
-    expect(alvosPossiveis(p, 'Bia')).not.toContain('Bia');
-    expect(alvosPossiveis(p, 'Caio')).toContain('Caio'); // anjo pode se proteger
+  it('todos veem a mesma lista (menos a si mesmo); cada papel tem suas proibições', () => {
+    const p = { ...partida(), papeis: { ...partida().papeis, Fer: 'lobisomem' as const }, ultimoProtegido: 'Duda' };
+    for (const quem of J) expect(pessoasNaNoite(p, quem)).toHaveLength(5); // mesmo tamanho de tela para todos
+    expect(alvosPossiveis(p, 'Ana')).not.toContain('Fer');   // lobisomem não ataca parceiro
+    expect(alvosPossiveis(p, 'Bia')).not.toContain('Bia');   // ninguém escolhe a si mesmo
+    expect(alvosPossiveis(p, 'Caio')).not.toContain('Caio'); // anjo não protege a si mesmo
+    expect(alvosPossiveis(p, 'Caio')).not.toContain('Duda'); // nem a pessoa da noite anterior
   });
 
   it('o atacado sai da cidade', () => {

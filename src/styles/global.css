@@ -804,11 +804,10 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
 .papel-cidade { display: flex; align-items: center; gap: 14px; }
 .papel-icone { font-size: 3.2rem; line-height: 1; filter: drop-shadow(0 8px 14px rgba(0,0,0,.4)); }
 .papel-nome { font-size: 1.8rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
-.papel-lobisomem { background: linear-gradient(150deg, rgba(244,63,94,.38), rgba(244,63,94,.1)); border-color: rgba(253,164,175,.45); }
-.papel-vidente { background: linear-gradient(150deg, rgba(139,92,246,.4), rgba(139,92,246,.12)); }
-.papel-anjo { background: linear-gradient(150deg, rgba(34,211,238,.32), rgba(34,211,238,.08)); }
+/* (todos os papéis com a mesma cor: ninguém descobre o papel de longe) */
+/* Selo do resultado da noite: igual para todos os papéis (mesma cor, mesmo tamanho) */
 .selo-visao {
-  font-size: 1.5rem; font-weight: 900; padding: 10px 20px; border-radius: 999px;
-  background: linear-gradient(135deg, #6ee7b7, #059669); box-shadow: 0 12px 28px -10px rgba(16,185,129,.8);
+  font-size: 1.4rem; font-weight: 900; padding: 10px 20px; border-radius: 999px; text-align: center;
+  background: var(--vidro-claro); color: var(--texto-escuro);
+  box-shadow: inset 0 1px 0 #fff, 0 12px 28px -10px rgba(139,92,246,.8);
 }
-.selo-visao.lobo { background: linear-gradient(135deg, #fda4af, #e11d48); box-shadow: 0 12px 28px -10px rgba(244,63,94,.8); }

@@ -9,6 +9,13 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.21.1 — 30/11/2026
+- 🤫 **Cidade dorme: ninguém descobre o papel pela tela.** Antes, a Vidente tinha um passo a
+  mais e um som diferente, e os papéis tinham cores e tamanhos de tela diferentes.
+  Agora todos os papéis passam pelos mesmos passos (escolher → tela "sua escolha" → passar),
+  com o mesmo som, a mesma cor e a grade de pessoas do mesmo tamanho.
+- 😇 O Anjo da guarda não protege mais a si mesmo (regra mais comum, e deixa a tela igual à dos outros).
+
 ## 0.21.0 — 30/11/2026 (Cidade dorme)
 - 🐺 **Nova brincadeira: Cidade dorme!** (5 a 15 pessoas)
   - Papéis secretos: 🐺 Lobisomem, 🔮 Vidente, 😇 Anjo da guarda e 🏡 Aldeia.
