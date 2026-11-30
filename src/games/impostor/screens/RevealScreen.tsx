@@ -1,4 +1,4 @@
-import { useMemo, useState, type PointerEvent } from 'react';
+import { Fragment, useMemo, useState, type PointerEvent } from 'react';
 import Botao from '../../../components/Botao';
 import Avatar, { NomeComAvatar } from '../../../components/Avatar';
 import { useAjustes } from '../../../lib/ajustes';
@@ -39,7 +39,7 @@ export default function RevealScreen({ partida, dica, cumplices, numImpostores, 
   }
 
   // A "key" faz o React criar uma carta nova (e animar) para cada jogador.
-  return <CartaDoJogador key={jogador} {...{ partida, dica, jogador, indice, ehUltimo }} parceiros={parceiros[jogador] ?? []} aoPassar={proximo} />;
+  return <CartaDoJogador key={jogador} {...{ partida, dica, jogador, indice, ehUltimo, parceiros }} aoPassar={proximo} />;
 }
 
 type PropsCarta = {
@@ -48,7 +48,7 @@ type PropsCarta = {
   jogador: string;
   indice: number;
   ehUltimo: boolean;
-  parceiros: string[];
+  parceiros: Record<string, string[]>;
   aoPassar: () => void;
 };
 
@@ -79,10 +79,7 @@ function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, parceiros, a
   // Modo "tocar": cada toque vira a carta.
   const eventosTocar = { onClick: () => (virada ? setVirada(false) : mostrar()) };
 
-  const ehImpostor = partida.impostores.includes(jogador);
-  // No modo "palavra parecida" o impostor vê uma carta normal, só que com outra palavra.
-  const impostorDisfarcado = ehImpostor && partida.modo === 'parecida';
-  const ehPalhaco = partida.palhaco === jogador;
+  const parceirosDe = (j: string) => parceiros[j] ?? [];
 
   return (
     <div className="tela tela-centro">
@@ -100,53 +97,20 @@ function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, parceiros, a
       >
         <div className="carta-miolo">
           {/* Frente: o que todos podem ver */}
-          <div className="carta-face carta-frente">
-            <div className="emoji-grande pulsando">{segurar ? '✋' : '👆'}</div>
-            <p style={{ fontSize: '1.4rem', fontWeight: 800 }}>
-              {segurar ? 'Segure aqui para ver seu papel' : 'Toque para ver seu papel'}
-            </p>
-            <p>Só {jogador} pode olhar! 👀</p>
-          </div>
+          <Frente jogador={jogador} segurar={segurar} />
 
           {/* Verso: o papel secreto */}
-          {ehImpostor && !impostorDisfarcado ? (
-            <div className="carta-face carta-verso impostor">
-              <div className="emoji-grande">🤫</div>
-              <p className="gigante">Você é o IMPOSTOR</p>
-              {dica === 'categoria' && <p>Categoria: <strong>{partida.categoria.icone} {partida.categoria.nome}</strong></p>}
-              {dica === 'palavra' && <p>Dica: <strong>"{partida.palavra.dica}"</strong></p>}
-              {parceiros.length > 0 && (
-                <div className="quadro-parceiros">
-                  <p>🤝 {parceiros.length > 1 ? 'Seus parceiros de crime:' : 'Seu parceiro de crime:'}</p>
-                  <div className="parceiros">
-                    {parceiros.map((n) => <NomeComAvatar key={n} nome={n} tamanho={34} />)}
-                  </div>
-                  <p className="sutil">Ajudem um ao outro sem dar bandeira!</p>
-                </div>
-              )}
-              <p className="sutil">Disfarce e tente descobrir a palavra!</p>
-            </div>
-          ) : ehPalhaco ? (
-            <div className="carta-face carta-verso">
-              <div className="emoji-grande">🤡</div>
-              <p style={{ fontSize: '1.6rem', fontWeight: 800 }}>Você é o PALHAÇO</p>
-              <p className="sutil">{partida.categoria.icone} {partida.categoria.nome}</p>
-              <p className="gigante">{partida.palavra.palavra}</p>
-              <p className="sutil">Você sabe a palavra, mas <strong>ganha se for votado</strong>. Pareça suspeito sem exagerar!</p>
-            </div>
-          ) : impostorDisfarcado ? (
-            <div className="carta-face carta-verso">
-              <p className="sutil">{partida.categoria.icone} {partida.categoria.nome}</p>
-              <p className="gigante">{partida.palavraImpostor}</p>
-              <p className="sutil">Fale sobre ela sem entregar demais!</p>
-            </div>
-          ) : (
-            <div className="carta-face carta-verso">
-              <p className="sutil">{partida.categoria.icone} {partida.categoria.nome}</p>
-              <p className="gigante">{partida.palavra.palavra}</p>
-              <p className="sutil">Fale sobre ela sem entregar demais!</p>
-            </div>
-          )}
+          <Verso partida={partida} dica={dica} jogador={jogador} parceiros={parceirosDe(jogador)} />
+
+          {/* "Fantasmas" invisíveis com a frente e o verso de TODOS os jogadores:
+              a carta fica com a altura do maior deles, igual para todo mundo.
+              Assim ninguém descobre o papel só pelo tamanho da carta virada. */}
+          {partida.jogadores.map((j) => (
+            <Fragment key={j}>
+              <Frente jogador={j} segurar={segurar} fantasma />
+              <Verso partida={partida} dica={dica} jogador={j} parceiros={parceirosDe(j)} fantasma />
+            </Fragment>
+          ))}
         </div>
       </div>
 
@@ -161,5 +125,76 @@ function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, parceiros, a
         )}
       </div>
     </div>
+  );
+}
+
+// ---------- Frente da carta (igual para todos) ----------
+function Frente({ jogador, segurar, fantasma = false }: { jogador: string; segurar: boolean; fantasma?: boolean }) {
+  return (
+    <div className={`carta-face carta-frente ${fantasma ? 'carta-fantasma' : ''}`} aria-hidden={fantasma || undefined}>
+      <div className="emoji-grande pulsando">{segurar ? '✋' : '👆'}</div>
+      <p style={{ fontSize: '1.4rem', fontWeight: 800 }}>
+        {segurar ? 'Segure aqui para ver seu papel' : 'Toque para ver seu papel'}
+      </p>
+      <p>Só {jogador} pode olhar! 👀</p>
+    </div>
+  );
+}
+
+// ---------- Verso da carta: o papel secreto de um jogador ----------
+type PropsVerso = {
+  partida: Partida;
+  dica: Config['dica'];
+  jogador: string;
+  parceiros: string[];
+  fantasma?: boolean; // cópia invisível, só para medir a altura
+};
+
+function Verso({ partida, dica, jogador, parceiros, fantasma = false }: PropsVerso) {
+  const ehImpostor = partida.impostores.includes(jogador);
+  // No modo "palavra parecida" o impostor vê uma carta normal, só que com outra palavra.
+  const impostorDisfarcado = ehImpostor && partida.modo === 'parecida';
+  const ehPalhaco = partida.palhaco === jogador;
+  const classe = `carta-face carta-verso ${fantasma ? 'carta-fantasma' : ''}`;
+
+  return (
+    ehImpostor && !impostorDisfarcado ? (
+      <div className={`${classe} impostor`}>
+        <div className="emoji-grande">🤫</div>
+        <p className="gigante">Você é o IMPOSTOR</p>
+        {dica === 'categoria' && <p>Categoria: <strong>{partida.categoria.icone} {partida.categoria.nome}</strong></p>}
+        {dica === 'palavra' && <p>Dica: <strong>"{partida.palavra.dica}"</strong></p>}
+        {parceiros.length > 0 && (
+          <div className="quadro-parceiros">
+            <p>🤝 {parceiros.length > 1 ? 'Seus parceiros de crime:' : 'Seu parceiro de crime:'}</p>
+            <div className="parceiros">
+              {parceiros.map((n) => <NomeComAvatar key={n} nome={n} tamanho={34} />)}
+            </div>
+            <p className="sutil">Ajudem um ao outro sem dar bandeira!</p>
+          </div>
+        )}
+        <p className="sutil">Disfarce e tente descobrir a palavra!</p>
+      </div>
+    ) : ehPalhaco ? (
+      <div className={classe}>
+        <div className="emoji-grande">🤡</div>
+        <p style={{ fontSize: '1.6rem', fontWeight: 800 }}>Você é o PALHAÇO</p>
+        <p className="sutil">{partida.categoria.icone} {partida.categoria.nome}</p>
+        <p className="gigante">{partida.palavra.palavra}</p>
+        <p className="sutil">Você sabe a palavra, mas <strong>ganha se for votado</strong>. Pareça suspeito sem exagerar!</p>
+      </div>
+    ) : impostorDisfarcado ? (
+      <div className={classe}>
+        <p className="sutil">{partida.categoria.icone} {partida.categoria.nome}</p>
+        <p className="gigante">{partida.palavraImpostor}</p>
+        <p className="sutil">Fale sobre ela sem entregar demais!</p>
+      </div>
+    ) : (
+      <div className={classe}>
+        <p className="sutil">{partida.categoria.icone} {partida.categoria.nome}</p>
+        <p className="gigante">{partida.palavra.palavra}</p>
+        <p className="sutil">Fale sobre ela sem entregar demais!</p>
+      </div>
+    )
   );
 }
