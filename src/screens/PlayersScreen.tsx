@@ -6,11 +6,13 @@ import Confirmar from '../components/Confirmar';
 import { AvatarDesenho } from '../components/Avatar';
 import { CORES, EMOJIS, mesmoNome, novoJogador, type Jogador } from '../lib/jogadores';
 import type { FichaDoJogo } from '../games/tipos';
+import type { Perfil } from '../lib/perfis';
 
 export const MIN_JOGADORES = 3;
 export const MAX_JOGADORES = 15;
 
 type Props = {
+  perfil?: Perfil;
   jogadores: Jogador[];
   aoMudar: (novos: Jogador[]) => void;
   aoRenomear: (antigo: string, novo: string) => void; // atualiza placar/histórico
@@ -20,7 +22,7 @@ type Props = {
 };
 
 // Cadastro de jogadores: adicionar, editar (nome, emoji, cor), remover e reordenar.
-export default function PlayersScreen({ jogadores, aoMudar, aoRenomear, jogoDepois, aoVoltar, aoContinuar }: Props) {
+export default function PlayersScreen({ perfil, jogadores, aoMudar, aoRenomear, jogoDepois, aoVoltar, aoContinuar }: Props) {
   const [nome, setNome] = useState('');
   const [erro, setErro] = useState('');
   const [editando, setEditando] = useState<number | null>(null); // índice do jogador aberto
@@ -65,6 +67,7 @@ export default function PlayersScreen({ jogadores, aoMudar, aoRenomear, jogoDepo
   return (
     <div className="tela">
       <Topo titulo="👥 Jogadores" aoVoltar={aoVoltar} />
+      {perfil && <p className="sutil" style={{ textAlign: 'center', marginTop: -6 }}>Perfil {perfil.emoji} <strong>{perfil.nome}</strong></p>}
 
       <form onSubmit={adicionar} style={{ display: 'flex', gap: 8 }}>
         <input

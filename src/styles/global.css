@@ -103,7 +103,7 @@ p  { margin: 0; line-height: 1.45; }
 /* ============================================================
    Vidro: a "receita" usada em cartões, listas, opções e botões claros
    ============================================================ */
-.cartao, .lista li, .opcao, .escolha, .ajuste, .botao-redondo, .abas, .faixa-jogadores, .aviso,
+.cartao, .lista li, .opcao, .escolha, .ajuste, .botao-redondo, .abas, .faixa-jogadores, .faixa-perfil, .aviso,
 .contador button, .cartao-mini, .cartao-jogo, .botao.fantasma, .botao-mini, .botao-remover,
 .grade button, .testa-botoes button, .vida-jogador.na-vez {
   background: var(--vidro);
@@ -111,7 +111,7 @@ p  { margin: 0; line-height: 1.45; }
   box-shadow: var(--vidro-brilho), var(--sombra);
 }
 /* O desfoque de verdade só nas superfícies grandes (deixa leve em celular simples) */
-.cartao, .cartao-mini, .cartao-jogo, .abas, .botao-redondo, .faixa-jogadores, .ajuste {
+.cartao, .cartao-mini, .cartao-jogo, .abas, .botao-redondo, .faixa-jogadores, .faixa-perfil, .ajuste {
   -webkit-backdrop-filter: var(--desfoque);
   backdrop-filter: var(--desfoque);
 }
@@ -721,6 +721,22 @@ p  { margin: 0; line-height: 1.45; }
 .boas-vindas small { display: block; font-size: .85rem; opacity: .8; font-weight: 600; }
 .faixa-jogadores { color: var(--branco); padding: 10px 16px; font-size: 1rem; font-weight: 700; }
 
+/* ---------- Perfis de grupo ---------- */
+.linha-perfil { display: flex; gap: 10px; }
+.linha-perfil > * { flex: 1; min-width: 0; }
+.linha-perfil .faixa-jogadores { white-space: nowrap; padding: 10px 14px; gap: 8px; }
+.faixa-perfil {
+  display: flex; align-items: center; gap: 10px; text-align: left;
+  border-radius: var(--raio); padding: 8px 14px; font: inherit; color: var(--branco); cursor: pointer;
+}
+.perfil-emoji { font-size: 1.7rem; line-height: 1; flex: none; }
+.perfil-texto { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.15; }
+.perfil-texto small { font-size: .72rem; font-weight: 700; opacity: .7; }
+.perfil-texto strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lista-perfis { display: flex; flex-direction: column; gap: 8px; }
+.lista-perfis .opcao { display: flex; align-items: center; gap: 12px; text-align: left; padding: 10px 14px; min-height: 58px; }
+.lista-perfis .perfil-texto small { font-weight: 600; }
+
 /* Botão de começar preso no rodapé da tela de configuração */
 .rodape-fixo {
   position: sticky; bottom: calc(8px + var(--inset-base)); z-index: 5;
@@ -742,12 +758,12 @@ p  { margin: 0; line-height: 1.45; }
 /* Efeito de mola: aperta rápido ao tocar e volta "quicando" ao soltar */
 .botao, .opcao, .escolha, .cartao-mini, .cartao-jogo, .botao-redondo, .botao-passar, .lista li.clicavel,
 .contador button, .botao-mini, .botao-remover, .abas button, .grade button, .ajuste, .aviso-versao,
-.boas-vindas, .faixa-jogadores, .chip-jogador {
+.boas-vindas, .faixa-jogadores, .faixa-perfil, .chip-jogador {
   transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), filter .2s ease, color .2s ease, box-shadow .3s ease, opacity .2s ease;
 }
 :is(.botao, .opcao, .escolha, .cartao-mini, .cartao-jogo, .botao-redondo, .botao-passar, .lista li.clicavel,
 .contador button, .botao-mini, .botao-remover, .abas button, .grade button, .ajuste, .aviso-versao,
-.boas-vindas, .faixa-jogadores, .chip-jogador):active:not(:disabled) {
+.boas-vindas, .faixa-jogadores, .faixa-perfil, .chip-jogador):active:not(:disabled) {
   transform: scale(.95);
   transition-duration: .08s;
 }

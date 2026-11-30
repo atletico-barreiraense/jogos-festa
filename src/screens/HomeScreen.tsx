@@ -3,16 +3,19 @@ import BotaoInstalar from '../components/BotaoInstalar';
 import { atualizacaoEhDownload, atualizarAgora, useVersaoNova } from '../lib/atualizacao';
 import { JOGOS } from '../games/registry';
 import type { FichaDoJogo } from '../games/tipos';
+import type { Perfil } from '../lib/perfis';
 
 type Props = {
   totalJogadores: number;
   aoEscolherJogo: (jogo: FichaDoJogo) => void;
   aoAbrirJogadores: () => void;
   aoAbrirAjustes: () => void;
+  perfil: Perfil;
+  aoAbrirPerfis: () => void;
 };
 
 // Tela inicial: as brincadeiras em grade, e o acesso aos jogadores e ajustes.
-export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes }: Props) {
+export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes, perfil, aoAbrirPerfis }: Props) {
   const versaoNova = useVersaoNova();
   return (
     <div className="tela">
@@ -34,20 +37,33 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
         <button className="botao-redondo" onClick={aoAbrirAjustes} aria-label="Ajustes">⚙️</button>
       </div>
 
-      {/* Primeira vez: ninguém cadastrado ainda */}
-      {totalJogadores === 0 ? (
+      {/* Perfil em uso (Amigos, Família…) e os jogadores dele */}
+      <div className="linha-perfil">
+        <button className="faixa-perfil" onClick={aoAbrirPerfis} aria-label={`Perfil ${perfil.nome}: trocar perfil`}>
+          <span className="perfil-emoji">{perfil.emoji}</span>
+          <span className="perfil-texto">
+            <small>Perfil</small>
+            <strong>{perfil.nome}</strong>
+          </span>
+          <span className="sutil" aria-hidden>⇅</span>
+        </button>
+        {totalJogadores > 0 && (
+          <button className="faixa-jogadores" onClick={aoAbrirJogadores}>
+            👥 <strong>{totalJogadores} {totalJogadores === 1 ? 'jogador' : 'jogadores'}</strong>
+            <span className="sutil" style={{ marginLeft: 'auto' }} aria-hidden>✏️</span>
+          </button>
+        )}
+      </div>
+
+      {/* Perfil sem ninguém cadastrado ainda */}
+      {totalJogadores === 0 && (
         <button className="boas-vindas aparecer" onClick={aoAbrirJogadores}>
           <span style={{ fontSize: '2.4rem' }}>👋</span>
           <span style={{ flex: 1 }}>
             <strong>Primeiro, cadastre quem vai jogar!</strong>
-            <small>Os nomes ficam salvos para as próximas vezes.</small>
+            <small>Os nomes ficam salvos neste perfil para as próximas vezes.</small>
           </span>
           <span aria-hidden>➜</span>
-        </button>
-      ) : (
-        <button className="faixa-jogadores" onClick={aoAbrirJogadores}>
-          👥 <strong>{totalJogadores} {totalJogadores === 1 ? 'jogador' : 'jogadores'}</strong>
-          <span className="sutil" style={{ marginLeft: 'auto' }}>editar ✏️</span>
         </button>
       )}
 

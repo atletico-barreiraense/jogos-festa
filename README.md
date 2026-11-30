@@ -101,6 +101,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/data/palavras/` | Listas de palavras em JSON (fácil de editar) |
 | `src/components/` | Peças reutilizáveis (botão, topo, cronômetro) |
 | `scripts/logo/` | Desenho da logo e gerador de todos os ícones (`python3 scripts/logo/gerar.py`) |
+| `src/lib/perfis.ts` + `src/components/PerfisJanela.tsx` | Perfis de grupo (Amigos, Família…); o que é de cada perfil fica em `src/lib/storage.ts` |
 | `src/lib/animacoes.ts` | Motor de animações (troca de tela, seleção que desliza, listas) |
 | `src/lib/` | Salvar no aparelho e funções de sorteio |
 | `src/styles/global.css` | Cores e visual (estilo "vidro líquido") |

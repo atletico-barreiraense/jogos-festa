@@ -9,6 +9,16 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.19.0 — 30/11/2026 (Perfis de grupo)
+- 👥 **Perfis:** crie um perfil para cada grupo (Amigos, Família, Trabalho…) e troque na
+  tela inicial. Nada de apagar e cadastrar todo mundo de novo ao jogar com outra turma.
+- 🗂️ Cada perfil tem os **próprios jogadores, placares, históricos, times e palavras já
+  sorteadas** (a família não recebe as palavras que os amigos já viram).
+- ⚙️ Ajustes, categorias criadas e configurações dos jogos valem para todos os perfis.
+- 🎉 Quem já usava o app: os jogadores e placares de antes viram o perfil "Meu grupo".
+- ✏️ Renomear, trocar o ícone e apagar perfis (o último nunca é apagado).
+- 🧪 Teste novo no navegador para os perfis (18 no total) e 7 testes novos de lógica.
+
 ## 0.18.1 — 30/11/2026
 - 🪟 No topo da tela inicial, a logo aparece só com o vidro (sem o fundo colorido em volta),
   direto sobre o fundo do app.

@@ -15,6 +15,9 @@ import { JOGOS, preCarregarJogos } from './games/registry';
 import ProtecaoErro from './components/ProtecaoErro';
 import { JogadoresProvider } from './components/Avatar';
 import { migrarJogadores, type Jogador } from './lib/jogadores';
+import { apagarDadosDoPerfil, carregar, perfilAtivo, usarPerfil } from './lib/storage';
+import { criarPerfil, editarPerfil, perfisValidos, PERFIS_PADRAO, removerPerfil, type Perfil } from './lib/perfis';
+import PerfisJanela from './components/PerfisJanela';
 
 // As telas possíveis. "jogo" leva junto qual brincadeira foi escolhida.
 type Tela =
@@ -24,19 +27,71 @@ type Tela =
   | { nome: 'jogo'; jogo: FichaDoJogo };
 
 export default function App() {
+  // Perfis de grupo (Amigos, Família…). O perfil em uso decide quais jogadores e placares aparecem.
+  const [perfisSalvos, setPerfis] = useSalvo<unknown>('perfis', PERFIS_PADRAO);
+  const perfis = useMemo(() => perfisValidos(perfisSalvos), [perfisSalvos]);
+  const [ativo, setAtivo] = useState(() => {
+    const lista = perfisValidos(carregar<unknown>('perfis', PERFIS_PADRAO));
+    const id = lista.some((p) => p.id === perfilAtivo()) ? perfilAtivo() : lista[0].id;
+    usarPerfil(id);
+    return id;
+  });
+  const [abrirJogadores, setAbrirJogadores] = useState(false); // perfil novo: já abre o cadastro
+
+  function trocar(id: string, cadastrar = false) {
+    usarPerfil(id);
+    setAbrirJogadores(cadastrar);
+    setAtivo(id);
+  }
+
+  function apagar(id: string) {
+    const restantes = removerPerfil(perfis, id);
+    if (restantes.length === perfis.length) return;
+    if (id === ativo) trocar(restantes[0].id);
+    apagarDadosDoPerfil(id);
+    setPerfis(restantes);
+  }
+
+  const perfil = perfis.find((p) => p.id === ativo) ?? perfis[0];
+
   return (
     <AjustesProvider>
-      <Telas />
+      {/* A "key" faz o app recomeçar do zero ao trocar de perfil (carrega os dados do perfil novo) */}
+      <Telas
+        key={ativo}
+        perfil={perfil}
+        perfis={perfis}
+        comecarNosJogadores={abrirJogadores}
+        aoTrocarPerfil={(id) => trocar(id)}
+        aoCriarPerfil={(nome, emoji) => {
+          const { perfis: novos, novo } = criarPerfil(perfis, nome, emoji);
+          setPerfis(novos);
+          trocar(novo.id, true);
+        }}
+        aoEditarPerfil={(id, nome, emoji) => setPerfis(editarPerfil(perfis, id, nome, emoji))}
+        aoApagarPerfil={apagar}
+      />
     </AjustesProvider>
   );
 }
 
-function Telas() {
+type PropsTelas = {
+  perfil: Perfil;
+  perfis: Perfil[];
+  comecarNosJogadores: boolean;
+  aoTrocarPerfil: (id: string) => void;
+  aoCriarPerfil: (nome: string, emoji: string) => void;
+  aoEditarPerfil: (id: string, nome: string, emoji: string) => void;
+  aoApagarPerfil: (id: string) => void;
+};
+
+function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPerfil, aoEditarPerfil, aoApagarPerfil }: PropsTelas) {
   // O que está salvo pode estar no formato antigo (só nomes): migrarJogadores converte.
   const [salvos, setJogadores] = useSalvo<unknown>('jogadores', []);
   const jogadores = useMemo(() => migrarJogadores(salvos), [salvos]);
   const nomes = useMemo(() => jogadores.map((j) => j.nome), [jogadores]);
-  const [tela, setTela] = useState<Tela>({ nome: 'inicio' });
+  const [tela, setTela] = useState<Tela>(comecarNosJogadores ? { nome: 'jogadores' } : { nome: 'inicio' });
+  const [verPerfis, setVerPerfis] = useState(false);
   const irParaInicio = () => setTela({ nome: 'inicio' });
 
   // Botão voltar do celular nas telas simples. (Os jogos cuidam do próprio voltar.)
@@ -80,6 +135,20 @@ function Telas() {
           aoEscolherJogo={escolherJogo}
           aoAbrirJogadores={() => setTela({ nome: 'jogadores' })}
           aoAbrirAjustes={() => setTela({ nome: 'ajustes' })}
+          perfil={perfil}
+          aoAbrirPerfis={() => setVerPerfis(true)}
+        />
+      )}
+
+      {tela.nome === 'inicio' && verPerfis && (
+        <PerfisJanela
+          perfis={perfis}
+          ativo={perfil.id}
+          aoTrocar={aoTrocarPerfil}
+          aoCriar={aoCriarPerfil}
+          aoEditar={aoEditarPerfil}
+          aoApagar={(id) => { aoApagarPerfil(id); setVerPerfis(false); }}
+          aoFechar={() => setVerPerfis(false)}
         />
       )}
 
@@ -87,6 +156,7 @@ function Telas() {
 
       {tela.nome === 'jogadores' && (
         <PlayersScreen
+          perfil={perfil}
           jogadores={jogadores}
           aoMudar={(novos: Jogador[]) => setJogadores(novos)}
           aoRenomear={renomear}
