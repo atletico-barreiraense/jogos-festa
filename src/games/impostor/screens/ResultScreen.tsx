@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Botao from '../../../components/Botao';
 import Confete from '../../../components/Confete';
+import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
 import { contarVotos } from '../logic';
 import type { Decisao, Partida, Placar, Resultado } from '../types';
@@ -53,6 +54,7 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
     return (
       <div className="tela tela-centro">
         <div className="emoji-grande balancar">🥁</div>
+        <Avatar nome={acusado ?? ''} tamanho={88} />
         <p style={{ fontSize: '1.4rem' }}>{acusado} é…</p>
         <p className="gigante pulsando">???</p>
       </div>
@@ -91,6 +93,7 @@ function TelaVotos({ votos, acusado, aoRevelar }: { votos: Resultado['votos']; a
       <ul className="lista">
         {ordenados.map(([nome, qtd], i) => (
           <li key={nome} className="aparecer" style={{ animationDelay: `${i * 0.12}s` }}>
+            <Avatar nome={nome} tamanho={36} />
             <span className="nome">{nome}</span>
             <span className="pontos">{'✋'.repeat(qtd)} {qtd}</span>
           </li>

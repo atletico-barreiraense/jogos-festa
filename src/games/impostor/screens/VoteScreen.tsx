@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Botao from '../../../components/Botao';
+import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
 import type { Votos } from '../types';
 
@@ -35,9 +36,11 @@ export default function VoteScreen({ eleitores, candidatos, desempate, aoTermina
     return (
       <div className="tela tela-centro" key={eleitor}>
         <p className="sutil">{desempate ? '⚖️ Desempate · ' : '🗳️ Votação · '}voto {indice + 1} de {eleitores.length}</p>
-        <div className="emoji-grande balancar">📱</div>
-        <p style={{ fontSize: '1.3rem' }}>Passe o celular para</p>
-        <p className="gigante">{eleitor}</p>
+        <p style={{ fontSize: '1.3rem' }}>📱 Passe o celular para</p>
+        <div className="aparecer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+          <Avatar nome={eleitor} tamanho={88} />
+          <p className="gigante">{eleitor}</p>
+        </div>
         <p className="sutil">O voto é secreto! 🤐</p>
         <Botao className="empurra" onClick={() => setVotando(true)}>Sou {eleitor}, votar</Botao>
       </div>
@@ -51,8 +54,15 @@ export default function VoteScreen({ eleitores, candidatos, desempate, aoTermina
       <h2 style={{ textAlign: 'center' }}>{eleitor}, quem é o impostor?</h2>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {opcoes.map((nome) => (
-          <button key={nome} className={`opcao ${escolhido === nome ? 'ativa' : ''}`} style={{ fontSize: '1.3rem' }} onClick={() => setEscolhido(nome)}>
-            {escolhido === nome ? '👉 ' : ''}{nome}
+          <button
+            key={nome}
+            className={`opcao ${escolhido === nome ? 'ativa' : ''}`}
+            style={{ fontSize: '1.3rem', display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left' }}
+            onClick={() => setEscolhido(nome)}
+          >
+            <Avatar nome={nome} tamanho={40} />
+            <span style={{ flex: 1 }}>{nome}</span>
+            {escolhido === nome && <span>👈</span>}
           </button>
         ))}
       </div>

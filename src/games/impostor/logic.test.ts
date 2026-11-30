@@ -5,7 +5,10 @@
 // ============================================================
 import { describe, expect, it } from 'vitest';
 import { CATEGORIAS } from '../../data/palavras';
-import { calcularPontos, contarVotos, maisVotados, maxImpostores, novaPartida, somarPlacar } from './logic';
+import {
+  calcularPontos, contarVotos, estatisticas, maisVotados, maxImpostores, novaPartida,
+  registrarPartida, renomearPlacar, renomearRegistro, somarPlacar,
+} from './logic';
 import type { Config, Partida } from './types';
 
 const JOGADORES = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu'];
@@ -96,5 +99,52 @@ describe('calcularPontos', () => {
 describe('somarPlacar', () => {
   it('soma sem apagar quem não pontuou', () => {
     expect(somarPlacar({ Ana: 3, Bia: 1 }, { Bia: 2, Caio: 1 })).toEqual({ Ana: 3, Bia: 3, Caio: 1 });
+  });
+});
+
+describe('histórico e estatísticas', () => {
+  const p = partidaCom(['Edu']);
+
+  it('classifica o desfecho da partida', () => {
+    expect(registrarPartida(p, 'Edu', false, {}).desfecho).toBe('grupo');
+    expect(registrarPartida(p, 'Edu', true, {}).desfecho).toBe('adivinhou');
+    expect(registrarPartida(p, 'Ana', false, {}).desfecho).toBe('inocente');
+    expect(registrarPartida(p, null, false, {}).desfecho).toBe('escapou');
+  });
+
+  it('calcula vitórias e destaques', () => {
+    const historico = [
+      registrarPartida(p, 'Edu', false, { Ana: 1, Bia: 1 }),               // grupo pegou Edu
+      registrarPartida(partidaCom(['Ana']), 'Bia', false, { Ana: 2 }),    // Bia inocente, Ana escapou
+      registrarPartida(p, 'Edu', false, { Ana: 1 }),                       // grupo pegou Edu de novo
+    ];
+    const e = estatisticas(historico);
+    expect(e.partidas).toBe(3);
+    expect(e.vitoriasGrupo).toBe(2);
+    expect(e.vitoriasImpostor).toBe(1);
+    const porTitulo = Object.fromEntries(e.destaques.map((d) => [d.titulo, d]));
+    expect(porTitulo['Melhor detetive']).toMatchObject({ nomes: ['Ana'], valor: 2 });
+    expect(porTitulo['Melhor impostor']).toMatchObject({ nomes: ['Ana'], valor: 1 });
+    expect(porTitulo['Mais vezes impostor']).toMatchObject({ nomes: ['Edu'], valor: 2 });
+    expect(porTitulo['Cara de culpado']).toMatchObject({ nomes: ['Bia'], valor: 1 });
+  });
+
+  it('sem partidas, nenhum destaque tem nomes', () => {
+    expect(estatisticas([]).destaques.every((d) => d.nomes.length === 0)).toBe(true);
+  });
+});
+
+describe('renomear', () => {
+  it('leva os pontos para o nome novo', () => {
+    expect(renomearPlacar({ Ana: 3, Bia: 1 }, 'Ana', 'Aninha')).toEqual({ Aninha: 3, Bia: 1 });
+  });
+
+  it('atualiza o histórico', () => {
+    const r = registrarPartida(partidaCom(['Ana']), 'Ana', false, { Bia: 1 });
+    const novo = renomearRegistro(r, 'Ana', 'Aninha');
+    expect(novo.impostores).toEqual(['Aninha']);
+    expect(novo.acusado).toBe('Aninha');
+    expect(novo.jogadores).toContain('Aninha');
+    expect(novo.jogadores).not.toContain('Ana');
   });
 });

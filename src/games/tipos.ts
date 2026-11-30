@@ -14,4 +14,6 @@ export type FichaDoJogo = {
   descricao: string;
   minJogadores: number;
   Componente: ComponentType<PropsDoJogo>;
+  /** Chamado quando um jogador muda de nome, para o jogo atualizar placar/histórico. */
+  aoRenomearJogador?: (antigo: string, novo: string) => void;
 };

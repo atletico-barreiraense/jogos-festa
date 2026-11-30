@@ -6,6 +6,7 @@
 // ============================================================
 import type { FichaDoJogo } from './tipos';
 import ImpostorGame from './impostor/ImpostorGame';
+import { renomearNoImpostor } from './impostor/dados';
 
 export const JOGOS: FichaDoJogo[] = [
   {
@@ -15,5 +16,6 @@ export const JOGOS: FichaDoJogo[] = [
     descricao: 'Todos sabem a palavra secreta… menos o impostor!',
     minJogadores: 3,
     Componente: ImpostorGame,
+    aoRenomearJogador: renomearNoImpostor,
   },
 ];

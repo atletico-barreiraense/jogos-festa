@@ -4,7 +4,7 @@
 // ============================================================
 import { CATEGORIAS, type Categoria } from '../../data/palavras';
 import { embaralhar, sortearUm } from '../../lib/sorteio';
-import type { Config, Partida, Placar, Votos } from './types';
+import type { Config, Desfecho, Partida, Placar, RegistroPartida, Votos } from './types';
 
 /** Quantos impostores dá para ter: 1 a cada 3 jogadores, no mínimo 1. */
 export function maxImpostores(totalJogadores: number): number {
@@ -84,4 +84,97 @@ export function somarPlacar(placar: Placar, ganhos: Placar): Placar {
   const novo = { ...placar };
   for (const [nome, qtd] of Object.entries(ganhos)) novo[nome] = (novo[nome] ?? 0) + qtd;
   return novo;
+}
+
+// ============================================================
+// Histórico e estatísticas
+// ============================================================
+
+export const MAX_HISTORICO = 100;
+
+/** Monta a linha do histórico de uma partida que acabou de terminar. */
+export function registrarPartida(partida: Partida, acusado: string | null, impostorAcertou: boolean, ganhos: Placar): RegistroPartida {
+  let desfecho: Desfecho;
+  if (acusado === null) desfecho = 'escapou';
+  else if (!partida.impostores.includes(acusado)) desfecho = 'inocente';
+  else desfecho = impostorAcertou ? 'adivinhou' : 'grupo';
+
+  return {
+    data: Date.now(),
+    palavra: partida.palavra.palavra,
+    categoria: partida.categoria.nome,
+    icone: partida.categoria.icone,
+    jogadores: partida.jogadores,
+    impostores: partida.impostores,
+    acusado,
+    desfecho,
+    ganhos,
+  };
+}
+
+// unidade: [singular, plural], ex.: ['vez', 'vezes']
+export type Destaque = { titulo: string; icone: string; nomes: string[]; valor: number; unidade: [string, string] };
+
+export type Estatisticas = {
+  partidas: number;
+  vitoriasGrupo: number;
+  vitoriasImpostor: number;
+  destaques: Destaque[];
+};
+
+// Quem tem o maior número (empatados aparecem juntos). Ignora quem tem zero.
+function lideres(contagem: Record<string, number>): { nomes: string[]; valor: number } {
+  const valor = Math.max(0, ...Object.values(contagem));
+  return { nomes: valor > 0 ? Object.keys(contagem).filter((n) => contagem[n] === valor) : [], valor };
+}
+
+/** Calcula estatísticas divertidas a partir do histórico. */
+export function estatisticas(historico: RegistroPartida[]): Estatisticas {
+  const acertos: Record<string, number> = {};       // votou certo (+1)
+  const vitoriasComoImpostor: Record<string, number> = {};
+  const vezesImpostor: Record<string, number> = {};
+  const acusadoInocente: Record<string, number> = {};
+  let vitoriasGrupo = 0;
+
+  for (const r of historico) {
+    if (r.desfecho === 'grupo') vitoriasGrupo++;
+    if (r.desfecho === 'inocente' && r.acusado) acusadoInocente[r.acusado] = (acusadoInocente[r.acusado] ?? 0) + 1;
+    for (const imp of r.impostores) {
+      vezesImpostor[imp] = (vezesImpostor[imp] ?? 0) + 1;
+      if ((r.ganhos[imp] ?? 0) >= 2) vitoriasComoImpostor[imp] = (vitoriasComoImpostor[imp] ?? 0) + 1;
+    }
+    for (const [nome, pts] of Object.entries(r.ganhos)) {
+      if (!r.impostores.includes(nome) && pts > 0) acertos[nome] = (acertos[nome] ?? 0) + 1;
+    }
+  }
+
+  const destaques: Destaque[] = [
+    { titulo: 'Melhor detetive', icone: '🔍', ...lideres(acertos), unidade: ['impostor pego', 'impostores pegos'] },
+    { titulo: 'Melhor impostor', icone: '🕵️', ...lideres(vitoriasComoImpostor), unidade: ['vitória como impostor', 'vitórias como impostor'] },
+    { titulo: 'Mais vezes impostor', icone: '🎲', ...lideres(vezesImpostor), unidade: ['vez', 'vezes'] },
+    { titulo: 'Cara de culpado', icone: '😬', ...lideres(acusadoInocente), unidade: ['acusação sendo inocente', 'acusações sendo inocente'] },
+  ];
+
+  return { partidas: historico.length, vitoriasGrupo, vitoriasImpostor: historico.length - vitoriasGrupo, destaques };
+}
+
+// ============================================================
+// Quando um jogador muda de nome, os pontos e o histórico vão junto.
+// ============================================================
+
+export function renomearPlacar(placar: Placar, antigo: string, novo: string): Placar {
+  if (!(antigo in placar)) return placar;
+  const { [antigo]: pontos, ...resto } = placar;
+  return { ...resto, [novo]: (resto[novo] ?? 0) + pontos };
+}
+
+export function renomearRegistro(r: RegistroPartida, antigo: string, novo: string): RegistroPartida {
+  const troca = (n: string) => (n === antigo ? novo : n);
+  return {
+    ...r,
+    jogadores: r.jogadores.map(troca),
+    impostores: r.impostores.map(troca),
+    acusado: r.acusado === null ? null : troca(r.acusado),
+    ganhos: renomearPlacar(r.ganhos, antigo, novo),
+  };
 }

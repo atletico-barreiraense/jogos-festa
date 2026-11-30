@@ -1,3 +1,4 @@
+import Avatar from '../../../components/Avatar';
 import type { Placar } from '../types';
 
 const MEDALHAS = ['🥇', '🥈', '🥉'];
@@ -14,7 +15,8 @@ export default function PlacarLista({ jogadores, placar }: { jogadores: string[]
         const medalha = pontos > 0 ? MEDALHAS[posicao - 1] : undefined;
         return (
           <li key={nome}>
-            <span>{medalha ?? `${posicao}.`}</span>
+            <span style={{ minWidth: 28, textAlign: 'center' }}>{medalha ?? `${posicao}.`}</span>
+            <Avatar nome={nome} tamanho={36} />
             <span className="nome">{nome}</span>
             <span className="pontos">{pontos} pt{pontos === 1 ? '' : 's'}</span>
           </li>

@@ -7,10 +7,10 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **PWA** (instalável e offline) e publicação automática no GitHub Pages.
 - **Fase 1 (acabamento):** testes automáticos, botão voltar do Android, menu de pausa,
   carta de segurar/tocar, sons e vibração, ajustes, suspense, confete, regras, tela acesa.
+- **Fase 2 (jogadores e placar):** avatar (emoji + cor), editar e reordenar jogadores,
+  histórico de partidas e destaques (melhor detetive, melhor impostor...).
 
 ## 🔜 Próximas fases
-- **Fase 2 (jogadores e placar):** avatar (emoji + cor), editar e reordenar jogadores,
-  histórico de partidas e estatísticas.
 - **Fase 3 (modos do Impostor):** Palavra parecida, Cúmplices, Rodada surpresa,
   Perguntas e o papel extra Palhaço.
 - **Fase 4 (conteúdo):** categorias personalizadas, novas categorias, revisão das dicas.

@@ -37,3 +37,23 @@ export type Decisao = {
   impostorAcertou: boolean;  // impostor pego adivinhou a palavra?
   ganhos: Placar;            // pontos ganhos nesta partida
 };
+
+// Como a partida terminou
+export type Desfecho =
+  | 'grupo'      // grupo pegou o impostor e ele errou a palavra
+  | 'adivinhou'  // impostor foi pego mas adivinhou a palavra
+  | 'inocente'   // grupo acusou um inocente
+  | 'escapou';   // empate: ninguém foi acusado
+
+// Uma linha do histórico de partidas
+export type RegistroPartida = {
+  data: number;          // momento em que terminou (milissegundos desde 1970)
+  palavra: string;
+  categoria: string;
+  icone: string;
+  jogadores: string[];
+  impostores: string[];
+  acusado: string | null;
+  desfecho: Desfecho;
+  ganhos: Placar;
+};

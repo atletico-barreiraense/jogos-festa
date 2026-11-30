@@ -8,8 +8,8 @@ import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
-import { calcularPontos, maisVotados, novaPartida, somarPlacar } from './logic';
-import type { Config, Decisao, Partida, Placar, Resultado, Votos } from './types';
+import { calcularPontos, maisVotados, MAX_HISTORICO, novaPartida, registrarPartida, somarPlacar } from './logic';
+import type { Config, Decisao, Partida, Placar, RegistroPartida, Resultado, Votos } from './types';
 import ConfigScreen from './screens/ConfigScreen';
 import RevealScreen from './screens/RevealScreen';
 import TalkScreen from './screens/TalkScreen';
@@ -41,6 +41,7 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   const [config, setConfig] = useSalvo<Config>('impostor:config', CONFIG_PADRAO);
   const [usadas, setUsadas] = useSalvo<string[]>('impostor:usadas', []);
   const [placar, setPlacar] = useSalvo<Placar>('impostor:placar', {});
+  const [historico, setHistorico] = useSalvo<RegistroPartida[]>('impostor:historico', []);
   // Coisas só desta partida:
   const [fase, setFase] = useState<Fase>({ nome: 'config' });
   const [partida, setPartida] = useState<Partida | null>(null);
@@ -86,6 +87,8 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
     const ganhos = calcularPontos(partida, resultado.votos, resultado.acusado, impostorAcertou);
     setDecisao({ impostorAcertou, ganhos });
     setPlacar(somarPlacar(placar, ganhos));
+    const registro = registrarPartida(partida, resultado.acusado, impostorAcertou, ganhos);
+    setHistorico([...historico, registro].slice(-MAX_HISTORICO)); // guarda só as últimas partidas
   }
 
   // Janelas por cima da tela (pausa, regras, confirmações)
@@ -128,7 +131,13 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
 
   if (fase.nome === 'placar') {
     return (
-      <PlacarScreen jogadores={jogadores} placar={placar} aoZerar={() => setPlacar({})} aoVoltar={() => setFase({ nome: 'config' })} />
+      <PlacarScreen
+        jogadores={jogadores}
+        placar={placar}
+        historico={historico}
+        aoZerar={() => { setPlacar({}); setHistorico([]); }}
+        aoVoltar={() => setFase({ nome: 'config' })}
+      />
     );
   }
 

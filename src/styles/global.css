@@ -284,3 +284,43 @@ p  { margin: 0; line-height: 1.4; }
 .regras h3 { margin: 8px 0 4px; font-size: 1.2rem; }
 .regras p, .regras li { line-height: 1.45; }
 .regras ol, .regras ul { margin: 4px 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------- Avatar ---------- */
+.avatar {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  border-radius: 50%; line-height: 1;
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), 0 0 0 3px rgba(255,255,255,.85);
+}
+.nome-avatar { display: inline-flex; align-items: center; gap: 10px; }
+
+/* Grade de emojis e cores na tela de editar jogador */
+.grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 5px; }
+.grade button {
+  height: 42px; border-radius: 14px; border: 3px solid transparent;
+  background: rgba(255,255,255,.2); font-size: 1.35rem; cursor: pointer; padding: 0;
+}
+.grade button.ativa { border-color: var(--amarelo); background: rgba(255,255,255,.45); }
+.grade .bolinha-cor { width: 100%; height: 100%; border-radius: 10px; display: block; }
+
+/* Abas (Placar / Histórico / Estatísticas) */
+.abas { display: flex; gap: 6px; background: rgba(0,0,0,.18); padding: 6px; border-radius: 18px; }
+.abas button {
+  flex: 1; min-height: 46px; border: none; border-radius: 14px; background: transparent;
+  color: var(--branco); font: inherit; font-weight: 700; cursor: pointer;
+}
+.abas button.ativa { background: var(--branco); color: var(--texto-escuro); }
+
+.lista li.clicavel { cursor: pointer; }
+.botao-mini {
+  width: 44px; height: 44px; border-radius: 12px; border: none; flex: none;
+  background: rgba(255,255,255,.25); color: var(--branco); font-size: 1.2rem; cursor: pointer;
+}
+.botao-mini:disabled { opacity: .3; }
+
+/* Rodapé fixo dentro da janela (ex.: Salvar / Remover) */
+.rodape-janela {
+  position: sticky; bottom: -24px; margin: 4px -24px -24px; padding: 12px 24px 24px;
+  display: flex; gap: 10px;
+  background: linear-gradient(to top, #d81fae 70%, rgba(216,31,174,0));
+}
+.rodape-janela > * { flex: 1; }

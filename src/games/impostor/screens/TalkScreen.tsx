@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Botao from '../../../components/Botao';
 import Timer from '../../../components/Timer';
+import Avatar from '../../../components/Avatar';
 
 type Props = {
   ordemFala: string[];
@@ -35,7 +36,10 @@ export default function TalkScreen({ ordemFala, tempoFala, pausado, aoVotar }: P
       <p className="sutil">Rodada {rodada} · vez {vez + 1} de {ordemFala.length}</p>
       <p className="cartao">Diga <strong>uma palavra ou frase curta</strong> sobre a palavra secreta, sem entregar demais!</p>
       <p style={{ fontSize: '1.3rem', marginTop: 16 }}>Agora é a vez de</p>
-      <p className="gigante">🎤 {quemFala}</p>
+      <div className="aparecer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
+        <Avatar nome={quemFala} tamanho={88} />
+        <p className="gigante">🎤 {quemFala}</p>
+      </div>
 
       {tempoFala > 0 && <Timer key={`${rodada}-${vez}`} segundos={tempoFala} pausadoDeFora={pausado} />}
 

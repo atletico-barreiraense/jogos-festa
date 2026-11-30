@@ -1,5 +1,6 @@
 import { useState, type PointerEvent } from 'react';
 import Botao from '../../../components/Botao';
+import Avatar from '../../../components/Avatar';
 import { useAjustes } from '../../../lib/ajustes';
 import { tocar, vibrar } from '../../../lib/sons';
 import type { Config, Partida } from '../types';
@@ -67,7 +68,10 @@ function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, aoPassar }: 
     <div className="tela tela-centro">
       <p className="sutil">Jogador {indice + 1} de {partida.jogadores.length}</p>
       <p style={{ fontSize: '1.2rem' }}>{jaViu ? 'Este é o papel de' : 'Passe o celular para'}</p>
-      <p className="gigante">{jogador}</p>
+      <div className="nome-avatar aparecer" style={{ justifyContent: 'center' }}>
+        <Avatar nome={jogador} tamanho={56} />
+        <span className="gigante">{jogador}</span>
+      </div>
 
       <div
         className={`carta ${virada ? 'virada' : ''}`}
