@@ -14,6 +14,12 @@ npm run build   # gera a versão final na pasta dist/
 npm test        # roda os testes automáticos
 ```
 
+### 🥔 Batata quente
+O app mostra um tema; quem está com a batata fala algo do tema e passa adiante.
+Em um momento secreto, a batata explode: quem estiver na vez perde uma vida. O último que sobrar vence.
+- **Mão em mão:** se o celular for **jogado**, o sensor percebe e a batata explode em quem jogou.
+- **Na mesa:** o celular fica parado no meio; cada um toca nele na sua vez.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -63,6 +69,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/screens/` | Telas gerais (início, jogadores) |
 | `src/games/registry.ts` | Lista de brincadeiras do menu (adicione jogos novos aqui) |
 | `src/games/impostor/` | Tudo do Impostor: regras (`logic.ts`) e telas (`screens/`) |
+| `src/games/batata/` | Tudo da Batata quente (temas em `src/data/batata/temas.json`) |
 | `src/data/palavras/` | Listas de palavras em JSON (fácil de editar) |
 | `src/components/` | Peças reutilizáveis (botão, topo, cronômetro) |
 | `src/lib/` | Salvar no aparelho e funções de sorteio |

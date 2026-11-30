@@ -7,7 +7,7 @@
 
 import { ehAppNativo, Tatil, type EfeitoTatil, type PassoTatil } from './nativo';
 
-export type NomeSom = 'toque' | 'revelar' | 'tique' | 'tempo' | 'vitoria' | 'derrota' | 'suspense' | 'voto';
+export type NomeSom = 'toque' | 'revelar' | 'tique' | 'tempo' | 'vitoria' | 'derrota' | 'suspense' | 'voto' | 'tictac' | 'explosao';
 
 let somLigado = true;
 let vibracaoLigada = true;
@@ -49,6 +49,7 @@ export const VIBRACOES = {
   empate: [120, 90, 120],           // empate na votação
   vitoria: [80, 50, 80, 50, 80, 50, 250], // grupo venceu
   derrota: [200, 120, 450],         // impostores venceram
+  explosao: [500, 80, 250, 80, 150], // a batata explodiu!
 } satisfies Record<string, number | number[]>;
 
 export type NomeVibracao = keyof typeof VIBRACOES;
@@ -81,6 +82,7 @@ export const TATIL: Record<NomeVibracao, { nivel: Nivel; espera: number }[]> = {
   empate: [T(3), T(3, 220)],
   vitoria: [T(2), T(2, 120), T(2, 120), T('confirmar', 160)],
   derrota: [T('rejeitar'), T(3, 300)],
+  explosao: [T(3), T(3, 90), T('rejeitar', 110), T(3, 120), T(2, 140)],
 };
 
 /** Converte os níveis em efeitos do Android, conforme a força escolhida. */
@@ -161,6 +163,33 @@ function nota(freq: number, inicio: number, duracao: number, tipo: OscillatorTyp
   osc.stop(t + duracao + 0.05);
 }
 
+// "Bum!": um chiado (ruído) que vai sumindo + uma nota grave descendo
+function explosao() {
+  if (!audio) return;
+  const t = audio.currentTime;
+  const duracao = 1.2;
+  const buffer = audio.createBuffer(1, Math.floor(audio.sampleRate * duracao), audio.sampleRate);
+  const dados = buffer.getChannelData(0);
+  for (let i = 0; i < dados.length; i++) dados[i] = (Math.random() * 2 - 1) * (1 - i / dados.length) ** 2;
+  const ruido = audio.createBufferSource();
+  ruido.buffer = buffer;
+  const ganho = audio.createGain();
+  ganho.gain.setValueAtTime(0.5, t);
+  ganho.gain.exponentialRampToValueAtTime(0.0001, t + duracao);
+  ruido.connect(ganho).connect(audio.destination);
+  ruido.start(t);
+  const grave = audio.createOscillator();
+  const g2 = audio.createGain();
+  grave.type = 'sine';
+  grave.frequency.setValueAtTime(140, t);
+  grave.frequency.exponentialRampToValueAtTime(35, t + 0.8);
+  g2.gain.setValueAtTime(0.5, t);
+  g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+  grave.connect(g2).connect(audio.destination);
+  grave.start(t);
+  grave.stop(t + 1);
+}
+
 /** Toca um dos sons do app. */
 export function tocar(nome: NomeSom) {
   if (!somLigado) return;
@@ -198,6 +227,13 @@ export function tocar(nome: NomeSom) {
       break;
     case 'derrota':
       [392, 370, 349, 262].forEach((f, i) => nota(f, i * 0.18, 0.35, 'sawtooth', 0.08));
+      break;
+    case 'tictac':
+      // "toc" de relógio, curtinho e grave
+      nota(820, 0, 0.035, 'square', 0.05);
+      break;
+    case 'explosao':
+      explosao();
       break;
   }
 }

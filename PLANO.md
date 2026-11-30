@@ -16,7 +16,9 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 
 ## 🔜 Próximas fases
 - **App Android (Capacitor):** APK gerado no GitHub; vibração com resposta tátil do sistema. (v0.8.0)
-- **Próximo:** testar bastante com amigos e polir o que aparecer; depois, novas brincadeiras.
+- **Batata quente** (v0.9.0), com detector de celular jogado e modo Na mesa.
+- **Próximas brincadeiras (ordem combinada):** 🙈 Quem sou eu? → 🎭 Mímica (com times) →
+  depois Palavras proibidas, Quem é mais provável…, Verdade ou desafio.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões
@@ -46,6 +48,9 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   igual/maior que os inocentes, ou um impostor pego adivinhar a palavra (impostores vencem).
   Pontos: +1 por voto certo em cada rodada; impostores vencendo, +2 para cada impostor.
   Com 1 impostor continua como antes (uma votação só).
+- **Batata quente:** a vez só passa pelo botão (jogar o celular não adianta); celular jogado
+  (queda livre detectada pelo sensor) = batata explode em quem jogou. Quem perde começa a
+  próxima rodada. App em segundo plano = pausa automática.
 - **Categorias personalizadas:** mínimo 5 palavras para jogar; 3 palavras parecidas para o modo
   Palavra parecida; sem dica escrita, o impostor recebe o nome da categoria. "Aleatória" sorteia
   só entre as prontas.

@@ -7,6 +7,8 @@
 import type { FichaDoJogo } from './tipos';
 import ImpostorGame from './impostor/ImpostorGame';
 import { renomearNoImpostor } from './impostor/dados';
+import BatataGame from './batata/BatataGame';
+import { renomearNaBatata } from './batata/dados';
 
 export const JOGOS: FichaDoJogo[] = [
   {
@@ -17,5 +19,14 @@ export const JOGOS: FichaDoJogo[] = [
     minJogadores: 3,
     Componente: ImpostorGame,
     aoRenomearJogador: renomearNoImpostor,
+  },
+  {
+    id: 'batata',
+    nome: 'Batata quente',
+    icone: '🥔',
+    descricao: 'Fale rápido e passe adiante antes que exploda!',
+    minJogadores: 3,
+    Componente: BatataGame,
+    aoRenomearJogador: renomearNaBatata,
   },
 ];

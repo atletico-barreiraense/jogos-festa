@@ -9,6 +9,14 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.9.0 — 30/11/2026 (Batata quente)
+- 🥔 **Nova brincadeira: Batata quente!** Fale algo do tema e passe adiante antes que exploda.
+  - 82 temas, tempo da bomba secreto (curto/médio/longo), 1 a 3 vidas; o último que sobrar vence.
+  - 🚫 **Celular não se joga:** o sensor de movimento percebe quando o celular é jogado
+    e a batata explode na hora em quem jogou.
+  - 📱 Modo **Na mesa**, para o celular ficar parado no meio de todos.
+  - Tique-taque, explosão com som e vibração, pausa que congela a bomba, placar de vitórias.
+
 ## 0.8.0 — 30/11/2026 (App Android)
 - 🤖 **App Android** (Capacitor): o APK é gerado automaticamente no GitHub, na página de versões.
 - 📳 No app, a vibração usa a **resposta tátil do sistema** (a mesma do teclado):

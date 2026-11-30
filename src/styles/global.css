@@ -364,3 +364,44 @@ p  { margin: 0; line-height: 1.4; }
   box-shadow: 0 4px 0 rgba(0,0,0,.2);
 }
 .aviso-versao span { flex: 1; }
+
+/* ============================================================
+   Batata quente
+   ============================================================ */
+.tema-batata { width: 100%; text-align: center; padding: 14px 16px; }
+.tema-texto { font-size: 1.9rem; font-weight: 800; line-height: 1.15; }
+
+.vidas-roda { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.vida-jogador {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 4px 6px; border-radius: 14px; opacity: .65; transition: transform .15s, opacity .15s;
+}
+.vida-jogador small { font-size: .65rem; line-height: 1; }
+.vida-jogador.na-vez { opacity: 1; transform: scale(1.15); background: rgba(255,255,255,.22); }
+
+.batata-girando { font-size: 5.5rem; line-height: 1; animation: batata 0.9s ease-in-out infinite; }
+@keyframes batata {
+  0%, 100% { transform: rotate(-12deg) scale(1); }
+  50% { transform: rotate(12deg) scale(1.08); }
+}
+
+/* Botão de passar: enorme, para acertar sem olhar */
+.botao-passar {
+  width: 100%; min-height: 120px; border: none; border-radius: 28px;
+  background: var(--laranja); color: var(--texto-escuro);
+  font: inherit; font-size: 1.8rem; font-weight: 800; cursor: pointer;
+  box-shadow: 0 8px 0 rgba(0,0,0,.25);
+  touch-action: manipulation;
+}
+.botao-passar:active { transform: translateY(6px); box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+
+/* Explosão */
+.tela-explosao { position: relative; }
+.tela-explosao::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(circle, #fff3b0 0%, #ff8c42 35%, #ef476f 70%, transparent 100%);
+  animation: clarao 1.2s ease-out forwards;
+}
+@keyframes clarao { from { opacity: 1; } to { opacity: 0; } }
+.explosao-emoji { font-size: 6rem; line-height: 1; animation: explodir .6s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes explodir { from { transform: scale(.2) rotate(-20deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
