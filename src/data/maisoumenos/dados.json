@@ -1,0 +1,595 @@
+{
+ "tipos": [
+  {
+   "id": "altura",
+   "nome": "Altura",
+   "icone": "📏",
+   "pergunta": "Qual é mais alto?",
+   "unidade": "m",
+   "razaoMinima": 1.15,
+   "itens": [
+    {
+     "nome": "Burj Khalifa",
+     "emoji": "🏙️",
+     "valor": 828
+    },
+    {
+     "nome": "Torre Eiffel",
+     "emoji": "🗼",
+     "valor": 330
+    },
+    {
+     "nome": "Cristo Redentor",
+     "emoji": "✝️",
+     "valor": 38
+    },
+    {
+     "nome": "Estátua da Liberdade (com pedestal)",
+     "emoji": "🗽",
+     "valor": 93
+    },
+    {
+     "nome": "Torre do Big Ben",
+     "emoji": "🕰️",
+     "valor": 96
+    },
+    {
+     "nome": "Pirâmide de Quéops",
+     "emoji": "🔺",
+     "valor": 139
+    },
+    {
+     "nome": "Torre de Pisa",
+     "emoji": "🏛️",
+     "valor": 56
+    },
+    {
+     "nome": "Coliseu",
+     "emoji": "🏟️",
+     "valor": 48
+    },
+    {
+     "nome": "Monte Everest",
+     "emoji": "🏔️",
+     "valor": 8849
+    },
+    {
+     "nome": "Pico da Neblina",
+     "emoji": "⛰️",
+     "valor": 2995
+    },
+    {
+     "nome": "Aconcágua",
+     "emoji": "🏔️",
+     "valor": 6961
+    },
+    {
+     "nome": "Kilimanjaro",
+     "emoji": "🌋",
+     "valor": 5895
+    },
+    {
+     "nome": "Pão de Açúcar",
+     "emoji": "⛰️",
+     "valor": 396
+    },
+    {
+     "nome": "Morro do Corcovado",
+     "emoji": "⛰️",
+     "valor": 710
+    },
+    {
+     "nome": "Torre de TV de Brasília",
+     "emoji": "📡",
+     "valor": 224
+    },
+    {
+     "nome": "CN Tower (Toronto)",
+     "emoji": "🗼",
+     "valor": 553
+    },
+    {
+     "nome": "Space Needle (Seattle)",
+     "emoji": "🛸",
+     "valor": 184
+    },
+    {
+     "nome": "Salto Ángel (queda)",
+     "emoji": "💦",
+     "valor": 979
+    },
+    {
+     "nome": "Cataratas do Iguaçu (maior queda)",
+     "emoji": "💦",
+     "valor": 82
+    },
+    {
+     "nome": "Cataratas do Niágara (queda)",
+     "emoji": "💦",
+     "valor": 51
+    }
+   ]
+  },
+  {
+   "id": "ano",
+   "nome": "O que veio primeiro",
+   "icone": "📅",
+   "pergunta": "O que aconteceu primeiro?",
+   "unidade": "",
+   "menorVence": true,
+   "diferencaMinima": 5,
+   "itens": [
+    {
+     "nome": "Telefone (patente de Graham Bell)",
+     "emoji": "☎️",
+     "valor": 1876
+    },
+    {
+     "nome": "Lâmpada de Thomas Edison",
+     "emoji": "💡",
+     "valor": 1879
+    },
+    {
+     "nome": "Voo do 14-Bis",
+     "emoji": "✈️",
+     "valor": 1906
+    },
+    {
+     "nome": "Primeira demonstração da televisão",
+     "emoji": "📺",
+     "valor": 1926
+    },
+    {
+     "nome": "Primeira ligação de celular",
+     "emoji": "📱",
+     "valor": 1973
+    },
+    {
+     "nome": "Inauguração de Brasília",
+     "emoji": "🏛️",
+     "valor": 1960
+    },
+    {
+     "nome": "Chegada do ser humano à Lua",
+     "emoji": "🌕",
+     "valor": 1969
+    },
+    {
+     "nome": "Chegada dos portugueses ao Brasil",
+     "emoji": "⛵",
+     "valor": 1500
+    },
+    {
+     "nome": "Independência do Brasil",
+     "emoji": "🇧🇷",
+     "valor": 1822
+    },
+    {
+     "nome": "Queda do Muro de Berlim",
+     "emoji": "🧱",
+     "valor": 1989
+    },
+    {
+     "nome": "Primeira Copa do Mundo",
+     "emoji": "⚽",
+     "valor": 1930
+    },
+    {
+     "nome": "Naufrágio do Titanic",
+     "emoji": "🚢",
+     "valor": 1912
+    },
+    {
+     "nome": "Prensa de Gutenberg",
+     "emoji": "📜",
+     "valor": 1450,
+     "texto": "por volta de 1450"
+    },
+    {
+     "nome": "Lançamento do primeiro iPhone",
+     "emoji": "📲",
+     "valor": 2007
+    },
+    {
+     "nome": "Primeiro filme de Star Wars",
+     "emoji": "🌌",
+     "valor": 1977
+    },
+    {
+     "nome": "Fundação da cidade de São Paulo",
+     "emoji": "🏙️",
+     "valor": 1554
+    },
+    {
+     "nome": "Revolução Francesa",
+     "emoji": "🇫🇷",
+     "valor": 1789
+    },
+    {
+     "nome": "Primeira Olimpíada moderna",
+     "emoji": "🏅",
+     "valor": 1896
+    },
+    {
+     "nome": "Fim da Segunda Guerra Mundial",
+     "emoji": "🕊️",
+     "valor": 1945
+    },
+    {
+     "nome": "Abolição da escravidão no Brasil",
+     "emoji": "⛓️",
+     "valor": 1888
+    },
+    {
+     "nome": "Criação do Google",
+     "emoji": "🔎",
+     "valor": 1998
+    },
+    {
+     "nome": "Lançamento do Real",
+     "emoji": "💵",
+     "valor": 1994
+    }
+   ]
+  },
+  {
+   "id": "peso",
+   "nome": "Peso",
+   "icone": "🐘",
+   "pergunta": "Qual é mais pesado?",
+   "unidade": "kg",
+   "razaoMinima": 1.3,
+   "itens": [
+    {
+     "nome": "Baleia-azul",
+     "emoji": "🐋",
+     "valor": 150000
+    },
+    {
+     "nome": "Elefante-africano",
+     "emoji": "🐘",
+     "valor": 6000
+    },
+    {
+     "nome": "Hipopótamo",
+     "emoji": "🦛",
+     "valor": 1500
+    },
+    {
+     "nome": "Rinoceronte-branco",
+     "emoji": "🦏",
+     "valor": 2300
+    },
+    {
+     "nome": "Urso-polar",
+     "emoji": "🐻‍❄️",
+     "valor": 450
+    },
+    {
+     "nome": "Leão",
+     "emoji": "🦁",
+     "valor": 190
+    },
+    {
+     "nome": "Gorila",
+     "emoji": "🦍",
+     "valor": 160
+    },
+    {
+     "nome": "Cavalo",
+     "emoji": "🐎",
+     "valor": 500
+    },
+    {
+     "nome": "Onça-pintada",
+     "emoji": "🐆",
+     "valor": 90
+    },
+    {
+     "nome": "Capivara",
+     "emoji": "🦫",
+     "valor": 50
+    },
+    {
+     "nome": "Pinguim-imperador",
+     "emoji": "🐧",
+     "valor": 30
+    },
+    {
+     "nome": "Avestruz",
+     "emoji": "🪶",
+     "valor": 120
+    },
+    {
+     "nome": "Gato",
+     "emoji": "🐈",
+     "valor": 4
+    },
+    {
+     "nome": "Galinha",
+     "emoji": "🐔",
+     "valor": 2.5
+    },
+    {
+     "nome": "Beija-flor",
+     "emoji": "🐦",
+     "valor": 0.004,
+     "texto": "cerca de 4 gramas"
+    },
+    {
+     "nome": "Coala",
+     "emoji": "🐨",
+     "valor": 10
+    },
+    {
+     "nome": "Ser humano adulto",
+     "emoji": "🧍",
+     "valor": 70
+    },
+    {
+     "nome": "Girafa",
+     "emoji": "🦒",
+     "valor": 1200
+    }
+   ]
+  },
+  {
+   "id": "area",
+   "nome": "Tamanho de países",
+   "icone": "🗺️",
+   "pergunta": "Qual país é maior?",
+   "unidade": "km²",
+   "razaoMinima": 1.15,
+   "itens": [
+    {
+     "nome": "Rússia",
+     "emoji": "🇷🇺",
+     "valor": 17098000
+    },
+    {
+     "nome": "Canadá",
+     "emoji": "🇨🇦",
+     "valor": 9985000
+    },
+    {
+     "nome": "China",
+     "emoji": "🇨🇳",
+     "valor": 9597000
+    },
+    {
+     "nome": "Estados Unidos",
+     "emoji": "🇺🇸",
+     "valor": 9834000
+    },
+    {
+     "nome": "Brasil",
+     "emoji": "🇧🇷",
+     "valor": 8516000
+    },
+    {
+     "nome": "Austrália",
+     "emoji": "🇦🇺",
+     "valor": 7692000
+    },
+    {
+     "nome": "Índia",
+     "emoji": "🇮🇳",
+     "valor": 3287000
+    },
+    {
+     "nome": "Argentina",
+     "emoji": "🇦🇷",
+     "valor": 2780000
+    },
+    {
+     "nome": "México",
+     "emoji": "🇲🇽",
+     "valor": 1964000
+    },
+    {
+     "nome": "Peru",
+     "emoji": "🇵🇪",
+     "valor": 1285000
+    },
+    {
+     "nome": "Egito",
+     "emoji": "🇪🇬",
+     "valor": 1002000
+    },
+    {
+     "nome": "Chile",
+     "emoji": "🇨🇱",
+     "valor": 756000
+    },
+    {
+     "nome": "Japão",
+     "emoji": "🇯🇵",
+     "valor": 378000
+    },
+    {
+     "nome": "Alemanha",
+     "emoji": "🇩🇪",
+     "valor": 357600
+    },
+    {
+     "nome": "Paraguai",
+     "emoji": "🇵🇾",
+     "valor": 406800
+    },
+    {
+     "nome": "Itália",
+     "emoji": "🇮🇹",
+     "valor": 301000
+    },
+    {
+     "nome": "Reino Unido",
+     "emoji": "🇬🇧",
+     "valor": 243000
+    },
+    {
+     "nome": "Uruguai",
+     "emoji": "🇺🇾",
+     "valor": 176000
+    },
+    {
+     "nome": "Cuba",
+     "emoji": "🇨🇺",
+     "valor": 110000
+    },
+    {
+     "nome": "Portugal",
+     "emoji": "🇵🇹",
+     "valor": 92000
+    },
+    {
+     "nome": "Suíça",
+     "emoji": "🇨🇭",
+     "valor": 41000
+    },
+    {
+     "nome": "Vaticano",
+     "emoji": "🇻🇦",
+     "valor": 0.44,
+     "texto": "0,44 km²"
+    }
+   ]
+  },
+  {
+   "id": "rio",
+   "nome": "Rios",
+   "icone": "🌊",
+   "pergunta": "Qual rio é mais longo?",
+   "unidade": "km",
+   "razaoMinima": 1.15,
+   "itens": [
+    {
+     "nome": "Rio Nilo",
+     "emoji": "🌊",
+     "valor": 6650
+    },
+    {
+     "nome": "Rio Amazonas",
+     "emoji": "🌊",
+     "valor": 6400
+    },
+    {
+     "nome": "Rio Yangtzé",
+     "emoji": "🌊",
+     "valor": 6300
+    },
+    {
+     "nome": "Rio Paraná",
+     "emoji": "🌊",
+     "valor": 4880
+    },
+    {
+     "nome": "Rio Mississippi",
+     "emoji": "🌊",
+     "valor": 3730
+    },
+    {
+     "nome": "Rio São Francisco",
+     "emoji": "🌊",
+     "valor": 2830
+    },
+    {
+     "nome": "Rio Danúbio",
+     "emoji": "🌊",
+     "valor": 2850
+    },
+    {
+     "nome": "Rio Tocantins",
+     "emoji": "🌊",
+     "valor": 2640
+    },
+    {
+     "nome": "Rio Tietê",
+     "emoji": "🌊",
+     "valor": 1150
+    },
+    {
+     "nome": "Rio Reno",
+     "emoji": "🌊",
+     "valor": 1230
+    },
+    {
+     "nome": "Rio Sena",
+     "emoji": "🌊",
+     "valor": 777
+    },
+    {
+     "nome": "Rio Tâmisa",
+     "emoji": "🌊",
+     "valor": 346
+    },
+    {
+     "nome": "Rio Volga",
+     "emoji": "🌊",
+     "valor": 3530
+    }
+   ]
+  },
+  {
+   "id": "velocidade",
+   "nome": "Velocidade",
+   "icone": "🐆",
+   "pergunta": "Qual é mais rápido?",
+   "unidade": "km/h",
+   "razaoMinima": 1.4,
+   "itens": [
+    {
+     "nome": "Falcão-peregrino (em mergulho)",
+     "emoji": "🦅",
+     "valor": 320
+    },
+    {
+     "nome": "Guepardo",
+     "emoji": "🐆",
+     "valor": 110
+    },
+    {
+     "nome": "Cavalo",
+     "emoji": "🐎",
+     "valor": 70
+    },
+    {
+     "nome": "Avestruz",
+     "emoji": "🪶",
+     "valor": 70
+    },
+    {
+     "nome": "Leão",
+     "emoji": "🦁",
+     "valor": 80
+    },
+    {
+     "nome": "Ser humano (recorde de Usain Bolt)",
+     "emoji": "🏃",
+     "valor": 44
+    },
+    {
+     "nome": "Elefante",
+     "emoji": "🐘",
+     "valor": 40
+    },
+    {
+     "nome": "Tartaruga-terrestre",
+     "emoji": "🐢",
+     "valor": 0.5,
+     "texto": "menos de 1 km/h"
+    },
+    {
+     "nome": "Caracol",
+     "emoji": "🐌",
+     "valor": 0.05,
+     "texto": "cerca de 0,05 km/h"
+    },
+    {
+     "nome": "Galgo (cachorro)",
+     "emoji": "🐕",
+     "valor": 70
+    }
+   ]
+  }
+ ]
+}

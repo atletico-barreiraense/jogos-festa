@@ -9,6 +9,16 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.25.0 — 30/11/2026 (Mais ou menos)
+- ⚖️ **Nova brincadeira: Mais ou menos!** (2 a 15 pessoas)
+  - Duas coisas lado a lado: qual é mais alto, mais pesado, mais rápido, o que aconteceu
+    primeiro, qual país é maior, qual rio é mais longo (6 tipos, 105 itens).
+  - Os números aparecem "contando" depois da resposta; acertou, a sequência 🔥 sobe.
+  - Errou (ou acabou o tempo), passa o celular; 10 seguidas = "Perfeito!".
+  - Só duplas com diferença clara (nada de comparação apertada onde as fontes discordam).
+  - Vence quem acertar mais; recorde de sequência e vitórias por perfil.
+- 🧪 7 testes novos de regras (um confere TODAS as duplas possíveis) e 1 no navegador (24 no total).
+
 ## 0.24.0 — 30/11/2026 (Quiz)
 - 🧠 **Nova brincadeira: Quiz!** (2 a 15 pessoas)
   - Em times (2 a 4) ou cada um por si (até 8), cada um na sua pista da trilha.

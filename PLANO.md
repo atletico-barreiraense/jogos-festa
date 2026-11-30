@@ -34,6 +34,7 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Telefone sem fio desenhado** (v0.22.0), com quadro de desenho reaproveitável (`QuadroDesenho.tsx`).
 - **Termômetro** (v0.23.0): escala, alvo secreto, uma dica e o ponteiro; juntos ou em times.
 - **Quiz** (v0.24.0): roleta de categoria, dificuldade = casas na trilha, roubada; 240 perguntas.
+- **Mais ou menos** (v0.25.0): duplas com diferença clara, sequência e recorde por perfil.
 - **Todas as brincadeiras planejadas estão prontas.** Próximo: testar com amigos, polir, e pensar
   no lançamento 1.0 (Play Store: chave secreta, conta de desenvolvedor, página da loja).
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
