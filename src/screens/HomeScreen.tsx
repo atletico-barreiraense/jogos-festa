@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import Botao from '../components/Botao';
+import SorteioJanela from '../components/SorteioJanela';
 import BotaoInstalar from '../components/BotaoInstalar';
 import { atualizacaoEhDownload, atualizarAgora, useVersaoNova } from '../lib/atualizacao';
 import { JOGOS } from '../games/registry';
@@ -26,6 +28,7 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
   const filtroValido = FILTROS.some((f) => f.id === filtro) ? filtro : 'todas';
   const lista = jogosDoMenu(JOGOS, filtroValido, favoritas);
   const ultimos = recentes.map((id) => JOGOS.find((j) => j.id === id)).filter((j): j is FichaDoJogo => !!j);
+  const [sorteando, setSorteando] = useState(false);
   return (
     <div className="tela">
       {versaoNova && (
@@ -91,6 +94,11 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
         </section>
       )}
 
+      {/* 🎲 Não sei o que jogar */}
+      <button className="botao-sortear" onClick={() => { vibrar('toque'); setSorteando(true); }}>
+        <span aria-hidden>🎲</span> Não sei o que jogar
+      </button>
+
       {/* Filtros */}
       <div className="filtros" role="tablist" aria-label="Filtrar brincadeiras">
         {FILTROS.map((f) => (
@@ -151,6 +159,15 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
         <BotaoInstalar />
         {totalJogadores > 0 && <Botao cor="branco" onClick={aoAbrirJogadores}>👥 Jogadores ({totalJogadores})</Botao>}
       </div>
+
+      {sorteando && (
+        <SorteioJanela
+          totalJogadores={totalJogadores}
+          ultima={recentes[0]}
+          aoJogar={(jogo) => { setSorteando(false); aoEscolherJogo(jogo); }}
+          aoFechar={() => setSorteando(false)}
+        />
+      )}
     </div>
   );
 }

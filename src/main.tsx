@@ -8,9 +8,11 @@ import { iniciarAtualizacao } from './lib/atualizacao';
 import { iniciarNativo } from './lib/nativo';
 import { iniciarAnimacoes } from './lib/animacoes';
 import { iniciarAbertura } from './lib/abertura';
+import { aplicarTamanhoSalvo } from './lib/ajustes';
 import '@fontsource-variable/nunito'; // fonte moderna, guardada no app (funciona offline)
 import './styles/global.css';
 
+aplicarTamanhoSalvo(); // tamanho do texto escolhido nos Ajustes
 iniciarNativo();      // app Android: barras do sistema transparentes
 iniciarAtualizacao(); // procura versões novas do app
 iniciarAnimacoes(document.getElementById('root')); // anima trocas de tela, seleções e listas

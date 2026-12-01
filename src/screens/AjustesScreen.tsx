@@ -1,7 +1,7 @@
 import Topo from '../components/Topo';
 import Interruptor from '../components/Interruptor';
 import { salvar } from '../lib/storage';
-import { useAjustes } from '../lib/ajustes';
+import { useAjustes, type TamanhoTexto } from '../lib/ajustes';
 import Botao from '../components/Botao';
 import SeusDados from '../components/SeusDados';
 import { useState } from 'react';
@@ -13,6 +13,12 @@ const URL_CONTATO = 'https://github.com/atletico-barreiraense/jogos-festa/issues
 import { ehAppNativo } from '../lib/nativo';
 
 // Ajustes gerais: som, vibração e jeito de revelar o papel secreto.
+const TAMANHOS: { valor: TamanhoTexto; nome: string; amostra: number }[] = [
+  { valor: 'normal', nome: 'Normal', amostra: 1 },
+  { valor: 'grande', nome: 'Grande', amostra: 1.2 },
+  { valor: 'enorme', nome: 'Enorme', amostra: 1.4 },
+];
+
 export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
   const { ajustes, mudarAjustes } = useAjustes();
   const [diagnostico, setDiagnostico] = useState<ReturnType<typeof diagnosticarVibracao> | null>(null);
@@ -56,6 +62,23 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
           if (dicasPrimeiraVez) salvar('menu:tutoriais', []);
         }}
       />
+
+      <section className="cartao">
+        <span className="rotulo">🔠 Tamanho do texto</span>
+        <div className="opcoes">
+          {TAMANHOS.map((t) => (
+            <button
+              key={t.valor}
+              className={`opcao ${ajustes.tamanhoTexto === t.valor ? 'ativa' : ''}`}
+              aria-label={`Texto ${t.nome}`}
+              onClick={() => mudarAjustes({ tamanhoTexto: t.valor })}
+            >
+              <span style={{ fontSize: `${t.amostra}rem`, fontWeight: 900, lineHeight: 1 }}>Aa</span> {t.nome}
+            </button>
+          ))}
+        </div>
+        <p className="sutil" style={{ marginTop: 8 }}>Letras maiores no app todo: bom para quem enxerga pior ou joga de longe.</p>
+      </section>
 
       <section className="cartao">
         <span className="rotulo">🃏 Como ver o papel secreto</span>

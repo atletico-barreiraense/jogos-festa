@@ -9,6 +9,14 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.6.0 — 01/12/2026 (Sortear brincadeira e texto maior)
+- 🎲 **"Não sei o que jogar"** na tela inicial: uma roleta passa pelas brincadeiras e para numa delas
+  (com som e vibração). Só entram as que dão para jogar com os jogadores do perfil, e a última
+  jogada fica de fora. Depois: ▶️ Jogar ou 🔁 Girar de novo.
+- 🔠 **Tamanho do texto** nos Ajustes: Normal, Grande (+12%) ou Enorme (+25%), no app todo.
+  Vale já ao abrir o app. Todas as telas foram conferidas no Enorme (nada sai da tela).
+- 🧪 Testes novos: 3 rápidos (sorteio) e 1 no navegador (sorteio e tamanho do texto).
+
 ## 1.5.0 — 01/12/2026 (Mais conteúdo)
 - 🧠 **Quiz: +160 perguntas** (de 240 para 400): 20 novas em cada categoria (7 fáceis, 7 médias,
   6 difíceis), todas com curiosidade e só com fatos que não mudam com o tempo.
