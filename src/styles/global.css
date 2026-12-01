@@ -1097,3 +1097,11 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
   box-shadow: 0 6px 14px -6px rgba(245,158,11,.9);
 }
 .link-discreto { background: none; border: none; color: inherit; opacity: .7; font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; padding: 6px; }
+
+/* Ajustes: "Sobre o app" */
+.sobre-app { display: flex; flex-direction: column; gap: 8px; }
+.sobre-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.botao-mini-link {
+  flex: 1 1 auto; text-align: center; padding: 10px 14px; border-radius: 999px; font-weight: 800; font-size: .92rem;
+  color: var(--branco); text-decoration: none; background: var(--vidro); border: 1px solid var(--vidro-borda); box-shadow: var(--vidro-brilho);
+}

@@ -48,6 +48,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          # Guarda as bibliotecas do Android entre uma compilação e outra (mais rápido e menos downloads)
+          cache: gradle
 
       - name: Gerar o APK
         working-directory: android

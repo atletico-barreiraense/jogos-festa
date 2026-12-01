@@ -7,6 +7,9 @@ import SeusDados from '../components/SeusDados';
 import { useState } from 'react';
 import { ajustarForca, configurarSons, diagnosticarVibracao, tocar, vibrar, VIBRACOES } from '../lib/sons';
 import { COMMIT, DATA_BUILD, VERSAO } from '../lib/atualizacao';
+
+const URL_PRIVACIDADE = 'https://atletico-barreiraense.github.io/jogos-festa/privacidade.html';
+const URL_CONTATO = 'https://github.com/atletico-barreiraense/jogos-festa/issues';
 import { ehAppNativo } from '../lib/nativo';
 
 // Ajustes gerais: som, vibração e jeito de revelar o papel secreto.
@@ -126,13 +129,20 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
 
       <SeusDados />
 
-      <p className="sutil empurra" style={{ textAlign: 'center' }}>
-        Jogos de Festa · feito com 💜
-        <br />
-        <strong>Versão {VERSAO}</strong>{ehAppNativo ? ' (app Android)' : ''} · {new Date(DATA_BUILD).toLocaleDateString('pt-BR')}
-        <br />
-        <small style={{ opacity: 0.6 }}>compilação {COMMIT}</small>
-      </p>
+      <section className="cartao sobre-app empurra">
+        <span className="rotulo">ℹ️ Sobre o app</span>
+        <p>
+          <strong>Jogos de Festa</strong> · versão {VERSAO}{ehAppNativo ? ' (app Android)' : ''}
+          <br />
+          <span className="sutil">{new Date(DATA_BUILD).toLocaleDateString('pt-BR')} · compilação {COMMIT}</span>
+        </p>
+        <p className="sutil">🔒 Seus dados ficam só neste aparelho: o app não coleta nem envia nada.</p>
+        <div className="sobre-links">
+          <a className="botao-mini-link" href={URL_PRIVACIDADE} target="_blank" rel="noopener noreferrer">🔒 Política de privacidade</a>
+          <a className="botao-mini-link" href={URL_CONTATO} target="_blank" rel="noopener noreferrer">💬 Sugestões e problemas</a>
+        </div>
+        <p className="sutil" style={{ textAlign: 'center', marginTop: 4 }}>Feito com 💜</p>
+      </section>
     </div>
   );
 }
