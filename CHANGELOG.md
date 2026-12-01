@@ -9,6 +9,15 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.7.0 — 01/12/2026 (Destaques do grupo)
+- 📊 **Destaques**, na tela inicial (ao lado do "Não sei o que jogar"), com os números do perfil em uso:
+  - 🎮 as 3 brincadeiras **mais jogadas** e quantas foram abertas (o app conta a partir desta versão);
+  - 🏆 **quem mais venceu**, somando as vitórias de todas as brincadeiras que guardam vencedor
+    (as vitórias que já estavam guardadas entram na conta);
+  - 👑 o **líder de cada brincadeira** (empate: todos os empatados, com a mesma medalha).
+- Cada perfil tem os próprios destaques.
+- 🧪 Testes novos: 5 rápidos e 1 no navegador.
+
 ## 1.6.0 — 01/12/2026 (Sortear brincadeira e texto maior)
 - 🎲 **"Não sei o que jogar"** na tela inicial: uma roleta passa pelas brincadeiras e para numa delas
   (com som e vibração). Só entram as que dão para jogar com os jogadores do perfil, e a última

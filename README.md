@@ -148,7 +148,8 @@ se o impostor for pego, ainda pode apontar a testemunha e roubar a vitória).
 | Pasta/arquivo | O que faz |
 |---|---|
 | `src/App.tsx` | Decide qual tela aparece |
-| `src/screens/` | Telas gerais (início, jogadores) |
+| `src/screens/` | Telas gerais (início, jogadores, ajustes, destaques) |
+| `src/lib/destaques.ts` | Junta partidas e vitórias de todas as brincadeiras para os Destaques |
 | `src/games/registry.ts` | Lista de brincadeiras do menu (adicione jogos novos aqui) |
 | `src/games/impostor/` | Tudo do Impostor: regras (`logic.ts`) e telas (`screens/`) |
 | `src/games/batata/` | Tudo da Batata quente (temas em `src/data/batata/temas.json`) |

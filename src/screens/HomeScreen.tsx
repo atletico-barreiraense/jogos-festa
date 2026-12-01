@@ -17,10 +17,11 @@ type Props = {
   aoAbrirAjustes: () => void;
   perfil: Perfil;
   aoAbrirPerfis: () => void;
+  aoAbrirDestaques: () => void;
 };
 
 // Tela inicial: as brincadeiras em grade, e o acesso aos jogadores e ajustes.
-export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes, perfil, aoAbrirPerfis }: Props) {
+export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes, perfil, aoAbrirPerfis, aoAbrirDestaques }: Props) {
   const versaoNova = useVersaoNova();
   const [favoritas, setFavoritas] = useSalvo<string[]>('menu:favoritas', []);
   const [filtro, setFiltro] = useSalvo<Filtro>('menu:filtro', 'todas');
@@ -94,10 +95,15 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
         </section>
       )}
 
-      {/* 🎲 Não sei o que jogar */}
-      <button className="botao-sortear" onClick={() => { vibrar('toque'); setSorteando(true); }}>
-        <span aria-hidden>🎲</span> Não sei o que jogar
-      </button>
+      {/* 🎲 Não sei o que jogar · 📊 Destaques do grupo */}
+      <div className="botoes-inicio">
+        <button className="botao-sortear" onClick={() => { vibrar('toque'); setSorteando(true); }}>
+          <span aria-hidden>🎲</span> Não sei o que jogar
+        </button>
+        <button className="botao-destaques" onClick={aoAbrirDestaques}>
+          <span aria-hidden>📊</span> Destaques
+        </button>
+      </div>
 
       {/* Filtros */}
       <div className="filtros" role="tablist" aria-label="Filtrar brincadeiras">

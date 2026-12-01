@@ -47,7 +47,7 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Depois da 1.0**, em 3 etapas:
   1) brincadeiras novas: **Quem disse?** ✅ (v1.1.0) e **Pensando igual** ✅ (v1.2.0);
   2) modos novos do Impostor (mímica, relâmpago e testemunha ✅ v1.3.0; desenhado e pergunta diferente ✅ v1.4.0) e mais conteúdo ✅ v1.5.0 (Quiz 400, Emojis 200, Termômetro 120, Stop 100);
-  3) ajustes: sortear brincadeira e texto maior ✅ (v1.6.0), destaques do grupo e modo festa.
+  3) ajustes: sortear brincadeira e texto maior ✅ (v1.6.0), destaques do grupo ✅ (v1.7.0) e modo festa.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões

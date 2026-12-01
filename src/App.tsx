@@ -6,6 +6,8 @@ import { Suspense, useEffect, useMemo, useState } from 'react';
 import HomeScreen from './screens/HomeScreen';
 import PlayersScreen from './screens/PlayersScreen';
 import AjustesScreen from './screens/AjustesScreen';
+import DestaquesScreen from './screens/DestaquesScreen';
+import { registrarJogada, type Jogadas } from './lib/destaques';
 import { useSalvo } from './lib/useSalvo';
 import { AjustesProvider, useAjustes } from './lib/ajustes';
 import { tocar } from './lib/sons';
@@ -25,6 +27,7 @@ import PrimeiraVez from './components/PrimeiraVez';
 type Tela =
   | { nome: 'inicio' }
   | { nome: 'ajustes' }
+  | { nome: 'destaques' }
   | { nome: 'jogadores'; depois?: FichaDoJogo }
   | { nome: 'jogo'; jogo: FichaDoJogo };
 
@@ -100,7 +103,7 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
   const irParaInicio = () => setTela({ nome: 'inicio' });
 
   // Botão voltar do celular nas telas simples. (Os jogos cuidam do próprio voltar.)
-  useVoltar(tela.nome === 'ajustes' || tela.nome === 'jogadores' ? irParaInicio : null);
+  useVoltar(tela.nome === 'ajustes' || tela.nome === 'jogadores' || tela.nome === 'destaques' ? irParaInicio : null);
 
   // Um "clique" baixinho em todo botão tocado.
   useEffect(() => {
@@ -116,7 +119,9 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
 
   // Guarda a brincadeira aberta em "Jogar de novo" (por perfil)
   useEffect(() => {
-    if (tela.nome === 'jogo') salvar('menu:recentes', registrarRecente(carregar<string[]>('menu:recentes', []), tela.jogo.id));
+    if (tela.nome !== 'jogo') return;
+    salvar('menu:recentes', registrarRecente(carregar<string[]>('menu:recentes', []), tela.jogo.id));
+    salvar('menu:jogadas', registrarJogada(carregar<Jogadas | null>('menu:jogadas', null), tela.jogo.id)); // para os Destaques
   }, [tela]);
 
   // Volta para o topo da página a cada troca de tela.
@@ -147,8 +152,11 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
           aoAbrirAjustes={() => setTela({ nome: 'ajustes' })}
           perfil={perfil}
           aoAbrirPerfis={() => setVerPerfis(true)}
+          aoAbrirDestaques={() => setTela({ nome: 'destaques' })}
         />
       )}
+
+      {tela.nome === 'destaques' && <DestaquesScreen perfil={perfil} jogadores={nomes} aoVoltar={irParaInicio} />}
 
       {tela.nome === 'inicio' && verPerfis && (
         <PerfisJanela
