@@ -9,6 +9,14 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.29.0 — 01/12/2026 (Polimento 2, etapa 2: telas iguais em todo o app)
+- 📱 **"Passe o celular" igual em todas as brincadeiras:** um só componente (`PassarCelular`), com o
+  avatar num anel colorido girando, o nome grande e o botão verde. Usado em 11 telas de 10 brincadeiras.
+- ✓ **Escolhas múltiplas** (categorias, tipos de pergunta) sempre com uma bolinha ○ que vira ✓.
+- ⚙️ **Impostor:** dica, tempo e extras (cúmplices, surpresa, palhaço) ficam em "Mais opções",
+  recolhido, com um resumo do que está valendo. A configuração ficou bem mais curta.
+- 🔢 Telefone sem fio: "Quantas correntes: 1 · 2 · 3" (antes uma opção quebrava de linha).
+
 ## 0.28.0 — 01/12/2026 (Polimento 2, etapa 1: tela inicial organizada)
 - 🗂️ **Filtros** no topo: Todas, ⭐ Favoritas, ⚡ Rápidas, 🤝 Em times, 🕵️ Segredo e blefe,
   🧠 Raciocínio e 😂 Para rir (o app lembra o último filtro escolhido).

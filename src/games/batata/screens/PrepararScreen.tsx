@@ -1,4 +1,4 @@
-import Botao from '../../../components/Botao';
+import PassarCelular from '../../../components/PassarCelular';
 import Avatar from '../../../components/Avatar';
 import { vivos } from '../logic';
 import type { ModoBatata, Vidas } from '../types';
@@ -16,14 +16,14 @@ type Props = {
 export default function PrepararScreen({ rodada, jogadores, vidas, comecaCom, modo, aoComecar }: Props) {
   const restantes = vivos(jogadores, vidas);
   return (
-    <div className="tela tela-centro">
-      <p className="sutil">Rodada {rodada}</p>
-      <div className="emoji-grande balancar">🥔</div>
-      <p style={{ fontSize: '1.2rem' }}>{modo === 'mao' ? 'Entregue o celular para' : 'Quem começa é'}</p>
-      <div className="nome-avatar" style={{ justifyContent: 'center' }}>
-        <Avatar nome={comecaCom} tamanho={56} />
-        <span className="gigante">{comecaCom}</span>
-      </div>
+    <PassarCelular
+      nome={comecaCom}
+      contexto={`🥔 Rodada ${rodada}`}
+      titulo={modo === 'mao' ? '📱 Passe o celular para' : '👉 Quem começa é'}
+      dica={null}
+      textoBotao="🥔 Começar rodada"
+      aoConfirmar={aoComecar}
+    >
 
       <div className="cartao" style={{ textAlign: 'left' }}>
         <span className="rotulo">Ainda no jogo</span>
@@ -37,7 +37,6 @@ export default function PrepararScreen({ rodada, jogadores, vidas, comecaCom, mo
       </div>
 
       {modo === 'mao' && <p className="aviso">🤲 Passe sempre na mão. Celular jogado = batata explode!</p>}
-      <Botao cor="verde" className="empurra" onClick={aoComecar}>🥔 Começar rodada</Botao>
-    </div>
+    </PassarCelular>
   );
 }

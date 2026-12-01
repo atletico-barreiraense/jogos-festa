@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import PassarCelular from '../../../components/PassarCelular';
 import Botao from '../../../components/Botao';
 import Avatar, { NomeComAvatar } from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
@@ -31,17 +32,14 @@ export default function NoiteScreen({ partida, aoTerminar }: Props) {
 
   if (!vendo) {
     return (
-      <div className="tela tela-centro" key={`passar-${quem}`}>
-        <p className="sutil">🌙 Noite {partida.dia} · {indice + 1} de {ordem.length}</p>
-        {indice === 0 && <p className="cartao">A cidade dorme… O celular vai passar por todo mundo. Cada um faz sua escolha <strong>escondido</strong>.</p>}
-        <p style={{ fontSize: '1.3rem' }}>📱 Passe o celular para</p>
-        <div className="aparecer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-          <Avatar nome={quem} tamanho={88} />
-          <p className="gigante">{quem}</p>
-        </div>
-        <p className="sutil">Os outros: nada de espiar! 🙈</p>
-        <Botao className="empurra" onClick={() => { tocar('revelar'); setVendo(true); }}>Sou {quem}, ver meu papel</Botao>
-      </div>
+      <PassarCelular
+        key={`passar-${quem}`}
+        nome={quem}
+        contexto={`🌙 Noite ${partida.dia} · ${indice + 1} de ${ordem.length}`}
+        antes={indice === 0 ? <p className="cartao">A cidade dorme… O celular vai passar por todo mundo. Cada um faz sua escolha <strong>escondido</strong>.</p> : undefined}
+        textoBotao={`Sou ${quem}, ver meu papel`}
+        aoConfirmar={() => { tocar('revelar'); setVendo(true); }}
+      />
     );
   }
 

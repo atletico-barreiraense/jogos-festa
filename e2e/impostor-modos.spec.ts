@@ -85,6 +85,9 @@ test('Impostor: modos (parecida, perguntas) e extras (palhaço, cúmplices, surp
 
   // ---------- 4. Cúmplices e palhaço bloqueados quando não dá ----------
   await preparar(['Ana','Bia','Caio'], {});
+  await p.locator('button.mais-opcoes').waitFor({ timeout: 5000 });
+  ok((await p.locator('button.mais-opcoes').getAttribute('aria-expanded')) === 'false', 'extras ficam em "Mais opções", recolhido');
+  await p.click('button.mais-opcoes');
   ok(await p.locator('button.ajuste:has-text("Palhaço")').isDisabled(), 'palhaço bloqueado com 3 jogadores');
   ok(await p.locator('text=Precisa de 5 jogadores ou mais').isVisible(), 'mostra o motivo do bloqueio');
 

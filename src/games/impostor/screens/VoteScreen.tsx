@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
+import PassarCelular from '../../../components/PassarCelular';
 import Botao from '../../../components/Botao';
-import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
 import type { Votos } from '../types';
 import { AvatarCandidato, nomeCandidato } from './Candidato';
@@ -39,16 +39,14 @@ export default function VoteScreen({ eleitores, candidatos, desempate, aoTermina
 
   if (!votando) {
     return (
-      <div className="tela tela-centro" key={eleitor}>
-        <p className="sutil">{desempate ? '⚖️ Desempate · ' : '🗳️ Votação · '}voto {indice + 1} de {eleitores.length}</p>
-        <p style={{ fontSize: '1.3rem' }}>📱 Passe o celular para</p>
-        <div className="aparecer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-          <Avatar nome={eleitor} tamanho={88} />
-          <p className="gigante">{eleitor}</p>
-        </div>
-        <p className="sutil">O voto é secreto! 🤐</p>
-        <Botao className="empurra" onClick={() => setVotando(true)}>Sou {eleitor}, votar</Botao>
-      </div>
+      <PassarCelular
+        key={eleitor}
+        nome={eleitor}
+        contexto={<>{desempate ? '⚖️ Desempate · ' : '🗳️ Votação · '}voto {indice + 1} de {eleitores.length}</>}
+        dica="O voto é secreto! 🤐"
+        textoBotao={`Sou ${eleitor}, votar`}
+        aoConfirmar={() => setVotando(true)}
+      />
     );
   }
 

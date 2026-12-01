@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import PassarCelular from '../../../components/PassarCelular';
 import Botao from '../../../components/Botao';
-import Avatar from '../../../components/Avatar';
 import Confete from '../../../components/Confete';
 import { tocar, vibrar } from '../../../lib/sons';
 import { chaveDupla, formatar, MAX_SEQUENCIA, respostaCerta, sortearDupla, tipoPorId } from '../logic';
@@ -89,16 +89,14 @@ export default function TurnoScreen({ pessoa, vez, totalVezes, tipos, tempo, pau
 
   if (!jogando) {
     return (
-      <div className="tela tela-centro" key="passar">
-        <p className="sutil">⚖️ Vez {vez + 1} de {totalVezes}</p>
-        <p style={{ fontSize: '1.3rem' }}>📱 Passe o celular para</p>
-        <div className="aparecer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-          <Avatar nome={pessoa} tamanho={88} />
-          <p className="gigante">{pessoa}</p>
-        </div>
-        {resultados[pessoa]?.acertos ? <p className="sutil">Até agora: {resultados[pessoa].acertos} acertos</p> : null}
-        <Botao className="empurra" onClick={() => { tocar('revelar'); setJogando(true); }}>Sou {pessoa}, começar</Botao>
-      </div>
+      <PassarCelular
+        key="passar"
+        nome={pessoa}
+        contexto={`⚖️ Vez ${vez + 1} de ${totalVezes}`}
+        dica={resultados[pessoa]?.acertos ? `Até agora: ${resultados[pessoa].acertos} acertos` : null}
+        textoBotao={`Sou ${pessoa}, começar`}
+        aoConfirmar={() => { tocar('revelar'); setJogando(true); }}
+      />
     );
   }
 

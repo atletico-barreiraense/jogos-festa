@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
+import PassarCelular from '../../../components/PassarCelular';
 import Botao from '../../../components/Botao';
-import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
 import type { Time } from '../../../lib/times';
 import Medidor from '../Medidor';
@@ -25,17 +25,15 @@ export default function DicaScreen({ pessoa, time, escala, alvo, vez, total, pod
 
   if (!vendo) {
     return (
-      <div className="tela tela-centro" key="passar">
-        <p className="sutil">🌡️ Dica {vez + 1} de {total}</p>
-        {time && <div className="faixa-time" style={{ background: time.cor }}>Vez do Time {time.emoji} {time.nome}</div>}
-        <p style={{ fontSize: '1.3rem' }}>📱 Passe o celular para</p>
-        <div className="aparecer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-          <Avatar nome={pessoa} tamanho={88} />
-          <p className="gigante">{pessoa}</p>
-        </div>
-        <p className="sutil">Só {pessoa} pode ver o alvo! 🙈</p>
-        <Botao className="empurra" onClick={() => { tocar('revelar'); setVendo(true); }}>Sou {pessoa}, ver o alvo</Botao>
-      </div>
+      <PassarCelular
+        key="passar"
+        nome={pessoa}
+        contexto={`🌡️ Dica ${vez + 1} de ${total}`}
+        antes={time ? <div className="faixa-time" style={{ background: time.cor }}>Vez do Time {time.emoji} {time.nome}</div> : undefined}
+        dica={`Só ${pessoa} pode ver o alvo! 🙈`}
+        textoBotao={`Sou ${pessoa}, ver o alvo`}
+        aoConfirmar={() => { tocar('revelar'); setVendo(true); }}
+      />
     );
   }
 

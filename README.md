@@ -146,6 +146,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `scripts/logo/` | Desenho da logo e gerador de todos os ícones (`python3 scripts/logo/gerar.py`) |
 | `src/lib/perfis.ts` + `src/components/PerfisJanela.tsx` | Perfis de grupo (Amigos, Família…); o que é de cada perfil fica em `src/lib/storage.ts` |
 | `index.html` + `src/lib/abertura.ts` | Abertura do app (desenho e entrada no HTML; saída no TypeScript) |
+| `src/components/PassarCelular.tsx` | A tela "Passe o celular para…", igual em todas as brincadeiras |
 | `src/lib/menu.ts` | Tela inicial: filtros, favoritas e "jogar de novo" |
 | `src/lib/animacoes.ts` | Motor de animações (troca de tela, seleção que desliza, listas) |
 | `src/lib/` | Salvar no aparelho e funções de sorteio |

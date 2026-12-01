@@ -69,7 +69,7 @@ export default function ConfigScreen({ jogadores, config, times, placar, aoMudar
         <span className="rotulo">Categorias</span>
         <div className="opcoes">
           {CATEGORIAS.map((c) => (
-            <button key={c.id} className={`opcao ${config.categorias.includes(c.id) ? 'ativa' : ''}`} onClick={() => alternarCategoria(c.id)} aria-pressed={config.categorias.includes(c.id)}>
+            <button key={c.id} className={`opcao multipla ${config.categorias.includes(c.id) ? 'ativa' : ''}`} onClick={() => alternarCategoria(c.id)} aria-pressed={config.categorias.includes(c.id)}>
               {c.icone} {c.nome}
             </button>
           ))}

@@ -57,8 +57,8 @@ export default function ConfigScreen({ jogadores, categorias, config, placar, ao
         <span className="rotulo">Categorias (escolha uma ou mais)</span>
         <div className="opcoes">
           {categorias.map((c) => (
-            <button key={c.id} className={`opcao ${escolhidas.includes(c.id) ? 'ativa' : ''}`} onClick={() => alternar(c.id)}>
-              {escolhidas.includes(c.id) ? '✓ ' : ''}{c.icone} {c.nome}
+            <button key={c.id} className={`opcao multipla ${escolhidas.includes(c.id) ? 'ativa' : ''}`} aria-pressed={escolhidas.includes(c.id)} onClick={() => alternar(c.id)}>
+              {c.icone} {c.nome}
             </button>
           ))}
         </div>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import PassarCelular from '../../../components/PassarCelular';
 import Botao from '../../../components/Botao';
-import Avatar from '../../../components/Avatar';
 import QuadroDesenho, { type QuadroDesenhoRef } from '../../../components/QuadroDesenho';
 import { tocar, vibrar } from '../../../lib/sons';
 import { limparFrase, MAX_LETRAS, oQueFazer } from '../logic';
@@ -30,17 +30,14 @@ export default function TurnoScreen(props: Props) {
   if (!vendo) {
     const texto = { escrever: '✍️ Você começa: escreva uma frase', desenhar: '🎨 Sua vez de DESENHAR', adivinhar: '🤔 Sua vez de ADIVINHAR o desenho' }[tarefa];
     return (
-      <div className="tela tela-centro">
-        <p className="sutil">{totalRodadas > 1 ? `Corrente ${rodada + 1} de ${totalRodadas} · ` : ''}passo {indice + 1} de {ordem.length}</p>
-        <p style={{ fontSize: '1.3rem' }}>📱 Passe o celular para</p>
-        <div className="aparecer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-          <Avatar nome={quem} tamanho={88} />
-          <p className="gigante">{quem}</p>
-        </div>
+      <PassarCelular
+        nome={quem}
+        contexto={<>{totalRodadas > 1 ? `Corrente ${rodada + 1} de ${totalRodadas} · ` : ''}passo {indice + 1} de {ordem.length}</>}
+        textoBotao={`Sou ${quem}, começar`}
+        aoConfirmar={() => { tocar('revelar'); setVendo(true); }}
+      >
         <p className="cartao">{texto}</p>
-        <p className="sutil">Os outros: nada de espiar! 🙈</p>
-        <Botao className="empurra" onClick={() => { tocar('revelar'); setVendo(true); }}>Sou {quem}, começar</Botao>
-      </div>
+      </PassarCelular>
     );
   }
 

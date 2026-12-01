@@ -48,7 +48,7 @@ export default function ConfigScreen({ jogadores, config, placar, aoMudar, aoCom
         <span className="rotulo">Tipos de pergunta</span>
         <div className="opcoes">
           {TIPOS.map((t) => (
-            <button key={t.id} className={`opcao ${config.tipos.includes(t.id) ? 'ativa' : ''}`} aria-pressed={config.tipos.includes(t.id)} onClick={() => alternarTipo(t.id)}>
+            <button key={t.id} className={`opcao multipla ${config.tipos.includes(t.id) ? 'ativa' : ''}`} aria-pressed={config.tipos.includes(t.id)} onClick={() => alternarTipo(t.id)}>
               {t.icone} {t.nome}
             </button>
           ))}

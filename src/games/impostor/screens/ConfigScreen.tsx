@@ -1,6 +1,7 @@
 import Botao from '../../../components/Botao';
 import Topo from '../../../components/Topo';
 import Interruptor from '../../../components/Interruptor';
+import { useSalvo } from '../../../lib/useSalvo';
 import { CATEGORIAS, type Categoria } from '../../../data/palavras';
 import { maxImpostores, MIN_JOGADORES_PALHACO } from '../logic';
 import type { Config, Modo, Rodadas, TipoDica } from '../types';
@@ -36,6 +37,11 @@ const OPCOES_DICA: { valor: TipoDica; texto: string; explica: string }[] = [
 
 const OPCOES_TEMPO = [0, 30, 60, 90];
 
+/** Os cúmplices estão bloqueados agora? (modo Parecida ou poucos jogadores para 2 impostores) */
+function motivoCumplicesAgora(config: Config, maximo: number): boolean {
+  return config.modo === 'parecida' || maximo < 2;
+}
+
 // Tela para escolher como vai ser a partida.
 export default function ConfigScreen({
   totalJogadores, config, aoMudar, aoComecar, aoVoltar, aoVerPlacar, aoVerRegras,
@@ -47,6 +53,16 @@ export default function ConfigScreen({
   const maximo = maxImpostores(totalJogadores);
   const impostores = Math.min(config.numImpostores, maximo);
   const mudar = (parte: Partial<Config>) => aoMudar({ ...config, ...parte });
+  const [maisOpcoes, setMaisOpcoes] = useSalvo<boolean>('impostor:mais-opcoes', false);
+
+  // Resumo do que está valendo nas "Mais opções" (aparece com o bloco fechado)
+  const resumo = [
+    config.modo === 'classico' ? OPCOES_DICA.find((o) => o.valor === config.dica)?.texto : null,
+    config.tempoFala ? `⏱️ ${config.tempoFala}s` : '⏱️ sem tempo',
+    config.cumplices && !motivoCumplicesAgora(config, maximo) ? '🤝' : null,
+    config.surpresa ? '🎲' : null,
+    config.palhaco && totalJogadores >= MIN_JOGADORES_PALHACO ? '🤡' : null,
+  ].filter(Boolean).join(' · ');
 
   // Quando um extra não pode ser usado agora, explicamos o porquê.
   const motivoCumplices =
@@ -162,6 +178,18 @@ export default function ConfigScreen({
         </Botao>
       </section>
 
+      {/* Opções menos usadas ficam recolhidas (a tela fica mais curta) */}
+      <button
+        className={`mais-opcoes ${maisOpcoes ? 'aberto' : ''}`}
+        aria-expanded={maisOpcoes}
+        onClick={() => setMaisOpcoes(!maisOpcoes)}
+      >
+        <span className="mais-opcoes-titulo">⚙️ Mais opções</span>
+        {!maisOpcoes && <span className="mais-opcoes-resumo">{resumo}</span>}
+        <span className="mais-opcoes-seta" aria-hidden>⌄</span>
+      </button>
+
+      {maisOpcoes && <div className="mais-opcoes-conteudo">
       {/* A dica só existe no Clássico: no Parecida o impostor nem sabe que é impostor */}
       {config.modo === 'classico' && (
         <section className="cartao">
@@ -219,6 +247,7 @@ export default function ConfigScreen({
         desativado={!!motivoPalhaco}
         motivo={motivoPalhaco}
       />
+      </div>}
 
       {/* Botão de começar fixo no rodapé: sempre à mão, mesmo com a tela comprida */}
       <div className="rodape-fixo">

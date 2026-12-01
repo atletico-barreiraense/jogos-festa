@@ -33,11 +33,11 @@ export default function ConfigScreen({ jogadores, config, aoMudar, aoComecar, ao
       </div>
 
       <section className="cartao">
-        <span className="rotulo">Rodadas</span>
+        <span className="rotulo">Quantas correntes</span>
         <div className="opcoes">
           {[1, 2, 3].map((r) => (
-            <button key={r} className={`opcao ${config.rodadas === r ? 'ativa' : ''}`} onClick={() => mudar({ rodadas: r })}>
-              {r} {r === 1 ? 'corrente' : 'correntes'}
+            <button key={r} className={`opcao ${config.rodadas === r ? 'ativa' : ''}`} onClick={() => mudar({ rodadas: r })} aria-label={`${r} ${r === 1 ? 'corrente' : 'correntes'}`}>
+              {r}
             </button>
           ))}
         </div>

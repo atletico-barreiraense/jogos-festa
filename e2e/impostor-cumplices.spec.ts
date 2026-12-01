@@ -15,6 +15,9 @@ test('Impostor: cúmplices', async ({ browser }) => {
   await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J)); }, J);
   await p.reload(); await p.click('text=Impostor');
   ok(await p.locator('.contador span').innerText()==='1', 'começa com 1 impostor');
+  await p.locator('button.mais-opcoes').waitFor({ timeout: 5000 });
+  ok((await p.locator('button.mais-opcoes').getAttribute('aria-expanded')) === 'false', 'extras ficam em "Mais opções", recolhido');
+  await p.click('button.mais-opcoes');
   await p.click('button.ajuste:has-text("Cúmplices")');
   ok(await p.locator('.contador span').innerText()==='2', 'ligar Cúmplices passa para 2 impostores sozinho');
   await p.locator('button.ajuste:has-text("Cúmplices")').screenshot({ path: S+'c1-toggle.png' });

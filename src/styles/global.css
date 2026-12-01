@@ -1047,3 +1047,40 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
 }
 .estrela:active { transform: scale(.85); transition-duration: .08s; }
 .estrela.ligada { color: #fbbf24; background: rgba(251,191,36,.18); border-color: rgba(251,191,36,.6); text-shadow: 0 0 12px rgba(251,191,36,.8); animation: aparecer .4s cubic-bezier(.2,1.6,.4,1); }
+
+/* ============================================================
+   "Passe o celular" (igual em todas as brincadeiras)
+   ============================================================ */
+.passar-titulo { font-size: 1.25rem; font-weight: 750; }
+.passar-pessoa { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.passar-anel {
+  display: inline-flex; padding: 5px; border-radius: 50%;
+  background: conic-gradient(from 0deg, #a78bfa, #f472b6, #22d3ee, #fbbf24, #a78bfa);
+  box-shadow: 0 0 28px -4px rgba(167,139,250,.75);
+  animation: girar-anel 5s linear infinite;
+}
+/* O avatar gira ao contrário, para o emoji ficar sempre em pé */
+.passar-anel > span { display: inline-flex; border-radius: 50%; background: var(--fundo); padding: 3px; animation: girar-anel 5s linear infinite reverse; }
+@keyframes girar-anel { to { transform: rotate(360deg); } }
+.passar-celular .cartao, .passar-celular .aviso { width: 100%; }
+
+/* Escolha múltipla (várias categorias): bolinha vazia ou com ✓, igual em todas as brincadeiras */
+.opcao.multipla { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.opcao.multipla::before {
+  content: ''; flex: none; width: 20px; height: 20px; border-radius: 50%; box-sizing: border-box;
+  border: 2px solid rgba(255,255,255,.55); display: inline-flex; align-items: center; justify-content: center;
+  font-size: .8rem; font-weight: 900; line-height: 1; transition: background .2s, border-color .2s, transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.opcao.multipla[aria-pressed="true"]::before { content: '✓'; color: #fff; background: #7c3aed; border-color: #7c3aed; transform: scale(1.1); }
+
+/* Bloco recolhível "Mais opções" */
+.mais-opcoes {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 14px 18px; border-radius: var(--raio);
+  font: inherit; color: var(--branco); cursor: pointer;
+  background: var(--vidro); border: 1px solid var(--vidro-borda); box-shadow: var(--vidro-brilho);
+}
+.mais-opcoes-titulo { font-weight: 850; font-size: 1.1rem; flex: none; }
+.mais-opcoes-resumo { flex: 1; min-width: 0; font-size: .85rem; opacity: .75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; }
+.mais-opcoes-seta { margin-left: auto; font-size: 1.3rem; line-height: 1; transition: transform .3s cubic-bezier(.34,1.56,.64,1); }
+.mais-opcoes.aberto .mais-opcoes-seta { transform: rotate(180deg); }
+.mais-opcoes-conteudo { display: flex; flex-direction: column; gap: 14px; animation: entrar .3s cubic-bezier(.2,.8,.2,1); }

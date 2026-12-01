@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import PassarCelular from '../../../components/PassarCelular';
 import Botao from '../../../components/Botao';
 import Avatar from '../../../components/Avatar';
 import Confete from '../../../components/Confete';
@@ -128,15 +129,14 @@ export default function PerguntaScreen({ pergunta, numero, total, jogadores, mod
     const eleitor = jogadores[etapa.indice];
     if (!etapa.vendo) {
       return (
-        <div className="tela tela-centro" key={eleitor}>
-          <p className="sutil">🤫 Voto {etapa.indice + 1} de {jogadores.length}</p>
-          <p style={{ fontSize: '1.2rem' }}>📱 Passe o celular para</p>
-          <div className="aparecer" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-            <Avatar nome={eleitor} tamanho={80} />
-            <p className="gigante">{eleitor}</p>
-          </div>
-          <Botao cor="verde" className="empurra" onClick={() => setEtapa({ ...etapa, vendo: true })}>Sou {eleitor}, votar</Botao>
-        </div>
+        <PassarCelular
+          key={eleitor}
+          nome={eleitor}
+          contexto={`🤫 Voto ${etapa.indice + 1} de ${jogadores.length}`}
+          dica="O voto é secreto! 🤐"
+          textoBotao={`Sou ${eleitor}, votar`}
+          aoConfirmar={() => setEtapa({ ...etapa, vendo: true })}
+        />
       );
     }
     return (
