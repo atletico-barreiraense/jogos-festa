@@ -86,7 +86,9 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
         <div className="cartao">
           <p style={{ fontSize: '1.2rem' }}>
             <strong>Última chance:</strong> {acusado},{' '}
-            {partida.modo === 'parecida'
+            {partida.modo === 'pergunta'
+              ? 'agora que sabe que era o impostor, diga em voz alta qual era a pergunta do grupo.'
+              : partida.modo === 'parecida'
               ? 'agora que sabe que era o impostor, diga em voz alta qual era a palavra do grupo.'
               : 'diga em voz alta qual você acha que é a palavra secreta.'}
           </p>
@@ -114,7 +116,7 @@ function TelaTestemunha({ partida, impostor, aoApontar }: { partida: Partida; im
       <div className="emoji-grande aparecer">🔍</div>
       <h1>Última cartada!</h1>
       <p className="cartao" style={{ fontSize: '1.1rem' }}>
-        Errou a palavra… mas tinha uma <strong>testemunha</strong> que sabia quem era o impostor.
+        Errou… mas tinha uma <strong>testemunha</strong> que sabia quem era o impostor.
         {' '}{impostor}, aponte quem você acha que é: se acertar, rouba a vitória!
       </p>
       <div className="grade-jogadores" style={{ width: '100%' }}>
@@ -220,8 +222,8 @@ function TelaFinal({ partida, acusado, decisao, placar, aoJogarDeNovo, aoSair, a
       </div>
 
       <div className="papel aparecer" style={{ animationDelay: '.25s' }}>
-        <p className="sutil">A palavra era</p>
-        <p className="gigante">{partida.palavra.palavra}</p>
+        <p className="sutil">{partida.modo === 'pergunta' ? 'A pergunta era' : 'A palavra era'}</p>
+        <p className={partida.modo === 'pergunta' ? 'gigante carta-pergunta' : 'gigante'}>{partida.palavra.palavra}</p>
         {partida.palavraImpostor && partida.impostores.length > 0 && (
           <p>A do impostor era <strong>{partida.palavraImpostor}</strong></p>
         )}

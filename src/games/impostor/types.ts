@@ -5,10 +5,12 @@ export type TipoDica = 'nenhuma' | 'categoria' | 'palavra';
 
 // 🎭 clássico: o impostor sabe que é impostor
 // 🔀 parecida: o impostor recebe outra palavra e não sabe que é impostor
-export type Modo = 'classico' | 'parecida';
+// 💬 pergunta: todos respondem uma pergunta; o impostor recebeu outra (e não sabe)
+export type Modo = 'classico' | 'parecida' | 'pergunta';
 
 // 🗣️ falas em roda · ❓ perguntas de um para outro · 🎭 mímica · ⚡ relâmpago (1 palavra, 5 segundos)
-export type Rodadas = 'falas' | 'perguntas' | 'mimica' | 'relampago';
+// 🎨 desenho: um desenho só, cada um faz um traço por vez
+export type Rodadas = 'falas' | 'perguntas' | 'mimica' | 'relampago' | 'desenho';
 
 // Rodada surpresa: ninguém é impostor, ou todos são
 export type Surpresa = 'nenhum' | 'todos';

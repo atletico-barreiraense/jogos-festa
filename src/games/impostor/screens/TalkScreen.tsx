@@ -15,7 +15,7 @@ type Props = {
 };
 
 // O que cada um faz na sua vez, em cada tipo de rodada.
-const O_QUE_FAZER: Record<Exclude<Rodadas, 'perguntas'>, { icone: string; texto: JSX.Element }> = {
+const O_QUE_FAZER: Record<Exclude<Rodadas, 'perguntas' | 'desenho'>, { icone: string; texto: JSX.Element }> = {
   falas: { icone: '🎤', texto: <>Diga <strong>uma palavra ou frase curta</strong> sobre a palavra secreta, sem entregar demais!</> },
   mimica: { icone: '🤸', texto: <>Faça uma <strong>mímica</strong> da palavra secreta: <strong>sem falar</strong> e sem apontar para objetos!</> },
   relampago: { icone: '⚡', texto: <>Diga <strong>UMA palavra</strong> sobre a palavra secreta. Rápido!</> },
@@ -71,7 +71,7 @@ export default function TalkScreen({ ordemFala, rodadas, tempoFala, pausado, aoV
   const para = perguntas ? pares[vez].para : null;
   const ultimo = vez === ordemFala.length - 1;
   const proximo = perguntas ? pares[vez + 1]?.quem : ordemFala[vez + 1];
-  const jeito = perguntas ? null : O_QUE_FAZER[rodadas as Exclude<Rodadas, 'perguntas'>];
+  const jeito = perguntas ? null : O_QUE_FAZER[rodadas as Exclude<Rodadas, 'perguntas' | 'desenho'>] ?? O_QUE_FAZER.falas;
 
   return (
     <div className="tela tela-centro" key={`${rodada}-${vez}`}>

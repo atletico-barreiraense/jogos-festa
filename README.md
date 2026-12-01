@@ -135,7 +135,9 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 4. Votação secreta (com desempate, se precisar).
 5. Se pegarem o impostor, ele tem uma última chance de adivinhar a palavra.
 
-**Rodadas:** falas, perguntas, 🤸 mímica (sem falar) ou ⚡ relâmpago (uma palavra, 5 segundos cada).
+**Modos:** clássico, 🔀 palavra parecida ou 💬 pergunta diferente (o impostor responde outra pergunta sem saber).
+**Rodadas:** falas, perguntas, 🤸 mímica (sem falar), ⚡ relâmpago (uma palavra, 5 segundos cada) ou
+🎨 desenhado (um desenho só, um traço por vez, cada um na sua cor).
 **Extras:** cúmplices, rodada surpresa, palhaço e 🔍 testemunha (um inocente sabe quem é o impostor;
 se o impostor for pego, ainda pode apontar a testemunha e roubar a vitória).
 

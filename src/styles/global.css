@@ -1151,3 +1151,12 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
 .relampago { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .relampago-barra { width: 100%; height: 12px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
 .relampago-barra span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #fde047, #f97316); transition: width 1s linear; }
+.gigante.carta-pergunta { font-size: 1.55rem; line-height: 1.2; letter-spacing: 0; }
+
+/* Impostor: rodada desenhada e pergunta diferente */
+.vez-desenho { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.4rem; }
+.vez-desenho i, .legenda-item i { display: inline-block; width: 22px; height: 22px; border-radius: 999px; border: 2px solid rgba(255,255,255,.8); }
+.legenda-desenho { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+.legenda-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+.resposta-impostor { font-size: 1.1rem; text-align: right; max-width: 55%; word-break: break-word; }
+.tinta-turno { flex: none; width: 34px; height: 34px; border-radius: 999px; align-self: center; border: 3px solid #fff; box-shadow: 0 4px 10px -3px rgba(0,0,0,.6); }

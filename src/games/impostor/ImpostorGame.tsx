@@ -25,6 +25,8 @@ import type { Config, Decisao, Desfecho, EstadoEliminacao, Partida, Placar, Regi
 import ConfigScreen from './screens/ConfigScreen';
 import RevealScreen from './screens/RevealScreen';
 import TalkScreen from './screens/TalkScreen';
+import DesenhoScreen from './screens/DesenhoScreen';
+import RespostasScreen from './screens/RespostasScreen';
 import VoteScreen from './screens/VoteScreen';
 import ResultScreen from './screens/ResultScreen';
 import PlacarScreen from './screens/PlacarScreen';
@@ -74,6 +76,8 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   // Modo eliminação (2+ impostores): quem já saiu e os votos certos até agora
   const [eliminacao, setEliminacao] = useState<EstadoEliminacao>(ELIMINACAO_INICIAL);
   const [numVotacao, setNumVotacao] = useState(1); // 1ª votação, 2ª votação...
+  // Modo "Pergunta diferente": as respostas de cada um (escritas uma vez só por partida)
+  const [respostas, setRespostas] = useState<Record<string, string> | null>(null);
 
   const emPartida = fase.nome !== 'config' && fase.nome !== 'placar' && fase.nome !== 'categorias';
   useTelaAcesa(emPartida);
@@ -99,6 +103,7 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
     setDecisao(null);
     setEliminacao(ELIMINACAO_INICIAL);
     setNumVotacao(1);
+    setRespostas(null);
     setJanela(null);
     setFase({ nome: 'revelar' });
   }
@@ -265,6 +270,26 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
         );
 
       case 'falas':
+        if (partida.modo === 'pergunta') {
+          return (
+            <RespostasScreen
+              partida={partida}
+              vivos={noJogo}
+              respostas={respostas}
+              aoResponder={setRespostas}
+              aoVotar={() => setFase({ nome: 'votacao' })}
+            />
+          );
+        }
+        if (config.rodadas === 'desenho') {
+          return (
+            <DesenhoScreen
+              key={numVotacao}
+              ordem={partida.ordemFala.filter((j) => noJogo.includes(j))}
+              aoVotar={() => setFase({ nome: 'votacao' })}
+            />
+          );
+        }
         return (
           <TalkScreen
             key={numVotacao}

@@ -35,6 +35,7 @@ export default function Regras() {
       <ul>
         <li><strong>Clássico:</strong> o impostor sabe que é o impostor (e pode receber uma dica).</li>
         <li><strong>🔀 Palavra parecida:</strong> o impostor recebe uma palavra <em>parecida</em> (ex.: Praia × Piscina) e <strong>não sabe que é o impostor</strong>. Todo mundo desconfia de todo mundo!</li>
+        <li><strong>💬 Pergunta diferente:</strong> todos recebem uma pergunta (ex.: "Quantas horas você dorme?") e o impostor recebe outra parecida ("Quantas horas você passa no celular?"), sem saber. Cada um responde escondido; depois aparecem a pergunta do grupo e todas as respostas. Quem destoou?</li>
       </ul>
 
       <h3>🗣️ Rodadas</h3>
@@ -43,6 +44,7 @@ export default function Regras() {
         <li><strong>❓ Perguntas:</strong> o app sorteia quem pergunta para quem. Cada um pergunta e responde uma vez por rodada.</li>
         <li><strong>🤸 Mímica:</strong> sem falar! Na sua vez, faça uma mímica da palavra (sem apontar para objetos). O impostor imita o que viu… e torce.</li>
         <li><strong>⚡ Relâmpago:</strong> uma palavra só, com <strong>5 segundos</strong> cada. A vez passa sozinha e, depois de uma volta, já é a votação.</li>
+        <li><strong>🎨 Desenhado:</strong> um desenho só, feito por todos. Na sua vez, faça <strong>um traço</strong> na sua cor e passe o celular. Depois de duas voltas, aparece o desenho com a cor de cada um. Quem fez o traço estranho?</li>
       </ul>
 
       <h3>✨ Extras</h3>

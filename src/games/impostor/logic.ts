@@ -3,6 +3,7 @@
 // recebem dados e devolvem dados, o que facilita entender e testar.
 // ============================================================
 import { CATEGORIAS, PARECIDAS, type Categoria, type Palavra } from '../../data/palavras';
+import perguntasImpostor from '../../data/impostor/perguntas.json';
 import { embaralhar, sortearUm } from '../../lib/sorteio';
 import type { Config, Desfecho, EstadoEliminacao, Partida, Placar, RegistroPartida, Surpresa, Votos } from './types';
 
@@ -31,6 +32,18 @@ export const MIN_JOGADORES_PALHACO = 5;
 
 /** Testemunha só a partir deste número de jogadores (e com 1 impostor). */
 export const MIN_JOGADORES_TESTEMUNHA = 5;
+
+/** Modo "Pergunta diferente": duplas [pergunta do grupo, pergunta do impostor]. */
+export const PARES_PERGUNTAS: [string, string][] = perguntasImpostor.pares as [string, string][];
+export const CATEGORIA_PERGUNTA: Categoria = { id: 'pergunta', nome: 'Pergunta diferente', icone: '💬', palavras: [] };
+
+/** O impostor sabe que é impostor? (no Parecida e no Pergunta diferente, não sabe) */
+export const impostorSabe = (modo: Config['modo']) => modo === 'classico';
+
+/** Rodada desenhada: quantas voltas e as cores de cada pessoa (na ordem da roda). */
+export const VOLTAS_DESENHO = 2;
+export const CORES_DESENHO = ['#e11d48', '#2563eb', '#16a34a', '#f97316', '#7c3aed', '#db2777', '#0891b2', '#ca8a04', '#1c1336', '#8d6e63', '#65a30d', '#64748b'];
+export const corNoDesenho = (ordem: string[], nome: string) => CORES_DESENHO[Math.max(0, ordem.indexOf(nome)) % CORES_DESENHO.length];
 
 /** Ritmo do modo relâmpago: segundos por pessoa. */
 export const SEGUNDOS_RELAMPAGO = 5;
@@ -73,7 +86,7 @@ export function novaPartida(jogadores: string[], config: Config, usadas: string[
   let surpresa: Surpresa | null = null;
   if (config.surpresa && opcoes.podeSurpresa !== false && aleatorio() < CHANCE_SURPRESA) {
     // No modo parecida, "todos impostores" não faz sentido: só "ninguém".
-    surpresa = config.modo === 'parecida' || aleatorio() < 0.5 ? 'nenhum' : 'todos';
+    surpresa = !impostorSabe(config.modo) || aleatorio() < 0.5 ? 'nenhum' : 'todos';
   }
 
   const { categoria, palavra, palavraImpostor } = sortearPalavras(
@@ -110,6 +123,11 @@ function sortearPalavras(
   categorias: Categoria[],
   todosPares: Record<string, [string, string][]>,
 ): { categoria: Categoria; palavra: Palavra; palavraImpostor: string | null } {
+  if (config.modo === 'pergunta') {
+    const novos = PARES_PERGUNTAS.filter(([a, b]) => !usadas.includes(a) && !usadas.includes(b));
+    const [grupo, impostor] = sortearUm(novos.length > 0 ? novos : PARES_PERGUNTAS);
+    return { categoria: CATEGORIA_PERGUNTA, palavra: { palavra: grupo, dica: '' }, palavraImpostor: impostor };
+  }
   const parecida = config.modo === 'parecida';
   // "Aleatória" sorteia entre as categorias prontas.
   // No modo parecida, só servem categorias que têm pares.

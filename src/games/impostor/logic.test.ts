@@ -9,7 +9,7 @@ import {
   calcularPontos, CHANCE_SURPRESA, CONFIG_PADRAO, contarVotos, cumplicesValem, desfechoDe, estatisticas,
   maisVotados, maxImpostores, NINGUEM, novaPartida, PARTIDAS_ENTRE_SURPRESAS, registrarPartida,
   renomearPlacar, renomearRegistro, somarPlacar, sortearPerguntas,
-  avaliarRodada, ELIMINACAO_INICIAL, usaEliminacao, vivos,
+  avaliarRodada, ELIMINACAO_INICIAL, usaEliminacao, vivos, PARES_PERGUNTAS, corNoDesenho, VOLTAS_DESENHO,
 } from './logic';
 import { PARECIDAS } from '../../data/palavras';
 import { paraCategoria, paresDe, podeJogar } from '../../lib/categoriasPersonalizadas';
@@ -423,5 +423,42 @@ describe('testemunha', () => {
     expect(r.desfecho).toBe('testemunha');
     expect(r.testemunha).toBe('Bia');
     expect(renomearRegistro(r, 'Bia', 'Bianca')).toMatchObject({ testemunha: 'Bianca', apontada: 'Bianca' });
+  });
+});
+
+describe('pergunta diferente', () => {
+  const cfg: Config = { ...CONFIG, modo: 'pergunta', cumplices: true, numImpostores: 2, surpresa: true };
+
+  it('as duplas de perguntas: pelo menos 50, sem repetir, todas terminam com "?"', () => {
+    expect(PARES_PERGUNTAS.length).toBeGreaterThanOrEqual(50);
+    const todas = PARES_PERGUNTAS.flat();
+    expect(new Set(todas).size).toBe(todas.length);
+    for (const p of todas) expect(p.endsWith('?'), p).toBe(true);
+    for (const [a, b] of PARES_PERGUNTAS) expect(a).not.toBe(b);
+  });
+
+  it('sorteia uma dupla: o grupo recebe uma pergunta e o impostor, a outra', () => {
+    const p = novaPartida(JOGADORES, cfg, [], { podeSurpresa: false });
+    expect(p.categoria.id).toBe('pergunta');
+    const par = PARES_PERGUNTAS.find(([a]) => a === p.palavra.palavra);
+    expect(par?.[1]).toBe(p.palavraImpostor);
+    expect(cumplicesValem(cfg, 9)).toBe(false); // o impostor nem sabe que é
+  });
+
+  it('evita as perguntas já usadas e a surpresa nunca é "todos"', () => {
+    const usadas = PARES_PERGUNTAS.slice(1).map(([a]) => a);
+    expect(novaPartida(JOGADORES, cfg, usadas, { podeSurpresa: false }).palavra.palavra).toBe(PARES_PERGUNTAS[0][0]);
+    for (let i = 0; i < 20; i++) {
+      const p = novaPartida(JOGADORES, cfg, [], { aleatorio: () => 0.01 });
+      expect(p.surpresa).toBe('nenhum');
+    }
+  });
+});
+
+describe('rodada desenhada', () => {
+  it('cada pessoa tem uma cor diferente (até 12 pessoas)', () => {
+    const doze = Array.from({ length: 12 }, (_, i) => `P${i}`);
+    expect(new Set(doze.map((n) => corNoDesenho(doze, n))).size).toBe(12);
+    expect(VOLTAS_DESENHO).toBeGreaterThanOrEqual(1);
   });
 });

@@ -41,8 +41,8 @@ test('Impostor: mímica, relâmpago e testemunha', async ({ browser }) => {
 
   // ---------- 1. Mímica ----------
   await preparar(p, { rodadas: 'mimica', tempoFala: 15 });
+  ok(await p.locator('text=Tempo por mímica').waitFor({ timeout: 5000 }).then(() => true, () => false), 'mímica: rótulo do tempo');
   ok(await p.locator('button.opcao:has-text("15s")').count() === 1 && await p.locator('button.opcao:has-text("90s")').count() === 0, 'mímica: tempos de 10, 15 e 20 s');
-  ok(await p.locator('text=Tempo por mímica').isVisible(), 'mímica: rótulo do tempo');
   await p.click('text=Sortear e começar');
   let { cartas } = await revelarTodos(p);
   ok(Object.values(cartas).filter((t) => t.includes('Faça mímica dela')).length >= 4, 'mímica: as cartas pedem mímica');
@@ -101,6 +101,86 @@ test('Impostor: mímica, relâmpago e testemunha', async ({ browser }) => {
   ok(await p.locator('text=O grupo venceu').isVisible(), 'apontou errado: o grupo vence');
   ok(await p.locator(`.aviso:has-text("${testemunha} +2")`).isVisible(), 'testemunha: +1 do voto e +1 de bônus');
   ok(await p.locator(`text=o impostor apontou ${errada}`).isVisible(), 'resultado mostra quem o impostor apontou');
+
+  expect(errs, 'sem erros na página').toEqual([]);
+});
+
+/** Desenha um traço no quadro, como um dedo. */
+async function riscar(p: Page, y: number) {
+  const box = (await p.locator('.quadro-tela').boundingBox())!;
+  await p.mouse.move(box.x + box.width * 0.2, box.y + box.height * y);
+  await p.mouse.down();
+  for (let i = 1; i <= 10; i++) await p.mouse.move(box.x + box.width * (0.2 + i * 0.06), box.y + box.height * y);
+  await p.mouse.up();
+}
+
+test('Impostor: pergunta diferente e rodada desenhada', async ({ browser }) => {
+  const p = await browser.newPage({ ...devices['Pixel 5'] });
+  const errs: string[] = []; p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto('http://localhost:4173/');
+
+  // ---------- 1. Pergunta diferente ----------
+  await preparar(p, { modo: 'pergunta' });
+  ok(await p.locator('.rotulo:text-is("Rodadas")').count() === 0, 'pergunta: sem escolha de rodadas');
+  ok(await p.locator('.rotulo:text-is("Categoria")').count() === 0, 'pergunta: sem escolha de categoria');
+  await p.click('text=Sortear e começar');
+  const { cartas } = await revelarTodos(p);
+  const perguntas = Object.values(cartas).map((t) => t.split(' | ')[1]);
+  const contagem = perguntas.reduce<Record<string, number>>((m, w) => ((m[w] = (m[w] || 0) + 1), m), {});
+  const impostor = J5.find((_, i) => contagem[perguntas[i]] === 1)!;
+  const doGrupo = perguntas.find((q) => contagem[q] > 1)!;
+  ok(Object.keys(contagem).length === 2 && !!impostor, `pergunta: só o impostor tem outra pergunta (${impostor})`);
+  ok(Object.values(cartas).every((t) => !t.includes('IMPOSTOR')), 'pergunta: ninguém vê "Você é o impostor"');
+  ok(Object.values(cartas).every((t) => t.includes('escrever escondido')), 'pergunta: a carta avisa que vai escrever');
+  for (let i = 0; i < J5.length; i++) {
+    const botao = p.locator('button:has-text(", responder")');
+    await botao.waitFor();
+    const quem = (await botao.innerText()).replace(/.*Sou (\w+), responder.*/s, '$1');
+    await botao.click();
+    const minha = (await p.locator('.carta-pergunta').innerText()).trim();
+    ok(quem === impostor ? minha !== doGrupo : minha === doGrupo, `${quem} vê a própria pergunta ao responder`);
+    await p.fill('input[aria-label="Sua resposta"]', `${quem} respondeu ${i + 1}`);
+    await p.click('button:has-text("Pronto, passar")');
+  }
+  ok(await p.locator('text=A pergunta era').isVisible(), 'mostra a pergunta do grupo');
+  ok((await p.locator('.carta-pergunta').innerText()).trim() === doGrupo, 'a pergunta mostrada é a do grupo');
+  ok(await p.locator('.resposta-impostor').count() === 5, 'mostra as 5 respostas');
+  await p.click('text=Ir para a votação');
+  await votarTodos(p, (n) => (n === impostor ? J5.find((x) => x !== impostor)! : impostor));
+  await p.click('text=é o impostor?');
+  await p.waitForSelector('text=Última chance', { timeout: 4000 });
+  ok(await p.locator('text=qual era a pergunta do grupo').isVisible(), 'última chance: adivinhar a pergunta');
+  await p.click('text=Errou'); await p.waitForTimeout(500);
+  ok(await p.locator('text=O grupo venceu').isVisible(), 'grupo vence');
+  ok(await p.locator('.papel:has-text("A pergunta era")').isVisible(), 'resultado: "A pergunta era"');
+
+  // ---------- 2. Rodada desenhada ----------
+  await preparar(p, { rodadas: 'desenho' });
+  ok(await p.locator('text=/Tempo por/').count() === 0, 'desenhado: sem escolha de tempo');
+  await p.click('text=Sortear e começar');
+  const r = await revelarTodos(p);
+  ok(Object.values(r.cartas).filter((t) => t.includes('um traço por vez')).length >= 4, 'desenhado: as cartas explicam');
+  for (let v = 0; v < 10; v++) {
+    ok(await p.locator('text=Volta ' + (Math.floor(v / 5) + 1) + ' de 2').isVisible(), `volta certa na vez ${v + 1}`);
+    const pronto = p.locator('button', { hasText: /Pronto, passar|Terminar o desenho/ });
+    if (v === 0) ok(await pronto.isDisabled(), 'sem traço, não dá para passar');
+    await riscar(p, 0.15 + v * 0.07);
+    if (v === 0) {
+      await riscar(p, 0.9); // segundo traço não entra
+      ok(await p.locator('text=Pronto! Pode passar').isVisible(), 'só um traço por vez');
+    }
+    await pronto.click(); await p.waitForTimeout(250);
+  }
+  ok(await p.locator('text=O desenho da turma').isVisible(), 'desenho final aparece');
+  ok(await p.locator('.legenda-item').count() === 5, 'legenda com a cor de cada um');
+  const pintados = await p.locator('.desenho-img').evaluate(async (img: HTMLImageElement) => {
+    await img.decode(); const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const ctx = c.getContext('2d')!; ctx.drawImage(img, 0, 0); const d = ctx.getImageData(0, 0, c.width, c.height).data;
+    let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 200 || d[i + 1] < 200 || d[i + 2] < 200) n++; return n;
+  });
+  ok(pintados > 2000, `o desenho tem os traços (${pintados} pixels)`);
+  await p.click('text=Ir para a votação');
+  ok(await p.locator('text=votar').first().isVisible(), 'vai para a votação');
 
   expect(errs, 'sem erros na página').toEqual([]);
 });

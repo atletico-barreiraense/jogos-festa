@@ -7,16 +7,22 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type PointerEvent } from 'react';
 import { vibrar } from '../lib/sons';
 
-type Traco = { cor: string; largura: number; pontos: [number, number][] };
+export type Traco = { cor: string; largura: number; pontos: [number, number][] };
 
 export type QuadroDesenhoRef = {
   /** O desenho como imagem (para guardar e mostrar depois). */
   exportar: () => string;
+  /** Todos os traços (os de antes + os desta vez). */
+  tracos: () => Traco[];
 };
+
+/** Desenho feito a várias mãos: cada um faz poucos traços na própria cor, por cima dos traços dos outros. */
+export type Turno = { iniciais: Traco[]; cor: string; limite: number };
 
 type Props = {
   aoMudar?: (tracos: number) => void; // avisa quantos traços tem (ex.: para liberar o botão "Pronto")
   desativado?: boolean;
+  turno?: Turno;
 };
 
 export const CORES_TINTA = ['#1c1336', '#e11d48', '#f97316', '#fbbf24', '#10b981', '#06b6d4', '#7c3aed', '#8d6e63'];
@@ -60,9 +66,19 @@ function redesenhar(canvas: HTMLCanvasElement, tracos: Traco[], lado: number) {
   for (const t of tracos) desenharTraco(ctx, t, lado);
 }
 
-const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho({ aoMudar, desativado = false }, ref) {
+/** Uma imagem pronta a partir dos traços (para mostrar um desenho terminado). */
+export function imagemDosTracos(lista: Traco[], tamanho = TAMANHO_IMAGEM): string {
+  const c = document.createElement('canvas');
+  c.width = tamanho;
+  c.height = tamanho;
+  redesenhar(c, lista, tamanho);
+  return c.toDataURL('image/png');
+}
+
+const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho({ aoMudar, desativado = false, turno }, ref) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const tracos = useRef<Traco[]>([]);
+  const base = turno?.iniciais.length ?? 0;            // traços dos outros (não dá para desfazer)
+  const tracos = useRef<Traco[]>(turno?.iniciais ?? []);
   const atual = useRef<Traco | null>(null);
   const [cor, setCor] = useState(CORES_TINTA[0]);
   const [largura, setLargura] = useState(LARGURAS[1].valor);
@@ -93,11 +109,13 @@ const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho
       redesenhar(c, tracos.current, TAMANHO_IMAGEM);
       return c.toDataURL('image/jpeg', 0.82);
     },
+    tracos: () => tracos.current,
   }));
 
   function mudou() {
-    setTotal(tracos.current.length);
-    aoMudar?.(tracos.current.length);
+    const meus = tracos.current.length - base;
+    setTotal(meus);
+    aoMudar?.(meus);
   }
 
   /** Posição do dedo no quadro, de 0 a 1. */
@@ -110,8 +128,11 @@ const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho
 
   function comecar(e: PointerEvent<HTMLCanvasElement>) {
     if (desativado) return;
+    if (turno && tracos.current.length - base >= turno.limite) { vibrar('errou'); return; }
     e.currentTarget.setPointerCapture(e.pointerId);
-    atual.current = { cor: borracha ? BORRACHA : cor, largura: borracha ? Math.max(largura, 0.05) : largura, pontos: [ponto(e)] };
+    atual.current = turno
+      ? { cor: turno.cor, largura: LARGURAS[1].valor, pontos: [ponto(e)] }
+      : { cor: borracha ? BORRACHA : cor, largura: borracha ? Math.max(largura, 0.05) : largura, pontos: [ponto(e)] };
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext('2d');
     if (ctx) desenharTraco(ctx, atual.current, canvas.width);
@@ -149,6 +170,7 @@ const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho
   }
 
   function desfazer() {
+    if (tracos.current.length <= base) return;
     tracos.current = tracos.current.slice(0, -1);
     redesenhar(canvasRef.current!, tracos.current, canvasRef.current!.width);
     vibrar('leve');
@@ -175,6 +197,15 @@ const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho
         onPointerCancel={terminar}
         onContextMenu={(e) => e.preventDefault()}
       />
+      {turno ? (
+        <div className="opcoes ferramentas-linha">
+          <span className="tinta-turno" style={{ background: turno.cor }} aria-label="Sua cor" />
+          <span className="sutil" style={{ flex: 1, alignSelf: 'center' }}>
+            {total >= turno.limite ? 'Pronto! Pode passar.' : `Faça ${turno.limite === 1 ? 'um traço' : `${turno.limite} traços`} na sua cor`}
+          </span>
+          <button className="opcao" aria-label="Desfazer" disabled={total === 0} onClick={desfazer}>↩️</button>
+        </div>
+      ) : (
       <div className="ferramentas">
         <div className="tintas">
           {CORES_TINTA.map((c) => (
@@ -203,6 +234,7 @@ const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho
           <button className="opcao" aria-label="Limpar tudo" disabled={total === 0} onClick={limpar}>🗑️</button>
         </div>
       </div>
+      )}
     </div>
   );
 });

@@ -22,6 +22,7 @@ type Props = {
 const MODOS: { valor: Modo; icone: string; titulo: string; texto: string }[] = [
   { valor: 'classico', icone: '🎭', titulo: 'Clássico', texto: 'O impostor sabe que é o impostor.' },
   { valor: 'parecida', icone: '🔀', titulo: 'Palavra parecida', texto: 'O impostor recebe outra palavra e nem sabe!' },
+  { valor: 'pergunta', icone: '💬', titulo: 'Pergunta diferente', texto: 'Todos respondem uma pergunta; o impostor recebeu outra!' },
 ];
 
 const RODADAS: { valor: Rodadas; icone: string; titulo: string; texto: string }[] = [
@@ -29,6 +30,7 @@ const RODADAS: { valor: Rodadas; icone: string; titulo: string; texto: string }[
   { valor: 'perguntas', icone: '❓', titulo: 'Perguntas', texto: 'O app sorteia quem pergunta para quem.' },
   { valor: 'mimica', icone: '🤸', titulo: 'Mímica', texto: 'Sem falar: cada um faz uma mímica da palavra.' },
   { valor: 'relampago', icone: '⚡', titulo: 'Relâmpago', texto: 'Uma palavra, 5 segundos cada, e já vota!' },
+  { valor: 'desenho', icone: '🎨', titulo: 'Desenhado', texto: 'Um desenho só: cada um faz um traço por vez.' },
 ];
 
 const OPCOES_DICA: { valor: TipoDica; texto: string; explica: string }[] = [
@@ -40,11 +42,12 @@ const OPCOES_DICA: { valor: TipoDica; texto: string; explica: string }[] = [
 const OPCOES_TEMPO = [0, 30, 60, 90];
 const OPCOES_TEMPO_MIMICA = [0, 10, 15, 20];
 /** As opções de tempo para cada tipo de rodada (o relâmpago tem tempo fixo). */
-const temposDe = (rodadas: Rodadas) => (rodadas === 'mimica' ? OPCOES_TEMPO_MIMICA : rodadas === 'relampago' ? [] : OPCOES_TEMPO);
+const temposDe = (rodadas: Rodadas) =>
+  rodadas === 'mimica' ? OPCOES_TEMPO_MIMICA : rodadas === 'relampago' || rodadas === 'desenho' ? [] : OPCOES_TEMPO;
 
 /** Os cúmplices estão bloqueados agora? (modo Parecida ou poucos jogadores para 2 impostores) */
 function motivoCumplicesAgora(config: Config, maximo: number): boolean {
-  return config.modo === 'parecida' || maximo < 2;
+  return config.modo !== 'classico' || maximo < 2;
 }
 
 // Tela para escolher como vai ser a partida.
@@ -58,12 +61,16 @@ export default function ConfigScreen({
   const maximo = maxImpostores(totalJogadores);
   const impostores = Math.min(config.numImpostores, maximo);
   const mudar = (parte: Partial<Config>) => aoMudar({ ...config, ...parte });
+  const pergunta = config.modo === 'pergunta';
   const [maisOpcoes, setMaisOpcoes] = useSalvo<boolean>('impostor:mais-opcoes', false);
 
   // Resumo do que está valendo nas "Mais opções" (aparece com o bloco fechado)
   const resumo = [
     config.modo === 'classico' ? OPCOES_DICA.find((o) => o.valor === config.dica)?.texto : null,
-    config.rodadas === 'relampago' ? `⚡ ${SEGUNDOS_RELAMPAGO}s` : config.tempoFala ? `⏱️ ${config.tempoFala}s` : '⏱️ sem tempo',
+    pergunta ? null
+      : config.rodadas === 'relampago' ? `⚡ ${SEGUNDOS_RELAMPAGO}s`
+      : config.rodadas === 'desenho' ? '🎨'
+      : config.tempoFala ? `⏱️ ${config.tempoFala}s` : '⏱️ sem tempo',
     config.cumplices && !motivoCumplicesAgora(config, maximo) ? '🤝' : null,
     config.surpresa ? '🎲' : null,
     config.palhaco && totalJogadores >= MIN_JOGADORES_PALHACO ? '🤡' : null,
@@ -72,7 +79,7 @@ export default function ConfigScreen({
 
   // Quando um extra não pode ser usado agora, explicamos o porquê.
   const motivoCumplices =
-    config.modo === 'parecida' ? 'Só no modo Clássico (no Parecida o impostor nem sabe que é)'
+    config.modo !== 'classico' ? 'Só no modo Clássico (nos outros o impostor nem sabe que é)'
     : maximo < 2 ? 'Precisa de 7 jogadores ou mais (para ter 2 impostores)'
     : undefined;
   const motivoPalhaco = totalJogadores < MIN_JOGADORES_PALHACO ? `Precisa de ${MIN_JOGADORES_PALHACO} jogadores ou mais` : undefined;
@@ -112,7 +119,11 @@ export default function ConfigScreen({
         </div>
       </section>
 
-      <section className="cartao">
+      {pergunta ? (
+        <p className="cartao sutil" style={{ textAlign: 'center' }}>
+          💬 Cada um responde escondido. Depois, todos veem a pergunta do grupo e as respostas, e votam em quem destoou.
+        </p>
+      ) : <section className="cartao">
         <span className="rotulo">Rodadas</span>
         <div className="escolhas">
           {RODADAS.map((r) => (
@@ -123,7 +134,7 @@ export default function ConfigScreen({
             </button>
           ))}
         </div>
-      </section>
+      </section>}
 
       <section className="cartao">
         <span className="rotulo">Quantos impostores?</span>
@@ -142,7 +153,7 @@ export default function ConfigScreen({
         )}
       </section>
 
-      <section className="cartao">
+      {!pergunta && <section className="cartao">
         <span className="rotulo">Categoria</span>
         <div className="opcoes">
           <button
@@ -186,7 +197,7 @@ export default function ConfigScreen({
         <Botao cor="fantasma" style={{ marginTop: 12, minHeight: 50, fontSize: '1.05rem' }} onClick={aoAbrirCategorias}>
           📝 Minhas categorias
         </Botao>
-      </section>
+      </section>}
 
       {/* Opções menos usadas ficam recolhidas (a tela fica mais curta) */}
       <button
@@ -215,7 +226,7 @@ export default function ConfigScreen({
         </section>
       )}
 
-      {config.rodadas !== 'relampago' && <section className="cartao">
+      {!pergunta && temposDe(config.rodadas).length > 0 && <section className="cartao">
         <span className="rotulo">⏱️ Tempo por {config.rodadas === 'perguntas' ? 'pergunta' : config.rodadas === 'mimica' ? 'mímica' : 'fala'}</span>
         <div className="opcoes">
           {temposDe(config.rodadas).map((t) => (

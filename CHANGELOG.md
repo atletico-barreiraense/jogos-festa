@@ -9,6 +9,16 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.4.0 — 01/12/2026 (Impostor: desenhado e pergunta diferente)
+- 🎨 **Rodada desenhada:** um desenho só, feito por todos. Na sua vez, **um traço** na sua cor
+  (dá para desfazer e refazer). Depois de duas voltas, aparece o desenho com a cor de cada um
+  (e dá para fazer mais uma volta). Quem fez o traço estranho?
+  - O quadro de desenho ganhou o "modo turno": cor fixa, limite de traços e os traços dos outros na tela.
+- 💬 **Modo Pergunta diferente:** todos recebem uma pergunta ("Quantas horas você dorme?") e o
+  impostor recebe outra parecida ("Quantas horas você passa no celular?"), sem saber.
+  Cada um responde escondido; depois aparecem a pergunta do grupo e todas as respostas. **60 duplas.**
+- 🧪 Testes novos: 4 rápidos e 1 no navegador (pergunta diferente e desenho completo).
+
 ## 1.3.0 — 01/12/2026 (Impostor: mímica, relâmpago e testemunha)
 - 🤸 **Rodada de mímica:** na sua vez, mímica da palavra, sem falar e sem apontar para objetos.
   Funciona com todos os modos (sem dica, categoria, dica vaga ou palavra parecida). Tempo: 10, 15 ou 20 s.

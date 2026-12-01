@@ -12,7 +12,9 @@ const INSTRUCAO: Record<Rodadas, string> = {
   perguntas: 'Pergunte e responda sobre ela sem entregar demais!',
   mimica: 'Faça mímica dela sem falar e sem entregar demais!',
   relampago: 'Uma palavra só, bem rápido, sem entregar demais!',
+  desenho: 'Desenhe ela, um traço por vez, sem entregar demais!',
 };
+const INSTRUCAO_PERGUNTA = 'Pense na sua resposta: você vai escrever escondido!';
 
 type Props = {
   partida: Partida;
@@ -165,7 +167,10 @@ type PropsVerso = {
 function Verso({ partida, dica, rodadas, jogador, parceiros, fantasma = false }: PropsVerso) {
   const ehImpostor = partida.impostores.includes(jogador);
   // No modo "palavra parecida" o impostor vê uma carta normal, só que com outra palavra.
-  const impostorDisfarcado = ehImpostor && partida.modo === 'parecida';
+  const impostorDisfarcado = ehImpostor && partida.modo !== 'classico';
+  const ehPergunta = partida.modo === 'pergunta';
+  const instrucao = ehPergunta ? INSTRUCAO_PERGUNTA : INSTRUCAO[rodadas];
+  const classeTexto = ehPergunta ? 'gigante carta-pergunta' : 'gigante';
   const ehPalhaco = partida.palhaco === jogador;
   const ehTestemunha = partida.testemunha === jogador;
   const classe = `carta-face carta-verso ${fantasma ? 'carta-fantasma' : ''}`;
@@ -199,13 +204,13 @@ function Verso({ partida, dica, rodadas, jogador, parceiros, fantasma = false }:
     ) : impostorDisfarcado ? (
       <div className={classe}>
         <p className="sutil">{partida.categoria.icone} {partida.categoria.nome}</p>
-        <p className="gigante">{partida.palavraImpostor}</p>
-        <p className="sutil">{INSTRUCAO[rodadas]}</p>
+        <p className={classeTexto}>{partida.palavraImpostor}</p>
+        <p className="sutil">{instrucao}</p>
       </div>
     ) : (
       <div className={classe}>
         <p className="sutil">{partida.categoria.icone} {partida.categoria.nome}</p>
-        <p className="gigante">{partida.palavra.palavra}</p>
+        <p className={classeTexto}>{partida.palavra.palavra}</p>
         {ehTestemunha && (
           <div className="quadro-parceiros">
             <p>🔍 Você é a <strong>TESTEMUNHA</strong>. O impostor é:</p>
@@ -215,7 +220,7 @@ function Verso({ partida, dica, rodadas, jogador, parceiros, fantasma = false }:
             <p className="sutil">Ajude o grupo sem se entregar: se o impostor descobrir você, ele vence!</p>
           </div>
         )}
-        <p className="sutil">{INSTRUCAO[rodadas]}</p>
+        <p className="sutil">{instrucao}</p>
       </div>
     )
   );
