@@ -59,6 +59,31 @@ jobs:
           echo "VERSAO=$VERSAO" >> "$GITHUB_ENV"
           cp android/app/build/outputs/apk/release/app-release.apk "jogos-de-festa-$VERSAO.apk"
 
+      # ---------- Pacote da Play Store (.aab), assinado com a chave de envio ----------
+      # Só acontece quando os segredos PLAY_UPLOAD_KEYSTORE_BASE64 e PLAY_UPLOAD_KEYSTORE_SENHA
+      # estão cadastrados no GitHub (Settings > Secrets and variables > Actions).
+      - name: Gerar o pacote da Play Store (.aab)
+        env:
+          CHAVE_BASE64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          PLAY_UPLOAD_KEYSTORE_SENHA: ${{ secrets.PLAY_UPLOAD_KEYSTORE_SENHA }}
+        run: |
+          if [ -z "$CHAVE_BASE64" ] || [ -z "$PLAY_UPLOAD_KEYSTORE_SENHA" ]; then
+            echo "::notice::Sem a chave de envio nos segredos do GitHub: o pacote da Play Store (.aab) não foi gerado."
+            exit 0
+          fi
+          export PLAY_UPLOAD_KEYSTORE_ARQUIVO="$RUNNER_TEMP/envio.jks"
+          echo "$CHAVE_BASE64" | base64 -d > "$PLAY_UPLOAD_KEYSTORE_ARQUIVO"
+          (cd android && ./gradlew bundleRelease --no-daemon)
+          cp android/app/build/outputs/bundle/release/app-release.aab "jogos-de-festa-$VERSAO-play.aab"
+          rm -f "$PLAY_UPLOAD_KEYSTORE_ARQUIVO"
+
+      - name: Guardar o pacote da Play Store (aba Actions)
+        uses: actions/upload-artifact@v4
+        with:
+          name: jogos-de-festa-${{ env.VERSAO }}-play-store
+          path: jogos-de-festa-*-play.aab
+          if-no-files-found: ignore
+
       - name: Guardar o APK (aba Actions)
         uses: actions/upload-artifact@v4
         with:

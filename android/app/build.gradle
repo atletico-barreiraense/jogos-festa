@@ -22,9 +22,12 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
-    // Assinatura fixa: o Android só aceita ATUALIZAR o app se a assinatura for sempre a mesma.
-    // Esta chave fica no repositório para o GitHub conseguir gerar o APK sozinho.
-    // Antes de publicar na Play Store, trocar por uma chave secreta (guardada nos "secrets" do GitHub).
+    // Duas assinaturas:
+    // - "fixa": a do APK da página de versões (Releases). Fica no repositório para o GitHub
+    //   gerar o APK sozinho. O Android só aceita ATUALIZAR o app se a assinatura for a mesma.
+    // - "envio": a chave de envio da Play Store. É SECRETA: nunca fica no repositório.
+    //   O GitHub Actions monta o arquivo a partir dos "secrets" e avisa pelas variáveis de ambiente.
+    def chaveEnvio = System.getenv('PLAY_UPLOAD_KEYSTORE_ARQUIVO')
     signingConfigs {
         fixa {
             storeFile file('jogos-festa.keystore')
@@ -32,13 +35,22 @@ android {
             keyAlias 'jogos-festa'
             keyPassword 'jogosdefesta'
         }
+        if (chaveEnvio) {
+            envio {
+                storeFile file(chaveEnvio)
+                storePassword System.getenv('PLAY_UPLOAD_KEYSTORE_SENHA')
+                keyAlias 'upload'
+                keyPassword System.getenv('PLAY_UPLOAD_KEYSTORE_SENHA')
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.fixa
         }
         release {
-            signingConfig signingConfigs.fixa
+            // Com a chave de envio (só no GitHub, ao gerar o pacote da Play Store), assina com ela
+            signingConfig chaveEnvio ? signingConfigs.envio : signingConfigs.fixa
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
