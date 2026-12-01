@@ -32,6 +32,7 @@ import { renomearNaCidade } from './cidade/dados';
 export const JOGOS: FichaDoJogo[] = [
   {
     id: 'impostor',
+    grupos: ['segredo', 'raciocinio'],
     cor: '#8b5cf6',
     nome: 'Impostor',
     icone: '🕵️',
@@ -43,6 +44,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'batata',
+    grupos: ['rapida', 'rir'],
     cor: '#f97316',
     nome: 'Batata quente',
     icone: '🥔',
@@ -54,6 +56,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'quemsou',
+    grupos: ['rir', 'rapida'],
     cor: '#06b6d4',
     nome: 'Quem sou eu?',
     icone: '🙈',
@@ -65,6 +68,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'mimica',
+    grupos: ['times', 'rir'],
     cor: '#ec4899',
     nome: 'Mímica',
     icone: '🎭',
@@ -76,6 +80,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'proibidas',
+    grupos: ['times', 'raciocinio'],
     cor: '#f43f5e',
     nome: 'Palavras proibidas',
     icone: '🚫',
@@ -87,6 +92,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'provavel',
+    grupos: ['rir'],
     cor: '#10b981',
     nome: 'Quem é mais provável…',
     icone: '🙋',
@@ -96,6 +102,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'verdade',
+    grupos: ['rir'],
     cor: '#f59e0b',
     nome: 'Verdade ou desafio',
     icone: '🔥',
@@ -105,6 +112,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'cidade',
+    grupos: ['segredo'],
     cor: '#6366f1',
     nome: 'Cidade dorme',
     icone: '🐺',
@@ -116,6 +124,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'telefone',
+    grupos: ['rir'],
     cor: '#0ea5e9',
     nome: 'Telefone sem fio desenhado',
     icone: '✏️',
@@ -126,6 +135,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'termometro',
+    grupos: ['times', 'raciocinio'],
     cor: '#f43f5e',
     nome: 'Termômetro',
     icone: '🌡️',
@@ -136,6 +146,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'quiz',
+    grupos: ['times', 'raciocinio'],
     cor: '#14b8a6',
     nome: 'Quiz',
     icone: '🧠',
@@ -146,6 +157,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'maisoumenos',
+    grupos: ['raciocinio', 'rapida'],
     cor: '#eab308',
     nome: 'Mais ou menos',
     icone: '⚖️',
@@ -156,6 +168,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'stop',
+    grupos: ['rapida', 'raciocinio'],
     cor: '#a855f7',
     nome: 'Stop relâmpago',
     icone: '🔤',
@@ -166,6 +179,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'emojis',
+    grupos: ['raciocinio', 'times'],
     cor: '#f59e0b',
     nome: 'Enigma de emojis',
     icone: '🧩',

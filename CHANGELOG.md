@@ -9,6 +9,15 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.28.0 — 01/12/2026 (Polimento 2, etapa 1: tela inicial organizada)
+- 🗂️ **Filtros** no topo: Todas, ⭐ Favoritas, ⚡ Rápidas, 🤝 Em times, 🕵️ Segredo e blefe,
+  🧠 Raciocínio e 😂 Para rir (o app lembra o último filtro escolhido).
+- ⭐ **Favoritas:** toque na estrela de uma brincadeira; as favoritas aparecem sempre na frente.
+- ▶️ **Jogar de novo:** as 3 últimas brincadeiras abertas, de cada perfil.
+- 🧩 Os cartões se reorganizam com animação ao trocar de filtro.
+- 🏠 O nome do perfil não é mais cortado (o botão de jogadores ficou compacto).
+- 🧪 4 testes novos de regras e 1 teste no navegador para a tela inicial (27 no total).
+
 ## 0.27.0 — 01/12/2026 (Enigma de emojis)
 - 🧩 **Nova brincadeira: Enigma de emojis!** (2 a 15 pessoas)
   - 120 enigmas em 5 categorias: filmes e desenhos, ditados populares, lugares, comidas e personagens.

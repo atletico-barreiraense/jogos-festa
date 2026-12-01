@@ -6,6 +6,9 @@ export type PropsDoJogo = {
   aoSair: () => void;    // chamar para voltar ao menu
 };
 
+/** Grupos para os filtros da tela inicial. */
+export type GrupoDoJogo = 'rapida' | 'times' | 'segredo' | 'raciocinio' | 'rir';
+
 // A "ficha" de cada brincadeira que aparece no menu.
 export type FichaDoJogo = {
   id: string;
@@ -17,6 +20,8 @@ export type FichaDoJogo = {
   etiqueta?: string;
   /** Cor de destaque do jogo no menu (o quadradinho do ícone). */
   cor?: string;
+  /** Em quais filtros da tela inicial ela aparece. */
+  grupos?: GrupoDoJogo[];
   Componente: ComponentType<PropsDoJogo> | LazyExoticComponent<ComponentType<PropsDoJogo>>;
   /** Chamado quando um jogador muda de nome, para o jogo atualizar placar/histórico. */
   aoRenomearJogador?: (antigo: string, novo: string) => void;

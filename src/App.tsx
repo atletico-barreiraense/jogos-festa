@@ -15,7 +15,8 @@ import { JOGOS, preCarregarJogos } from './games/registry';
 import ProtecaoErro from './components/ProtecaoErro';
 import { JogadoresProvider } from './components/Avatar';
 import { migrarJogadores, type Jogador } from './lib/jogadores';
-import { apagarDadosDoPerfil, carregar, perfilAtivo, usarPerfil } from './lib/storage';
+import { apagarDadosDoPerfil, carregar, perfilAtivo, salvar, usarPerfil } from './lib/storage';
+import { registrarRecente } from './lib/menu';
 import { criarPerfil, editarPerfil, perfisValidos, PERFIS_PADRAO, removerPerfil, type Perfil } from './lib/perfis';
 import PerfisJanela from './components/PerfisJanela';
 
@@ -108,6 +109,11 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
 
   // Depois que o app abre, baixa as brincadeiras em segundo plano
   useEffect(() => { preCarregarJogos(); }, []);
+
+  // Guarda a brincadeira aberta em "Jogar de novo" (por perfil)
+  useEffect(() => {
+    if (tela.nome === 'jogo') salvar('menu:recentes', registrarRecente(carregar<string[]>('menu:recentes', []), tela.jogo.id));
+  }, [tela]);
 
   // Volta para o topo da página a cada troca de tela.
   useEffect(() => { window.scrollTo(0, 0); }, [tela]);

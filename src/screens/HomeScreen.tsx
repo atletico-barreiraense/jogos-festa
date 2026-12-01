@@ -4,6 +4,9 @@ import { atualizacaoEhDownload, atualizarAgora, useVersaoNova } from '../lib/atu
 import { JOGOS } from '../games/registry';
 import type { FichaDoJogo } from '../games/tipos';
 import type { Perfil } from '../lib/perfis';
+import { useSalvo } from '../lib/useSalvo';
+import { vibrar } from '../lib/sons';
+import { alternarFavorita, FILTROS, jogosDoMenu, type Filtro } from '../lib/menu';
 
 type Props = {
   totalJogadores: number;
@@ -17,6 +20,12 @@ type Props = {
 // Tela inicial: as brincadeiras em grade, e o acesso aos jogadores e ajustes.
 export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes, perfil, aoAbrirPerfis }: Props) {
   const versaoNova = useVersaoNova();
+  const [favoritas, setFavoritas] = useSalvo<string[]>('menu:favoritas', []);
+  const [filtro, setFiltro] = useSalvo<Filtro>('menu:filtro', 'todas');
+  const [recentes] = useSalvo<string[]>('menu:recentes', []);
+  const filtroValido = FILTROS.some((f) => f.id === filtro) ? filtro : 'todas';
+  const lista = jogosDoMenu(JOGOS, filtroValido, favoritas);
+  const ultimos = recentes.map((id) => JOGOS.find((j) => j.id === id)).filter((j): j is FichaDoJogo => !!j);
   return (
     <div className="tela">
       {versaoNova && (
@@ -49,8 +58,8 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
         </button>
         {totalJogadores > 0 && (
           <button className="faixa-jogadores" onClick={aoAbrirJogadores}>
-            👥 <strong>{totalJogadores} {totalJogadores === 1 ? 'jogador' : 'jogadores'}</strong>
-            <span className="sutil" style={{ marginLeft: 'auto' }} aria-hidden>✏️</span>
+            <span className="jogadores-numero">👥 <strong>{totalJogadores}</strong></span>
+            <small> {totalJogadores === 1 ? 'jogador' : 'jogadores'} ✏️</small>
           </button>
         )}
       </div>
@@ -67,27 +76,73 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
         </button>
       )}
 
+      {/* Jogar de novo: as últimas brincadeiras abertas neste perfil */}
+      {ultimos.length > 0 && (
+        <section className="recentes" aria-label="Jogar de novo">
+          <span className="recentes-titulo">▶️ Jogar de novo</span>
+          <div className="recentes-lista">
+            {ultimos.map((jogo) => (
+              <button key={jogo.id} className="recente" style={{ ['--cor-jogo' as string]: jogo.cor }} onClick={() => aoEscolherJogo(jogo)}>
+                <span className="recente-icone">{jogo.icone}</span>
+                <span>{jogo.nome}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Filtros */}
+      <div className="filtros" role="tablist" aria-label="Filtrar brincadeiras">
+        {FILTROS.map((f) => (
+          <button
+            key={f.id}
+            role="tab"
+            aria-selected={filtroValido === f.id}
+            className={`opcao ${filtroValido === f.id ? 'ativa' : ''}`}
+            onClick={() => { vibrar('leve'); setFiltro(f.id); }}
+          >
+            {f.nome}
+          </button>
+        ))}
+      </div>
+
+      {lista.length === 0 && (
+        <p className="cartao" style={{ textAlign: 'center' }}>
+          Nenhuma favorita ainda. Toque na ☆ de uma brincadeira para ela aparecer aqui (e sempre na frente!).
+        </p>
+      )}
+
       <div className="grade-jogos">
-        {JOGOS.map((jogo, i) => {
+        {lista.map((jogo, i) => {
           const faltam = Math.max(0, jogo.minJogadores - totalJogadores);
+          const favorita = favoritas.includes(jogo.id);
           return (
-            <button
-              key={jogo.id}
-              className="cartao-mini aparecer"
-              style={{ animationDelay: `${0.05 + i * 0.05}s`, ['--cor-jogo' as string]: jogo.cor }}
-              onClick={() => aoEscolherJogo(jogo)}
-              aria-label={jogo.nome}
-            >
-              <span className="cartao-mini-icone">{jogo.icone}</span>
-              <strong>{jogo.nome}</strong>
-              <small className="cartao-mini-desc">{jogo.descricao}</small>
-              <span className="etiquetas">
-                <span className={`etiqueta ${faltam > 0 ? 'falta' : ''}`}>
-                  {faltam > 0 ? `faltam ${faltam}` : `👥 ${jogo.minJogadores}+`}
+            <div key={jogo.id} className="cartao-mini-envoltorio">
+              <button
+                className="cartao-mini aparecer"
+                style={{ animationDelay: `${0.05 + i * 0.04}s`, ['--cor-jogo' as string]: jogo.cor }}
+                onClick={() => aoEscolherJogo(jogo)}
+                aria-label={jogo.nome}
+              >
+                <span className="cartao-mini-icone">{jogo.icone}</span>
+                <strong>{jogo.nome}</strong>
+                <small className="cartao-mini-desc">{jogo.descricao}</small>
+                <span className="etiquetas">
+                  <span className={`etiqueta ${faltam > 0 ? 'falta' : ''}`}>
+                    {faltam > 0 ? `faltam ${faltam}` : `👥 ${jogo.minJogadores}+`}
+                  </span>
+                  {jogo.etiqueta && <span className="etiqueta">{jogo.etiqueta}</span>}
                 </span>
-                {jogo.etiqueta && <span className="etiqueta">{jogo.etiqueta}</span>}
-              </span>
-            </button>
+              </button>
+              <button
+                className={`estrela ${favorita ? 'ligada' : ''}`}
+                aria-label={favorita ? `Tirar ${jogo.nome} das favoritas` : `Favoritar ${jogo.nome}`}
+                aria-pressed={favorita}
+                onClick={() => { vibrar(favorita ? 'leve' : 'confirmar'); setFavoritas(alternarFavorita(favoritas, jogo.id)); }}
+              >
+                {favorita ? '★' : '☆'}
+              </button>
+            </div>
           );
         })}
       </div>
