@@ -32,7 +32,7 @@ Jogos de Festa reúne 16 brincadeiras para jogar em grupo com UM celular só, pa
 🐺 Cidade dorme – lobisomens disfarçados na cidade
 ✏️ Telefone sem fio desenhado – frase vira desenho, desenho vira frase
 🌡️ Termômetro – uma dica, um ponteiro e um alvo secreto
-🧠 Quiz – 240 perguntas, roleta e trilha até a chegada
+🧠 Quiz – 400 perguntas, roleta e trilha até a chegada
 ⚖️ Mais ou menos – mais alto, mais pesado ou mais antigo?
 ⚡ Stop relâmpago – uma letra, uma categoria e poucos segundos
 🧩 Enigma de emojis – que filme ou ditado os emojis escondem?

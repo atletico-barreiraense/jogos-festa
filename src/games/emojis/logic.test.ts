@@ -5,9 +5,9 @@ import {
 import type { Time } from '../../lib/times';
 
 describe('enigmas', () => {
-  it('120 enigmas, 24 por categoria, todos com emojis, resposta e dica, sem repetir', () => {
-    expect(ENIGMAS).toHaveLength(120);
-    for (const c of CATEGORIAS_EMOJIS) expect(ENIGMAS.filter((e) => e.categoria === c.id)).toHaveLength(24);
+  it('200 enigmas, 40 por categoria, todos com emojis, resposta e dica, sem repetir', () => {
+    expect(ENIGMAS).toHaveLength(200);
+    for (const c of CATEGORIAS_EMOJIS) expect(ENIGMAS.filter((e) => e.categoria === c.id)).toHaveLength(40);
     for (const e of ENIGMAS) {
       expect(/\p{Extended_Pictographic}/u.test(e.emojis), e.resposta).toBe(true);
       expect(e.resposta.length, e.id).toBeGreaterThan(2);
@@ -18,13 +18,13 @@ describe('enigmas', () => {
         expect(new RegExp(`\\b${palavra}`).test(sem(e.dica)), `a dica de "${e.resposta}" usa a palavra "${palavra}"`).toBe(false);
       }
     }
-    expect(new Set(ENIGMAS.map((e) => e.resposta)).size).toBe(120);
-    expect(new Set(ENIGMAS.map((e) => e.emojis)).size).toBe(120);
+    expect(new Set(ENIGMAS.map((e) => e.resposta)).size).toBe(ENIGMAS.length);
+    expect(new Set(ENIGMAS.map((e) => e.emojis)).size).toBe(ENIGMAS.length);
   });
 
   it('sorteia só das categorias escolhidas, sem repetir', () => {
     const usadas: string[] = [];
-    for (let i = 0; i < 24; i++) {
+    for (let i = 0; i < 40; i++) {
       const e = sortearEnigma(['comida'], usadas);
       expect(e.categoria).toBe('comida');
       expect(usadas).not.toContain(e.id);

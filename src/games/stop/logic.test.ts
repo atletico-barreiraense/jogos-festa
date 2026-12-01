@@ -17,7 +17,7 @@ describe('letras e categorias', () => {
   });
 
   it('tem pelo menos 60 categorias diferentes e não repete na mesma letra', () => {
-    expect(CATEGORIAS.length).toBeGreaterThanOrEqual(60);
+    expect(CATEGORIAS.length).toBeGreaterThanOrEqual(100);
     expect(new Set(CATEGORIAS.map((c) => c.nome)).size).toBe(CATEGORIAS.length);
     const usadas = CATEGORIAS.slice(1).map((c) => c.nome);
     for (let i = 0; i < 10; i++) expect(sortearCategoria(usadas).nome).toBe(CATEGORIAS[0].nome);

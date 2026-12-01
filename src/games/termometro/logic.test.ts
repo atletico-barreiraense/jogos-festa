@@ -28,7 +28,7 @@ describe('pontos', () => {
 
 describe('escalas e vez', () => {
   it('tem muitas escalas diferentes e sorteia as que não saíram', () => {
-    expect(ESCALAS.length).toBeGreaterThanOrEqual(80);
+    expect(ESCALAS.length).toBeGreaterThanOrEqual(120);
     const lista = [{ esquerda: 'a', direita: 'b' }, { esquerda: 'c', direita: 'd' }];
     for (let i = 0; i < 10; i++) expect(sortearEscala(['a|b'], lista)).toEqual(lista[1]);
     for (let i = 0; i < 10; i++) expect(sortearEscala([], lista, lista[0])).toEqual(lista[1]); // trocar escala

@@ -31,7 +31,7 @@ const CAPTURAS = [
     await p.click('button:has-text("ver meu papel")'); await p.waitForTimeout(900);
     await p.locator('.grade-jogadores .opcao:not([disabled])').nth(1).click(); await p.waitForTimeout(700);
   } },
-  { arquivo: '4-quiz', titulo: 'Quiz com trilha', sub: '240 perguntas, roleta e roubada', abrir: async (p) => {
+  { arquivo: '4-quiz', titulo: 'Quiz com trilha', sub: '400 perguntas, roleta e roubada', abrir: async (p) => {
     await jogo(p, 'Quiz'); await p.click('.rodape-fixo button'); await p.waitForTimeout(1200);
     await p.click('button:has-text("Girar a roleta")'); await p.locator('.roleta-item.parou').waitFor({ timeout: 9000 });
     await p.click('.nivel:has-text("Médio")'); await p.waitForTimeout(900);

@@ -169,6 +169,118 @@
    "dica": "Um menino sozinho em casa no Natal enfrenta ladrões."
   },
   {
+   "id": "filme-25",
+   "categoria": "filme",
+   "emojis": "🐟💙🔍",
+   "resposta": "Procurando Dory",
+   "dica": "Continuação em que a peixinha esquecida vai atrás da família."
+  },
+  {
+   "id": "filme-26",
+   "categoria": "filme",
+   "emojis": "🦸‍♂️🦸‍♀️👨‍👩‍👧‍👦",
+   "resposta": "Os Incríveis",
+   "dica": "Uma família inteira de super-heróis tentando viver escondida."
+  },
+  {
+   "id": "filme-27",
+   "categoria": "filme",
+   "emojis": "👹🚪😱",
+   "resposta": "Monstros S.A.",
+   "dica": "Criaturas assustam crianças para gerar energia na cidade delas."
+  },
+  {
+   "id": "filme-28",
+   "categoria": "filme",
+   "emojis": "🌊🛶🌺",
+   "resposta": "Moana",
+   "dica": "Filha de chefe atravessa o oceano numa canoa para salvar sua ilha."
+  },
+  {
+   "id": "filme-29",
+   "categoria": "filme",
+   "emojis": "🦊🐰🚓",
+   "resposta": "Zootopia",
+   "dica": "Uma coelha policial e uma raposa espertinha numa cidade de bichos."
+  },
+  {
+   "id": "filme-30",
+   "categoria": "filme",
+   "emojis": "🦁🦓🦒🏝️",
+   "resposta": "Madagascar",
+   "dica": "Bichos de um zoológico de Nova York vão parar numa ilha africana."
+  },
+  {
+   "id": "filme-31",
+   "categoria": "filme",
+   "emojis": "🐘❄️🐿️🌰",
+   "resposta": "A Era do Gelo",
+   "dica": "Um esquilo atrás de uma noz e um mamute numa época congelante."
+  },
+  {
+   "id": "filme-32",
+   "categoria": "filme",
+   "emojis": "💊🕶️💻",
+   "resposta": "Matrix",
+   "dica": "Um hacker escolhe a pílula vermelha e descobre que o mundo é uma simulação."
+  },
+  {
+   "id": "filme-33",
+   "categoria": "filme",
+   "emojis": "🏴‍☠️⚓🦜",
+   "resposta": "Piratas do Caribe",
+   "dica": "O capitão Jack Sparrow e um navio amaldiçoado."
+  },
+  {
+   "id": "filme-34",
+   "categoria": "filme",
+   "emojis": "🧟‍♂️⚡🔬",
+   "resposta": "Frankenstein",
+   "dica": "Um cientista dá vida a uma criatura feita de partes."
+  },
+  {
+   "id": "filme-35",
+   "categoria": "filme",
+   "emojis": "👸😴🌹",
+   "resposta": "A Bela Adormecida",
+   "dica": "Uma princesa espeta o dedo numa roca e cai num sono profundo."
+  },
+  {
+   "id": "filme-36",
+   "categoria": "filme",
+   "emojis": "🦖🌊🏙️",
+   "resposta": "Godzilla",
+   "dica": "Monstro gigante japonês que sai do mar e destrói cidades."
+  },
+  {
+   "id": "filme-37",
+   "categoria": "filme",
+   "emojis": "🚗⚡⏰",
+   "resposta": "De Volta para o Futuro",
+   "dica": "Um adolescente viaja no tempo num carro DeLorean."
+  },
+  {
+   "id": "filme-38",
+   "categoria": "filme",
+   "emojis": "🌪️👠🦁",
+   "resposta": "O Mágico de Oz",
+   "dica": "Uma menina, um furacão, sapatinhos vermelhos e uma estrada amarela."
+  },
+  {
+   "id": "filme-39",
+   "categoria": "filme",
+   "emojis": "🦌🌲🐇",
+   "resposta": "Bambi",
+   "dica": "Filhote de cervo que faz amizade com um coelho chamado Tambor."
+  },
+  {
+   "id": "filme-40",
+   "categoria": "filme",
+   "emojis": "🐱👢⚔️",
+   "resposta": "O Gato de Botas",
+   "dica": "Felino espadachim de chapéu, famoso pelos olhos enormes de pidão."
+  },
+  {
    "id": "ditado-1",
    "categoria": "ditado",
    "emojis": "1️⃣🐦✋ > 2️⃣🐦✈️",
@@ -335,6 +447,118 @@
    "emojis": "🤝➕💪",
    "resposta": "A união faz a força",
    "dica": "Juntos, somos mais fortes."
+  },
+  {
+   "id": "ditado-25",
+   "categoria": "ditado",
+   "emojis": "⏳🙏✅",
+   "resposta": "Quem espera sempre alcança",
+   "dica": "Paciência um dia dá resultado."
+  },
+  {
+   "id": "ditado-26",
+   "categoria": "ditado",
+   "emojis": "🤥🦵📏",
+   "resposta": "Mentira tem perna curta",
+   "dica": "Uma história inventada logo é descoberta."
+  },
+  {
+   "id": "ditado-27",
+   "categoria": "ditado",
+   "emojis": "😂🏁🏆",
+   "resposta": "Quem ri por último ri melhor",
+   "dica": "Não comemore antes da hora: o final é que importa."
+  },
+  {
+   "id": "ditado-28",
+   "categoria": "ditado",
+   "emojis": "🐒👴✋🥣",
+   "resposta": "Macaco velho não mete a mão em cumbuca",
+   "dica": "Quem tem experiência não cai em armadilha fácil."
+  },
+  {
+   "id": "ditado-29",
+   "categoria": "ditado",
+   "emojis": "🐔🦆🌊",
+   "resposta": "Galinha que acompanha pato morre afogada",
+   "dica": "Cuidado ao seguir quem tem jeitos muito diferentes dos seus."
+  },
+  {
+   "id": "ditado-30",
+   "categoria": "ditado",
+   "emojis": "🐴🎁🦷",
+   "resposta": "Cavalo dado não se olha os dentes",
+   "dica": "Presente não se critica."
+  },
+  {
+   "id": "ditado-31",
+   "categoria": "ditado",
+   "emojis": "🔍➡️✨",
+   "resposta": "Quem procura acha",
+   "dica": "Insista na busca que você encontra."
+  },
+  {
+   "id": "ditado-32",
+   "categoria": "ditado",
+   "emojis": "🎒🕳️🚶",
+   "resposta": "Saco vazio não para em pé",
+   "dica": "Sem comer, ninguém tem força."
+  },
+  {
+   "id": "ditado-33",
+   "categoria": "ditado",
+   "emojis": "⏰💰",
+   "resposta": "Tempo é dinheiro",
+   "dica": "Não desperdice as horas."
+  },
+  {
+   "id": "ditado-34",
+   "categoria": "ditado",
+   "emojis": "🛡️💊",
+   "resposta": "Mais vale prevenir do que remediar",
+   "dica": "Cuidar antes é melhor que consertar depois."
+  },
+  {
+   "id": "ditado-35",
+   "categoria": "ditado",
+   "emojis": "🙈👁️🚫",
+   "resposta": "O pior cego é aquele que não quer ver",
+   "dica": "Há quem se recuse a enxergar o óbvio."
+  },
+  {
+   "id": "ditado-36",
+   "categoria": "ditado",
+   "emojis": "💨🔥",
+   "resposta": "Onde há fumaça, há fogo",
+   "dica": "Todo boato costuma ter um fundo de verdade."
+  },
+  {
+   "id": "ditado-37",
+   "categoria": "ditado",
+   "emojis": "😭🍼",
+   "resposta": "Quem não chora não mama",
+   "dica": "Se não reclamar, ninguém vai te dar atenção."
+  },
+  {
+   "id": "ditado-38",
+   "categoria": "ditado",
+   "emojis": "🔚➡️🥇",
+   "resposta": "Os últimos serão os primeiros",
+   "dica": "Quem está no fim da fila pode passar à frente."
+  },
+  {
+   "id": "ditado-39",
+   "categoria": "ditado",
+   "emojis": "💍🏠",
+   "resposta": "Quem casa quer casa",
+   "dica": "Depois do \"sim\", o par sonha com o próprio lar."
+  },
+  {
+   "id": "ditado-40",
+   "categoria": "ditado",
+   "emojis": "🤝🧼",
+   "resposta": "Uma mão lava a outra",
+   "dica": "Ajudando, você também é ajudado."
   },
   {
    "id": "lugar-1",
@@ -505,6 +729,118 @@
    "dica": "A maior cidade do Brasil, com muito trânsito e pizza."
   },
   {
+   "id": "lugar-25",
+   "categoria": "lugar",
+   "emojis": "🏛️🏺🌊",
+   "resposta": "Grécia",
+   "dica": "Berço da democracia e dos Jogos Olímpicos."
+  },
+  {
+   "id": "lugar-26",
+   "categoria": "lugar",
+   "emojis": "🐘🕌🍛",
+   "resposta": "Índia",
+   "dica": "País do Taj Mahal e da comida cheia de curry."
+  },
+  {
+   "id": "lugar-27",
+   "categoria": "lugar",
+   "emojis": "🐻❄️🏔️🐟",
+   "resposta": "Alasca",
+   "dica": "Estado gelado dos Estados Unidos, vizinho do Canadá."
+  },
+  {
+   "id": "lugar-28",
+   "categoria": "lugar",
+   "emojis": "🌺🏄🌋",
+   "resposta": "Havaí",
+   "dica": "Ilhas americanas no Pacífico, famosas pelo surfe e pelos vulcões."
+  },
+  {
+   "id": "lugar-29",
+   "categoria": "lugar",
+   "emojis": "🥥🥁⛪",
+   "resposta": "Bahia",
+   "dica": "Estado brasileiro do acarajé e do axé."
+  },
+  {
+   "id": "lugar-30",
+   "categoria": "lugar",
+   "emojis": "🐊🦜💧",
+   "resposta": "Pantanal",
+   "dica": "Grande planície alagada no centro-oeste do Brasil."
+  },
+  {
+   "id": "lugar-31",
+   "categoria": "lugar",
+   "emojis": "🏜️💧💧",
+   "resposta": "Lençóis Maranhenses",
+   "dica": "Dunas de areia branca com lagoas azuis no Nordeste."
+  },
+  {
+   "id": "lugar-32",
+   "categoria": "lugar",
+   "emojis": "🎅❄️🧭",
+   "resposta": "Polo Norte",
+   "dica": "Lá no topo do mapa, onde dizem que o Papai Noel mora."
+  },
+  {
+   "id": "lugar-33",
+   "categoria": "lugar",
+   "emojis": "⭐🎬🌴",
+   "resposta": "Hollywood",
+   "dica": "Bairro da Califórnia famoso pela indústria do cinema."
+  },
+  {
+   "id": "lugar-34",
+   "categoria": "lugar",
+   "emojis": "🗼↘️🍕",
+   "resposta": "Pisa",
+   "dica": "Cidade italiana da torre torta."
+  },
+  {
+   "id": "lugar-35",
+   "categoria": "lugar",
+   "emojis": "🐬🏝️🐢",
+   "resposta": "Fernando de Noronha",
+   "dica": "Arquipélago pernambucano cheio de golfinhos e tartarugas."
+  },
+  {
+   "id": "lugar-36",
+   "categoria": "lugar",
+   "emojis": "🍁🏒🐻",
+   "resposta": "Canadá",
+   "dica": "País do xarope de bordo e dos alces."
+  },
+  {
+   "id": "lugar-37",
+   "categoria": "lugar",
+   "emojis": "☘️🌈💰",
+   "resposta": "Irlanda",
+   "dica": "Ilha verde do trevo de quatro folhas e do duende com pote de ouro."
+  },
+  {
+   "id": "lugar-38",
+   "categoria": "lugar",
+   "emojis": "🐫🏜️☀️",
+   "resposta": "Saara",
+   "dica": "O maior deserto quente do mundo, no norte da África."
+  },
+  {
+   "id": "lugar-39",
+   "categoria": "lugar",
+   "emojis": "🏔️🧗🥶",
+   "resposta": "Monte Everest",
+   "dica": "O ponto mais alto do planeta, no Himalaia."
+  },
+  {
+   "id": "lugar-40",
+   "categoria": "lugar",
+   "emojis": "🐙🐠🌊",
+   "resposta": "Fundo do mar",
+   "dica": "Lugar escuro e molhado onde moram polvos e peixes."
+  },
+  {
    "id": "comida-1",
    "categoria": "comida",
    "emojis": "🐷⚫🍚🍊",
@@ -673,6 +1009,118 @@
    "dica": "A espiga cozida com manteiga e sal."
   },
   {
+   "id": "comida-25",
+   "categoria": "comida",
+   "emojis": "🐕🔥",
+   "resposta": "Cachorro-quente",
+   "dica": "Pão com salsicha, molho e batata palha."
+  },
+  {
+   "id": "comida-26",
+   "categoria": "comida",
+   "emojis": "🍚➕🍲",
+   "resposta": "Arroz e feijão",
+   "dica": "A dupla mais brasileira do prato de todo dia."
+  },
+  {
+   "id": "comida-27",
+   "categoria": "comida",
+   "emojis": "🐔🔺🍗",
+   "resposta": "Coxinha",
+   "dica": "Salgadinho de frango em formato de gota."
+  },
+  {
+   "id": "comida-28",
+   "categoria": "comida",
+   "emojis": "🦶👦🥜",
+   "resposta": "Pé de moleque",
+   "dica": "Doce de amendoim e rapadura das festas juninas."
+  },
+  {
+   "id": "comida-29",
+   "categoria": "comida",
+   "emojis": "🎂🥕🍫",
+   "resposta": "Bolo de cenoura",
+   "dica": "Massa laranjinha com cobertura de chocolate, campeã do café da tarde."
+  },
+  {
+   "id": "comida-30",
+   "categoria": "comida",
+   "emojis": "🥖🗼",
+   "resposta": "Pão francês",
+   "dica": "O pãozinho do café da manhã, crocante por fora."
+  },
+  {
+   "id": "comida-31",
+   "categoria": "comida",
+   "emojis": "🥣🔤",
+   "resposta": "Sopa de letrinhas",
+   "dica": "Caldo com macarrão em formato do alfabeto."
+  },
+  {
+   "id": "comida-32",
+   "categoria": "comida",
+   "emojis": "🥧🍋",
+   "resposta": "Torta de limão",
+   "dica": "Sobremesa azedinha com merengue por cima."
+  },
+  {
+   "id": "comida-33",
+   "categoria": "comida",
+   "emojis": "🥔🔪🔥",
+   "resposta": "Batata frita",
+   "dica": "Palitinhos crocantes que acompanham o hambúrguer."
+  },
+  {
+   "id": "comida-34",
+   "categoria": "comida",
+   "emojis": "🥚🍳",
+   "resposta": "Ovo frito",
+   "dica": "Gema mole e clara crocante, direto da frigideira."
+  },
+  {
+   "id": "comida-35",
+   "categoria": "comida",
+   "emojis": "🍚🍬",
+   "resposta": "Arroz-doce",
+   "dica": "Sobremesa cremosa com leite, canela e cravo."
+  },
+  {
+   "id": "comida-36",
+   "categoria": "comida",
+   "emojis": "🍞🔪🐄",
+   "resposta": "Pão com manteiga",
+   "dica": "O lanche mais simples do café da manhã."
+  },
+  {
+   "id": "comida-37",
+   "categoria": "comida",
+   "emojis": "🍪🍫",
+   "resposta": "Biscoito recheado",
+   "dica": "Duas bolachas com creme no meio."
+  },
+  {
+   "id": "comida-38",
+   "categoria": "comida",
+   "emojis": "☕🍫🔥",
+   "resposta": "Chocolate quente",
+   "dica": "Bebida de cacau para dias frios."
+  },
+  {
+   "id": "comida-39",
+   "categoria": "comida",
+   "emojis": "🍓🍌🍍🥣",
+   "resposta": "Salada de frutas",
+   "dica": "Morango, banana e abacaxi picados juntos numa tigela."
+  },
+  {
+   "id": "comida-40",
+   "categoria": "comida",
+   "emojis": "🍝🍅🥩",
+   "resposta": "Espaguete à bolonhesa",
+   "dica": "Macarrão comprido com molho de carne moída."
+  },
+  {
    "id": "personagem-1",
    "categoria": "personagem",
    "emojis": "🐭👖🔴🧤",
@@ -839,6 +1287,118 @@
    "emojis": "🧞‍♂️🕌🐒",
    "resposta": "Aladdin",
    "dica": "O jovem da lâmpada mágica."
+  },
+  {
+   "id": "personagem-25",
+   "categoria": "personagem",
+   "emojis": "🤖🔴✈️",
+   "resposta": "Homem de Ferro",
+   "dica": "Bilionário gênio que voa numa armadura."
+  },
+  {
+   "id": "personagem-26",
+   "categoria": "personagem",
+   "emojis": "👸⭐⚔️",
+   "resposta": "Mulher-Maravilha",
+   "dica": "Princesa amazona com o laço da verdade."
+  },
+  {
+   "id": "personagem-27",
+   "categoria": "personagem",
+   "emojis": "💪💚😡",
+   "resposta": "Hulk",
+   "dica": "Fica gigante e verde quando perde a calma."
+  },
+  {
+   "id": "personagem-28",
+   "categoria": "personagem",
+   "emojis": "🦵🎩🌪️",
+   "resposta": "Saci-Pererê",
+   "dica": "Menino do folclore que pula numa perna só, de gorro vermelho."
+  },
+  {
+   "id": "personagem-29",
+   "categoria": "personagem",
+   "emojis": "👱‍♀️🗼✂️",
+   "resposta": "Rapunzel",
+   "dica": "Princesa de cabelos enormes presa numa torre."
+  },
+  {
+   "id": "personagem-30",
+   "categoria": "personagem",
+   "emojis": "👦👑🌹⭐",
+   "resposta": "O Pequeno Príncipe",
+   "dica": "Menino de um asteroide que cuida de uma rosa."
+  },
+  {
+   "id": "personagem-31",
+   "categoria": "personagem",
+   "emojis": "🐘👂✈️",
+   "resposta": "Dumbo",
+   "dica": "Elefantinho de orelhas gigantes que aprende a voar."
+  },
+  {
+   "id": "personagem-32",
+   "categoria": "personagem",
+   "emojis": "🛡️⭐🦸",
+   "resposta": "Capitão América",
+   "dica": "Soldado com escudo redondo de estrela."
+  },
+  {
+   "id": "personagem-33",
+   "categoria": "personagem",
+   "emojis": "⚡🐭💛",
+   "resposta": "Pikachu",
+   "dica": "Monstrinho elétrico e amarelo, parceiro do Ash."
+  },
+  {
+   "id": "personagem-34",
+   "categoria": "personagem",
+   "emojis": "💙🍄👖",
+   "resposta": "Smurf",
+   "dica": "Criaturinhas azuis que moram em casas de cogumelo."
+  },
+  {
+   "id": "personagem-35",
+   "categoria": "personagem",
+   "emojis": "🧛🦇🌙",
+   "resposta": "Drácula",
+   "dica": "Vampiro famoso da Transilvânia."
+  },
+  {
+   "id": "personagem-36",
+   "categoria": "personagem",
+   "emojis": "🦍🌴🗣️",
+   "resposta": "Tarzan",
+   "dica": "Criado por gorilas, solta um grito pela selva."
+  },
+  {
+   "id": "personagem-37",
+   "categoria": "personagem",
+   "emojis": "👦🌱🐰",
+   "resposta": "Cebolinha",
+   "dica": "Menino de cinco fios de cabelo que troca o R pelo L."
+  },
+  {
+   "id": "personagem-38",
+   "categoria": "personagem",
+   "emojis": "🍉👧",
+   "resposta": "Magali",
+   "dica": "Menina comilona, melhor amiga da Mônica."
+  },
+  {
+   "id": "personagem-39",
+   "categoria": "personagem",
+   "emojis": "💛👓🍌",
+   "resposta": "Minion",
+   "dica": "Ajudantinho amarelo de macacão que ama banana."
+  },
+  {
+   "id": "personagem-40",
+   "categoria": "personagem",
+   "emojis": "🐷👧🌧️",
+   "resposta": "Peppa Pig",
+   "dica": "Porquinha cor-de-rosa que adora pular em poças de lama."
   }
  ]
 }

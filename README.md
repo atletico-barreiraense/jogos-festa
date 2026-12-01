@@ -60,7 +60,7 @@ Na mosca: 4 pontos; perto: 3; quase: 2. Todos juntos (com recorde por perfil) ou
 ### 🧠 Quiz
 Perguntas de conhecimentos gerais com 4 alternativas, em times ou cada um por si. Na sua vez, a roleta
 sorteia a categoria e vocês escolhem a dificuldade (fácil anda 1 casa, médio 2, difícil 3). Errou? O próximo
-pode roubar a pergunta. Quem chegar primeiro ao fim da trilha vence. 240 perguntas em 8 categorias.
+pode roubar a pergunta. Quem chegar primeiro ao fim da trilha vence. 400 perguntas em 8 categorias.
 
 ### ⚖️ Mais ou menos
 Duas coisas lado a lado e uma pergunta: qual é mais alto, mais pesado, mais rápido, mais antigo, qual país
@@ -70,12 +70,12 @@ Vence quem acertar mais; o app guarda o recorde de sequência do perfil.
 ### 🔤 Stop relâmpago
 Celular no meio da roda: o app sorteia uma letra e, a cada vez, uma categoria ("Fruta com M — vez da Ana!").
 Responda antes da barra de tempo acabar; travou ou o grupo disse "não valeu", perde uma vida.
-O último que sobrar vence. 60 categorias, letras difíceis opcionais e tempo que fica mais rápido.
+O último que sobrar vence. 100 categorias, letras difíceis opcionais e tempo que fica mais rápido.
 
 ### 🧩 Enigma de emojis
 Emojis que escondem um filme, um ditado popular, um lugar, uma comida ou um personagem (🦁👑 = O Rei Leão).
 Todo mundo chuta; dá para pedir uma dica em frase e depois as iniciais de cada palavra (cada dica vale
-menos pontos). Todos juntos (com recorde por perfil) ou em times. 120 enigmas.
+menos pontos). Todos juntos (com recorde por perfil) ou em times. 200 enigmas.
 
 ### 🗣️ Quem disse?
 Todos respondem a mesma pergunta escondido ("Qual seria o nome do seu restaurante?"). O **detetive** da rodada

@@ -319,6 +319,166 @@
   {
    "esquerda": "Vale pouco a pena",
    "direita": "Vale muito a pena"
+  },
+  {
+   "esquerda": "Pouco provável",
+   "direita": "Muito provável"
+  },
+  {
+   "esquerda": "Fácil de dizer",
+   "direita": "Difícil de dizer"
+  },
+  {
+   "esquerda": "Pouco nostálgico",
+   "direita": "Muito nostálgico"
+  },
+  {
+   "esquerda": "Música ruim",
+   "direita": "Música ótima"
+  },
+  {
+   "esquerda": "Livro chato",
+   "direita": "Livro incrível"
+  },
+  {
+   "esquerda": "Pouco viciante",
+   "direita": "Muito viciante"
+  },
+  {
+   "esquerda": "Comida de criança",
+   "direita": "Comida de adulto"
+  },
+  {
+   "esquerda": "Coisa de vovó",
+   "direita": "Coisa de jovem"
+  },
+  {
+   "esquerda": "Fácil de encontrar",
+   "direita": "Difícil de encontrar"
+  },
+  {
+   "esquerda": "Péssima ideia",
+   "direita": "Ótima ideia"
+  },
+  {
+   "esquerda": "Dá vergonha",
+   "direita": "Dá orgulho"
+  },
+  {
+   "esquerda": "Fácil de lembrar",
+   "direita": "Difícil de lembrar"
+  },
+  {
+   "esquerda": "Mais para cidade",
+   "direita": "Mais para o campo"
+  },
+  {
+   "esquerda": "Fácil de quebrar",
+   "direita": "Impossível de quebrar"
+  },
+  {
+   "esquerda": "Esporte fácil",
+   "direita": "Esporte difícil"
+  },
+  {
+   "esquerda": "Brincadeira",
+   "direita": "Coisa séria"
+  },
+  {
+   "esquerda": "Ruim de manhã cedo",
+   "direita": "Ótimo de manhã cedo"
+  },
+  {
+   "esquerda": "Combina com chuva",
+   "direita": "Combina com sol"
+  },
+  {
+   "esquerda": "Pouco elegante",
+   "direita": "Muito elegante"
+  },
+  {
+   "esquerda": "Coisa de filme de terror",
+   "direita": "Coisa de filme de comédia"
+  },
+  {
+   "esquerda": "Fácil de explicar",
+   "direita": "Difícil de explicar"
+  },
+  {
+   "esquerda": "Totalmente inventado",
+   "direita": "Totalmente real"
+  },
+  {
+   "esquerda": "Ruim para um piquenique",
+   "direita": "Ótimo para um piquenique"
+  },
+  {
+   "esquerda": "Ruim de levar numa viagem",
+   "direita": "Ótimo de levar numa viagem"
+  },
+  {
+   "esquerda": "Barulho que deixa dormir",
+   "direita": "Barulho que não deixa dormir"
+  },
+  {
+   "esquerda": "Dá preguiça",
+   "direita": "Dá vontade de fazer"
+  },
+  {
+   "esquerda": "Mais para segunda-feira",
+   "direita": "Mais para sexta-feira"
+  },
+  {
+   "esquerda": "Sem sal",
+   "direita": "Muito temperado"
+  },
+  {
+   "esquerda": "Acalma",
+   "direita": "Irrita"
+  },
+  {
+   "esquerda": "Fácil de equilibrar na cabeça",
+   "direita": "Difícil de equilibrar na cabeça"
+  },
+  {
+   "esquerda": "Melhor quente",
+   "direita": "Melhor gelado"
+  },
+  {
+   "esquerda": "Estraga a festa",
+   "direita": "Salva a festa"
+  },
+  {
+   "esquerda": "Pouco útil na cozinha",
+   "direita": "Muito útil na cozinha"
+  },
+  {
+   "esquerda": "Fácil de fazer em casa",
+   "direita": "Só dá para comprar pronto"
+  },
+  {
+   "esquerda": "Curto",
+   "direita": "Comprido"
+  },
+  {
+   "esquerda": "Redondo",
+   "direita": "Pontudo"
+  },
+  {
+   "esquerda": "Triste",
+   "direita": "Alegre"
+  },
+  {
+   "esquerda": "Pior lugar para ficar preso",
+   "direita": "Melhor lugar para ficar preso"
+  },
+  {
+   "esquerda": "Pior lanche da escola",
+   "direita": "Melhor lanche da escola"
+  },
+  {
+   "esquerda": "Pior emoji",
+   "direita": "Melhor emoji"
   }
  ]
 }

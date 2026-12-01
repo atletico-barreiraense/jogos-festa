@@ -9,6 +9,15 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.5.0 — 01/12/2026 (Mais conteúdo)
+- 🧠 **Quiz: +160 perguntas** (de 240 para 400): 20 novas em cada categoria (7 fáceis, 7 médias,
+  6 difíceis), todas com curiosidade e só com fatos que não mudam com o tempo.
+- 🧩 **Enigma de emojis: +80 enigmas** (de 120 para 200): 16 novos em cada tipo. Só com emojis que
+  aparecem também em celulares mais antigos.
+- 🌡️ **Termômetro: +40 escalas** (de 80 para 120), como "Pior emoji ↔ Melhor emoji".
+- ⚡ **Stop relâmpago: +40 categorias** (de 60 para 100), como "Palavra com mais de 8 letras".
+- Os testes do conteúdo agora conferem os novos totais (e nenhuma dica de enigma entrega a resposta).
+
 ## 1.4.0 — 01/12/2026 (Impostor: desenhado e pergunta diferente)
 - 🎨 **Rodada desenhada:** um desenho só, feito por todos. Na sua vez, **um traço** na sua cor
   (dá para desfazer e refazer). Depois de duas voltas, aparece o desenho com a cor de cada um

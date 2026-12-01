@@ -6,11 +6,11 @@ import {
 import type { Nivel } from './types';
 
 describe('banco de perguntas', () => {
-  it('tem 240 perguntas, 10 em cada categoria e nível', () => {
-    expect(PERGUNTAS).toHaveLength(240);
+  it('tem 400 perguntas, pelo menos 16 em cada categoria e nível', () => {
+    expect(PERGUNTAS).toHaveLength(400);
     for (const c of CATEGORIAS) {
       for (const n of Object.keys(NIVEIS) as Nivel[]) {
-        expect(PERGUNTAS.filter((p) => p.categoria === c.id && p.nivel === n).length, `${c.id}/${n}`).toBeGreaterThanOrEqual(10);
+        expect(PERGUNTAS.filter((p) => p.categoria === c.id && p.nivel === n).length, `${c.id}/${n}`).toBeGreaterThanOrEqual(16);
       }
     }
   });
@@ -34,8 +34,9 @@ describe('banco de perguntas', () => {
 describe('sorteios', () => {
   it('sorteia perguntas que ainda não saíram; quando acabam, recomeça', () => {
     const daqui = PERGUNTAS.filter((p) => p.categoria === 'brasil' && p.nivel === 'facil');
-    const usadas = daqui.slice(0, 9).map((p) => p.id);
-    for (let i = 0; i < 10; i++) expect(sortearPergunta('brasil', 'facil', usadas).id).toBe(daqui[9].id);
+    const ultima = daqui[daqui.length - 1];
+    const usadas = daqui.slice(0, -1).map((p) => p.id);
+    for (let i = 0; i < 10; i++) expect(sortearPergunta('brasil', 'facil', usadas).id).toBe(ultima.id);
     expect(daqui.map((p) => p.id)).toContain(sortearPergunta('brasil', 'facil', daqui.map((p) => p.id)).id);
   });
 
