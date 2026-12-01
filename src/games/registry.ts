@@ -29,6 +29,8 @@ const StopGame = lazy(() => import('./stop/StopGame'));
 const EmojisGame = lazy(() => import('./emojis/EmojisGame'));
 const QuemDisseGame = lazy(() => import('./quemdisse/QuemDisseGame'));
 import { renomearNoQuemDisse } from './quemdisse/dados';
+const PensandoGame = lazy(() => import('./pensando/PensandoGame'));
+import { renomearNoPensando } from './pensando/dados';
 import { renomearNaCidade } from './cidade/dados';
 
 export const JOGOS: FichaDoJogo[] = [
@@ -277,6 +279,23 @@ export const JOGOS: FichaDoJogo[] = [
     Componente: QuemDisseGame,
     aoRenomearJogador: renomearNoQuemDisse,
   },
+  {
+    id: 'pensando',
+    comoJogar: [
+      "Aparece um tema, como \"uma fruta amarela\". Cada um escreve uma resposta, escondido.",
+      "O app junta as respostas iguais. Querem dizer a mesma coisa? Toquem nas duas para juntar.",
+      "Quem pensou igual à maioria ganha 1 ponto!",
+    ],
+    grupos: ['rir', 'raciocinio'],
+    cor: '#d946ef',
+    nome: 'Pensando igual',
+    icone: '💭',
+    descricao: 'Escreva o que a maioria vai escrever: pensar igual vale ponto!',
+    minJogadores: 3,
+    etiqueta: '🆕 nova',
+    Componente: PensandoGame,
+    aoRenomearJogador: renomearNoPensando,
+  },
 ];
 
 /** Baixa todas as brincadeiras em segundo plano (para abrirem na hora, mesmo offline). */
@@ -285,7 +304,7 @@ export function preCarregarJogos() {
     for (const caminho of [
       () => import('./impostor/ImpostorGame'), () => import('./batata/BatataGame'), () => import('./quemsou/QuemSouGame'),
       () => import('./mimica/MimicaGame'), () => import('./proibidas/ProibidasGame'), () => import('./provavel/ProvavelGame'),
-      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'), () => import('./quiz/QuizGame'), () => import('./maisoumenos/MaisOuMenosGame'), () => import('./stop/StopGame'), () => import('./emojis/EmojisGame'), () => import('./quemdisse/QuemDisseGame'),
+      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'), () => import('./quiz/QuizGame'), () => import('./maisoumenos/MaisOuMenosGame'), () => import('./stop/StopGame'), () => import('./emojis/EmojisGame'), () => import('./quemdisse/QuemDisseGame'), () => import('./pensando/PensandoGame'),
     ]) void caminho().catch(() => {});
   };
   if ('requestIdleCallback' in window) (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(carregar);

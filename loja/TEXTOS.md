@@ -11,7 +11,7 @@ Jogos de Festa: Brincadeiras
 ## Descrição curta (até 80 caracteres)
 
 ```
-Impostor, mímica, quiz e mais 12 brincadeiras para jogar com um celular só!
+Impostor, mímica, quiz e mais 13 brincadeiras para jogar com um celular só!
 ```
 
 ## Descrição completa (até 4.000 caracteres)
@@ -19,7 +19,7 @@ Impostor, mímica, quiz e mais 12 brincadeiras para jogar com um celular só!
 ```
 Chegou a turma? Pegue o celular e comece a brincadeira! 🎉
 
-Jogos de Festa reúne 15 brincadeiras para jogar em grupo com UM celular só, passando de mão em mão. Não precisa de internet, não precisa de cadastro e não tem anúncio.
+Jogos de Festa reúne 16 brincadeiras para jogar em grupo com UM celular só, passando de mão em mão. Não precisa de internet, não precisa de cadastro e não tem anúncio.
 
 🎲 AS BRINCADEIRAS
 🕵️ Impostor – todos sabem a palavra secreta… menos o impostor!
@@ -37,6 +37,7 @@ Jogos de Festa reúne 15 brincadeiras para jogar em grupo com UM celular só, pa
 ⚡ Stop relâmpago – uma letra, uma categoria e poucos segundos
 🧩 Enigma de emojis – que filme ou ditado os emojis escondem?
 🗣️ Quem disse? – respostas secretas e um detetive para descobrir quem escreveu
+💭 Pensando igual – escreva o que a maioria vai escrever
 
 ✨ FEITO PARA A RODA DE AMIGOS
 • Cadastre os jogadores uma vez, com nome, emoji e cor

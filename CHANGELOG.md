@@ -9,6 +9,16 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.2.0 — 01/12/2026 (Brincadeira nova: Pensando igual)
+- 💭 **Pensando igual**: aparece um tema ("Uma fruta amarela") e cada um escreve escondido.
+  Ganha 1 ponto quem está no **grupo maior** (empate entre os maiores: todos pontuam).
+  - O app junta sozinho as respostas iguais: sem ligar para acentos, maiúsculas, "o/a/um/uma" e plural
+    ("Banana" = "as bananas", "limões" = "limão").
+  - **Juntar:** a turma toca em duas respostas que querem dizer a mesma coisa ("Mexerica" e "Tangerina").
+    Dá para desfazer.
+  - **200 temas**; 5, 8 ou 12 rodadas; no fim: 🧠 mente coletiva e 🦄 do contra. Vitórias no perfil.
+- 🧪 Testes novos: 10 rápidos (juntar respostas e pontos) e 1 no navegador (partida inteira).
+
 ## 1.1.0 — 01/12/2026 (Brincadeira nova: Quem disse?)
 - 🗣️ **Quem disse?**: todos respondem a mesma pergunta escondido; o **detetive** da rodada lê as
   respostas embaralhadas e escolhe quem escreveu cada uma.

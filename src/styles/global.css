@@ -1120,3 +1120,29 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
 .revelacao-resposta.errada { border-color: var(--vermelho); background: rgba(244,63,94,.12); }
 .revelacao-linha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; }
 .destaques-quemdisse { display: flex; flex-direction: column; gap: 6px; text-align: center; }
+
+/* ============================================================
+   Pensando igual
+   ============================================================ */
+.tema-pensando { text-align: center; display: flex; flex-direction: column; gap: 6px; width: 100%; }
+.tema-pensando p { font-size: 1.5rem; font-weight: 900; line-height: 1.2; }
+.grupos-pensando { display: flex; flex-direction: column; gap: 10px; }
+.grupo-pensando {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left;
+  padding: 14px 56px 14px 16px; border-radius: 24px; border: 2px solid rgba(255,255,255,.25);
+  background: linear-gradient(150deg, rgba(255,255,255,.2), rgba(255,255,255,.06)); color: inherit; font: inherit;
+  transition: transform .2s, border-color .2s, background .3s, opacity .3s;
+}
+.grupo-pensando:active:not(:disabled) { transform: scale(.98); }
+.grupo-pensando.selecionado { border-color: #fde047; background: rgba(253,224,71,.18); transform: scale(1.02); }
+.grupo-pensando.vencedor { border-color: var(--verde); background: rgba(16,185,129,.2); }
+.grupo-pensando.apagado { opacity: .55; }
+.grupo-pensando:disabled { cursor: default; }
+.grupo-textos { font-size: 1.25rem; font-weight: 900; line-height: 1.2; }
+.grupo-autores { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .95rem; }
+.grupo-autor { display: inline-flex; align-items: center; gap: 6px; }
+.grupo-numero {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  min-width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; background: var(--vidro-claro); color: var(--texto-escuro);
+}

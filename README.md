@@ -82,6 +82,11 @@ Todos respondem a mesma pergunta escondido ("Qual seria o nome do seu restaurant
 lê as respostas embaralhadas e escolhe quem escreveu cada uma. Detetive ganha 1 ponto por acerto; quem enganou
 o detetive também ganha 1. Cada um é detetive uma vez. 150 perguntas em 3 temas, ou uma pergunta da turma.
 
+### 💭 Pensando igual
+Aparece um tema ("Uma fruta amarela") e cada um escreve escondido. O app junta as respostas iguais (sem ligar
+para acentos, maiúsculas, artigos ou plural) e a turma pode juntar as que querem dizer a mesma coisa.
+Quem está no grupo maior ganha 1 ponto. 200 temas.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -153,6 +158,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/games/stop/` | Tudo do Stop relâmpago (categorias em `src/data/stop/categorias.json`) |
 | `src/games/emojis/` | Tudo do Enigma de emojis (enigmas em `src/data/emojis/enigmas.json`) |
 | `src/games/quemdisse/` | Tudo do Quem disse? (perguntas em `src/data/quemdisse/perguntas.json`) |
+| `src/games/pensando/` | Tudo do Pensando igual (temas em `src/data/pensando/temas.json`) |
 | `src/games/proibidas/` | Tudo do Palavras proibidas (cartas em `src/data/proibidas/cartas.json`) |
 | `src/lib/times.ts` + `src/components/TimesEditor.tsx` | Sistema de times (reaproveitável) |
 | `src/lib/baralho.ts` | Baralho de palavras (Quem sou eu?, Mímica) |
