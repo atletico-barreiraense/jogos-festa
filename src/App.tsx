@@ -7,6 +7,8 @@ import HomeScreen from './screens/HomeScreen';
 import PlayersScreen from './screens/PlayersScreen';
 import AjustesScreen from './screens/AjustesScreen';
 import DestaquesScreen from './screens/DestaquesScreen';
+import FestaScreen from './screens/FestaScreen';
+import { novaFesta, type Festa } from './lib/festa';
 import { registrarJogada, type Jogadas } from './lib/destaques';
 import { useSalvo } from './lib/useSalvo';
 import { AjustesProvider, useAjustes } from './lib/ajustes';
@@ -28,8 +30,9 @@ type Tela =
   | { nome: 'inicio' }
   | { nome: 'ajustes' }
   | { nome: 'destaques' }
+  | { nome: 'festa' }
   | { nome: 'jogadores'; depois?: FichaDoJogo }
-  | { nome: 'jogo'; jogo: FichaDoJogo };
+  | { nome: 'jogo'; jogo: FichaDoJogo; festa?: boolean };
 
 export default function App() {
   // Perfis de grupo (Amigos, Família…). O perfil em uso decide quais jogadores e placares aparecem.
@@ -101,6 +104,14 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
   // Brincadeiras que este perfil já abriu (para mostrar "como jogar" só na primeira vez)
   const [vistas, setVistas] = useSalvo<string[]>('menu:tutoriais', []);
   const irParaInicio = () => setTela({ nome: 'inicio' });
+  // 🎉 Modo festa em andamento (null = sem festa)
+  const [festa, setFesta] = useState<Festa | null>(null);
+  const abrirFesta = () => { setFesta(novaFesta()); setTela({ nome: 'festa' }); };
+  // Saiu de uma brincadeira da festa: hora de marcar quem ganhou
+  const voltarParaFesta = () => {
+    setFesta((f) => (f ? { ...f, fase: 'resultado' } : f));
+    setTela({ nome: 'festa' });
+  };
 
   // Botão voltar do celular nas telas simples. (Os jogos cuidam do próprio voltar.)
   useVoltar(tela.nome === 'ajustes' || tela.nome === 'jogadores' || tela.nome === 'destaques' ? irParaInicio : null);
@@ -153,6 +164,18 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
           perfil={perfil}
           aoAbrirPerfis={() => setVerPerfis(true)}
           aoAbrirDestaques={() => setTela({ nome: 'destaques' })}
+          aoAbrirFesta={abrirFesta}
+        />
+      )}
+
+      {tela.nome === 'festa' && festa && (
+        <FestaScreen
+          festa={festa}
+          jogadores={nomes}
+          aoMudar={setFesta}
+          aoJogar={(jogo) => { setFesta({ ...festa, fase: 'jogando' }); setTela({ nome: 'jogo', jogo, festa: true }); }}
+          aoSair={() => { setFesta(null); irParaInicio(); }}
+          aoNovaFesta={abrirFesta}
         />
       )}
 
@@ -186,9 +209,9 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
 
       {tela.nome === 'jogo' && (
         // Se algo der errado dentro de uma brincadeira, mostra a tela de "Ops!" com volta ao início
-        <ProtecaoErro key={tela.jogo.id} aoVoltar={irParaInicio}>
+        <ProtecaoErro key={tela.jogo.id} aoVoltar={tela.festa ? voltarParaFesta : irParaInicio}>
           <Suspense fallback={<Carregando />}>
-            <tela.jogo.Componente jogadores={nomes} aoSair={irParaInicio} />
+            <tela.jogo.Componente jogadores={nomes} aoSair={tela.festa ? voltarParaFesta : irParaInicio} />
           </Suspense>
         </ProtecaoErro>
       )}

@@ -3,6 +3,7 @@
 // (Só regras e leitura dos dados: a tela fica em DestaquesScreen.tsx.)
 // ============================================================
 import { carregar } from './storage';
+import { vitoriasDeNoites, type Noite } from './festa';
 
 export type Contagem = Record<string, number>;
 
@@ -86,7 +87,14 @@ export function lerDestaques(jogadores: string[]) {
     try { return [id, ler()]; } catch { return [id, {}]; }
   }));
   const jogadas = carregar<Jogadas | null>('menu:jogadas', null);
+  const noites = carregar<Noite[]>('festa:noites', []);
+  const vitoriasNoites = Object.entries(vitoriasDeNoites(noites))
+    .filter(([n]) => jogadores.includes(n))
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([nome, vitorias]) => ({ nome, vitorias }));
   return {
+    noites: noites.length,
+    rankingNoites: vitoriasNoites,
     jogadas,
     maisJogadas: maisJogadas(jogadas?.porJogo ?? {}),
     totalJogadas: Object.values(jogadas?.porJogo ?? {}).reduce((a, b) => a + b, 0),

@@ -19,7 +19,7 @@ const vezes = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : 
 
 export default function DestaquesScreen({ perfil, jogadores, aoVoltar }: Props) {
   const d = useMemo(() => lerDestaques(jogadores), [jogadores]);
-  const vazio = d.totalJogadas === 0 && d.ranking.length === 0;
+  const vazio = d.totalJogadas === 0 && d.ranking.length === 0 && d.noites === 0;
   const desde = d.jogadas ? new Date(d.jogadas.desde).toLocaleDateString('pt-BR') : null;
 
   return (
@@ -68,6 +68,22 @@ export default function DestaquesScreen({ perfil, jogadores, aoVoltar }: Props) 
             ))}
           </ol>
           <p className="sutil" style={{ marginTop: 8 }}>Vitórias somadas de todas as brincadeiras que guardam vencedor.</p>
+        </section>
+      )}
+
+      {d.rankingNoites.length > 0 && (
+        <section className="cartao">
+          <span className="rotulo">🎉 Noites de festa</span>
+          <ol className="lista">
+            {d.rankingNoites.slice(0, 5).map((r, i) => (
+              <li key={r.nome}>
+                <Avatar nome={r.nome} tamanho={34} />
+                <span className="nome">{medalha(d.rankingNoites.map((x) => x.vitorias), i)} {r.nome}</span>
+                <span className="sutil">{vezes(r.vitorias, 'noite', 'noites')}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="sutil" style={{ marginTop: 8 }}>{vezes(d.noites, 'festa jogada', 'festas jogadas')} no modo festa.</p>
         </section>
       )}
 

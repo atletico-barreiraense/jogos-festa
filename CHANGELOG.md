@@ -9,6 +9,17 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.8.0 — 01/12/2026 (Modo festa)
+- 🎉 **Modo festa** (na tela inicial, com 2 ou mais jogadores): várias brincadeiras em sequência,
+  com um **placar da noite**.
+  - Escolham de 3 a 6 brincadeiras (só aparecem as que dão para jogar com a turma) ou 🎲 sorteiem 4.
+  - A cada brincadeira: ▶️ Jogar e, ao sair dela, **"Quem ganhou essa?"**: toquem em ordem no 1º (+3),
+    2º (+2) e 3º (+1). Dá para "Ninguém pontua", pular a brincadeira ou voltar para ela.
+  - Entre uma e outra: a trilha da noite e o placar. No fim: pódio com confete.
+  - A noite fica guardada (por perfil) e aparece nos **Destaques**: 🎉 Noites de festa.
+- Placares em telas centralizadas agora ficam com os nomes alinhados à esquerda.
+- 🧪 Testes novos: 5 rápidos e 1 no navegador (uma festa inteira, com pulo e encerramento).
+
 ## 1.7.0 — 01/12/2026 (Destaques do grupo)
 - 📊 **Destaques**, na tela inicial (ao lado do "Não sei o que jogar"), com os números do perfil em uso:
   - 🎮 as 3 brincadeiras **mais jogadas** e quantas foram abertas (o app conta a partir desta versão);

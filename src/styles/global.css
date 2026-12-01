@@ -1192,3 +1192,34 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
 .lista.lideres li .nome small { font-size: .8rem; }
 .botoes-inicio { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .botoes-inicio button { font-size: .98rem; padding: 12px 10px; }
+
+/* ============================================================
+   🎉 Modo festa
+   ============================================================ */
+.botao-festa {
+  grid-column: 1 / -1; display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 14px 16px; border-radius: 22px; font: inherit; font-weight: 900; font-size: 1.15rem; color: #fff; cursor: pointer;
+  border: 1.5px solid rgba(255,255,255,.5);
+  background: linear-gradient(120deg, rgba(236,72,153,.75), rgba(139,92,246,.75), rgba(249,115,22,.7));
+  box-shadow: 0 10px 24px -12px rgba(236,72,153,.8), inset 0 1px 0 rgba(255,255,255,.45);
+  transition: transform .2s;
+}
+.botao-festa span { font-size: 1.5rem; }
+.botao-festa:active { transform: scale(.98); }
+.grade-festa { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.escolha-festa { position: relative; display: flex; align-items: center; gap: 8px; text-align: left; padding: 10px 12px; font-size: .95rem; line-height: 1.15; }
+.escolha-festa-icone { font-size: 1.5rem; flex: none; }
+.ordem-festa {
+  position: absolute; top: -6px; right: -6px; min-width: 24px; height: 24px; border-radius: 999px; display: flex;
+  align-items: center; justify-content: center; font-size: .8rem; font-weight: 900; background: #ec4899; color: #fff;
+}
+.trilha-festa { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.trilha-festa span { width: 42px; height: 42px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; background: rgba(255,255,255,.1); opacity: .55; }
+.trilha-festa span.feita { opacity: .9; background: rgba(16,185,129,.3); }
+.trilha-festa span.agora { opacity: 1; background: rgba(236,72,153,.4); box-shadow: 0 0 0 2px #ec4899; transform: scale(1.12); }
+.proxima-festa { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; border: 2px solid var(--cor-jogo, #a78bfa); }
+.proxima-icone { font-size: 4rem; line-height: 1; }
+.proxima-festa strong { font-size: 1.5rem; }
+.lugar-festa { font-weight: 900; font-size: .9rem; }
+/* Listas (placares) em telas centralizadas: nomes alinhados à esquerda, como no resto do app */
+.tela-centro .lista li { text-align: left; }

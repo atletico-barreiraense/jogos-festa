@@ -18,10 +18,11 @@ type Props = {
   perfil: Perfil;
   aoAbrirPerfis: () => void;
   aoAbrirDestaques: () => void;
+  aoAbrirFesta: () => void;
 };
 
 // Tela inicial: as brincadeiras em grade, e o acesso aos jogadores e ajustes.
-export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes, perfil, aoAbrirPerfis, aoAbrirDestaques }: Props) {
+export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes, perfil, aoAbrirPerfis, aoAbrirDestaques, aoAbrirFesta }: Props) {
   const versaoNova = useVersaoNova();
   const [favoritas, setFavoritas] = useSalvo<string[]>('menu:favoritas', []);
   const [filtro, setFiltro] = useSalvo<Filtro>('menu:filtro', 'todas');
@@ -97,6 +98,11 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
 
       {/* 🎲 Não sei o que jogar · 📊 Destaques do grupo */}
       <div className="botoes-inicio">
+        {totalJogadores >= 2 && (
+          <button className="botao-festa" onClick={() => { vibrar('confirmar'); aoAbrirFesta(); }}>
+            <span aria-hidden>🎉</span> Modo festa
+          </button>
+        )}
         <button className="botao-sortear" onClick={() => { vibrar('toque'); setSorteando(true); }}>
           <span aria-hidden>🎲</span> Não sei o que jogar
         </button>
