@@ -1,0 +1,844 @@
+{
+ "enigmas": [
+  {
+   "id": "filme-1",
+   "categoria": "filme",
+   "emojis": "🦁👑",
+   "resposta": "O Rei Leão",
+   "dica": "Animação da Disney sobre um filhote que vai governar a savana."
+  },
+  {
+   "id": "filme-2",
+   "categoria": "filme",
+   "emojis": "❄️👸👸⛄",
+   "resposta": "Frozen",
+   "dica": "Duas irmãs, uma delas com poderes de gelo."
+  },
+  {
+   "id": "filme-3",
+   "categoria": "filme",
+   "emojis": "🐠🔍🌊",
+   "resposta": "Procurando Nemo",
+   "dica": "Um pai atravessa o oceano atrás do filho."
+  },
+  {
+   "id": "filme-4",
+   "categoria": "filme",
+   "emojis": "🕷️🧑🏙️",
+   "resposta": "Homem-Aranha",
+   "dica": "Super-herói que solta teia."
+  },
+  {
+   "id": "filme-5",
+   "categoria": "filme",
+   "emojis": "🦖🏝️🚙",
+   "resposta": "Jurassic Park",
+   "dica": "Um parque com dinossauros de verdade."
+  },
+  {
+   "id": "filme-6",
+   "categoria": "filme",
+   "emojis": "🚢🧊💔",
+   "resposta": "Titanic",
+   "dica": "Romance num navio que bate num iceberg."
+  },
+  {
+   "id": "filme-7",
+   "categoria": "filme",
+   "emojis": "🧙‍♂️💍🌋",
+   "resposta": "O Senhor dos Anéis",
+   "dica": "Um anel precisa ser destruído dentro de um vulcão."
+  },
+  {
+   "id": "filme-8",
+   "categoria": "filme",
+   "emojis": "👻🚫📞",
+   "resposta": "Os Caça-Fantasmas",
+   "dica": "Uma equipe que captura assombrações em Nova York."
+  },
+  {
+   "id": "filme-9",
+   "categoria": "filme",
+   "emojis": "🎈🏠👴",
+   "resposta": "Up: Altas Aventuras",
+   "dica": "Um senhor voa com a casa presa em balões."
+  },
+  {
+   "id": "filme-10",
+   "categoria": "filme",
+   "emojis": "🤠🚀🧸",
+   "resposta": "Toy Story",
+   "dica": "Brinquedos que ganham vida quando ninguém está vendo."
+  },
+  {
+   "id": "filme-11",
+   "categoria": "filme",
+   "emojis": "🐀👨‍🍳🇫🇷",
+   "resposta": "Ratatouille",
+   "dica": "Um ratinho que sonha ser chef em Paris."
+  },
+  {
+   "id": "filme-12",
+   "categoria": "filme",
+   "emojis": "🧜‍♀️🐚🦀",
+   "resposta": "A Pequena Sereia",
+   "dica": "Animação da Disney: ela troca a voz por um par de pernas."
+  },
+  {
+   "id": "filme-13",
+   "categoria": "filme",
+   "emojis": "🌹👸👹🏰",
+   "resposta": "A Bela e a Fera",
+   "dica": "Uma rosa encantada e um castelo amaldiçoado."
+  },
+  {
+   "id": "filme-14",
+   "categoria": "filme",
+   "emojis": "⭐⚔️🌌",
+   "resposta": "Star Wars",
+   "dica": "Sabres de luz numa galáxia muito, muito distante."
+  },
+  {
+   "id": "filme-15",
+   "categoria": "filme",
+   "emojis": "🦍🏙️✈️",
+   "resposta": "King Kong",
+   "dica": "Um gorila gigante no alto de um prédio."
+  },
+  {
+   "id": "filme-16",
+   "categoria": "filme",
+   "emojis": "👽📞🏠🚲",
+   "resposta": "E.T. – O Extraterrestre",
+   "dica": "Um alienígena que quer \"telefonar para casa\"."
+  },
+  {
+   "id": "filme-17",
+   "categoria": "filme",
+   "emojis": "🐼🥋🥟",
+   "resposta": "Kung Fu Panda",
+   "dica": "Um urso preto e branco que vira mestre das artes marciais."
+  },
+  {
+   "id": "filme-18",
+   "categoria": "filme",
+   "emojis": "🟢👹👸🐉",
+   "resposta": "Shrek",
+   "dica": "Um ogro verde salva uma princesa guardada por um dragão."
+  },
+  {
+   "id": "filme-19",
+   "categoria": "filme",
+   "emojis": "🍫🏭🎫",
+   "resposta": "A Fantástica Fábrica de Chocolate",
+   "dica": "Um bilhete dourado para visitar o mundo doce de Willy Wonka."
+  },
+  {
+   "id": "filme-20",
+   "categoria": "filme",
+   "emojis": "🦈🌊🏊",
+   "resposta": "Tubarão",
+   "dica": "Um peixe gigante assusta os banhistas de uma praia."
+  },
+  {
+   "id": "filme-21",
+   "categoria": "filme",
+   "emojis": "🐻🐍👦🌴",
+   "resposta": "Mogli, o Menino Lobo",
+   "dica": "Um garoto criado na selva por um urso e uma pantera."
+  },
+  {
+   "id": "filme-22",
+   "categoria": "filme",
+   "emojis": "🚗⚡🏁",
+   "resposta": "Carros",
+   "dica": "Corrida de veículos falantes com o Relâmpago McQueen."
+  },
+  {
+   "id": "filme-23",
+   "categoria": "filme",
+   "emojis": "😀😢😡😱🤢",
+   "resposta": "Divertida Mente",
+   "dica": "As emoções que moram na cabeça de uma menina."
+  },
+  {
+   "id": "filme-24",
+   "categoria": "filme",
+   "emojis": "🏠🧒🎄🚨",
+   "resposta": "Esqueceram de Mim",
+   "dica": "Um menino sozinho em casa no Natal enfrenta ladrões."
+  },
+  {
+   "id": "ditado-1",
+   "categoria": "ditado",
+   "emojis": "1️⃣🐦✋ > 2️⃣🐦✈️",
+   "resposta": "Mais vale um pássaro na mão do que dois voando",
+   "dica": "É melhor garantir o pouco do que arriscar por algo maior."
+  },
+  {
+   "id": "ditado-2",
+   "categoria": "ditado",
+   "emojis": "💧🪨🔁🕳️",
+   "resposta": "Água mole em pedra dura, tanto bate até que fura",
+   "dica": "Quem insiste consegue."
+  },
+  {
+   "id": "ditado-3",
+   "categoria": "ditado",
+   "emojis": "🚫🐶➡️🐱",
+   "resposta": "Quem não tem cão caça com gato",
+   "dica": "Dá para se virar com o que se tem."
+  },
+  {
+   "id": "ditado-4",
+   "categoria": "ditado",
+   "emojis": "🙏⏰🌅",
+   "resposta": "Deus ajuda quem cedo madruga",
+   "dica": "Acordar logo de manhã traz recompensa."
+  },
+  {
+   "id": "ditado-5",
+   "categoria": "ditado",
+   "emojis": "👄🐟😵",
+   "resposta": "Pela boca morre o peixe",
+   "dica": "Quem fala demais acaba se complicando."
+  },
+  {
+   "id": "ditado-6",
+   "categoria": "ditado",
+   "emojis": "🤐🚫🦟",
+   "resposta": "Em boca fechada não entra mosquito",
+   "dica": "Às vezes é melhor ficar calado."
+  },
+  {
+   "id": "ditado-7",
+   "categoria": "ditado",
+   "emojis": "🌾🌾🌾🐔",
+   "resposta": "De grão em grão, a galinha enche o papo",
+   "dica": "Aos poucos, se chega lá."
+  },
+  {
+   "id": "ditado-8",
+   "categoria": "ditado",
+   "emojis": "🐕🗣️🚫🦷",
+   "resposta": "Cão que ladra não morde",
+   "dica": "Quem ameaça demais costuma não fazer nada."
+  },
+  {
+   "id": "ditado-9",
+   "categoria": "ditado",
+   "emojis": "👀😊🚫❤️",
+   "resposta": "Quem vê cara não vê coração",
+   "dica": "A aparência engana."
+  },
+  {
+   "id": "ditado-10",
+   "categoria": "ditado",
+   "emojis": "🏠⚒️🍢🌳",
+   "resposta": "Casa de ferreiro, espeto de pau",
+   "dica": "Falta no lar justamente o que se faz para os outros."
+  },
+  {
+   "id": "ditado-11",
+   "categoria": "ditado",
+   "emojis": "🐟👶🐟",
+   "resposta": "Filho de peixe, peixinho é",
+   "dica": "As crianças puxam aos pais."
+  },
+  {
+   "id": "ditado-12",
+   "categoria": "ditado",
+   "emojis": "🕰️😅 > ❌",
+   "resposta": "Antes tarde do que nunca",
+   "dica": "Melhor atrasado do que não fazer."
+  },
+  {
+   "id": "ditado-13",
+   "categoria": "ditado",
+   "emojis": "🏃💨⚔️✨",
+   "resposta": "A pressa é inimiga da perfeição",
+   "dica": "Fazer correndo costuma dar errado."
+  },
+  {
+   "id": "ditado-14",
+   "categoria": "ditado",
+   "emojis": "1️⃣🐦🚫☀️",
+   "resposta": "Uma andorinha só não faz verão",
+   "dica": "Ninguém faz tudo sozinho."
+  },
+  {
+   "id": "ditado-15",
+   "categoria": "ditado",
+   "emojis": "🌱💨➡️⛈️",
+   "resposta": "Quem semeia vento colhe tempestade",
+   "dica": "Provocou encrenca? Vai receber encrenca."
+  },
+  {
+   "id": "ditado-16",
+   "categoria": "ditado",
+   "emojis": "👀➡️🙏",
+   "resposta": "Ver para crer",
+   "dica": "Só acredita vendo, como São Tomé."
+  },
+  {
+   "id": "ditado-17",
+   "categoria": "ditado",
+   "emojis": "🙈➡️💔🚫",
+   "resposta": "O que os olhos não veem, o coração não sente",
+   "dica": "Quem não sabe não sofre."
+  },
+  {
+   "id": "ditado-18",
+   "categoria": "ditado",
+   "emojis": "🐱🔥💧😨",
+   "resposta": "Gato escaldado tem medo de água fria",
+   "dica": "Depois de se dar mal, a pessoa fica receosa com tudo."
+  },
+  {
+   "id": "ditado-19",
+   "categoria": "ditado",
+   "emojis": "🐒🌳🐒🌳",
+   "resposta": "Cada macaco no seu galho",
+   "dica": "Ninguém deve se meter no lugar dos outros."
+  },
+  {
+   "id": "ditado-20",
+   "categoria": "ditado",
+   "emojis": "👄➡️🏛️🇮🇹",
+   "resposta": "Quem tem boca vai a Roma",
+   "dica": "Perguntando, se chega a qualquer lugar."
+  },
+  {
+   "id": "ditado-21",
+   "categoria": "ditado",
+   "emojis": "✨❌💰",
+   "resposta": "Nem tudo que reluz é ouro",
+   "dica": "Brilho não é garantia de valor."
+  },
+  {
+   "id": "ditado-22",
+   "categoria": "ditado",
+   "emojis": "⛈️➡️🌈☀️",
+   "resposta": "Depois da tempestade vem a bonança",
+   "dica": "Os tempos difíceis passam."
+  },
+  {
+   "id": "ditado-23",
+   "categoria": "ditado",
+   "emojis": "⚔️➡️⚔️🔁",
+   "resposta": "Quem com ferro fere, com ferro será ferido",
+   "dica": "O que vai, volta."
+  },
+  {
+   "id": "ditado-24",
+   "categoria": "ditado",
+   "emojis": "🤝➕💪",
+   "resposta": "A união faz a força",
+   "dica": "Juntos, somos mais fortes."
+  },
+  {
+   "id": "lugar-1",
+   "categoria": "lugar",
+   "emojis": "🗼🥐🎨",
+   "resposta": "Paris",
+   "dica": "A capital da França."
+  },
+  {
+   "id": "lugar-2",
+   "categoria": "lugar",
+   "emojis": "🗽🍎🚕",
+   "resposta": "Nova York",
+   "dica": "A cidade apelidada de \"Big Apple\"."
+  },
+  {
+   "id": "lugar-3",
+   "categoria": "lugar",
+   "emojis": "✝️🏖️🎉",
+   "resposta": "Rio de Janeiro",
+   "dica": "A cidade do Cristo Redentor e do Carnaval."
+  },
+  {
+   "id": "lugar-4",
+   "categoria": "lugar",
+   "emojis": "🏛️⚔️🍝",
+   "resposta": "Roma",
+   "dica": "A cidade do Coliseu e dos gladiadores."
+  },
+  {
+   "id": "lugar-5",
+   "categoria": "lugar",
+   "emojis": "🐨🦘🏄",
+   "resposta": "Austrália",
+   "dica": "País dos cangurus e dos coalas."
+  },
+  {
+   "id": "lugar-6",
+   "categoria": "lugar",
+   "emojis": "🍣🗻🌸",
+   "resposta": "Japão",
+   "dica": "O país do sushi e das cerejeiras."
+  },
+  {
+   "id": "lugar-7",
+   "categoria": "lugar",
+   "emojis": "🐼🧱🏮",
+   "resposta": "China",
+   "dica": "O país da Grande Muralha."
+  },
+  {
+   "id": "lugar-8",
+   "categoria": "lugar",
+   "emojis": "🐫🔺🔺🔺",
+   "resposta": "Egito",
+   "dica": "O país das pirâmides."
+  },
+  {
+   "id": "lugar-9",
+   "categoria": "lugar",
+   "emojis": "🌮🌵🎺",
+   "resposta": "México",
+   "dica": "O país dos tacos e dos mariachis."
+  },
+  {
+   "id": "lugar-10",
+   "categoria": "lugar",
+   "emojis": "💂☕🕰️",
+   "resposta": "Londres",
+   "dica": "A capital da Inglaterra, com o Big Ben."
+  },
+  {
+   "id": "lugar-11",
+   "categoria": "lugar",
+   "emojis": "🏔️🧀🍫⌚",
+   "resposta": "Suíça",
+   "dica": "País dos Alpes, do chocolate e dos relógios."
+  },
+  {
+   "id": "lugar-12",
+   "categoria": "lugar",
+   "emojis": "🦁🐘🦒🌅",
+   "resposta": "África",
+   "dica": "O continente dos safáris."
+  },
+  {
+   "id": "lugar-13",
+   "categoria": "lugar",
+   "emojis": "🦙🏔️🏛️",
+   "resposta": "Peru",
+   "dica": "O país de Machu Picchu."
+  },
+  {
+   "id": "lugar-14",
+   "categoria": "lugar",
+   "emojis": "💃🕺🥩🧉",
+   "resposta": "Argentina",
+   "dica": "O país do tango e do churrasco (asado)."
+  },
+  {
+   "id": "lugar-15",
+   "categoria": "lugar",
+   "emojis": "🏛️✈️🛸",
+   "resposta": "Brasília",
+   "dica": "A capital planejada, com formato de avião."
+  },
+  {
+   "id": "lugar-16",
+   "categoria": "lugar",
+   "emojis": "🐊🌳🌧️🦜",
+   "resposta": "Amazônia",
+   "dica": "A maior floresta tropical do mundo."
+  },
+  {
+   "id": "lugar-17",
+   "categoria": "lugar",
+   "emojis": "💦💦🌈🇧🇷🇦🇷",
+   "resposta": "Cataratas do Iguaçu",
+   "dica": "Quedas d'água na divisa entre dois países."
+  },
+  {
+   "id": "lugar-18",
+   "categoria": "lugar",
+   "emojis": "🎰🌃🃏",
+   "resposta": "Las Vegas",
+   "dica": "A cidade dos cassinos no deserto."
+  },
+  {
+   "id": "lugar-19",
+   "categoria": "lugar",
+   "emojis": "🏔️❄️🐧",
+   "resposta": "Antártida",
+   "dica": "O continente mais frio do planeta."
+  },
+  {
+   "id": "lugar-20",
+   "categoria": "lugar",
+   "emojis": "🌷🚲🧀",
+   "resposta": "Holanda",
+   "dica": "O país das tulipas, das bicicletas e dos moinhos."
+  },
+  {
+   "id": "lugar-21",
+   "categoria": "lugar",
+   "emojis": "🛶🌊🎭",
+   "resposta": "Veneza",
+   "dica": "A cidade italiana com canais no lugar de ruas."
+  },
+  {
+   "id": "lugar-22",
+   "categoria": "lugar",
+   "emojis": "🐂💃🥘",
+   "resposta": "Espanha",
+   "dica": "O país da paella e do flamenco."
+  },
+  {
+   "id": "lugar-23",
+   "categoria": "lugar",
+   "emojis": "🎢🏰🐭",
+   "resposta": "Disney",
+   "dica": "Os parques do Mickey."
+  },
+  {
+   "id": "lugar-24",
+   "categoria": "lugar",
+   "emojis": "🏙️🚗🚗🚗🍕",
+   "resposta": "São Paulo",
+   "dica": "A maior cidade do Brasil, com muito trânsito e pizza."
+  },
+  {
+   "id": "comida-1",
+   "categoria": "comida",
+   "emojis": "🐷⚫🍚🍊",
+   "resposta": "Feijoada",
+   "dica": "O prato de feijão-preto com carnes de porco."
+  },
+  {
+   "id": "comida-2",
+   "categoria": "comida",
+   "emojis": "🧀🍞⚪",
+   "resposta": "Pão de queijo",
+   "dica": "A bolinha mineira feita com polvilho."
+  },
+  {
+   "id": "comida-3",
+   "categoria": "comida",
+   "emojis": "🍫⚫🎉",
+   "resposta": "Brigadeiro",
+   "dica": "O docinho de chocolate das festas de aniversário."
+  },
+  {
+   "id": "comida-4",
+   "categoria": "comida",
+   "emojis": "🌽💥",
+   "resposta": "Pipoca",
+   "dica": "Milho que estoura na panela."
+  },
+  {
+   "id": "comida-5",
+   "categoria": "comida",
+   "emojis": "🐟🍚🥢",
+   "resposta": "Sushi",
+   "dica": "Arroz e peixe, comida japonesa."
+  },
+  {
+   "id": "comida-6",
+   "categoria": "comida",
+   "emojis": "🍔🍟🥤",
+   "resposta": "Hambúrguer",
+   "dica": "O sanduíche de carne com batata frita."
+  },
+  {
+   "id": "comida-7",
+   "categoria": "comida",
+   "emojis": "🥟🔥🧀",
+   "resposta": "Pastel",
+   "dica": "O lanche frito de feira."
+  },
+  {
+   "id": "comida-8",
+   "categoria": "comida",
+   "emojis": "🍕🇮🇹",
+   "resposta": "Pizza",
+   "dica": "A massa redonda com molho e queijo."
+  },
+  {
+   "id": "comida-9",
+   "categoria": "comida",
+   "emojis": "🥥🍬",
+   "resposta": "Cocada",
+   "dica": "O doce de coco."
+  },
+  {
+   "id": "comida-10",
+   "categoria": "comida",
+   "emojis": "🍌🍨🍒",
+   "resposta": "Banana split",
+   "dica": "Sorvete servido com uma fruta amarela cortada ao meio."
+  },
+  {
+   "id": "comida-11",
+   "categoria": "comida",
+   "emojis": "🥩🔥🍢",
+   "resposta": "Churrasco",
+   "dica": "Carne assada na brasa."
+  },
+  {
+   "id": "comida-12",
+   "categoria": "comida",
+   "emojis": "🐟🥥🌶️🍲",
+   "resposta": "Moqueca",
+   "dica": "O cozido de peixe com leite de coco e dendê."
+  },
+  {
+   "id": "comida-13",
+   "categoria": "comida",
+   "emojis": "🍤🌶️🔥🟠",
+   "resposta": "Acarajé",
+   "dica": "O bolinho baiano frito no dendê, com camarão."
+  },
+  {
+   "id": "comida-14",
+   "categoria": "comida",
+   "emojis": "🥚🥛🍬🍮",
+   "resposta": "Pudim",
+   "dica": "A sobremesa de leite condensado com calda."
+  },
+  {
+   "id": "comida-15",
+   "categoria": "comida",
+   "emojis": "🍓🍫",
+   "resposta": "Morango com chocolate",
+   "dica": "A fruta vermelha mergulhada numa cobertura doce e marrom."
+  },
+  {
+   "id": "comida-16",
+   "categoria": "comida",
+   "emojis": "🍞🧀🐷🔥",
+   "resposta": "Misto-quente",
+   "dica": "O sanduíche de pão, queijo e presunto na chapa."
+  },
+  {
+   "id": "comida-17",
+   "categoria": "comida",
+   "emojis": "🌽⚪🥛🎉",
+   "resposta": "Canjica",
+   "dica": "O doce de milho branco das festas juninas."
+  },
+  {
+   "id": "comida-18",
+   "categoria": "comida",
+   "emojis": "🍎❤️🍭",
+   "resposta": "Maçã do amor",
+   "dica": "A fruta coberta de calda vermelha das quermesses."
+  },
+  {
+   "id": "comida-19",
+   "categoria": "comida",
+   "emojis": "🥚🥚🍳🧀",
+   "resposta": "Omelete",
+   "dica": "Ovos batidos e fritos na frigideira."
+  },
+  {
+   "id": "comida-20",
+   "categoria": "comida",
+   "emojis": "🥖🧄🔥",
+   "resposta": "Pão de alho",
+   "dica": "O acompanhamento do churrasco."
+  },
+  {
+   "id": "comida-21",
+   "categoria": "comida",
+   "emojis": "🍅🥬🥒🥗",
+   "resposta": "Salada",
+   "dica": "Folhas e legumes, muitas vezes com tempero de azeite."
+  },
+  {
+   "id": "comida-22",
+   "categoria": "comida",
+   "emojis": "🥭🍌🍓🥛",
+   "resposta": "Vitamina",
+   "dica": "A bebida de frutas batidas com leite."
+  },
+  {
+   "id": "comida-23",
+   "categoria": "comida",
+   "emojis": "🎂🕯️🎉",
+   "resposta": "Bolo de aniversário",
+   "dica": "O doce com velinhas para soprar e cantar parabéns."
+  },
+  {
+   "id": "comida-24",
+   "categoria": "comida",
+   "emojis": "🌽🧈🧂",
+   "resposta": "Milho verde",
+   "dica": "A espiga cozida com manteiga e sal."
+  },
+  {
+   "id": "personagem-1",
+   "categoria": "personagem",
+   "emojis": "🐭👖🔴🧤",
+   "resposta": "Mickey Mouse",
+   "dica": "O ratinho mais famoso da Disney."
+  },
+  {
+   "id": "personagem-2",
+   "categoria": "personagem",
+   "emojis": "🦆😡🧢",
+   "resposta": "Pato Donald",
+   "dica": "O amigo do Mickey famoso pelo mau humor."
+  },
+  {
+   "id": "personagem-3",
+   "categoria": "personagem",
+   "emojis": "🎅🛷🦌",
+   "resposta": "Papai Noel",
+   "dica": "O bom velhinho do Natal."
+  },
+  {
+   "id": "personagem-4",
+   "categoria": "personagem",
+   "emojis": "🐰🥚🍫",
+   "resposta": "Coelhinho da Páscoa",
+   "dica": "Quem traz os ovos de chocolate."
+  },
+  {
+   "id": "personagem-5",
+   "categoria": "personagem",
+   "emojis": "🦇🦸‍♂️🌃",
+   "resposta": "Batman",
+   "dica": "O herói de Gotham City."
+  },
+  {
+   "id": "personagem-6",
+   "categoria": "personagem",
+   "emojis": "👦🧚🏴‍☠️🐊⏰",
+   "resposta": "Peter Pan",
+   "dica": "O menino que não queria crescer."
+  },
+  {
+   "id": "personagem-7",
+   "categoria": "personagem",
+   "emojis": "🍎👸💤🌲",
+   "resposta": "Branca de Neve",
+   "dica": "A princesa dos sete anões."
+  },
+  {
+   "id": "personagem-8",
+   "categoria": "personagem",
+   "emojis": "🐸👑💋",
+   "resposta": "O Príncipe Sapo",
+   "dica": "Um beijo desfaz o feitiço."
+  },
+  {
+   "id": "personagem-9",
+   "categoria": "personagem",
+   "emojis": "🎃👠👸🕛",
+   "resposta": "Cinderela",
+   "dica": "O encanto acaba à meia-noite."
+  },
+  {
+   "id": "personagem-10",
+   "categoria": "personagem",
+   "emojis": "👧🔴🧺🐺",
+   "resposta": "Chapeuzinho Vermelho",
+   "dica": "A menina que leva doces para a vovó."
+  },
+  {
+   "id": "personagem-11",
+   "categoria": "personagem",
+   "emojis": "🐷🐷🐷🐺🏠",
+   "resposta": "Os Três Porquinhos",
+   "dica": "O lobo assopra as casinhas."
+  },
+  {
+   "id": "personagem-12",
+   "categoria": "personagem",
+   "emojis": "🧙‍♂️⚡👓",
+   "resposta": "Harry Potter",
+   "dica": "O bruxo da cicatriz em forma de raio."
+  },
+  {
+   "id": "personagem-13",
+   "categoria": "personagem",
+   "emojis": "🤖🌱🌍",
+   "resposta": "WALL·E",
+   "dica": "O robozinho que limpa a Terra."
+  },
+  {
+   "id": "personagem-14",
+   "categoria": "personagem",
+   "emojis": "🧽🍍🌊",
+   "resposta": "Bob Esponja",
+   "dica": "Mora num abacaxi no fundo do mar."
+  },
+  {
+   "id": "personagem-15",
+   "categoria": "personagem",
+   "emojis": "🦸‍♂️💪🌍✈️",
+   "resposta": "Super-Homem",
+   "dica": "O herói que vem do planeta Krypton."
+  },
+  {
+   "id": "personagem-16",
+   "categoria": "personagem",
+   "emojis": "👧🐰⏰🃏",
+   "resposta": "Alice no País das Maravilhas",
+   "dica": "A menina que segue um coelho apressado."
+  },
+  {
+   "id": "personagem-17",
+   "categoria": "personagem",
+   "emojis": "🐻🍯🎈",
+   "resposta": "Ursinho Pooh",
+   "dica": "O urso de pelúcia amarelo que adora mel."
+  },
+  {
+   "id": "personagem-18",
+   "categoria": "personagem",
+   "emojis": "🤥👃📏",
+   "resposta": "Pinóquio",
+   "dica": "O nariz cresce a cada mentira."
+  },
+  {
+   "id": "personagem-19",
+   "categoria": "personagem",
+   "emojis": "👒🌽🐷🏡",
+   "resposta": "Chico Bento",
+   "dica": "O personagem caipira da Turma da Mônica."
+  },
+  {
+   "id": "personagem-20",
+   "categoria": "personagem",
+   "emojis": "👧🦷🐰👊",
+   "resposta": "Mônica",
+   "dica": "A dona do coelho Sansão."
+  },
+  {
+   "id": "personagem-21",
+   "categoria": "personagem",
+   "emojis": "👨‍🔧🍄🐢👸",
+   "resposta": "Mario",
+   "dica": "O encanador do videogame que salva a princesa."
+  },
+  {
+   "id": "personagem-22",
+   "categoria": "personagem",
+   "emojis": "🦔💨💍",
+   "resposta": "Sonic",
+   "dica": "O ouriço azul muito rápido."
+  },
+  {
+   "id": "personagem-23",
+   "categoria": "personagem",
+   "emojis": "🧔🔨⚡",
+   "resposta": "Thor",
+   "dica": "O deus do trovão com o martelo."
+  },
+  {
+   "id": "personagem-24",
+   "categoria": "personagem",
+   "emojis": "🧞‍♂️🕌🐒",
+   "resposta": "Aladdin",
+   "dica": "O jovem da lâmpada mágica."
+  }
+ ]
+}

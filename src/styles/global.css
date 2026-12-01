@@ -985,3 +985,27 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
 .barra-tempo.perigo i { background: linear-gradient(90deg, #fda4af, #e11d48); }
 .barra-tempo.perigo { animation: pulsar .4s infinite alternate; }
 .barra-tempo span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgba(0,0,0,.5); }
+
+/* ============================================================
+   Enigma de emojis
+   ============================================================ */
+.enigma-emojis {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; padding: 22px 14px; width: 100%;
+  font-size: 3.6rem; line-height: 1.1; border-radius: 28px;
+  background: var(--vidro); border: 1px solid var(--vidro-borda); box-shadow: var(--vidro-brilho), var(--sombra);
+}
+.enigma-emojis span { display: inline-block; animation: pular-emoji .55s cubic-bezier(.2,1.6,.4,1) both; filter: drop-shadow(0 8px 12px rgba(0,0,0,.35)); }
+@keyframes pular-emoji { from { opacity: 0; transform: translateY(24px) scale(.4) rotate(-15deg); } to { opacity: 1; transform: none; } }
+.enigma-emojis.pequeno { font-size: 2.8rem; padding: 10px; background: none; border: none; box-shadow: none; }
+.dica-enigma { text-align: center; }
+.dica-letras { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+.palavra-letras { display: inline-flex; gap: 3px; }
+.palavra-letras i {
+  font-style: normal; font-weight: 900; min-width: 22px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 7px; background: var(--vidro-claro); color: var(--texto-escuro);
+}
+.palavra-letras i.oculta { background: rgba(255,255,255,.16); border-bottom: 3px solid rgba(255,255,255,.6); }
+.resposta-enigma {
+  font-size: 1.7rem; font-weight: 900; text-align: center; line-height: 1.2; padding: 10px 18px; border-radius: 20px;
+  background: var(--vidro-claro); color: var(--texto-escuro); box-shadow: 0 14px 30px -12px rgba(139,92,246,.8);
+}

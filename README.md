@@ -72,6 +72,11 @@ Celular no meio da roda: o app sorteia uma letra e, a cada vez, uma categoria ("
 Responda antes da barra de tempo acabar; travou ou o grupo disse "não valeu", perde uma vida.
 O último que sobrar vence. 60 categorias, letras difíceis opcionais e tempo que fica mais rápido.
 
+### 🧩 Enigma de emojis
+Emojis que escondem um filme, um ditado popular, um lugar, uma comida ou um personagem (🦁👑 = O Rei Leão).
+Todo mundo chuta; dá para pedir uma dica em frase e depois as iniciais de cada palavra (cada dica vale
+menos pontos). Todos juntos (com recorde por perfil) ou em times. 120 enigmas.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -132,6 +137,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/games/quiz/` | Tudo do Quiz: regras, trilha (`Trilha.tsx`) e telas (perguntas em `src/data/quiz/perguntas.json`) |
 | `src/games/maisoumenos/` | Tudo do Mais ou menos (dados em `src/data/maisoumenos/dados.json`) |
 | `src/games/stop/` | Tudo do Stop relâmpago (categorias em `src/data/stop/categorias.json`) |
+| `src/games/emojis/` | Tudo do Enigma de emojis (enigmas em `src/data/emojis/enigmas.json`) |
 | `src/games/proibidas/` | Tudo do Palavras proibidas (cartas em `src/data/proibidas/cartas.json`) |
 | `src/lib/times.ts` + `src/components/TimesEditor.tsx` | Sistema de times (reaproveitável) |
 | `src/lib/baralho.ts` | Baralho de palavras (Quem sou eu?, Mímica) |

@@ -9,6 +9,15 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.27.0 — 01/12/2026 (Enigma de emojis)
+- 🧩 **Nova brincadeira: Enigma de emojis!** (2 a 15 pessoas)
+  - 120 enigmas em 5 categorias: filmes e desenhos, ditados populares, lugares, comidas e personagens.
+  - Os emojis entram "pulando"; todo mundo chuta em voz alta.
+  - 💡 Dicas: uma frase (vale 2 pontos) e depois as iniciais de cada palavra (vale 1); sem dica, 3 pontos.
+  - Todos juntos (com recorde por perfil) ou em times; tempo opcional (30 s, 60 s ou livre).
+  - Só emojis que existem há anos (aparecem certinho em celulares antigos).
+- 🧪 5 testes novos (um garante que nenhuma dica entrega a resposta) e 1 no navegador (26 no total).
+
 ## 0.26.0 — 01/12/2026 (Stop relâmpago)
 - 🔤 **Nova brincadeira: Stop relâmpago!** (2 a 15 pessoas)
   - Celular no meio da roda; a letra aparece "girando" e cada vez tem uma categoria nova.
