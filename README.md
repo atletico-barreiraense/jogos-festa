@@ -87,6 +87,15 @@ No app, a vibração usa a resposta tátil do sistema (funciona no modo silencio
 - **Código nativo:** `android/app/src/main/java/com/jogosdefesta/app/` (plugin `TatilPlugin`).
 - **Para testar no computador** (precisa do Android Studio): `npm run android` e abrir a pasta `android/`.
 
+## 🛍️ Play Store
+
+- **Pacote da loja (`.aab`):** gerado pelo GitHub a cada envio, assinado com a chave de envio
+  (segredos `PLAY_UPLOAD_KEYSTORE_BASE64` e `PLAY_UPLOAD_KEYSTORE_SENHA`). Baixe em
+  Actions → "Android (APK)" → Artifacts → `…-play-store`.
+- **Textos e imagens:** pasta `loja/` (`loja/TEXTOS.md`); para gerar as imagens de novo: `scripts/loja/capturas.cjs`.
+- **Passo a passo:** [`PUBLICAR.md`](PUBLICAR.md).
+- **Política de privacidade:** `public/privacidade.html`.
+
 ## 🌐 Publicação
 
 A cada envio para a branch `main`, o GitHub Actions gera a versão final e publica

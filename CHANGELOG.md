@@ -1,13 +1,27 @@
 # 📝 Histórico de versões
 
 Como funciona a numeração (`MAIOR.MENOR.CORREÇÃO`):
-- **0.x.0** — novidade grande (uma fase nova, um modo novo…)
-- **0.x.y** — correção ou ajuste pequeno
-- **1.0.0** — lançamento oficial
+- **1.0.0** — lançamento oficial (antes disso, versões 0.x.y de desenvolvimento)
+- **1.x.0** — novidade (uma brincadeira nova, um modo novo…)
+- **1.x.y** — correção ou ajuste pequeno
 
 A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajustes**.
 
 ---
+
+## 1.0.0 — 01/12/2026 (🎉 Lançamento oficial: pronto para a Play Store)
+- 📱 **Android 16:** o app Android agora usa o Capacitor 8 e mira o **Android 16 (API 36)**, como a
+  Play Store exige para apps novos. Funciona do Android 7 em diante.
+- 📦 **Pacote da Play Store (.aab):** o GitHub monta sozinho o pacote assinado com a chave de envio
+  (guardada nos segredos do GitHub, nunca no código). O APK das Releases continua existindo.
+- 🔒 **Política de privacidade** (`privacidade.html`): o app não coleta nem envia dados.
+- ℹ️ **"Sobre o app"** nos Ajustes: versão, privacidade e contato.
+- 🧹 **Revisão de conteúdo:** saíram as últimas referências a bebida alcoólica.
+- 🛍️ **Material da loja** (pasta `loja/`): textos, ícone, imagem de destaque e 8 capturas,
+  geradas pelo `scripts/loja/capturas.cjs`.
+- 📖 **`PUBLICAR.md`:** passo a passo para publicar no Play Console.
+- ⚠️ Quem instalou o APK do GitHub precisa desinstalar antes de instalar pela Play Store
+  (assinaturas diferentes). Use **Ajustes → Seus dados → Copiar backup** para não perder nada.
 
 ## 0.30.0 — 01/12/2026 (Polimento 2, etapas 3 e 4: mais conteúdo e "primeira vez")
 - 📚 **Mais conteúdo** (sem repetir nada do que já existia):

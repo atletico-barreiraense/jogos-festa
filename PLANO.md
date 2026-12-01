@@ -40,13 +40,15 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Polimento 2** (a partir da v0.28.0), em etapas: 1) tela inicial com filtros, favoritas e jogar de novo ✅;
   2) telas iguais ("Passe o celular", escolhas com ✓, Impostor com "Mais opções") ✅; 3) mais conteúdo ✅;
   4) resumo de "como jogar" na primeira vez ✅ (v0.30.0).
-- **Todas as brincadeiras planejadas estão prontas.** Próximo: testar com amigos, polir, e pensar
-  no lançamento 1.0 (Play Store: chave secreta, conta de desenvolvedor, página da loja).
+- **Todas as brincadeiras planejadas estão prontas.**
+- **Versão 1.0.0** (lançamento): Capacitor 8 / Android 16, pacote `.aab` assinado no GitHub,
+  política de privacidade, "Sobre o app", material da loja (`loja/`) e guia `PUBLICAR.md`.
+  Próximo: conta de desenvolvedor, teste fechado (12 pessoas, 14 dias) e produção.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões
-- Numeração `0.x.y` até o lançamento oficial (**1.0.0**). Novidade grande sobe o `x`;
-  correção pequena sobe o `y`. Histórico em `CHANGELOG.md`.
+- Desde a **1.0.0**: novidade grande sobe o do meio (1.1.0); correção pequena sobe o último (1.0.1);
+  mudança enorme sobe o primeiro (2.0.0). Antes era `0.x.y`. Histórico em `CHANGELOG.md`.
 - A cada publicação: aumentar `"version"` no `package.json` e anotar no `CHANGELOG.md`.
 
 ## 📌 Decisões
