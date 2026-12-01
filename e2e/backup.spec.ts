@@ -13,7 +13,7 @@ test('Backup: copiar, restaurar e apagar', async ({ browser }) => {
   const ctx1 = await browser.newContext(opcoes); const a = await ctx1.newPage();
   const erros=[]; a.on('pageerror', e=>erros.push(e.message));
   await a.goto('http://localhost:4173/');
-  await a.evaluate(()=>{ localStorage.clear();
+  await a.evaluate(()=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));
     localStorage.setItem('jogos-festa:jogadores', JSON.stringify([{nome:'Ana',emoji:'🦊',cor:'#ef476f'},{nome:'Bia',emoji:'🐼',cor:'#118ab2'},{nome:'Caio',emoji:'🐸',cor:'#06d6a0'}]));
     localStorage.setItem('jogos-festa:impostor:placar', JSON.stringify({Ana:5,Bia:2}));
     localStorage.setItem('jogos-festa:categorias-personalizadas', JSON.stringify([{id:'minha-x',nome:'Família',icone:'⭐',palavras:[{palavra:'Vovó'},{palavra:'Tio'},{palavra:'Prima'},{palavra:'Sítio'},{palavra:'Rex'}]}])); });

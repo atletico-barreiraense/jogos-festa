@@ -1,142 +1,214 @@
 {
-  "nome": "Animais",
-  "icone": "🐾",
-  "palavras": [
-    {
-      "palavra": "Cachorro",
-      "dica": "Fiel"
-    },
-    {
-      "palavra": "Gato",
-      "dica": "Independente"
-    },
-    {
-      "palavra": "Elefante",
-      "dica": "Tem boa memória"
-    },
-    {
-      "palavra": "Girafa",
-      "dica": "Vê tudo de cima"
-    },
-    {
-      "palavra": "Leão",
-      "dica": "Muita gente tem medo"
-    },
-    {
-      "palavra": "Macaco",
-      "dica": "Vive pulando"
-    },
-    {
-      "palavra": "Cavalo",
-      "dica": "Já foi meio de transporte"
-    },
-    {
-      "palavra": "Vaca",
-      "dica": "Mora no campo"
-    },
-    {
-      "palavra": "Galinha",
-      "dica": "Acorda cedo"
-    },
-    {
-      "palavra": "Pato",
-      "dica": "Anda engraçado"
-    },
-    {
-      "palavra": "Tubarão",
-      "dica": "Aparece em filme"
-    },
-    {
-      "palavra": "Golfinho",
-      "dica": "Muito esperto"
-    },
-    {
-      "palavra": "Baleia",
-      "dica": "Gigante"
-    },
-    {
-      "palavra": "Cobra",
-      "dica": "Não tem pernas"
-    },
-    {
-      "palavra": "Jacaré",
-      "dica": "Fica parado esperando"
-    },
-    {
-      "palavra": "Tartaruga",
-      "dica": "Não tem pressa"
-    },
-    {
-      "palavra": "Coelho",
-      "dica": "Associado a uma data"
-    },
-    {
-      "palavra": "Papagaio",
-      "dica": "Faz barulho"
-    },
-    {
-      "palavra": "Coruja",
-      "dica": "Fica acordada à noite"
-    },
-    {
-      "palavra": "Pinguim",
-      "dica": "Sempre bem-vestido"
-    },
-    {
-      "palavra": "Urso",
-      "dica": "Dorme muito"
-    },
-    {
-      "palavra": "Zebra",
-      "dica": "Tem estampa"
-    },
-    {
-      "palavra": "Formiga",
-      "dica": "Trabalha em equipe"
-    },
-    {
-      "palavra": "Abelha",
-      "dica": "Muito ocupada e organizada"
-    },
-    {
-      "palavra": "Borboleta",
-      "dica": "Muda de forma"
-    },
-    {
-      "palavra": "Sapo",
-      "dica": "Aparece depois da chuva"
-    },
-    {
-      "palavra": "Porco",
-      "dica": "Gosta de lama"
-    },
-    {
-      "palavra": "Ovelha",
-      "dica": "Ajuda a dormir"
-    },
-    {
-      "palavra": "Rato",
-      "dica": "Pequeno e rápido"
-    },
-    {
-      "palavra": "Canguru",
-      "dica": "Carrega coisas consigo"
-    },
-    {
-      "palavra": "Tigre",
-      "dica": "Listrado"
-    },
-    {
-      "palavra": "Polvo",
-      "dica": "Muito flexível"
-    },
-    {
-      "palavra": "Camelo",
-      "dica": "Aguenta muito"
-    },
-    {
-      "palavra": "Onça",
-      "dica": "Símbolo do Brasil"
-    }
-  ]
+ "nome": "Animais",
+ "icone": "🐾",
+ "palavras": [
+  {
+   "palavra": "Cachorro",
+   "dica": "Fiel"
+  },
+  {
+   "palavra": "Gato",
+   "dica": "Independente"
+  },
+  {
+   "palavra": "Elefante",
+   "dica": "Tem boa memória"
+  },
+  {
+   "palavra": "Girafa",
+   "dica": "Vê tudo de cima"
+  },
+  {
+   "palavra": "Leão",
+   "dica": "Muita gente tem medo"
+  },
+  {
+   "palavra": "Macaco",
+   "dica": "Vive pulando"
+  },
+  {
+   "palavra": "Cavalo",
+   "dica": "Já foi meio de transporte"
+  },
+  {
+   "palavra": "Vaca",
+   "dica": "Mora no campo"
+  },
+  {
+   "palavra": "Galinha",
+   "dica": "Acorda cedo"
+  },
+  {
+   "palavra": "Pato",
+   "dica": "Anda engraçado"
+  },
+  {
+   "palavra": "Tubarão",
+   "dica": "Aparece em filme"
+  },
+  {
+   "palavra": "Golfinho",
+   "dica": "Muito esperto"
+  },
+  {
+   "palavra": "Baleia",
+   "dica": "Gigante"
+  },
+  {
+   "palavra": "Cobra",
+   "dica": "Não tem pernas"
+  },
+  {
+   "palavra": "Jacaré",
+   "dica": "Fica parado esperando"
+  },
+  {
+   "palavra": "Tartaruga",
+   "dica": "Não tem pressa"
+  },
+  {
+   "palavra": "Coelho",
+   "dica": "Associado a uma data"
+  },
+  {
+   "palavra": "Papagaio",
+   "dica": "Faz barulho"
+  },
+  {
+   "palavra": "Coruja",
+   "dica": "Fica acordada à noite"
+  },
+  {
+   "palavra": "Pinguim",
+   "dica": "Sempre bem-vestido"
+  },
+  {
+   "palavra": "Urso",
+   "dica": "Dorme muito"
+  },
+  {
+   "palavra": "Zebra",
+   "dica": "Tem estampa"
+  },
+  {
+   "palavra": "Formiga",
+   "dica": "Trabalha em equipe"
+  },
+  {
+   "palavra": "Abelha",
+   "dica": "Muito ocupada e organizada"
+  },
+  {
+   "palavra": "Borboleta",
+   "dica": "Muda de forma"
+  },
+  {
+   "palavra": "Sapo",
+   "dica": "Aparece depois da chuva"
+  },
+  {
+   "palavra": "Porco",
+   "dica": "Gosta de lama"
+  },
+  {
+   "palavra": "Ovelha",
+   "dica": "Ajuda a dormir"
+  },
+  {
+   "palavra": "Rato",
+   "dica": "Pequeno e rápido"
+  },
+  {
+   "palavra": "Canguru",
+   "dica": "Carrega coisas consigo"
+  },
+  {
+   "palavra": "Tigre",
+   "dica": "Listrado"
+  },
+  {
+   "palavra": "Polvo",
+   "dica": "Muito flexível"
+  },
+  {
+   "palavra": "Camelo",
+   "dica": "Aguenta muito"
+  },
+  {
+   "palavra": "Onça",
+   "dica": "Símbolo do Brasil"
+  },
+  {
+   "palavra": "Lobo",
+   "dica": "Uiva para a lua"
+  },
+  {
+   "palavra": "Raposa",
+   "dica": "Muito esperta"
+  },
+  {
+   "palavra": "Esquilo",
+   "dica": "Guarda nozes"
+  },
+  {
+   "palavra": "Hipopótamo",
+   "dica": "Passa o dia na água"
+  },
+  {
+   "palavra": "Rinoceronte",
+   "dica": "Tem chifre no nariz"
+  },
+  {
+   "palavra": "Flamingo",
+   "dica": "Fica numa perna só"
+  },
+  {
+   "palavra": "Avestruz",
+   "dica": "Ave que não voa e corre muito"
+  },
+  {
+   "palavra": "Morcego",
+   "dica": "Dorme de cabeça para baixo"
+  },
+  {
+   "palavra": "Caracol",
+   "dica": "Leva a casa nas costas"
+  },
+  {
+   "palavra": "Joaninha",
+   "dica": "Tem pintinhas"
+  },
+  {
+   "palavra": "Aranha",
+   "dica": "Tece teias"
+  },
+  {
+   "palavra": "Pavão",
+   "dica": "Abre um leque colorido"
+  },
+  {
+   "palavra": "Tamanduá",
+   "dica": "Come formigas com a língua"
+  },
+  {
+   "palavra": "Bicho-preguiça",
+   "dica": "Bem devagar"
+  },
+  {
+   "palavra": "Arara",
+   "dica": "Colorida e barulhenta"
+  },
+  {
+   "palavra": "Capivara",
+   "dica": "Maior roedor do mundo"
+  },
+  {
+   "palavra": "Panda",
+   "dica": "Come bambu"
+  },
+  {
+   "palavra": "Lagartixa",
+   "dica": "Sobe pela parede"
+  }
+ ]
 }

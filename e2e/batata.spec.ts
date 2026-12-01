@@ -13,7 +13,7 @@ test('Batata quente', async ({ browser }) => {
   await p.addInitScript(()=>{ const r=Math.random; Math.random=()=> (window.__fila && window.__fila.length) ? window.__fila.shift() : r(); });
   await p.goto('http://localhost:4173/');
   const J = ['Ana','Bia','Caio'];
-  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
+  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
     localStorage.setItem('jogos-festa:batata:config', JSON.stringify({ modo:'mao', duracao:'curta', vidas:1 })); }, J);
   await p.reload();
   ok(await p.locator('.cartao-mini:has-text("Batata quente")').isVisible(), 'Batata quente aparece no menu');

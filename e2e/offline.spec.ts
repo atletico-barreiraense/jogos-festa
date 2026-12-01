@@ -11,7 +11,7 @@ test('Sem internet: todas as brincadeiras abrem', async ({ browser }) => {
   const ctx = await browser.newContext({ ...devices['Pixel 5'] });
   const p = await ctx.newPage();
   await p.goto('http://localhost:4173/');
-  await p.evaluate(async()=>{ await navigator.serviceWorker.ready; localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana','Bia','Caio','Duda','Edu'])); });
+  await p.evaluate(async()=>{ await navigator.serviceWorker.ready; localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana','Bia','Caio','Duda','Edu'])); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); });
   await p.reload(); await p.waitForTimeout(1500);
   await ctx.setOffline(true);
   await p.reload(); await p.waitForTimeout(800);

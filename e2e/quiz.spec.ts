@@ -36,7 +36,7 @@ test('Quiz: roleta, dificuldade, acerto, roubada e chegada', async ({ browser })
   const errs: string[] = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto('http://localhost:4173/');
   await p.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));
     localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana', 'Bia', 'Caio', 'Duda']));
     localStorage.setItem('jogos-festa:quiz:config', JSON.stringify({ modo: 'times', trilha: 10, tempo: 0, categorias: ['cinema', 'musica'] }));
   });

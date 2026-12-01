@@ -26,7 +26,7 @@ test('Mais ou menos: sequência, erro, vez de cada um, recorde e tempo', async (
   const errs: string[] = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto('http://localhost:4173/');
   await p.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));
     localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana', 'Bia']));
     localStorage.setItem('jogos-festa:maisoumenos:config', JSON.stringify({ rodadas: 1, tempo: 0, tipos: ['altura', 'ano', 'peso', 'area', 'rio', 'velocidade'] }));
   });

@@ -1,138 +1,210 @@
 {
-  "nome": "Escola",
-  "icone": "🏫",
-  "palavras": [
-    {
-      "palavra": "Lousa",
-      "dica": "Fica na frente da sala"
-    },
-    {
-      "palavra": "Caderno",
-      "dica": "Tem linhas"
-    },
-    {
-      "palavra": "Borracha",
-      "dica": "Corrige erros"
-    },
-    {
-      "palavra": "Estojo",
-      "dica": "Guarda pequenas coisas"
-    },
-    {
-      "palavra": "Recreio",
-      "dica": "Hora mais esperada"
-    },
-    {
-      "palavra": "Merenda",
-      "dica": "Hora de comer"
-    },
-    {
-      "palavra": "Prova",
-      "dica": "Dá frio na barriga"
-    },
-    {
-      "palavra": "Boletim",
-      "dica": "Mostra o resultado"
-    },
-    {
-      "palavra": "Diretor",
-      "dica": "Ninguém quer ser chamado na sala dele"
-    },
-    {
-      "palavra": "Uniforme",
-      "dica": "Todo mundo igual"
-    },
-    {
-      "palavra": "Formatura",
-      "dica": "Fim de uma fase"
-    },
-    {
-      "palavra": "Lição de casa",
-      "dica": "Leva para fazer depois"
-    },
-    {
-      "palavra": "Chamada",
-      "dica": "Começa a aula"
-    },
-    {
-      "palavra": "Quadra",
-      "dica": "Lugar de correr"
-    },
-    {
-      "palavra": "Cantina",
-      "dica": "Tem fila no intervalo"
-    },
-    {
-      "palavra": "Régua",
-      "dica": "Ajuda a fazer reto"
-    },
-    {
-      "palavra": "Calculadora",
-      "dica": "Proibida em algumas provas"
-    },
-    {
-      "palavra": "Mapa",
-      "dica": "Mostra o mundo"
-    },
-    {
-      "palavra": "Globo terrestre",
-      "dica": "Gira"
-    },
-    {
-      "palavra": "Apontador",
-      "dica": "Deixa afiado"
-    },
-    {
-      "palavra": "Cola",
-      "dica": "Pode grudar ou ajudar na prova"
-    },
-    {
-      "palavra": "Matemática",
-      "dica": "Muitos números"
-    },
-    {
-      "palavra": "Português",
-      "dica": "Regras de escrever"
-    },
-    {
-      "palavra": "História",
-      "dica": "Fala do passado"
-    },
-    {
-      "palavra": "Geografia",
-      "dica": "Fala de lugares"
-    },
-    {
-      "palavra": "Ciências",
-      "dica": "Experimentos"
-    },
-    {
-      "palavra": "Educação física",
-      "dica": "Suar na escola"
-    },
-    {
-      "palavra": "Feira de ciências",
-      "dica": "Vulcão de bicarbonato"
-    },
-    {
-      "palavra": "Excursão",
-      "dica": "Passeio com a turma"
-    },
-    {
-      "palavra": "Carteira",
-      "dica": "Onde se senta"
-    },
-    {
-      "palavra": "Sinal",
-      "dica": "Toca e todo mundo corre"
-    },
-    {
-      "palavra": "Agenda",
-      "dica": "Recados para os pais"
-    },
-    {
-      "palavra": "Colega",
-      "dica": "Senta do lado"
-    }
-  ]
+ "nome": "Escola",
+ "icone": "🏫",
+ "palavras": [
+  {
+   "palavra": "Lousa",
+   "dica": "Fica na frente da sala"
+  },
+  {
+   "palavra": "Caderno",
+   "dica": "Tem linhas"
+  },
+  {
+   "palavra": "Borracha",
+   "dica": "Corrige erros"
+  },
+  {
+   "palavra": "Estojo",
+   "dica": "Guarda pequenas coisas"
+  },
+  {
+   "palavra": "Recreio",
+   "dica": "Hora mais esperada"
+  },
+  {
+   "palavra": "Merenda",
+   "dica": "Hora de comer"
+  },
+  {
+   "palavra": "Prova",
+   "dica": "Dá frio na barriga"
+  },
+  {
+   "palavra": "Boletim",
+   "dica": "Mostra o resultado"
+  },
+  {
+   "palavra": "Diretor",
+   "dica": "Ninguém quer ser chamado na sala dele"
+  },
+  {
+   "palavra": "Uniforme",
+   "dica": "Todo mundo igual"
+  },
+  {
+   "palavra": "Formatura",
+   "dica": "Fim de uma fase"
+  },
+  {
+   "palavra": "Lição de casa",
+   "dica": "Leva para fazer depois"
+  },
+  {
+   "palavra": "Chamada",
+   "dica": "Começa a aula"
+  },
+  {
+   "palavra": "Quadra",
+   "dica": "Lugar de correr"
+  },
+  {
+   "palavra": "Cantina",
+   "dica": "Tem fila no intervalo"
+  },
+  {
+   "palavra": "Régua",
+   "dica": "Ajuda a fazer reto"
+  },
+  {
+   "palavra": "Calculadora",
+   "dica": "Proibida em algumas provas"
+  },
+  {
+   "palavra": "Mapa",
+   "dica": "Mostra o mundo"
+  },
+  {
+   "palavra": "Globo terrestre",
+   "dica": "Gira"
+  },
+  {
+   "palavra": "Apontador",
+   "dica": "Deixa afiado"
+  },
+  {
+   "palavra": "Cola",
+   "dica": "Pode grudar ou ajudar na prova"
+  },
+  {
+   "palavra": "Matemática",
+   "dica": "Muitos números"
+  },
+  {
+   "palavra": "Português",
+   "dica": "Regras de escrever"
+  },
+  {
+   "palavra": "História",
+   "dica": "Fala do passado"
+  },
+  {
+   "palavra": "Geografia",
+   "dica": "Fala de lugares"
+  },
+  {
+   "palavra": "Ciências",
+   "dica": "Experimentos"
+  },
+  {
+   "palavra": "Educação física",
+   "dica": "Suar na escola"
+  },
+  {
+   "palavra": "Feira de ciências",
+   "dica": "Vulcão de bicarbonato"
+  },
+  {
+   "palavra": "Excursão",
+   "dica": "Passeio com a turma"
+  },
+  {
+   "palavra": "Carteira",
+   "dica": "Onde se senta"
+  },
+  {
+   "palavra": "Sinal",
+   "dica": "Toca e todo mundo corre"
+  },
+  {
+   "palavra": "Agenda",
+   "dica": "Recados para os pais"
+  },
+  {
+   "palavra": "Colega",
+   "dica": "Senta do lado"
+  },
+  {
+   "palavra": "Sala de aula",
+   "dica": "Onde ficam as carteiras"
+  },
+  {
+   "palavra": "Giz",
+   "dica": "Escreve na lousa"
+  },
+  {
+   "palavra": "Caneta",
+   "dica": "Escreve de azul"
+  },
+  {
+   "palavra": "Dicionário",
+   "dica": "Tem o significado das palavras"
+  },
+  {
+   "palavra": "Laboratório",
+   "dica": "Experiências com jaleco"
+  },
+  {
+   "palavra": "Bilhete",
+   "dica": "Recado para os pais"
+  },
+  {
+   "palavra": "Inglês",
+   "dica": "Língua estrangeira"
+  },
+  {
+   "palavra": "Artes",
+   "dica": "Pintura e desenho"
+  },
+  {
+   "palavra": "Gincana",
+   "dica": "Competição entre turmas"
+  },
+  {
+   "palavra": "Redação",
+   "dica": "Texto com um tema"
+  },
+  {
+   "palavra": "Nota",
+   "dica": "Vai de zero a dez"
+  },
+  {
+   "palavra": "Férias",
+   "dica": "Tempo sem aula"
+  },
+  {
+   "palavra": "Fila",
+   "dica": "Formada antes de entrar"
+  },
+  {
+   "palavra": "Coordenador",
+   "dica": "Ajuda o diretor"
+  },
+  {
+   "palavra": "Lancheira",
+   "dica": "Leva o lanche"
+  },
+  {
+   "palavra": "Trabalho em grupo",
+   "dica": "Feito com os colegas"
+  },
+  {
+   "palavra": "Atestado",
+   "dica": "Justifica a falta"
+  },
+  {
+   "palavra": "Pátio",
+   "dica": "Onde se brinca no intervalo"
+  }
+ ]
 }

@@ -12,7 +12,7 @@ test('Impostor: todas as cartas com a mesma altura', async ({ browser }) => {
   const errs=[]; p.on('pageerror', e=>errs.push(e.message));
   await p.goto('http://localhost:4173/');
   async function alturas(nomes, config, rotulo) {
-    await p.evaluate(([nomes, config])=>{ localStorage.clear();
+    await p.evaluate(([nomes, config])=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));
       localStorage.setItem('jogos-festa:jogadores', JSON.stringify(nomes));
       localStorage.setItem('jogos-festa:impostor:config', JSON.stringify(config)); }, [nomes, config]);
     await p.reload(); await p.click('text=Impostor'); await p.click('text=Sortear e começar');

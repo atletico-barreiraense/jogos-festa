@@ -44,7 +44,7 @@ test('Cidade dorme: a cidade vence (votação aberta) e os lobisomens vencem (vo
 
   // ---------- Partida 1: 6 pessoas, configuração padrão, a cidade descobre o lobisomem ----------
   const J6 = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fer'];
-  await p.evaluate((J) => { localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J)); }, J6);
+  await p.evaluate((J) => { localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J)); }, J6);
   await p.reload();
   await p.click('.cartao-mini:has-text("Cidade dorme")');
   ok(await aparece(p.locator('.resumo-papeis:has-text("🐺 1")')), 'configuração: 1 lobisomem para 6 pessoas');

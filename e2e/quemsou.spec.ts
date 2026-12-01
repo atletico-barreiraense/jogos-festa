@@ -12,7 +12,7 @@ test('Quem sou eu?', async ({ browser }) => {
   const errs=[]; p.on('pageerror', e=>errs.push(e.message)); p.on('console', m=>{ if(m.type()==='error') errs.push(m.text()); });
   await p.goto('http://localhost:4173/');
   const J = ['Ana','Bia'];
-  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
+  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
     localStorage.setItem('jogos-festa:quemsou:config', JSON.stringify({ categorias:['animais'], tempo:10, rodadas:1 })); }, J);
   await p.reload();
   ok(await p.locator('.cartao-mini:has-text("Quem sou eu?")').isVisible(), 'Quem sou eu? aparece no menu (2 jogadores bastam)');

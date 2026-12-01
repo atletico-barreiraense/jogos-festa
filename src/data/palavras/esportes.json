@@ -1,134 +1,206 @@
 {
-  "nome": "Esportes",
-  "icone": "⚽",
-  "palavras": [
-    {
-      "palavra": "Futebol",
-      "dica": "Junta multidão no domingo"
-    },
-    {
-      "palavra": "Vôlei",
-      "dica": "Tem rede no meio"
-    },
-    {
-      "palavra": "Basquete",
-      "dica": "Precisa mirar alto"
-    },
-    {
-      "palavra": "Natação",
-      "dica": "Molha o cabelo"
-    },
-    {
-      "palavra": "Tênis",
-      "dica": "Jogo de ida e volta"
-    },
-    {
-      "palavra": "Boxe",
-      "dica": "Precisa de proteção nas mãos"
-    },
-    {
-      "palavra": "Judô",
-      "dica": "Tem faixa colorida"
-    },
-    {
-      "palavra": "Surfe",
-      "dica": "Espera a hora certa"
-    },
-    {
-      "palavra": "Skate",
-      "dica": "Muito comum na rua"
-    },
-    {
-      "palavra": "Corrida",
-      "dica": "Precisa de fôlego"
-    },
-    {
-      "palavra": "Ciclismo",
-      "dica": "Exige equilíbrio"
-    },
-    {
-      "palavra": "Handebol",
-      "dica": "Parece outro mais famoso"
-    },
-    {
-      "palavra": "Xadrez",
-      "dica": "Exige muita paciência"
-    },
-    {
-      "palavra": "Golfe",
-      "dica": "Gramado enorme e silêncio"
-    },
-    {
-      "palavra": "Ginástica",
-      "dica": "Muito flexível"
-    },
-    {
-      "palavra": "Atletismo",
-      "dica": "Tem várias provas"
-    },
-    {
-      "palavra": "Futsal",
-      "dica": "Quadra menor"
-    },
-    {
-      "palavra": "Capoeira",
-      "dica": "Tem música junto"
-    },
-    {
-      "palavra": "Karatê",
-      "dica": "Golpes com grito"
-    },
-    {
-      "palavra": "Hipismo",
-      "dica": "Precisa de um parceiro grande"
-    },
-    {
-      "palavra": "Esgrima",
-      "dica": "Usa máscara"
-    },
-    {
-      "palavra": "Remo",
-      "dica": "Trabalho em equipe na água"
-    },
-    {
-      "palavra": "Pingue-pongue",
-      "dica": "Mesa no meio"
-    },
-    {
-      "palavra": "Boliche",
-      "dica": "Barulho de derrubar"
-    },
-    {
-      "palavra": "Sinuca",
-      "dica": "Jogado no bar"
-    },
-    {
-      "palavra": "Fórmula 1",
-      "dica": "Barulho e velocidade"
-    },
-    {
-      "palavra": "Paraquedismo",
-      "dica": "Frio na barriga lá de cima"
-    },
-    {
-      "palavra": "Escalada",
-      "dica": "Para cima, sempre"
-    },
-    {
-      "palavra": "Patinação",
-      "dica": "Desliza"
-    },
-    {
-      "palavra": "Arco e flecha",
-      "dica": "Precisa de mira"
-    },
-    {
-      "palavra": "Mergulho",
-      "dica": "Prende a respiração"
-    },
-    {
-      "palavra": "Maratona",
-      "dica": "Muito, muito longa"
-    }
-  ]
+ "nome": "Esportes",
+ "icone": "⚽",
+ "palavras": [
+  {
+   "palavra": "Futebol",
+   "dica": "Junta multidão no domingo"
+  },
+  {
+   "palavra": "Vôlei",
+   "dica": "Tem rede no meio"
+  },
+  {
+   "palavra": "Basquete",
+   "dica": "Precisa mirar alto"
+  },
+  {
+   "palavra": "Natação",
+   "dica": "Molha o cabelo"
+  },
+  {
+   "palavra": "Tênis",
+   "dica": "Jogo de ida e volta"
+  },
+  {
+   "palavra": "Boxe",
+   "dica": "Precisa de proteção nas mãos"
+  },
+  {
+   "palavra": "Judô",
+   "dica": "Tem faixa colorida"
+  },
+  {
+   "palavra": "Surfe",
+   "dica": "Espera a hora certa"
+  },
+  {
+   "palavra": "Skate",
+   "dica": "Muito comum na rua"
+  },
+  {
+   "palavra": "Corrida",
+   "dica": "Precisa de fôlego"
+  },
+  {
+   "palavra": "Ciclismo",
+   "dica": "Exige equilíbrio"
+  },
+  {
+   "palavra": "Handebol",
+   "dica": "Parece outro mais famoso"
+  },
+  {
+   "palavra": "Xadrez",
+   "dica": "Exige muita paciência"
+  },
+  {
+   "palavra": "Golfe",
+   "dica": "Gramado enorme e silêncio"
+  },
+  {
+   "palavra": "Ginástica",
+   "dica": "Muito flexível"
+  },
+  {
+   "palavra": "Atletismo",
+   "dica": "Tem várias provas"
+  },
+  {
+   "palavra": "Futsal",
+   "dica": "Quadra menor"
+  },
+  {
+   "palavra": "Capoeira",
+   "dica": "Tem música junto"
+  },
+  {
+   "palavra": "Karatê",
+   "dica": "Golpes com grito"
+  },
+  {
+   "palavra": "Hipismo",
+   "dica": "Precisa de um parceiro grande"
+  },
+  {
+   "palavra": "Esgrima",
+   "dica": "Usa máscara"
+  },
+  {
+   "palavra": "Remo",
+   "dica": "Trabalho em equipe na água"
+  },
+  {
+   "palavra": "Pingue-pongue",
+   "dica": "Mesa no meio"
+  },
+  {
+   "palavra": "Boliche",
+   "dica": "Barulho de derrubar"
+  },
+  {
+   "palavra": "Sinuca",
+   "dica": "Jogado no bar"
+  },
+  {
+   "palavra": "Fórmula 1",
+   "dica": "Barulho e velocidade"
+  },
+  {
+   "palavra": "Paraquedismo",
+   "dica": "Frio na barriga lá de cima"
+  },
+  {
+   "palavra": "Escalada",
+   "dica": "Para cima, sempre"
+  },
+  {
+   "palavra": "Patinação",
+   "dica": "Desliza"
+  },
+  {
+   "palavra": "Arco e flecha",
+   "dica": "Precisa de mira"
+  },
+  {
+   "palavra": "Mergulho",
+   "dica": "Prende a respiração"
+  },
+  {
+   "palavra": "Maratona",
+   "dica": "Muito, muito longa"
+  },
+  {
+   "palavra": "Rúgbi",
+   "dica": "Bola oval"
+  },
+  {
+   "palavra": "Polo aquático",
+   "dica": "Gol na piscina"
+  },
+  {
+   "palavra": "Badminton",
+   "dica": "Raquete e peteca"
+  },
+  {
+   "palavra": "Futevôlei",
+   "dica": "Pé por cima da rede"
+  },
+  {
+   "palavra": "Beisebol",
+   "dica": "Taco e luva"
+  },
+  {
+   "palavra": "Hóquei",
+   "dica": "Taco e disco no gelo"
+  },
+  {
+   "palavra": "Taekwondo",
+   "dica": "Chutes altos coreanos"
+  },
+  {
+   "palavra": "Triatlo",
+   "dica": "Nadar, pedalar e correr"
+  },
+  {
+   "palavra": "Salto em distância",
+   "dica": "Pulo depois da corrida"
+  },
+  {
+   "palavra": "Lançamento de dardo",
+   "dica": "Arremesso de uma lança"
+  },
+  {
+   "palavra": "Canoagem",
+   "dica": "Remada no rio"
+  },
+  {
+   "palavra": "Kitesurfe",
+   "dica": "Prancha puxada por uma pipa"
+  },
+  {
+   "palavra": "Motocross",
+   "dica": "Moto na terra"
+  },
+  {
+   "palavra": "Queimada",
+   "dica": "Bola acerta e você sai"
+  },
+  {
+   "palavra": "Pega-pega",
+   "dica": "Corre para não ser pego"
+  },
+  {
+   "palavra": "Ioga",
+   "dica": "Posturas e respiração"
+  },
+  {
+   "palavra": "Sumô",
+   "dica": "Lutadores grandes no Japão"
+  },
+  {
+   "palavra": "Vôlei de praia",
+   "dica": "Dupla na areia"
+  }
+ ]
 }

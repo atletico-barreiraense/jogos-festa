@@ -11,7 +11,7 @@ test('Enigma de emojis: pontos com e sem dica, letras, recorde, times e tempo', 
   const errs: string[] = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto('http://localhost:4173/');
   await p.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));
     localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana', 'Bia', 'Caio', 'Duda']));
     localStorage.setItem('jogos-festa:emojis:config', JSON.stringify({ modo: 'juntos', rodadas: 2, tempo: 0, categorias: ['filme', 'ditado', 'lugar', 'comida', 'personagem'] }));
   });

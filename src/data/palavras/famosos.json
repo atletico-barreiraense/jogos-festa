@@ -1,138 +1,206 @@
 {
-  "nome": "Famosos",
-  "icone": "⭐",
-  "palavras": [
-    {
-      "palavra": "Pelé",
-      "dica": "Conhecido no mundo inteiro"
-    },
-    {
-      "palavra": "Neymar",
-      "dica": "Muito comentado"
-    },
-    {
-      "palavra": "Anitta",
-      "dica": "Faz sucesso lá fora"
-    },
-    {
-      "palavra": "Xuxa",
-      "dica": "Marcou uma geração"
-    },
-    {
-      "palavra": "Silvio Santos",
-      "dica": "Sempre sorrindo"
-    },
-    {
-      "palavra": "Ivete Sangalo",
-      "dica": "Muita energia"
-    },
-    {
-      "palavra": "Gisele Bündchen",
-      "dica": "Muito alta"
-    },
-    {
-      "palavra": "Ayrton Senna",
-      "dica": "Ídolo de domingo de manhã"
-    },
-    {
-      "palavra": "Roberto Carlos",
-      "dica": "Aparece no fim do ano"
-    },
-    {
-      "palavra": "Faustão",
-      "dica": "Fala muito"
-    },
-    {
-      "palavra": "Ronaldinho Gaúcho",
-      "dica": "Sorriso marcante"
-    },
-    {
-      "palavra": "Marta",
-      "dica": "Uma das melhores"
-    },
-    {
-      "palavra": "Gilberto Gil",
-      "dica": "Voz conhecida"
-    },
-    {
-      "palavra": "Fernanda Montenegro",
-      "dica": "Muito premiada"
-    },
-    {
-      "palavra": "Santos Dumont",
-      "dica": "Pioneiro"
-    },
-    {
-      "palavra": "Ana Maria Braga",
-      "dica": "Aparece de manhã"
-    },
-    {
-      "palavra": "Galvão Bueno",
-      "dica": "Voz de domingo"
-    },
-    {
-      "palavra": "Rebeca Andrade",
-      "dica": "Ganhou medalhas"
-    },
-    {
-      "palavra": "Whindersson Nunes",
-      "dica": "Faz rir na internet"
-    },
-    {
-      "palavra": "Luan Santana",
-      "dica": "Faz muita gente suspirar"
-    },
-    {
-      "palavra": "Michael Jackson",
-      "dica": "Ícone de outra época"
-    },
-    {
-      "palavra": "Albert Einstein",
-      "dica": "Cabelo marcante"
-    },
-    {
-      "palavra": "Lionel Messi",
-      "dica": "Baixinho genial"
-    },
-    {
-      "palavra": "Cristiano Ronaldo",
-      "dica": "Muito vaidoso"
-    },
-    {
-      "palavra": "Taylor Swift",
-      "dica": "Escreve sobre a vida"
-    },
-    {
-      "palavra": "Shakira",
-      "dica": "Canta em duas línguas"
-    },
-    {
-      "palavra": "Beyoncé",
-      "dica": "Rainha para muitos"
-    },
-    {
-      "palavra": "Charlie Chaplin",
-      "dica": "Não precisava falar"
-    },
-    {
-      "palavra": "Tiradentes",
-      "dica": "Tem feriado"
-    },
-    {
-      "palavra": "Ronaldo Fenômeno",
-      "dica": "Apelido forte"
-    },
-    {
-      "palavra": "Chaves",
-      "dica": "Programa repetido"
-    },
-    {
-      "palavra": "Papai Noel",
-      "dica": "Muito esperado pelas crianças"
-    },
-    {
-      "palavra": "Monteiro Lobato",
-      "dica": "Criou personagens"
-    }
-  ]
+ "nome": "Famosos",
+ "icone": "⭐",
+ "palavras": [
+  {
+   "palavra": "Pelé",
+   "dica": "Conhecido no mundo inteiro"
+  },
+  {
+   "palavra": "Neymar",
+   "dica": "Muito comentado"
+  },
+  {
+   "palavra": "Anitta",
+   "dica": "Faz sucesso lá fora"
+  },
+  {
+   "palavra": "Xuxa",
+   "dica": "Marcou uma geração"
+  },
+  {
+   "palavra": "Silvio Santos",
+   "dica": "Sempre sorrindo"
+  },
+  {
+   "palavra": "Ivete Sangalo",
+   "dica": "Muita energia"
+  },
+  {
+   "palavra": "Gisele Bündchen",
+   "dica": "Muito alta"
+  },
+  {
+   "palavra": "Ayrton Senna",
+   "dica": "Ídolo de domingo de manhã"
+  },
+  {
+   "palavra": "Roberto Carlos",
+   "dica": "Aparece no fim do ano"
+  },
+  {
+   "palavra": "Faustão",
+   "dica": "Fala muito"
+  },
+  {
+   "palavra": "Ronaldinho Gaúcho",
+   "dica": "Sorriso marcante"
+  },
+  {
+   "palavra": "Marta",
+   "dica": "Uma das melhores"
+  },
+  {
+   "palavra": "Gilberto Gil",
+   "dica": "Voz conhecida"
+  },
+  {
+   "palavra": "Fernanda Montenegro",
+   "dica": "Muito premiada"
+  },
+  {
+   "palavra": "Santos Dumont",
+   "dica": "Pioneiro"
+  },
+  {
+   "palavra": "Ana Maria Braga",
+   "dica": "Aparece de manhã"
+  },
+  {
+   "palavra": "Galvão Bueno",
+   "dica": "Voz de domingo"
+  },
+  {
+   "palavra": "Rebeca Andrade",
+   "dica": "Ganhou medalhas"
+  },
+  {
+   "palavra": "Whindersson Nunes",
+   "dica": "Faz rir na internet"
+  },
+  {
+   "palavra": "Luan Santana",
+   "dica": "Faz muita gente suspirar"
+  },
+  {
+   "palavra": "Michael Jackson",
+   "dica": "Ícone de outra época"
+  },
+  {
+   "palavra": "Albert Einstein",
+   "dica": "Cabelo marcante"
+  },
+  {
+   "palavra": "Lionel Messi",
+   "dica": "Baixinho genial"
+  },
+  {
+   "palavra": "Cristiano Ronaldo",
+   "dica": "Muito vaidoso"
+  },
+  {
+   "palavra": "Taylor Swift",
+   "dica": "Escreve sobre a vida"
+  },
+  {
+   "palavra": "Shakira",
+   "dica": "Canta em duas línguas"
+  },
+  {
+   "palavra": "Beyoncé",
+   "dica": "Rainha para muitos"
+  },
+  {
+   "palavra": "Charlie Chaplin",
+   "dica": "Não precisava falar"
+  },
+  {
+   "palavra": "Tiradentes",
+   "dica": "Tem feriado"
+  },
+  {
+   "palavra": "Ronaldo Fenômeno",
+   "dica": "Apelido forte"
+  },
+  {
+   "palavra": "Chaves",
+   "dica": "Programa repetido"
+  },
+  {
+   "palavra": "Papai Noel",
+   "dica": "Muito esperado pelas crianças"
+  },
+  {
+   "palavra": "Monteiro Lobato",
+   "dica": "Criou personagens"
+  },
+  {
+   "palavra": "Mauricio de Sousa",
+   "dica": "Criou a Mônica"
+  },
+  {
+   "palavra": "Tom Jobim",
+   "dica": "Garota de Ipanema"
+  },
+  {
+   "palavra": "Elis Regina",
+   "dica": "A Pimentinha"
+  },
+  {
+   "palavra": "Zico",
+   "dica": "Galinho de Quintino"
+  },
+  {
+   "palavra": "Tarsila do Amaral",
+   "dica": "Pintou o Abaporu"
+  },
+  {
+   "palavra": "Oscar Niemeyer",
+   "dica": "Arquiteto de Brasília"
+  },
+  {
+   "palavra": "Hebe Camargo",
+   "dica": "Rainha da TV que dizia \"que gracinha\""
+  },
+  {
+   "palavra": "Diego Maradona",
+   "dica": "Gol de mão em 1986"
+  },
+  {
+   "palavra": "Leonardo da Vinci",
+   "dica": "Pintou a Mona Lisa"
+  },
+  {
+   "palavra": "Mozart",
+   "dica": "Compositor criança prodígio"
+  },
+  {
+   "palavra": "Bob Marley",
+   "dica": "Rei do reggae"
+  },
+  {
+   "palavra": "Elvis Presley",
+   "dica": "Rei do rock"
+  },
+  {
+   "palavra": "Walt Disney",
+   "dica": "Criou o Mickey"
+  },
+  {
+   "palavra": "Pablo Picasso",
+   "dica": "Pintor do cubismo"
+  },
+  {
+   "palavra": "Isaac Newton",
+   "dica": "Maçã na cabeça"
+  },
+  {
+   "palavra": "Usain Bolt",
+   "dica": "Raio jamaicano"
+  },
+  {
+   "palavra": "Marie Curie",
+   "dica": "Ganhou dois prêmios Nobel"
+  }
+ ]
 }

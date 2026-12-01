@@ -32,6 +32,11 @@ import { renomearNaCidade } from './cidade/dados';
 export const JOGOS: FichaDoJogo[] = [
   {
     id: 'impostor',
+    comoJogar: [
+      "Cada um segura a carta e vê a palavra secreta. O impostor não sabe a palavra!",
+      "Na roda, cada um fala algo sobre a palavra, sem entregar demais.",
+      "Votem em quem parece ser o impostor!",
+    ],
     grupos: ['segredo', 'raciocinio'],
     cor: '#8b5cf6',
     nome: 'Impostor',
@@ -44,6 +49,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'batata',
+    comoJogar: [
+      "O app mostra um tema; quem está com o celular fala algo dele.",
+      "Falou? Passe o celular rapidinho para o próximo.",
+      "Quando a batata explodir, quem estiver com ela perde uma vida.",
+    ],
     grupos: ['rapida', 'rir'],
     cor: '#f97316',
     nome: 'Batata quente',
@@ -56,6 +66,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'quemsou',
+    comoJogar: [
+      "Coloque o celular na testa, com a tela virada para os amigos.",
+      "Os amigos dão dicas da palavra que aparece na tela.",
+      "Abaixe a cabeça quando acertar e levante para pular.",
+    ],
     grupos: ['rir', 'rapida'],
     cor: '#06b6d4',
     nome: 'Quem sou eu?',
@@ -68,6 +83,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'mimica',
+    comoJogar: [
+      "Separem-se em times; o app sorteia quem faz a mímica.",
+      "Só quem faz a mímica olha a tela. Nada de falar!",
+      "Cada palavra que o time adivinhar vale ponto.",
+    ],
     grupos: ['times', 'rir'],
     cor: '#ec4899',
     nome: 'Mímica',
@@ -80,6 +100,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'proibidas',
+    comoJogar: [
+      "Em times: quem explica vê uma palavra e 4 proibidas.",
+      "Explique a palavra para o seu time sem dizer as proibidas.",
+      "Alguém do outro time fiscaliza. Falou uma proibida? Perdeu a carta!",
+    ],
     grupos: ['times', 'raciocinio'],
     cor: '#f43f5e',
     nome: 'Palavras proibidas',
@@ -92,6 +117,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'provavel',
+    comoJogar: [
+      "O app mostra uma frase: \"Quem é mais provável de…\".",
+      "No 3, 2, 1, todo mundo aponta para alguém (ou vota em segredo).",
+      "Quem receber mais votos ganha o título!",
+    ],
     grupos: ['rir'],
     cor: '#10b981',
     nome: 'Quem é mais provável…',
@@ -102,6 +132,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'verdade',
+    comoJogar: [
+      "Gire a garrafa: ela aponta para alguém.",
+      "A pessoa escolhe verdade (responder) ou desafio (fazer).",
+      "Cumpriu, ganha ponto. Arregou, ganha uma galinha 🐔.",
+    ],
     grupos: ['rir'],
     cor: '#f59e0b',
     nome: 'Verdade ou desafio',
@@ -112,6 +147,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'cidade',
+    comoJogar: [
+      "Cada um recebe um papel secreto: lobisomem, vidente, anjo ou aldeia.",
+      "À noite, o celular passa por todos e cada um age escondido.",
+      "De dia, todos conversam e votam em quem parece lobisomem.",
+    ],
     grupos: ['segredo'],
     cor: '#6366f1',
     nome: 'Cidade dorme',
@@ -124,6 +164,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'telefone',
+    comoJogar: [
+      "Quem começa escreve uma frase.",
+      "O próximo desenha a frase; o seguinte adivinha o desenho, e assim vai.",
+      "No fim, vejam como a frase se transformou!",
+    ],
     grupos: ['rir'],
     cor: '#0ea5e9',
     nome: 'Telefone sem fio desenhado',
@@ -135,6 +180,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'termometro',
+    comoJogar: [
+      "Quem dá a dica vê sozinho onde está o alvo na escala.",
+      "Essa pessoa fala UMA dica que caia naquele ponto.",
+      "O grupo arrasta o ponteiro: quanto mais perto, mais pontos.",
+    ],
     grupos: ['times', 'raciocinio'],
     cor: '#f43f5e',
     nome: 'Termômetro',
@@ -146,6 +196,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'quiz',
+    comoJogar: [
+      "A roleta sorteia a categoria e o time escolhe a dificuldade.",
+      "Acertou, anda na trilha (1, 2 ou 3 casas). Errou, o próximo pode roubar.",
+      "Quem chegar primeiro ao fim da trilha vence!",
+    ],
     grupos: ['times', 'raciocinio'],
     cor: '#14b8a6',
     nome: 'Quiz',
@@ -157,6 +212,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'maisoumenos',
+    comoJogar: [
+      "Aparecem duas coisas e uma pergunta: qual é mais alto, mais pesado…",
+      "Toque na sua resposta. Acertou, vem outra dupla!",
+      "Errou, passa o celular. Vence quem acertar mais.",
+    ],
     grupos: ['raciocinio', 'rapida'],
     cor: '#eab308',
     nome: 'Mais ou menos',
@@ -168,6 +228,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'stop',
+    comoJogar: [
+      "Celular no meio da roda: o app sorteia uma letra.",
+      "Na sua vez, responda a categoria com aquela letra antes do tempo acabar.",
+      "Travou ou errou, perde uma vida. O último que sobrar vence!",
+    ],
     grupos: ['rapida', 'raciocinio'],
     cor: '#a855f7',
     nome: 'Stop relâmpago',
@@ -179,6 +244,11 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'emojis',
+    comoJogar: [
+      "Os emojis escondem um filme, ditado, lugar, comida ou personagem.",
+      "Todo mundo chuta em voz alta. Travou? Peça uma dica.",
+      "Sem dica vale 3 pontos; com dicas, vale menos.",
+    ],
     grupos: ['raciocinio', 'times'],
     cor: '#f59e0b',
     nome: 'Enigma de emojis',

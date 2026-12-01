@@ -12,7 +12,7 @@ test('Mímica e times', async ({ browser }) => {
   const errs=[]; p.on('pageerror', e=>errs.push(e.message)); p.on('console', m=>{ if(m.type()==='error') errs.push(m.text()); });
   await p.goto('http://localhost:4173/');
   const J = ['Ana','Bia','Caio','Duda'];
-  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
+  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
     localStorage.setItem('jogos-festa:mimica:config', JSON.stringify({ categorias:['animais'], tempo:10, rodadas:1 })); }, J);
   await p.reload();
   ok(await p.locator('.cartao-mini:has-text("Mímica")').isVisible(), 'Mímica aparece no menu');

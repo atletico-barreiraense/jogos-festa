@@ -12,9 +12,10 @@ export type Ajustes = {
   vibracao: boolean;
   revelar: 'segurar' | 'tocar';  // segurar o dedo ou tocar para ver o papel
   forcaVibracao: 'suave' | 'forte';
+  dicasPrimeiraVez: boolean;     // mostrar "como jogar" na primeira vez de cada brincadeira
 };
 
-const PADRAO: Ajustes = { som: true, vibracao: true, revelar: 'segurar', forcaVibracao: 'suave' };
+const PADRAO: Ajustes = { som: true, vibracao: true, revelar: 'segurar', forcaVibracao: 'suave', dicasPrimeiraVez: true };
 
 type ValorContexto = { ajustes: Ajustes; mudarAjustes: (parte: Partial<Ajustes>) => void };
 const Contexto = createContext<ValorContexto>({ ajustes: PADRAO, mudarAjustes: () => {} });

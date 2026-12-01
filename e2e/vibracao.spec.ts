@@ -18,9 +18,9 @@ test('Vibrações e ajustes', async ({ browser }) => {
   await p.addInitScript(()=>{ window.__vib=[]; navigator.vibrate = (x)=>{ window.__vib.push(JSON.stringify(x)); return true; }; });
   await p.goto('http://localhost:4173/');
   const J = ['Ana','Bia','Caio','Duda'];
-  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
+  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
     localStorage.setItem('jogos-festa:impostor:config', JSON.stringify({ tempoFala: 30 }));
-    localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ som:true, vibracao:true, revelar:'segurar', forcaVibracao:'suave' })); }, J);
+    localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false, som: true, vibracao:true, revelar:'segurar', forcaVibracao:'suave' })); }, J);
   await p.reload();
   const pegar = async (rotulo) => { const v = await p.evaluate(()=>{ const v=window.__vib; window.__vib=[]; return v; }); console.log(`   ${rotulo}: ${v.length ? v.join('  ') : '(nada)'}`); return v; };
 
@@ -54,7 +54,7 @@ test('Vibrações e ajustes', async ({ browser }) => {
   v = await pegar('tela final'); ok(v.includes('[80,50,80,50,80,50,250]'), 'vitória do grupo');
 
   // Força "forte": pulsos com o dobro da duração
-  await p.evaluate(()=>localStorage.setItem('jogos-festa:ajustes', JSON.stringify({som:true,vibracao:true,revelar:'segurar',forcaVibracao:'forte'})));
+  await p.evaluate(()=>localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false, som: true,vibracao:true,revelar:'segurar',forcaVibracao:'forte'})));
   await p.reload(); await p.click('text=Impostor'); await p.click('text=Sortear e começar'); await p.waitForTimeout(300);
   v = await pegar('forte (padrão)'); ok(v.includes('[120,90,120]'), 'força "Forte" dobra os pulsos');
   await p.goto('http://localhost:4173/');
@@ -66,7 +66,7 @@ test('Vibrações e ajustes', async ({ browser }) => {
   ok(await p.locator(`text=Versão ${VERSAO}`).isVisible(), `Ajustes mostram "Versão ${VERSAO}"`);
 
   // Desligando a vibração nos Ajustes, nada vibra
-  await p.evaluate(()=>localStorage.setItem('jogos-festa:ajustes', JSON.stringify({som:true,vibracao:false,revelar:'segurar'})));
+  await p.evaluate(()=>localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false, som: true,vibracao:false,revelar:'segurar'})));
   await p.reload(); await p.click('text=Impostor'); await p.click('text=Sortear e começar'); await p.waitForTimeout(300);
   v = await pegar('com vibração desligada'); ok(v.length===0, 'vibração desligada: nada vibra');
   expect(errs, 'erros na página').toEqual([]);

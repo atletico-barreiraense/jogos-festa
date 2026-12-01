@@ -13,7 +13,7 @@ test('Verdade ou desafio', async ({ browser }) => {
   await p.addInitScript(()=>{ const r=Math.random; Math.random=()=> (window.__fila && window.__fila.length) ? window.__fila.shift() : r(); });
   await p.goto('http://localhost:4173/');
   const J = ['Ana','Bia','Caio'];
-  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
+  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
     localStorage.setItem('jogos-festa:verdade:config', JSON.stringify({ nivel:'familia', rodadas:10 })); }, J);
   await p.reload();
   ok(await p.locator('.cartao-mini:has-text("Verdade ou desafio")').isVisible(), 'aparece no menu');

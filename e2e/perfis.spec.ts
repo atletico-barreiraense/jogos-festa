@@ -12,7 +12,7 @@ test('Perfis: criar, trocar, separar jogadores e placares, editar e apagar', asy
   await p.goto('http://localhost:4173/');
   // Quem já usava o app: jogadores e placar antigos
   await p.evaluate(() => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));
     localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana', 'Bia', 'Caio']));
     localStorage.setItem('jogos-festa:impostor:placar', JSON.stringify({ Ana: 3 }));
   });

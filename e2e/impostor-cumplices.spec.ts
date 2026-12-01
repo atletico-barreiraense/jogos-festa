@@ -12,7 +12,7 @@ test('Impostor: cúmplices', async ({ browser }) => {
   const errs=[]; p.on('pageerror', e=>errs.push(e.message));
   await p.goto('http://localhost:4173/');
   const J = ['Ana','Bia','Caio','Duda','Edu','Fer','Gabi'];
-  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J)); }, J);
+  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J)); }, J);
   await p.reload(); await p.click('text=Impostor');
   ok(await p.locator('.contador span').innerText()==='1', 'começa com 1 impostor');
   await p.locator('button.mais-opcoes').waitFor({ timeout: 5000 });
@@ -33,7 +33,7 @@ test('Impostor: cúmplices', async ({ browser }) => {
 
   // Caso cheio: 13 jogadores, 4 impostores, dica
   const J13 = ['Ana','Bia','Caio','Duda','Edu','Fer','Gabi','Hugo','Iara','João','Kika','Leo','Malu'];
-  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
+  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
     localStorage.setItem('jogos-festa:impostor:config', JSON.stringify({cumplices:true,numImpostores:4,dica:'palavra'})); }, J13);
   await p.reload(); await p.click('text=Impostor'); await p.click('text=Sortear e começar');
   for (const n of J13) {

@@ -1,138 +1,210 @@
 {
-  "nome": "Corpo humano",
-  "icone": "🫀",
-  "palavras": [
-    {
-      "palavra": "Coração",
-      "dica": "Bate sem parar"
-    },
-    {
-      "palavra": "Cérebro",
-      "dica": "Comanda tudo"
-    },
-    {
-      "palavra": "Pulmão",
-      "dica": "Gosta de ar puro"
-    },
-    {
-      "palavra": "Olho",
-      "dica": "Fica aberto quase o dia todo"
-    },
-    {
-      "palavra": "Nariz",
-      "dica": "Fica no meio"
-    },
-    {
-      "palavra": "Boca",
-      "dica": "Abre e fecha muito"
-    },
-    {
-      "palavra": "Orelha",
-      "dica": "Tem dos dois lados"
-    },
-    {
-      "palavra": "Mão",
-      "dica": "Cumprimenta"
-    },
-    {
-      "palavra": "Pé",
-      "dica": "Sustenta tudo"
-    },
-    {
-      "palavra": "Joelho",
-      "dica": "Dobra"
-    },
-    {
-      "palavra": "Cotovelo",
-      "dica": "Dói quando bate"
-    },
-    {
-      "palavra": "Umbigo",
-      "dica": "Lembrança de antes de nascer"
-    },
-    {
-      "palavra": "Dente",
-      "dica": "Precisa de cuidado diário"
-    },
-    {
-      "palavra": "Língua",
-      "dica": "Às vezes enrola"
-    },
-    {
-      "palavra": "Cabelo",
-      "dica": "Cresce sem parar"
-    },
-    {
-      "palavra": "Unha",
-      "dica": "Cortamos de vez em quando"
-    },
-    {
-      "palavra": "Barriga",
-      "dica": "Faz barulho às vezes"
-    },
-    {
-      "palavra": "Costas",
-      "dica": "Difícil de coçar"
-    },
-    {
-      "palavra": "Pescoço",
-      "dica": "Liga duas partes"
-    },
-    {
-      "palavra": "Ombro",
-      "dica": "Ajuda a carregar"
-    },
-    {
-      "palavra": "Estômago",
-      "dica": "Trabalha depois do almoço"
-    },
-    {
-      "palavra": "Osso",
-      "dica": "Dá sustentação"
-    },
-    {
-      "palavra": "Sangue",
-      "dica": "Corre por dentro"
-    },
-    {
-      "palavra": "Pele",
-      "dica": "Cobre tudo"
-    },
-    {
-      "palavra": "Dedo",
-      "dica": "Usamos para apontar"
-    },
-    {
-      "palavra": "Sobrancelha",
-      "dica": "Mostra emoção"
-    },
-    {
-      "palavra": "Bochecha",
-      "dica": "Fica vermelha"
-    },
-    {
-      "palavra": "Queixo",
-      "dica": "Lá embaixo do rosto"
-    },
-    {
-      "palavra": "Calcanhar",
-      "dica": "Fica atrás"
-    },
-    {
-      "palavra": "Fígado",
-      "dica": "Trabalha em silêncio"
-    },
-    {
-      "palavra": "Rim",
-      "dica": "Temos dois"
-    },
-    {
-      "palavra": "Músculo",
-      "dica": "Cresce com treino"
-    },
-    {
-      "palavra": "Cílios",
-      "dica": "Protegem"
-    }
-  ]
+ "nome": "Corpo humano",
+ "icone": "🫀",
+ "palavras": [
+  {
+   "palavra": "Coração",
+   "dica": "Bate sem parar"
+  },
+  {
+   "palavra": "Cérebro",
+   "dica": "Comanda tudo"
+  },
+  {
+   "palavra": "Pulmão",
+   "dica": "Gosta de ar puro"
+  },
+  {
+   "palavra": "Olho",
+   "dica": "Fica aberto quase o dia todo"
+  },
+  {
+   "palavra": "Nariz",
+   "dica": "Fica no meio"
+  },
+  {
+   "palavra": "Boca",
+   "dica": "Abre e fecha muito"
+  },
+  {
+   "palavra": "Orelha",
+   "dica": "Tem dos dois lados"
+  },
+  {
+   "palavra": "Mão",
+   "dica": "Cumprimenta"
+  },
+  {
+   "palavra": "Pé",
+   "dica": "Sustenta tudo"
+  },
+  {
+   "palavra": "Joelho",
+   "dica": "Dobra"
+  },
+  {
+   "palavra": "Cotovelo",
+   "dica": "Dói quando bate"
+  },
+  {
+   "palavra": "Umbigo",
+   "dica": "Lembrança de antes de nascer"
+  },
+  {
+   "palavra": "Dente",
+   "dica": "Precisa de cuidado diário"
+  },
+  {
+   "palavra": "Língua",
+   "dica": "Às vezes enrola"
+  },
+  {
+   "palavra": "Cabelo",
+   "dica": "Cresce sem parar"
+  },
+  {
+   "palavra": "Unha",
+   "dica": "Cortamos de vez em quando"
+  },
+  {
+   "palavra": "Barriga",
+   "dica": "Faz barulho às vezes"
+  },
+  {
+   "palavra": "Costas",
+   "dica": "Difícil de coçar"
+  },
+  {
+   "palavra": "Pescoço",
+   "dica": "Liga duas partes"
+  },
+  {
+   "palavra": "Ombro",
+   "dica": "Ajuda a carregar"
+  },
+  {
+   "palavra": "Estômago",
+   "dica": "Trabalha depois do almoço"
+  },
+  {
+   "palavra": "Osso",
+   "dica": "Dá sustentação"
+  },
+  {
+   "palavra": "Sangue",
+   "dica": "Corre por dentro"
+  },
+  {
+   "palavra": "Pele",
+   "dica": "Cobre tudo"
+  },
+  {
+   "palavra": "Dedo",
+   "dica": "Usamos para apontar"
+  },
+  {
+   "palavra": "Sobrancelha",
+   "dica": "Mostra emoção"
+  },
+  {
+   "palavra": "Bochecha",
+   "dica": "Fica vermelha"
+  },
+  {
+   "palavra": "Queixo",
+   "dica": "Lá embaixo do rosto"
+  },
+  {
+   "palavra": "Calcanhar",
+   "dica": "Fica atrás"
+  },
+  {
+   "palavra": "Fígado",
+   "dica": "Trabalha em silêncio"
+  },
+  {
+   "palavra": "Rim",
+   "dica": "Temos dois"
+  },
+  {
+   "palavra": "Músculo",
+   "dica": "Cresce com treino"
+  },
+  {
+   "palavra": "Cílios",
+   "dica": "Protegem"
+  },
+  {
+   "palavra": "Testa",
+   "dica": "Fica acima dos olhos"
+  },
+  {
+   "palavra": "Bigode",
+   "dica": "Fica acima da boca"
+  },
+  {
+   "palavra": "Barba",
+   "dica": "Cresce no rosto"
+  },
+  {
+   "palavra": "Tornozelo",
+   "dica": "Liga a perna ao pé"
+  },
+  {
+   "palavra": "Pulso",
+   "dica": "Onde se usa relógio"
+  },
+  {
+   "palavra": "Coxa",
+   "dica": "Parte de cima da perna"
+  },
+  {
+   "palavra": "Canela",
+   "dica": "Leva chute no futebol"
+  },
+  {
+   "palavra": "Quadril",
+   "dica": "Mexe muito na dança"
+  },
+  {
+   "palavra": "Peito",
+   "dica": "Onde fica o coração"
+  },
+  {
+   "palavra": "Nuca",
+   "dica": "Atrás da cabeça, lá embaixo"
+  },
+  {
+   "palavra": "Lábio",
+   "dica": "Usado no beijo"
+  },
+  {
+   "palavra": "Pálpebra",
+   "dica": "Fecha quando dormimos"
+  },
+  {
+   "palavra": "Garganta",
+   "dica": "Dói quando gripamos"
+  },
+  {
+   "palavra": "Esqueleto",
+   "dica": "Todos os ossos juntos"
+  },
+  {
+   "palavra": "Cintura",
+   "dica": "Onde vai o cinto"
+  },
+  {
+   "palavra": "Bumbum",
+   "dica": "Onde sentamos"
+  },
+  {
+   "palavra": "Axila",
+   "dica": "Embaixo do braço"
+  },
+  {
+   "palavra": "Polegar",
+   "dica": "Faz o sinal de joinha"
+  }
+ ]
 }

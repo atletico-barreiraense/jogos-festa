@@ -15,7 +15,7 @@ test('Impostor: modos (parecida, perguntas) e extras (palhaço, cúmplices, surp
   await p.goto('http://localhost:4173/');
 
   async function preparar(nomes, config) {
-    await p.evaluate(([nomes, config])=>{ localStorage.clear();
+    await p.evaluate(([nomes, config])=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));
       localStorage.setItem('jogos-festa:jogadores', JSON.stringify(nomes));
       localStorage.setItem('jogos-festa:impostor:config', JSON.stringify(config)); }, [nomes, config]);
     await p.reload(); await p.click('text=Impostor');

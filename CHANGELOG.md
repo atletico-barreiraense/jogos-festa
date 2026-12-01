@@ -9,6 +9,18 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.30.0 — 01/12/2026 (Polimento 2, etapas 3 e 4: mais conteúdo e "primeira vez")
+- 📚 **Mais conteúdo** (sem repetir nada do que já existia):
+  - Impostor, Mímica e Quem sou eu: **+196 palavras** (cada categoria passou de ~33 para ~50), todas com dica.
+  - Palavras proibidas: **+101 cartas** (de 126 para 227).
+  - Verdade ou desafio: **+115 cartas** (de 161 para 276), nos três níveis; nada de bebida,
+    nada perigoso, nada de mandar mensagem para fora da roda.
+  - Quem é mais provável: **+66 perguntas** (de 124 para 190).
+- 💡 **"Primeira vez?"**: ao abrir uma brincadeira pela primeira vez (em cada perfil), aparece
+  como jogar em 3 passos. Dá para desligar nos Ajustes ("Dicas de primeira vez"); ligar de novo
+  mostra todas outra vez.
+- 🧪 Teste novo no navegador para a "primeira vez" (28 no total).
+
 ## 0.29.0 — 01/12/2026 (Polimento 2, etapa 2: telas iguais em todo o app)
 - 📱 **"Passe o celular" igual em todas as brincadeiras:** um só componente (`PassarCelular`), com o
   avatar num anel colorido girando, o nome grande e o botão verde. Usado em 11 telas de 10 brincadeiras.

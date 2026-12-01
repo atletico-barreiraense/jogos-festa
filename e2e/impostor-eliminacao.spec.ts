@@ -13,7 +13,7 @@ test('Impostor: eliminação com 2+ impostores', async ({ browser }) => {
   await p.goto('http://localhost:4173/');
 
   async function novaPartida() {
-    await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
+    await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
       localStorage.setItem('jogos-festa:impostor:config', JSON.stringify({ numImpostores: 2 })); }, J);
     await p.reload(); await p.click('text=Impostor');
     await p.click('text=Sortear e começar');

@@ -31,7 +31,7 @@ test('Telefone sem fio: escrever, desenhar, adivinhar e revelar a corrente', asy
   await p.goto('http://localhost:4173/');
   const J = ['Ana', 'Bia', 'Caio', 'Duda'];
   await p.evaluate((J) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));
     localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
     localStorage.setItem('jogos-festa:telefone:config', JSON.stringify({ rodadas: 1, tempoDesenho: 0 }));
   }, J);

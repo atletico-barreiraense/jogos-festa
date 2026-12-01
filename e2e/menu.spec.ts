@@ -10,7 +10,7 @@ test('Tela inicial: filtros, favoritas e jogar de novo', async ({ browser }) => 
   const p = await browser.newPage({ ...devices['Pixel 5'] });
   const errs: string[] = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto('http://localhost:4173/');
-  await p.evaluate(() => { localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana', 'Bia', 'Caio', 'Duda'])); });
+  await p.evaluate(() => { localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana', 'Bia', 'Caio', 'Duda'])); });
   await p.reload();
   await aparece(p.locator('.cartao-mini').first());
   const todas = await p.locator('.cartao-mini').count();

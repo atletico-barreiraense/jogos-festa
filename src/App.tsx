@@ -7,7 +7,7 @@ import HomeScreen from './screens/HomeScreen';
 import PlayersScreen from './screens/PlayersScreen';
 import AjustesScreen from './screens/AjustesScreen';
 import { useSalvo } from './lib/useSalvo';
-import { AjustesProvider } from './lib/ajustes';
+import { AjustesProvider, useAjustes } from './lib/ajustes';
 import { tocar } from './lib/sons';
 import { useVoltar } from './lib/voltar';
 import type { FichaDoJogo } from './games/tipos';
@@ -19,6 +19,7 @@ import { apagarDadosDoPerfil, carregar, perfilAtivo, salvar, usarPerfil } from '
 import { registrarRecente } from './lib/menu';
 import { criarPerfil, editarPerfil, perfisValidos, PERFIS_PADRAO, removerPerfil, type Perfil } from './lib/perfis';
 import PerfisJanela from './components/PerfisJanela';
+import PrimeiraVez from './components/PrimeiraVez';
 
 // As telas possíveis. "jogo" leva junto qual brincadeira foi escolhida.
 type Tela =
@@ -93,6 +94,9 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
   const nomes = useMemo(() => jogadores.map((j) => j.nome), [jogadores]);
   const [tela, setTela] = useState<Tela>(comecarNosJogadores ? { nome: 'jogadores' } : { nome: 'inicio' });
   const [verPerfis, setVerPerfis] = useState(false);
+  const { ajustes, mudarAjustes } = useAjustes();
+  // Brincadeiras que este perfil já abriu (para mostrar "como jogar" só na primeira vez)
+  const [vistas, setVistas] = useSalvo<string[]>('menu:tutoriais', []);
   const irParaInicio = () => setTela({ nome: 'inicio' });
 
   // Botão voltar do celular nas telas simples. (Os jogos cuidam do próprio voltar.)
@@ -179,6 +183,14 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
             <tela.jogo.Componente jogadores={nomes} aoSair={irParaInicio} />
           </Suspense>
         </ProtecaoErro>
+      )}
+
+      {tela.nome === 'jogo' && ajustes.dicasPrimeiraVez && tela.jogo.comoJogar && !vistas.includes(tela.jogo.id) && (
+        <PrimeiraVez
+          jogo={tela.jogo}
+          aoFechar={() => setVistas([...vistas, tela.jogo.id])}
+          aoDesligarDicas={() => { setVistas([...vistas, tela.jogo.id]); mudarAjustes({ dicasPrimeiraVez: false }); }}
+        />
       )}
     </main>
     </JogadoresProvider>

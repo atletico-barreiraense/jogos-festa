@@ -1,138 +1,210 @@
 {
-  "nome": "Profissões",
-  "icone": "👷",
-  "palavras": [
-    {
-      "palavra": "Médico",
-      "dica": "Trabalha de branco"
-    },
-    {
-      "palavra": "Professor",
-      "dica": "Fala para muita gente"
-    },
-    {
-      "palavra": "Dentista",
-      "dica": "Trabalha de perto"
-    },
-    {
-      "palavra": "Bombeiro",
-      "dica": "Sempre de prontidão"
-    },
-    {
-      "palavra": "Policial",
-      "dica": "Usa uniforme"
-    },
-    {
-      "palavra": "Cozinheiro",
-      "dica": "Trabalha no calor"
-    },
-    {
-      "palavra": "Motorista",
-      "dica": "Passa o dia sentado"
-    },
-    {
-      "palavra": "Piloto de avião",
-      "dica": "Trabalha lá em cima"
-    },
-    {
-      "palavra": "Advogado",
-      "dica": "Fala bem"
-    },
-    {
-      "palavra": "Pedreiro",
-      "dica": "Trabalho pesado"
-    },
-    {
-      "palavra": "Cabeleireiro",
-      "dica": "Ouve muita conversa"
-    },
-    {
-      "palavra": "Veterinário",
-      "dica": "Atende quem não fala"
-    },
-    {
-      "palavra": "Jogador de futebol",
-      "dica": "Muita criança sonha em ser"
-    },
-    {
-      "palavra": "Cantor",
-      "dica": "Às vezes sai em turnê"
-    },
-    {
-      "palavra": "Ator",
-      "dica": "Finge muito bem"
-    },
-    {
-      "palavra": "Jornalista",
-      "dica": "Sempre atrás de novidade"
-    },
-    {
-      "palavra": "Programador",
-      "dica": "Passa o dia no computador"
-    },
-    {
-      "palavra": "Garçom",
-      "dica": "Anda de lá para cá"
-    },
-    {
-      "palavra": "Carteiro",
-      "dica": "Conhece a vizinhança"
-    },
-    {
-      "palavra": "Padeiro",
-      "dica": "Acorda cedinho"
-    },
-    {
-      "palavra": "Astronauta",
-      "dica": "Trabalho raro"
-    },
-    {
-      "palavra": "Enfermeiro",
-      "dica": "Cuida dos outros"
-    },
-    {
-      "palavra": "Fotógrafo",
-      "dica": "Pede para sorrir"
-    },
-    {
-      "palavra": "Palhaço",
-      "dica": "Faz rir"
-    },
-    {
-      "palavra": "Mecânico",
-      "dica": "Fica com as mãos sujas"
-    },
-    {
-      "palavra": "Eletricista",
-      "dica": "Precisa de cuidado"
-    },
-    {
-      "palavra": "Juiz",
-      "dica": "Toma decisões"
-    },
-    {
-      "palavra": "Agricultor",
-      "dica": "Depende do tempo"
-    },
-    {
-      "palavra": "Pintor",
-      "dica": "Faz uma sujeira bonita"
-    },
-    {
-      "palavra": "Faxineiro",
-      "dica": "Deixa tudo arrumado"
-    },
-    {
-      "palavra": "Mágico",
-      "dica": "Esconde segredos"
-    },
-    {
-      "palavra": "Salva-vidas",
-      "dica": "Fica de olho"
-    },
-    {
-      "palavra": "Detetive",
-      "dica": "Faz muitas perguntas"
-    }
-  ]
+ "nome": "Profissões",
+ "icone": "👷",
+ "palavras": [
+  {
+   "palavra": "Médico",
+   "dica": "Trabalha de branco"
+  },
+  {
+   "palavra": "Professor",
+   "dica": "Fala para muita gente"
+  },
+  {
+   "palavra": "Dentista",
+   "dica": "Trabalha de perto"
+  },
+  {
+   "palavra": "Bombeiro",
+   "dica": "Sempre de prontidão"
+  },
+  {
+   "palavra": "Policial",
+   "dica": "Usa uniforme"
+  },
+  {
+   "palavra": "Cozinheiro",
+   "dica": "Trabalha no calor"
+  },
+  {
+   "palavra": "Motorista",
+   "dica": "Passa o dia sentado"
+  },
+  {
+   "palavra": "Piloto de avião",
+   "dica": "Trabalha lá em cima"
+  },
+  {
+   "palavra": "Advogado",
+   "dica": "Fala bem"
+  },
+  {
+   "palavra": "Pedreiro",
+   "dica": "Trabalho pesado"
+  },
+  {
+   "palavra": "Cabeleireiro",
+   "dica": "Ouve muita conversa"
+  },
+  {
+   "palavra": "Veterinário",
+   "dica": "Atende quem não fala"
+  },
+  {
+   "palavra": "Jogador de futebol",
+   "dica": "Muita criança sonha em ser"
+  },
+  {
+   "palavra": "Cantor",
+   "dica": "Às vezes sai em turnê"
+  },
+  {
+   "palavra": "Ator",
+   "dica": "Finge muito bem"
+  },
+  {
+   "palavra": "Jornalista",
+   "dica": "Sempre atrás de novidade"
+  },
+  {
+   "palavra": "Programador",
+   "dica": "Passa o dia no computador"
+  },
+  {
+   "palavra": "Garçom",
+   "dica": "Anda de lá para cá"
+  },
+  {
+   "palavra": "Carteiro",
+   "dica": "Conhece a vizinhança"
+  },
+  {
+   "palavra": "Padeiro",
+   "dica": "Acorda cedinho"
+  },
+  {
+   "palavra": "Astronauta",
+   "dica": "Trabalho raro"
+  },
+  {
+   "palavra": "Enfermeiro",
+   "dica": "Cuida dos outros"
+  },
+  {
+   "palavra": "Fotógrafo",
+   "dica": "Pede para sorrir"
+  },
+  {
+   "palavra": "Palhaço",
+   "dica": "Faz rir"
+  },
+  {
+   "palavra": "Mecânico",
+   "dica": "Fica com as mãos sujas"
+  },
+  {
+   "palavra": "Eletricista",
+   "dica": "Precisa de cuidado"
+  },
+  {
+   "palavra": "Juiz",
+   "dica": "Toma decisões"
+  },
+  {
+   "palavra": "Agricultor",
+   "dica": "Depende do tempo"
+  },
+  {
+   "palavra": "Pintor",
+   "dica": "Faz uma sujeira bonita"
+  },
+  {
+   "palavra": "Faxineiro",
+   "dica": "Deixa tudo arrumado"
+  },
+  {
+   "palavra": "Mágico",
+   "dica": "Esconde segredos"
+  },
+  {
+   "palavra": "Salva-vidas",
+   "dica": "Fica de olho"
+  },
+  {
+   "palavra": "Detetive",
+   "dica": "Faz muitas perguntas"
+  },
+  {
+   "palavra": "Arquiteto",
+   "dica": "Desenha casas"
+  },
+  {
+   "palavra": "Engenheiro",
+   "dica": "Calcula pontes"
+  },
+  {
+   "palavra": "Psicólogo",
+   "dica": "Escuta os problemas"
+  },
+  {
+   "palavra": "Costureiro",
+   "dica": "Linha e agulha"
+  },
+  {
+   "palavra": "Pescador",
+   "dica": "Vara e anzol"
+  },
+  {
+   "palavra": "Marceneiro",
+   "dica": "Trabalha com madeira"
+  },
+  {
+   "palavra": "Farmacêutico",
+   "dica": "Entrega remédios"
+  },
+  {
+   "palavra": "Bibliotecário",
+   "dica": "Cuida dos livros"
+  },
+  {
+   "palavra": "Taxista",
+   "dica": "Leva passageiros de carro"
+  },
+  {
+   "palavra": "Jardineiro",
+   "dica": "Cuida das plantas"
+  },
+  {
+   "palavra": "Encanador",
+   "dica": "Conserta vazamentos"
+  },
+  {
+   "palavra": "Cientista",
+   "dica": "Faz experiências"
+  },
+  {
+   "palavra": "Youtuber",
+   "dica": "Grava vídeos para a internet"
+  },
+  {
+   "palavra": "Comissário de bordo",
+   "dica": "Serve no avião"
+  },
+  {
+   "palavra": "Açougueiro",
+   "dica": "Corta carnes"
+  },
+  {
+   "palavra": "Sorveteiro",
+   "dica": "Vende picolé"
+  },
+  {
+   "palavra": "Personal trainer",
+   "dica": "Treino na academia"
+  },
+  {
+   "palavra": "Guia turístico",
+   "dica": "Mostra a cidade"
+  }
+ ]
 }

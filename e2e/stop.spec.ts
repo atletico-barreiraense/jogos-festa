@@ -20,7 +20,7 @@ test('Stop relâmpago: valeu, trocar, não valeu, tempo e o último que sobra', 
   await p.goto('http://localhost:4173/');
   const J = ['Ana', 'Bia', 'Caio'];
   await p.evaluate((J) => {
-    localStorage.clear();
+    localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));
     localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
     localStorage.setItem('jogos-festa:stop:config', JSON.stringify({ tempo: 3, vidas: 1, acelerar: false, dificeis: false }));
   }, J);

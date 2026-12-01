@@ -12,7 +12,7 @@ test('Jogadores: lista antiga, avatares, editar, organizar e histórico', async 
   const errs=[]; p.on('pageerror', e=>errs.push(e.message)); p.on('console', m=>{ if(m.type()==='error') errs.push(m.text()); });
   await p.goto('http://localhost:4173/');
   // Simula o celular com dados da versão antiga
-  await p.evaluate(()=>{localStorage.clear();
+  await p.evaluate(()=>{localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));
     localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana','Bia','Caio','Duda']));
     localStorage.setItem('jogos-festa:impostor:placar', JSON.stringify({Ana:3,Bia:1}));});
   await p.reload(); await p.waitForTimeout(400);

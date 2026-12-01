@@ -12,7 +12,7 @@ test('Quem é mais provável…', async ({ browser }) => {
   const errs=[]; p.on('pageerror', e=>errs.push(e.message)); p.on('console', m=>{ if(m.type()==='error') errs.push(m.text()); });
   await p.goto('http://localhost:4173/');
   const J = ['Ana','Bia','Caio'];
-  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
+  await p.evaluate((J)=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
     localStorage.setItem('jogos-festa:provavel:config', JSON.stringify({ modo:'apontar', apimentado:false, quantidade:3 })); }, J);
   await p.reload();
   ok(await p.locator('.cartao-mini:has-text("Quem é mais provável")').isVisible(), 'aparece no menu');

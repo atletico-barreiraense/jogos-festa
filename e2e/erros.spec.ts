@@ -15,7 +15,7 @@ test('Tela de erro e dados corrompidos', async ({ browser }) => {
   // o arquivo da Batata quente "não chega"
   await p.route(/BatataGame-.*\.js$/, r => r.abort());
   await p.goto('http://localhost:4173/');
-  await p.evaluate(()=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana','Bia','Caio']));
+  await p.evaluate(()=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana','Bia','Caio']));
     // dado corrompido: o placar do Impostor virou "null"
     localStorage.setItem('jogos-festa:impostor:placar', 'null'); });
   await p.reload(); await p.waitForTimeout(800);

@@ -38,8 +38,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Stop relâmpago** (v0.26.0): letra + categoria, barra de tempo, vidas; celular no meio da roda.
 - **Enigma de emojis** (v0.27.0): 120 enigmas, dicas que valem menos pontos; juntos ou times.
 - **Polimento 2** (a partir da v0.28.0), em etapas: 1) tela inicial com filtros, favoritas e jogar de novo ✅;
-  2) telas iguais ("Passe o celular", escolhas com ✓, Impostor com "Mais opções") ✅; 3) mais conteúdo;
-  4) resumo de "como jogar" na primeira vez.
+  2) telas iguais ("Passe o celular", escolhas com ✓, Impostor com "Mais opções") ✅; 3) mais conteúdo ✅;
+  4) resumo de "como jogar" na primeira vez ✅ (v0.30.0).
 - **Todas as brincadeiras planejadas estão prontas.** Próximo: testar com amigos, polir, e pensar
   no lançamento 1.0 (Play Store: chave secreta, conta de desenvolvedor, página da loja).
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).

@@ -1,134 +1,206 @@
 {
-  "nome": "Comida",
-  "icone": "🍕",
-  "palavras": [
-    {
-      "palavra": "Pizza",
-      "dica": "Costuma ser dividida"
-    },
-    {
-      "palavra": "Feijoada",
-      "dica": "Tem dia certo na semana"
-    },
-    {
-      "palavra": "Brigadeiro",
-      "dica": "Aparece em festa"
-    },
-    {
-      "palavra": "Pão de queijo",
-      "dica": "Combina com café"
-    },
-    {
-      "palavra": "Coxinha",
-      "dica": "Tem formato curioso"
-    },
-    {
-      "palavra": "Pastel",
-      "dica": "Lembra a feira"
-    },
-    {
-      "palavra": "Açaí",
-      "dica": "Tem uma cor forte"
-    },
-    {
-      "palavra": "Churrasco",
-      "dica": "Junta gente no fim de semana"
-    },
-    {
-      "palavra": "Lasanha",
-      "dica": "Feita em camadas"
-    },
-    {
-      "palavra": "Hambúrguer",
-      "dica": "Dá para comer com a mão"
-    },
-    {
-      "palavra": "Sushi",
-      "dica": "Vem de longe"
-    },
-    {
-      "palavra": "Pipoca",
-      "dica": "Faz barulho"
-    },
-    {
-      "palavra": "Sorvete",
-      "dica": "Pede pressa"
-    },
-    {
-      "palavra": "Tapioca",
-      "dica": "É branquinha"
-    },
-    {
-      "palavra": "Moqueca",
-      "dica": "Lembra o litoral"
-    },
-    {
-      "palavra": "Arroz",
-      "dica": "Está quase todo dia na mesa"
-    },
-    {
-      "palavra": "Macarrão",
-      "dica": "Tem muitos formatos"
-    },
-    {
-      "palavra": "Bolo de cenoura",
-      "dica": "Tem cobertura"
-    },
-    {
-      "palavra": "Pamonha",
-      "dica": "Vem embrulhada"
-    },
-    {
-      "palavra": "Cuscuz",
-      "dica": "Muda de região para região"
-    },
-    {
-      "palavra": "Acarajé",
-      "dica": "Tem tempero forte"
-    },
-    {
-      "palavra": "Omelete",
-      "dica": "Rápido de fazer"
-    },
-    {
-      "palavra": "Salada",
-      "dica": "Lembra dieta"
-    },
-    {
-      "palavra": "Batata frita",
-      "dica": "Vem de acompanhamento"
-    },
-    {
-      "palavra": "Cachorro-quente",
-      "dica": "Vendido na rua"
-    },
-    {
-      "palavra": "Pudim",
-      "dica": "Balança no prato"
-    },
-    {
-      "palavra": "Paçoca",
-      "dica": "Esfarela fácil"
-    },
-    {
-      "palavra": "Melancia",
-      "dica": "Pesada e refrescante"
-    },
-    {
-      "palavra": "Chocolate",
-      "dica": "Muita gente ganha de presente"
-    },
-    {
-      "palavra": "Torrada",
-      "dica": "Faz crec"
-    },
-    {
-      "palavra": "Sopa",
-      "dica": "Boa no frio"
-    },
-    {
-      "palavra": "Esfiha",
-      "dica": "Pode ser aberta ou fechada"
-    }
-  ]
+ "nome": "Comida",
+ "icone": "🍕",
+ "palavras": [
+  {
+   "palavra": "Pizza",
+   "dica": "Costuma ser dividida"
+  },
+  {
+   "palavra": "Feijoada",
+   "dica": "Tem dia certo na semana"
+  },
+  {
+   "palavra": "Brigadeiro",
+   "dica": "Aparece em festa"
+  },
+  {
+   "palavra": "Pão de queijo",
+   "dica": "Combina com café"
+  },
+  {
+   "palavra": "Coxinha",
+   "dica": "Tem formato curioso"
+  },
+  {
+   "palavra": "Pastel",
+   "dica": "Lembra a feira"
+  },
+  {
+   "palavra": "Açaí",
+   "dica": "Tem uma cor forte"
+  },
+  {
+   "palavra": "Churrasco",
+   "dica": "Junta gente no fim de semana"
+  },
+  {
+   "palavra": "Lasanha",
+   "dica": "Feita em camadas"
+  },
+  {
+   "palavra": "Hambúrguer",
+   "dica": "Dá para comer com a mão"
+  },
+  {
+   "palavra": "Sushi",
+   "dica": "Vem de longe"
+  },
+  {
+   "palavra": "Pipoca",
+   "dica": "Faz barulho"
+  },
+  {
+   "palavra": "Sorvete",
+   "dica": "Pede pressa"
+  },
+  {
+   "palavra": "Tapioca",
+   "dica": "É branquinha"
+  },
+  {
+   "palavra": "Moqueca",
+   "dica": "Lembra o litoral"
+  },
+  {
+   "palavra": "Arroz",
+   "dica": "Está quase todo dia na mesa"
+  },
+  {
+   "palavra": "Macarrão",
+   "dica": "Tem muitos formatos"
+  },
+  {
+   "palavra": "Bolo de cenoura",
+   "dica": "Tem cobertura"
+  },
+  {
+   "palavra": "Pamonha",
+   "dica": "Vem embrulhada"
+  },
+  {
+   "palavra": "Cuscuz",
+   "dica": "Muda de região para região"
+  },
+  {
+   "palavra": "Acarajé",
+   "dica": "Tem tempero forte"
+  },
+  {
+   "palavra": "Omelete",
+   "dica": "Rápido de fazer"
+  },
+  {
+   "palavra": "Salada",
+   "dica": "Lembra dieta"
+  },
+  {
+   "palavra": "Batata frita",
+   "dica": "Vem de acompanhamento"
+  },
+  {
+   "palavra": "Cachorro-quente",
+   "dica": "Vendido na rua"
+  },
+  {
+   "palavra": "Pudim",
+   "dica": "Balança no prato"
+  },
+  {
+   "palavra": "Paçoca",
+   "dica": "Esfarela fácil"
+  },
+  {
+   "palavra": "Melancia",
+   "dica": "Pesada e refrescante"
+  },
+  {
+   "palavra": "Chocolate",
+   "dica": "Muita gente ganha de presente"
+  },
+  {
+   "palavra": "Torrada",
+   "dica": "Faz crec"
+  },
+  {
+   "palavra": "Sopa",
+   "dica": "Boa no frio"
+  },
+  {
+   "palavra": "Esfiha",
+   "dica": "Pode ser aberta ou fechada"
+  },
+  {
+   "palavra": "Panqueca",
+   "dica": "Enrolada com recheio"
+  },
+  {
+   "palavra": "Estrogonofe",
+   "dica": "Servido com batata palha"
+  },
+  {
+   "palavra": "Farofa",
+   "dica": "Vai bem com churrasco"
+  },
+  {
+   "palavra": "Beijinho",
+   "dica": "Docinho de coco"
+  },
+  {
+   "palavra": "Mousse",
+   "dica": "Sobremesa aerada"
+  },
+  {
+   "palavra": "Empada",
+   "dica": "Massa podre com recheio"
+  },
+  {
+   "palavra": "Bolo de fubá",
+   "dica": "Combina com café da tarde"
+  },
+  {
+   "palavra": "Canjica",
+   "dica": "Doce de milho branco"
+  },
+  {
+   "palavra": "Pé de moleque",
+   "dica": "Doce de amendoim"
+  },
+  {
+   "palavra": "Mandioca frita",
+   "dica": "Petisco crocante feito de raiz"
+  },
+  {
+   "palavra": "Pão francês",
+   "dica": "Comprado na padaria toda manhã"
+  },
+  {
+   "palavra": "Misto-quente",
+   "dica": "Sanduíche feito na chapa"
+  },
+  {
+   "palavra": "Gelatina",
+   "dica": "Treme no prato"
+  },
+  {
+   "palavra": "Waffle",
+   "dica": "Massa quadriculada"
+  },
+  {
+   "palavra": "Croissant",
+   "dica": "Pão em forma de meia-lua"
+  },
+  {
+   "palavra": "Ovo frito",
+   "dica": "Gema mole no prato feito"
+  },
+  {
+   "palavra": "Nhoque",
+   "dica": "Massa de batata do dia 29"
+  },
+  {
+   "palavra": "Arroz-doce",
+   "dica": "Sobremesa com canela"
+  }
+ ]
 }

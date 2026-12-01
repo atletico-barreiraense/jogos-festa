@@ -1,5 +1,6 @@
 import Topo from '../components/Topo';
 import Interruptor from '../components/Interruptor';
+import { salvar } from '../lib/storage';
 import { useAjustes } from '../lib/ajustes';
 import Botao from '../components/Botao';
 import SeusDados from '../components/SeusDados';
@@ -39,6 +40,17 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
             configurarSons({ ...ajustes, vibracao: true });
             setTimeout(() => (ehAppNativo ? vibrar('pegou') : navigator.vibrate?.(ajustarForca(VIBRACOES.pegou, ajustes.forcaVibracao === 'forte'))), 50); // amostra
           }
+        }}
+      />
+
+      <Interruptor
+        icone="💡"
+        titulo="Dicas de primeira vez"
+        descricao="Mostra como jogar em 3 passos na primeira vez que uma brincadeira é aberta (em cada perfil). Ligar de novo mostra todas outra vez."
+        ligado={ajustes.dicasPrimeiraVez}
+        aoMudar={(dicasPrimeiraVez) => {
+          mudarAjustes({ dicasPrimeiraVez });
+          if (dicasPrimeiraVez) salvar('menu:tutoriais', []);
         }}
       />
 

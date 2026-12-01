@@ -11,7 +11,7 @@ test('Impostor: partida, carta de segurar, pausa e botão voltar', async ({ brow
   const p = await browser.newPage({ ...devices['Pixel 5'] });
   const errs=[]; p.on('pageerror', e=>errs.push(e.message)); p.on('console', m=>{ if(m.type()==='error') errs.push(m.text()); });
   await p.goto('http://localhost:4173/');
-  await p.evaluate((J)=>{localStorage.clear();localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J))}, J);
+  await p.evaluate((J)=>{localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J))}, J);
   await p.reload();
   await p.screenshot({ path: S+'1-inicio.png' });
 
@@ -73,7 +73,7 @@ test('Impostor: partida, carta de segurar, pausa e botão voltar', async ({ brow
   ok(await p.locator('text=Sortear e começar').isVisible(), 'sair pela pausa volta à configuração');
 
   // Modo tocar
-  await p.evaluate(()=>localStorage.setItem('jogos-festa:ajustes', JSON.stringify({som:true,vibracao:true,revelar:'tocar'})));
+  await p.evaluate(()=>localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false, som: true,vibracao:true,revelar:'tocar'})));
   await p.reload(); await p.click('text=Impostor'); await p.click('text=Sortear e começar');
   await p.click('.carta'); await p.waitForTimeout(500);
   ok(await p.locator('.carta.virada').count()===1, 'modo tocar: toque vira a carta');

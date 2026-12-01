@@ -13,7 +13,7 @@ test('Palavras proibidas', async ({ browser }) => {
   await p.goto('http://localhost:4173/');
   const J = ['Ana','Bia','Caio','Duda'];
   const timesMimica = [{nome:'Laranja',emoji:'🔶',cor:'#ff8c42',jogadores:['Ana','Caio']},{nome:'Azul',emoji:'🔷',cor:'#118ab2',jogadores:['Bia','Duda']}];
-  await p.evaluate(([J,T])=>{ localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
+  await p.evaluate(([J,T])=>{ localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
     localStorage.setItem('jogos-festa:times', JSON.stringify(T));
     localStorage.setItem('jogos-festa:proibidas:config', JSON.stringify({ tempo:10, rodadas:1, pularCusta:false })); }, [J, timesMimica]);
   await p.reload();

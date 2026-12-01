@@ -1,138 +1,210 @@
 {
-  "nome": "Objetos",
-  "icone": "📦",
-  "palavras": [
-    {
-      "palavra": "Celular",
-      "dica": "Todo mundo tem"
-    },
-    {
-      "palavra": "Guarda-chuva",
-      "dica": "Fica esquecido"
-    },
-    {
-      "palavra": "Relógio",
-      "dica": "Lembra de compromisso"
-    },
-    {
-      "palavra": "Chave",
-      "dica": "Fácil de perder"
-    },
-    {
-      "palavra": "Óculos",
-      "dica": "Ajuda a enxergar"
-    },
-    {
-      "palavra": "Escova de dentes",
-      "dica": "Usa todo dia"
-    },
-    {
-      "palavra": "Travesseiro",
-      "dica": "Fica na cama"
-    },
-    {
-      "palavra": "Cadeira",
-      "dica": "Tem em todo lugar"
-    },
-    {
-      "palavra": "Geladeira",
-      "dica": "Abrem toda hora"
-    },
-    {
-      "palavra": "Televisão",
-      "dica": "Fica na sala"
-    },
-    {
-      "palavra": "Controle remoto",
-      "dica": "Some no sofá"
-    },
-    {
-      "palavra": "Espelho",
-      "dica": "Mostra a verdade"
-    },
-    {
-      "palavra": "Mochila",
-      "dica": "Vai nas costas"
-    },
-    {
-      "palavra": "Tesoura",
-      "dica": "Cuidado com ela"
-    },
-    {
-      "palavra": "Lápis",
-      "dica": "Pode apagar"
-    },
-    {
-      "palavra": "Vela",
-      "dica": "Usada quando falta luz"
-    },
-    {
-      "palavra": "Panela",
-      "dica": "Fica no fogo"
-    },
-    {
-      "palavra": "Garrafa",
-      "dica": "Carrega líquido"
-    },
-    {
-      "palavra": "Bola",
-      "dica": "Rola"
-    },
-    {
-      "palavra": "Livro",
-      "dica": "Tem páginas"
-    },
-    {
-      "palavra": "Carteira",
-      "dica": "Vai no bolso"
-    },
-    {
-      "palavra": "Sapato",
-      "dica": "Anda com você"
-    },
-    {
-      "palavra": "Martelo",
-      "dica": "Faz barulho"
-    },
-    {
-      "palavra": "Lâmpada",
-      "dica": "Ideia"
-    },
-    {
-      "palavra": "Ventilador",
-      "dica": "Bom no verão"
-    },
-    {
-      "palavra": "Toalha",
-      "dica": "Fica molhada"
-    },
-    {
-      "palavra": "Bicicleta",
-      "dica": "Exige equilíbrio"
-    },
-    {
-      "palavra": "Fone de ouvido",
-      "dica": "Só você escuta"
-    },
-    {
-      "palavra": "Mesa",
-      "dica": "Junta a família"
-    },
-    {
-      "palavra": "Pente",
-      "dica": "Arruma"
-    },
-    {
-      "palavra": "Cobertor",
-      "dica": "Esquenta"
-    },
-    {
-      "palavra": "Copo",
-      "dica": "Pode quebrar"
-    },
-    {
-      "palavra": "Violão",
-      "dica": "Faz música"
-    }
-  ]
+ "nome": "Objetos",
+ "icone": "📦",
+ "palavras": [
+  {
+   "palavra": "Celular",
+   "dica": "Todo mundo tem"
+  },
+  {
+   "palavra": "Guarda-chuva",
+   "dica": "Fica esquecido"
+  },
+  {
+   "palavra": "Relógio",
+   "dica": "Lembra de compromisso"
+  },
+  {
+   "palavra": "Chave",
+   "dica": "Fácil de perder"
+  },
+  {
+   "palavra": "Óculos",
+   "dica": "Ajuda a enxergar"
+  },
+  {
+   "palavra": "Escova de dentes",
+   "dica": "Usa todo dia"
+  },
+  {
+   "palavra": "Travesseiro",
+   "dica": "Fica na cama"
+  },
+  {
+   "palavra": "Cadeira",
+   "dica": "Tem em todo lugar"
+  },
+  {
+   "palavra": "Geladeira",
+   "dica": "Abrem toda hora"
+  },
+  {
+   "palavra": "Televisão",
+   "dica": "Fica na sala"
+  },
+  {
+   "palavra": "Controle remoto",
+   "dica": "Some no sofá"
+  },
+  {
+   "palavra": "Espelho",
+   "dica": "Mostra a verdade"
+  },
+  {
+   "palavra": "Mochila",
+   "dica": "Vai nas costas"
+  },
+  {
+   "palavra": "Tesoura",
+   "dica": "Cuidado com ela"
+  },
+  {
+   "palavra": "Lápis",
+   "dica": "Pode apagar"
+  },
+  {
+   "palavra": "Vela",
+   "dica": "Usada quando falta luz"
+  },
+  {
+   "palavra": "Panela",
+   "dica": "Fica no fogo"
+  },
+  {
+   "palavra": "Garrafa",
+   "dica": "Carrega líquido"
+  },
+  {
+   "palavra": "Bola",
+   "dica": "Rola"
+  },
+  {
+   "palavra": "Livro",
+   "dica": "Tem páginas"
+  },
+  {
+   "palavra": "Carteira",
+   "dica": "Vai no bolso"
+  },
+  {
+   "palavra": "Sapato",
+   "dica": "Anda com você"
+  },
+  {
+   "palavra": "Martelo",
+   "dica": "Faz barulho"
+  },
+  {
+   "palavra": "Lâmpada",
+   "dica": "Ideia"
+  },
+  {
+   "palavra": "Ventilador",
+   "dica": "Bom no verão"
+  },
+  {
+   "palavra": "Toalha",
+   "dica": "Fica molhada"
+  },
+  {
+   "palavra": "Bicicleta",
+   "dica": "Exige equilíbrio"
+  },
+  {
+   "palavra": "Fone de ouvido",
+   "dica": "Só você escuta"
+  },
+  {
+   "palavra": "Mesa",
+   "dica": "Junta a família"
+  },
+  {
+   "palavra": "Pente",
+   "dica": "Arruma"
+  },
+  {
+   "palavra": "Cobertor",
+   "dica": "Esquenta"
+  },
+  {
+   "palavra": "Copo",
+   "dica": "Pode quebrar"
+  },
+  {
+   "palavra": "Violão",
+   "dica": "Faz música"
+  },
+  {
+   "palavra": "Computador",
+   "dica": "Teclado e tela"
+  },
+  {
+   "palavra": "Micro-ondas",
+   "dica": "Esquenta em minutos"
+  },
+  {
+   "palavra": "Liquidificador",
+   "dica": "Faz vitamina"
+  },
+  {
+   "palavra": "Secador de cabelo",
+   "dica": "Ar quente depois do banho"
+  },
+  {
+   "palavra": "Aspirador de pó",
+   "dica": "Suga a sujeira"
+  },
+  {
+   "palavra": "Ferro de passar",
+   "dica": "Tira o amassado"
+  },
+  {
+   "palavra": "Despertador",
+   "dica": "Toca de manhã"
+  },
+  {
+   "palavra": "Câmera",
+   "dica": "Tira fotos"
+  },
+  {
+   "palavra": "Cofrinho",
+   "dica": "Guarda moedas"
+  },
+  {
+   "palavra": "Abajur",
+   "dica": "Luz do criado-mudo"
+  },
+  {
+   "palavra": "Prendedor de roupa",
+   "dica": "Segura no varal"
+  },
+  {
+   "palavra": "Balança",
+   "dica": "Mostra o peso"
+  },
+  {
+   "palavra": "Grampeador",
+   "dica": "Junta papéis"
+  },
+  {
+   "palavra": "Lanterna",
+   "dica": "Luz no escuro"
+  },
+  {
+   "palavra": "Colher",
+   "dica": "Usada para tomar sopa"
+  },
+  {
+   "palavra": "Peneira",
+   "dica": "Separa o fino do grosso"
+  },
+  {
+   "palavra": "Chinelo",
+   "dica": "Usado em casa e na praia"
+  },
+  {
+   "palavra": "Tapete",
+   "dica": "No chão da sala"
+  }
+ ]
 }

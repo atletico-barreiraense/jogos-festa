@@ -1133,6 +1133,915 @@
     "Praia",
     "Isolada"
    ]
+  },
+  {
+   "palavra": "Pastel",
+   "proibidas": [
+    "Feira",
+    "Frito",
+    "Massa",
+    "Recheio"
+   ]
+  },
+  {
+   "palavra": "Coxinha",
+   "proibidas": [
+    "Frango",
+    "Salgado",
+    "Frita",
+    "Festa"
+   ]
+  },
+  {
+   "palavra": "Pudim",
+   "proibidas": [
+    "Leite condensado",
+    "Calda",
+    "Sobremesa",
+    "Caramelo"
+   ]
+  },
+  {
+   "palavra": "Melancia",
+   "proibidas": [
+    "Fruta",
+    "Verde",
+    "Vermelha",
+    "Semente"
+   ]
+  },
+  {
+   "palavra": "Morango",
+   "proibidas": [
+    "Fruta",
+    "Vermelho",
+    "Chantilly",
+    "Bolo"
+   ]
+  },
+  {
+   "palavra": "Pão de queijo",
+   "proibidas": [
+    "Minas",
+    "Polvilho",
+    "Café",
+    "Bolinha"
+   ]
+  },
+  {
+   "palavra": "Lasanha",
+   "proibidas": [
+    "Massa",
+    "Queijo",
+    "Forno",
+    "Camadas"
+   ]
+  },
+  {
+   "palavra": "Sushi",
+   "proibidas": [
+    "Japonês",
+    "Peixe",
+    "Arroz",
+    "Hashi"
+   ]
+  },
+  {
+   "palavra": "Milho",
+   "proibidas": [
+    "Pipoca",
+    "Espiga",
+    "Amarelo",
+    "Festa junina"
+   ]
+  },
+  {
+   "palavra": "Mel",
+   "proibidas": [
+    "Abelha",
+    "Doce",
+    "Pote",
+    "Urso"
+   ]
+  },
+  {
+   "palavra": "Leite",
+   "proibidas": [
+    "Vaca",
+    "Branco",
+    "Copo",
+    "Café"
+   ]
+  },
+  {
+   "palavra": "Queijo",
+   "proibidas": [
+    "Rato",
+    "Amarelo",
+    "Fatia",
+    "Leite"
+   ]
+  },
+  {
+   "palavra": "Tartaruga",
+   "proibidas": [
+    "Casco",
+    "Lenta",
+    "Mar",
+    "Ninja"
+   ]
+  },
+  {
+   "palavra": "Girafa",
+   "proibidas": [
+    "Pescoço",
+    "Alta",
+    "Manchas",
+    "Savana"
+   ]
+  },
+  {
+   "palavra": "Coruja",
+   "proibidas": [
+    "Noite",
+    "Pássaro",
+    "Olhos",
+    "Sábia"
+   ]
+  },
+  {
+   "palavra": "Pinguim",
+   "proibidas": [
+    "Gelo",
+    "Frio",
+    "Ave",
+    "Preto e branco"
+   ]
+  },
+  {
+   "palavra": "Abelha",
+   "proibidas": [
+    "Mel",
+    "Ferrão",
+    "Colmeia",
+    "Zumbido"
+   ]
+  },
+  {
+   "palavra": "Borboleta",
+   "proibidas": [
+    "Asas",
+    "Lagarta",
+    "Colorida",
+    "Voa"
+   ]
+  },
+  {
+   "palavra": "Formiga",
+   "proibidas": [
+    "Pequena",
+    "Trabalhadora",
+    "Formigueiro",
+    "Açúcar"
+   ]
+  },
+  {
+   "palavra": "Golfinho",
+   "proibidas": [
+    "Mar",
+    "Esperto",
+    "Pula",
+    "Nadadeira"
+   ]
+  },
+  {
+   "palavra": "Tubarão",
+   "proibidas": [
+    "Mar",
+    "Dentes",
+    "Perigoso",
+    "Barbatana"
+   ]
+  },
+  {
+   "palavra": "Polvo",
+   "proibidas": [
+    "Tentáculos",
+    "Oito",
+    "Mar",
+    "Tinta"
+   ]
+  },
+  {
+   "palavra": "Jacaré",
+   "proibidas": [
+    "Rio",
+    "Dentes",
+    "Réptil",
+    "Boca"
+   ]
+  },
+  {
+   "palavra": "Coelho",
+   "proibidas": [
+    "Orelhas",
+    "Cenoura",
+    "Pula",
+    "Páscoa"
+   ]
+  },
+  {
+   "palavra": "Vaca",
+   "proibidas": [
+    "Leite",
+    "Muu",
+    "Fazenda",
+    "Manchas"
+   ]
+  },
+  {
+   "palavra": "Galinha",
+   "proibidas": [
+    "Ovo",
+    "Pintinho",
+    "Cocoricó",
+    "Penas"
+   ]
+  },
+  {
+   "palavra": "Cavalo",
+   "proibidas": [
+    "Sela",
+    "Galope",
+    "Crina",
+    "Ferradura"
+   ]
+  },
+  {
+   "palavra": "Porco",
+   "proibidas": [
+    "Lama",
+    "Rosa",
+    "Fazenda",
+    "Oinc"
+   ]
+  },
+  {
+   "palavra": "Ovelha",
+   "proibidas": [
+    "Lã",
+    "Branca",
+    "Pasto",
+    "Bééé"
+   ]
+  },
+  {
+   "palavra": "Urso",
+   "proibidas": [
+    "Grande",
+    "Mel",
+    "Hibernar",
+    "Pelúcia"
+   ]
+  },
+  {
+   "palavra": "Panda",
+   "proibidas": [
+    "Bambu",
+    "China",
+    "Preto e branco",
+    "Urso"
+   ]
+  },
+  {
+   "palavra": "Lobo",
+   "proibidas": [
+    "Uivo",
+    "Lua",
+    "Chapeuzinho",
+    "Matilha"
+   ]
+  },
+  {
+   "palavra": "Aranha",
+   "proibidas": [
+    "Teia",
+    "Oito",
+    "Patas",
+    "Homem"
+   ]
+  },
+  {
+   "palavra": "Mosquito",
+   "proibidas": [
+    "Picada",
+    "Coceira",
+    "Dengue",
+    "Zumbido"
+   ]
+  },
+  {
+   "palavra": "Dragão",
+   "proibidas": [
+    "Fogo",
+    "Asas",
+    "Lenda",
+    "Castelo"
+   ]
+  },
+  {
+   "palavra": "Fada",
+   "proibidas": [
+    "Varinha",
+    "Asas",
+    "Pequena",
+    "Mágica"
+   ]
+  },
+  {
+   "palavra": "Gigante",
+   "proibidas": [
+    "Grande",
+    "Alto",
+    "Enorme",
+    "Pés"
+   ]
+  },
+  {
+   "palavra": "Rei",
+   "proibidas": [
+    "Coroa",
+    "Trono",
+    "Rainha",
+    "Castelo"
+   ]
+  },
+  {
+   "palavra": "Castelo",
+   "proibidas": [
+    "Rei",
+    "Princesa",
+    "Torre",
+    "Muralha"
+   ]
+  },
+  {
+   "palavra": "Detetive",
+   "proibidas": [
+    "Mistério",
+    "Lupa",
+    "Pista",
+    "Crime"
+   ]
+  },
+  {
+   "palavra": "Astronauta",
+   "proibidas": [
+    "Espaço",
+    "Foguete",
+    "Lua",
+    "Capacete"
+   ]
+  },
+  {
+   "palavra": "Cientista",
+   "proibidas": [
+    "Laboratório",
+    "Experiência",
+    "Jaleco",
+    "Descoberta"
+   ]
+  },
+  {
+   "palavra": "Juiz",
+   "proibidas": [
+    "Tribunal",
+    "Martelo",
+    "Sentença",
+    "Futebol"
+   ]
+  },
+  {
+   "palavra": "Garçom",
+   "proibidas": [
+    "Restaurante",
+    "Bandeja",
+    "Pedido",
+    "Gorjeta"
+   ]
+  },
+  {
+   "palavra": "Motorista",
+   "proibidas": [
+    "Carro",
+    "Ônibus",
+    "Dirigir",
+    "Volante"
+   ]
+  },
+  {
+   "palavra": "Carteiro",
+   "proibidas": [
+    "Cartas",
+    "Correio",
+    "Entrega",
+    "Cachorro"
+   ]
+  },
+  {
+   "palavra": "Padeiro",
+   "proibidas": [
+    "Pão",
+    "Padaria",
+    "Forno",
+    "Madrugada"
+   ]
+  },
+  {
+   "palavra": "Enfermeiro",
+   "proibidas": [
+    "Hospital",
+    "Injeção",
+    "Médico",
+    "Cuidar"
+   ]
+  },
+  {
+   "palavra": "Fotógrafo",
+   "proibidas": [
+    "Câmera",
+    "Foto",
+    "Sorria",
+    "Flash"
+   ]
+  },
+  {
+   "palavra": "Agricultor",
+   "proibidas": [
+    "Plantação",
+    "Terra",
+    "Trator",
+    "Colheita"
+   ]
+  },
+  {
+   "palavra": "Biblioteca",
+   "proibidas": [
+    "Livros",
+    "Silêncio",
+    "Emprestar",
+    "Estante"
+   ]
+  },
+  {
+   "palavra": "Museu",
+   "proibidas": [
+    "Arte",
+    "Quadro",
+    "Antigo",
+    "Visita"
+   ]
+  },
+  {
+   "palavra": "Zoológico",
+   "proibidas": [
+    "Animais",
+    "Jaula",
+    "Visita",
+    "Leão"
+   ]
+  },
+  {
+   "palavra": "Parque de diversões",
+   "proibidas": [
+    "Montanha-russa",
+    "Roda-gigante",
+    "Brinquedo",
+    "Algodão-doce"
+   ]
+  },
+  {
+   "palavra": "Aeroporto",
+   "proibidas": [
+    "Avião",
+    "Viagem",
+    "Mala",
+    "Embarque"
+   ]
+  },
+  {
+   "palavra": "Farmácia",
+   "proibidas": [
+    "Remédio",
+    "Receita",
+    "Doente",
+    "Balcão"
+   ]
+  },
+  {
+   "palavra": "Padaria",
+   "proibidas": [
+    "Pão",
+    "Café",
+    "Sonho",
+    "Manhã"
+   ]
+  },
+  {
+   "palavra": "Academia",
+   "proibidas": [
+    "Peso",
+    "Músculo",
+    "Treino",
+    "Esteira"
+   ]
+  },
+  {
+   "palavra": "Shopping",
+   "proibidas": [
+    "Lojas",
+    "Compras",
+    "Escada rolante",
+    "Praça de alimentação"
+   ]
+  },
+  {
+   "palavra": "Restaurante",
+   "proibidas": [
+    "Comida",
+    "Garçom",
+    "Cardápio",
+    "Conta"
+   ]
+  },
+  {
+   "palavra": "Igreja",
+   "proibidas": [
+    "Missa",
+    "Padre",
+    "Reza",
+    "Casamento"
+   ]
+  },
+  {
+   "palavra": "Fazenda",
+   "proibidas": [
+    "Vaca",
+    "Galinha",
+    "Roça",
+    "Trator"
+   ]
+  },
+  {
+   "palavra": "Cachoeira",
+   "proibidas": [
+    "Água",
+    "Queda",
+    "Pedra",
+    "Banho"
+   ]
+  },
+  {
+   "palavra": "Floresta",
+   "proibidas": [
+    "Árvores",
+    "Mata",
+    "Bichos",
+    "Verde"
+   ]
+  },
+  {
+   "palavra": "Rio",
+   "proibidas": [
+    "Água",
+    "Ponte",
+    "Peixe",
+    "Margem"
+   ]
+  },
+  {
+   "palavra": "Estrela",
+   "proibidas": [
+    "Céu",
+    "Noite",
+    "Brilha",
+    "Cadente"
+   ]
+  },
+  {
+   "palavra": "Planeta",
+   "proibidas": [
+    "Terra",
+    "Marte",
+    "Espaço",
+    "Sol"
+   ]
+  },
+  {
+   "palavra": "Arco e flecha",
+   "proibidas": [
+    "Alvo",
+    "Mirar",
+    "Atirar",
+    "Robin Hood"
+   ]
+  },
+  {
+   "palavra": "Bola",
+   "proibidas": [
+    "Redonda",
+    "Chute",
+    "Futebol",
+    "Quicar"
+   ]
+  },
+  {
+   "palavra": "Skate",
+   "proibidas": [
+    "Rodinhas",
+    "Manobra",
+    "Prancha",
+    "Rua"
+   ]
+  },
+  {
+   "palavra": "Patins",
+   "proibidas": [
+    "Rodinhas",
+    "Pista",
+    "Gelo",
+    "Pés"
+   ]
+  },
+  {
+   "palavra": "Videochamada",
+   "proibidas": [
+    "Celular",
+    "Câmera",
+    "Ligar",
+    "Tela"
+   ]
+  },
+  {
+   "palavra": "Fone de ouvido",
+   "proibidas": [
+    "Música",
+    "Orelha",
+    "Ouvir",
+    "Fio"
+   ]
+  },
+  {
+   "palavra": "Controle remoto",
+   "proibidas": [
+    "Televisão",
+    "Canal",
+    "Botão",
+    "Sofá"
+   ]
+  },
+  {
+   "palavra": "Senha",
+   "proibidas": [
+    "Segredo",
+    "Número",
+    "Celular",
+    "Esquecer"
+   ]
+  },
+  {
+   "palavra": "Despertador",
+   "proibidas": [
+    "Acordar",
+    "Manhã",
+    "Tocar",
+    "Relógio"
+   ]
+  },
+  {
+   "palavra": "Lâmpada",
+   "proibidas": [
+    "Luz",
+    "Acender",
+    "Ideia",
+    "Energia"
+   ]
+  },
+  {
+   "palavra": "Ventilador",
+   "proibidas": [
+    "Vento",
+    "Calor",
+    "Hélice",
+    "Girar"
+   ]
+  },
+  {
+   "palavra": "Guarda-roupa",
+   "proibidas": [
+    "Roupas",
+    "Armário",
+    "Cabide",
+    "Quarto"
+   ]
+  },
+  {
+   "palavra": "Sofá",
+   "proibidas": [
+    "Sala",
+    "Sentar",
+    "Almofada",
+    "Televisão"
+   ]
+  },
+  {
+   "palavra": "Panela",
+   "proibidas": [
+    "Cozinha",
+    "Fogão",
+    "Tampa",
+    "Comida"
+   ]
+  },
+  {
+   "palavra": "Garfo",
+   "proibidas": [
+    "Faca",
+    "Comer",
+    "Pontas",
+    "Prato"
+   ]
+  },
+  {
+   "palavra": "Bolo",
+   "proibidas": [
+    "Aniversário",
+    "Vela",
+    "Fatia",
+    "Confeitaria"
+   ]
+  },
+  {
+   "palavra": "Vela",
+   "proibidas": [
+    "Fogo",
+    "Aniversário",
+    "Soprar",
+    "Luz"
+   ]
+  },
+  {
+   "palavra": "Presente",
+   "proibidas": [
+    "Embrulho",
+    "Aniversário",
+    "Laço",
+    "Ganhar"
+   ]
+  },
+  {
+   "palavra": "Balão",
+   "proibidas": [
+    "Ar",
+    "Encher",
+    "Estourar",
+    "Festa"
+   ]
+  },
+  {
+   "palavra": "Fantasia",
+   "proibidas": [
+    "Carnaval",
+    "Roupa",
+    "Vestir",
+    "Disfarce"
+   ]
+  },
+  {
+   "palavra": "Mágica",
+   "proibidas": [
+    "Truque",
+    "Cartola",
+    "Coelho",
+    "Mágico"
+   ]
+  },
+  {
+   "palavra": "Piada",
+   "proibidas": [
+    "Rir",
+    "Engraçada",
+    "Contar",
+    "Graça"
+   ]
+  },
+  {
+   "palavra": "Preguiça",
+   "proibidas": [
+    "Sono",
+    "Cama",
+    "Devagar",
+    "Bicho"
+   ]
+  },
+  {
+   "palavra": "Ciúme",
+   "proibidas": [
+    "Namorado",
+    "Raiva",
+    "Inveja",
+    "Amor"
+   ]
+  },
+  {
+   "palavra": "Paciência",
+   "proibidas": [
+    "Esperar",
+    "Calma",
+    "Jogo",
+    "Virtude"
+   ]
+  },
+  {
+   "palavra": "Coragem",
+   "proibidas": [
+    "Medo",
+    "Herói",
+    "Valente",
+    "Leão"
+   ]
+  },
+  {
+   "palavra": "Futuro",
+   "proibidas": [
+    "Amanhã",
+    "Depois",
+    "Tempo",
+    "Previsão"
+   ]
+  },
+  {
+   "palavra": "Passado",
+   "proibidas": [
+    "Ontem",
+    "História",
+    "Antigo",
+    "Lembrança"
+   ]
+  },
+  {
+   "palavra": "Arrumar",
+   "proibidas": [
+    "Quarto",
+    "Bagunça",
+    "Organizar",
+    "Limpar"
+   ]
+  },
+  {
+   "palavra": "Fila",
+   "proibidas": [
+    "Esperar",
+    "Pessoas",
+    "Banco",
+    "Furar"
+   ]
+  },
+  {
+   "palavra": "Trânsito",
+   "proibidas": [
+    "Carros",
+    "Engarrafamento",
+    "Rua",
+    "Semáforo"
+   ]
+  },
+  {
+   "palavra": "Feriado",
+   "proibidas": [
+    "Folga",
+    "Trabalho",
+    "Descanso",
+    "Calendário"
+   ]
+  },
+  {
+   "palavra": "Domingo",
+   "proibidas": [
+    "Semana",
+    "Almoço",
+    "Família",
+    "Descanso"
+   ]
+  },
+  {
+   "palavra": "Segunda-feira",
+   "proibidas": [
+    "Semana",
+    "Trabalho",
+    "Começo",
+    "Odiar"
+   ]
   }
  ]
 }

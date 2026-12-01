@@ -22,6 +22,8 @@ export type FichaDoJogo = {
   cor?: string;
   /** Em quais filtros da tela inicial ela aparece. */
   grupos?: GrupoDoJogo[];
+  /** Como jogar, em 3 passos curtos (aparece na primeira vez que a brincadeira é aberta). */
+  comoJogar?: [string, string, string];
   Componente: ComponentType<PropsDoJogo> | LazyExoticComponent<ComponentType<PropsDoJogo>>;
   /** Chamado quando um jogador muda de nome, para o jogo atualizar placar/histórico. */
   aoRenomearJogador?: (antigo: string, novo: string) => void;
