@@ -9,6 +9,18 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.3.0 — 01/12/2026 (Impostor: mímica, relâmpago e testemunha)
+- 🤸 **Rodada de mímica:** na sua vez, mímica da palavra, sem falar e sem apontar para objetos.
+  Funciona com todos os modos (sem dica, categoria, dica vaga ou palavra parecida). Tempo: 10, 15 ou 20 s.
+- ⚡ **Rodada relâmpago:** uma palavra por pessoa, **5 segundos** cada, a vez passa sozinha e,
+  depois de uma volta, já é a votação.
+- 🔍 **Testemunha** (extra, com 1 impostor e 5+ jogadores): um inocente vê na carta quem é o impostor.
+  Se o impostor for pego e errar a palavra, tem a **última cartada**: apontar a testemunha.
+  Acertou? Rouba a vitória (+2). Errou? O grupo vence e a testemunha ganha +1 de bônus.
+  A carta da testemunha tem o mesmo tamanho e os mesmos passos das outras (ninguém percebe).
+- As cartas agora dizem o que fazer conforme a rodada ("Faça mímica dela…", "Uma palavra só…").
+- 🧪 Testes novos: 4 rápidos (testemunha) e 1 no navegador (mímica, relâmpago e testemunha).
+
 ## 1.2.0 — 01/12/2026 (Brincadeira nova: Pensando igual)
 - 💭 **Pensando igual**: aparece um tema ("Uma fruta amarela") e cada um escreve escondido.
   Ganha 1 ponto quem está no **grupo maior** (empate entre os maiores: todos pontuam).

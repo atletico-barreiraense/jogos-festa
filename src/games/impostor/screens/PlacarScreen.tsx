@@ -73,6 +73,7 @@ const TEXTO_DESFECHO: Record<Desfecho, string> = {
   escapou: '🕵️ Impostor escapou',
   semImpostor: '🎲 Sem impostor: acertaram!',
   palhaco: '🤡 Palhaço venceu',
+  testemunha: '🔍 Impostor descobriu a testemunha',
   maioria: '🕵️ Impostores dominaram',
 };
 

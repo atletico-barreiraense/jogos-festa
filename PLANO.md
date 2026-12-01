@@ -46,7 +46,7 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   Próximo: conta de desenvolvedor, teste fechado (12 pessoas, 14 dias) e produção (sem pressa).
 - **Depois da 1.0**, em 3 etapas:
   1) brincadeiras novas: **Quem disse?** ✅ (v1.1.0) e **Pensando igual** ✅ (v1.2.0);
-  2) modos novos do Impostor e mais conteúdo (Quiz +160, Emojis +80, Termômetro +40, Stop +40);
+  2) modos novos do Impostor (mímica, relâmpago e testemunha ✅ v1.3.0; desenhado e pergunta diferente) e mais conteúdo (Quiz +160, Emojis +80, Termômetro +40, Stop +40);
   3) ajustes: sortear brincadeira, texto maior, destaques do grupo e modo festa.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 

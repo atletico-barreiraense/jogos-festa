@@ -1146,3 +1146,8 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
   min-width: 34px; height: 34px; border-radius: 999px; display: flex; align-items: center; justify-content: center;
   font-weight: 900; background: var(--vidro-claro); color: var(--texto-escuro);
 }
+
+/* Impostor: relâmpago */
+.relampago { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.relampago-barra { width: 100%; height: 12px; border-radius: 999px; background: rgba(255,255,255,.18); overflow: hidden; }
+.relampago-barra span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #fde047, #f97316); transition: width 1s linear; }

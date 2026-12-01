@@ -23,7 +23,7 @@ function partidaCom(impostores: string[], extra: Partial<Partida> = {}): Partida
   const categoria = CATEGORIAS[0];
   return {
     modo: 'classico', jogadores: JOGADORES, impostores, categoria, palavra: categoria.palavras[0],
-    palavraImpostor: null, palhaco: null, surpresa: null, ordemFala: JOGADORES, ...extra,
+    palavraImpostor: null, palhaco: null, testemunha: null, surpresa: null, ordemFala: JOGADORES, ...extra,
   };
 }
 
@@ -383,5 +383,45 @@ describe('categorias personalizadas', () => {
     expect(podeJogar(minha)).toBe(true);
     expect(podeJogar({ ...minha, palavras: minha.palavras.slice(0, 4) })).toBe(false);
     expect(podeJogar({ ...minha, nome: '  ' })).toBe(false);
+  });
+});
+
+describe('testemunha', () => {
+  const cfg: Config = { ...CONFIG, testemunha: true };
+
+  it('só entra com 1 impostor e 5+ jogadores, e nunca é o impostor nem o palhaço', () => {
+    for (let i = 0; i < 40; i++) {
+      const p = novaPartida(JOGADORES, { ...cfg, palhaco: true }, [], { podeSurpresa: false });
+      expect(p.testemunha).not.toBeNull();
+      expect(p.impostores).not.toContain(p.testemunha);
+      expect(p.testemunha).not.toBe(p.palhaco);
+    }
+    expect(novaPartida(JOGADORES.slice(0, 4), cfg, []).testemunha).toBeNull();
+    const sete = [...JOGADORES, 'Fer', 'Gabi'];
+    expect(novaPartida(sete, { ...cfg, numImpostores: 2 }, [], { podeSurpresa: false }).testemunha).toBeNull();
+    expect(novaPartida(JOGADORES, CONFIG, []).testemunha).toBeNull();
+  });
+
+  it('impostor pego que aponta a testemunha rouba a vitória', () => {
+    const p = partidaCom(['Ana'], { testemunha: 'Bia' });
+    const votos = { Bia: 'Ana', Caio: 'Ana', Duda: 'Ana', Edu: 'Caio', Ana: 'Caio' };
+    expect(desfechoDe(p, 'Ana', false, 'Bia')).toBe('testemunha');
+    expect(calcularPontos(p, votos, 'Ana', false, 'Bia')).toEqual({ Ana: 2 });
+  });
+
+  it('se o impostor erra a testemunha, o grupo vence e a testemunha ganha +1', () => {
+    const p = partidaCom(['Ana'], { testemunha: 'Bia' });
+    const votos = { Bia: 'Ana', Caio: 'Ana', Duda: 'Ana', Edu: 'Caio', Ana: 'Caio' };
+    expect(desfechoDe(p, 'Ana', false, 'Caio')).toBe('grupo');
+    expect(calcularPontos(p, votos, 'Ana', false, 'Caio')).toEqual({ Bia: 2, Caio: 1, Duda: 1 });
+  });
+
+  it('impostor que escapa: a testemunha não ganha nada; histórico guarda quem foi apontado', () => {
+    const p = partidaCom(['Ana'], { testemunha: 'Bia' });
+    expect(calcularPontos(p, { Bia: 'Caio', Caio: 'Duda' }, 'Caio', false)).toEqual({ Ana: 2 });
+    const r = registrarPartida(p, 'Ana', false, { Ana: 2 }, { apontada: 'Bia' });
+    expect(r.desfecho).toBe('testemunha');
+    expect(r.testemunha).toBe('Bia');
+    expect(renomearRegistro(r, 'Bia', 'Bianca')).toMatchObject({ testemunha: 'Bianca', apontada: 'Bianca' });
   });
 });

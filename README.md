@@ -135,6 +135,10 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 4. Votação secreta (com desempate, se precisar).
 5. Se pegarem o impostor, ele tem uma última chance de adivinhar a palavra.
 
+**Rodadas:** falas, perguntas, 🤸 mímica (sem falar) ou ⚡ relâmpago (uma palavra, 5 segundos cada).
+**Extras:** cúmplices, rodada surpresa, palhaço e 🔍 testemunha (um inocente sabe quem é o impostor;
+se o impostor for pego, ainda pode apontar a testemunha e roubar a vitória).
+
 **Pontos:** votou no impostor pego = +1 · impostor que escapou = +2 · impostor pego que adivinhou = +2.
 
 ## Onde fica cada coisa

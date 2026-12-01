@@ -7,8 +7,8 @@ export type TipoDica = 'nenhuma' | 'categoria' | 'palavra';
 // 🔀 parecida: o impostor recebe outra palavra e não sabe que é impostor
 export type Modo = 'classico' | 'parecida';
 
-// 🗣️ falas em roda ou ❓ perguntas de um para outro
-export type Rodadas = 'falas' | 'perguntas';
+// 🗣️ falas em roda · ❓ perguntas de um para outro · 🎭 mímica · ⚡ relâmpago (1 palavra, 5 segundos)
+export type Rodadas = 'falas' | 'perguntas' | 'mimica' | 'relampago';
 
 // Rodada surpresa: ninguém é impostor, ou todos são
 export type Surpresa = 'nenhum' | 'todos';
@@ -24,6 +24,7 @@ export type Config = {
   cumplices: boolean;    // impostores sabem quem são os parceiros
   surpresa: boolean;     // rodada surpresa (rara) ligada?
   palhaco: boolean;      // papel extra do palhaço ligado?
+  testemunha: boolean;   // papel extra da testemunha ligado?
 };
 
 // Tudo o que foi sorteado para uma partida.
@@ -35,6 +36,7 @@ export type Partida = {
   palavra: Palavra;              // a palavra do grupo
   palavraImpostor: string | null; // modo parecida: a palavra que o impostor recebe
   palhaco: string | null;
+  testemunha: string | null;     // um inocente que sabe quem é o impostor
   surpresa: Surpresa | null;
   ordemFala: string[];           // quem fala primeiro, segundo...
 };
@@ -57,6 +59,7 @@ export type Decisao = {
   ganhos: Placar;            // pontos ganhos nesta partida
   desfecho: Desfecho;        // como a partida terminou
   eliminados: string[];      // modo eliminação: quem saiu, em ordem
+  apontada?: string | null;  // quem o impostor pego apontou como testemunha
 };
 
 // Como a partida terminou
@@ -67,6 +70,7 @@ export type Desfecho =
   | 'escapou'      // impostor escapou (empate ou votaram em "ninguém")
   | 'semImpostor'  // rodada surpresa: grupo acertou que não tinha impostor
   | 'palhaco'      // o palhaço foi votado e venceu
+  | 'testemunha'   // impostor pego, mas descobriu a testemunha e roubou a vitória
   | 'maioria';     // eliminação: impostores ficaram em número igual ou maior que os inocentes
 
 // Uma linha do histórico de partidas
@@ -79,6 +83,8 @@ export type RegistroPartida = {
   jogadores: string[];
   impostores: string[];
   palhaco?: string | null;
+  testemunha?: string | null;
+  apontada?: string | null;
   surpresa?: Surpresa | null;
   acusado: string | null;
   eliminados?: string[];

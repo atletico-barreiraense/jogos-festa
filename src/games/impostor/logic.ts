@@ -16,6 +16,7 @@ export const CONFIG_PADRAO: Config = {
   cumplices: false,
   surpresa: false,
   palhaco: false,
+  testemunha: false,
 };
 
 /** Opção especial da votação: "Ninguém é impostor!" (só com a rodada surpresa ligada). */
@@ -27,6 +28,17 @@ export const PARTIDAS_ENTRE_SURPRESAS = 3;
 
 /** Palhaço só a partir deste número de jogadores. */
 export const MIN_JOGADORES_PALHACO = 5;
+
+/** Testemunha só a partir deste número de jogadores (e com 1 impostor). */
+export const MIN_JOGADORES_TESTEMUNHA = 5;
+
+/** Ritmo do modo relâmpago: segundos por pessoa. */
+export const SEGUNDOS_RELAMPAGO = 5;
+
+/** A testemunha vale nesta configuração? (1 impostor, jogadores suficientes) */
+export function testemunhaVale(config: Config, totalJogadores: number): boolean {
+  return config.testemunha && totalJogadores >= MIN_JOGADORES_TESTEMUNHA && Math.min(config.numImpostores, maxImpostores(totalJogadores)) === 1;
+}
 
 /** Quantos impostores dá para ter: 1 a cada 3 jogadores, no mínimo 1. */
 export function maxImpostores(totalJogadores: number): number {
@@ -78,11 +90,17 @@ export function novaPartida(jogadores: string[], config: Config, usadas: string[
   const palhaco =
     config.palhaco && !surpresa && jogadores.length >= MIN_JOGADORES_PALHACO && inocentes.length > 0 ? sortearUm(inocentes) : null;
 
+  // 🔍 Testemunha: outro inocente, que sabe quem é o impostor (só com 1 impostor e fora das surpresas).
+  const candidatasTestemunha = inocentes.filter((j) => j !== palhaco);
+  const testemunha =
+    testemunhaVale(config, jogadores.length) && !surpresa && impostores.length === 1 && candidatasTestemunha.length > 0
+      ? sortearUm(candidatasTestemunha) : null;
+
   // A roda segue a ordem do cadastro, começando por alguém sorteado.
   const inicio = Math.floor(Math.random() * jogadores.length);
   const ordemFala = [...jogadores.slice(inicio), ...jogadores.slice(0, inicio)];
 
-  return { modo: config.modo, jogadores, impostores, categoria, palavra, palavraImpostor, palhaco, surpresa, ordemFala };
+  return { modo: config.modo, jogadores, impostores, categoria, palavra, palavraImpostor, palhaco, testemunha, surpresa, ordemFala };
 }
 
 // Escolhe categoria e palavra(s), evitando as que saíram há pouco.
@@ -141,13 +159,18 @@ export function maisVotados(votos: Votos): string[] {
 }
 
 /** Como a partida terminou, a partir de quem foi acusado. */
-export function desfechoDe(partida: Partida, acusado: string | null, impostorAcertou: boolean): Desfecho {
+export function desfechoDe(partida: Partida, acusado: string | null, impostorAcertou: boolean, apontada: string | null = null): Desfecho {
   if (partida.impostores.length === 0) return acusado === NINGUEM ? 'semImpostor' : 'inocente';
   if (acusado !== null && acusado === partida.palhaco) return 'palhaco';
   if (acusado === null || acusado === NINGUEM) return 'escapou';
   if (!partida.impostores.includes(acusado)) return 'inocente';
-  return impostorAcertou ? 'adivinhou' : 'grupo';
+  if (impostorAcertou) return 'adivinhou';
+  return descobriuTestemunha(partida, apontada) ? 'testemunha' : 'grupo';
 }
+
+/** O impostor pego apontou a testemunha certa? */
+export const descobriuTestemunha = (partida: Partida, apontada: string | null) =>
+  partida.testemunha !== null && apontada === partida.testemunha;
 
 /**
  * Calcula os pontos ganhos na partida.
@@ -156,19 +179,25 @@ export function desfechoDe(partida: Partida, acusado: string | null, impostorAce
  * - Quem não é impostor e votou num impostor pego: +1
  * - Palhaço que foi votado: +3
  * - Rodada sem impostor: quem votou em "Ninguém é impostor": +1
+ * - Testemunha: +1 se o grupo pegou o impostor e ele não descobriu quem era a testemunha.
+ *   Se descobriu, o impostor rouba a vitória (+2) e o grupo não pontua.
  */
-export function calcularPontos(partida: Partida, votos: Votos, acusado: string | null, impostorAcertou: boolean): Placar {
+export function calcularPontos(
+  partida: Partida, votos: Votos, acusado: string | null, impostorAcertou: boolean, apontada: string | null = null,
+): Placar {
   const pontos: Placar = {};
   const somar = (nome: string, qtd: number) => (pontos[nome] = (pontos[nome] ?? 0) + qtd);
   const ehImpostor = (nome: string) => partida.impostores.includes(nome);
+  const roubou = acusado !== null && ehImpostor(acusado) && !impostorAcertou && descobriuTestemunha(partida, apontada);
 
   for (const impostor of partida.impostores) {
-    if (impostor !== acusado || impostorAcertou) somar(impostor, 2);
+    if (impostor !== acusado || impostorAcertou || roubou) somar(impostor, 2);
   }
 
   if (acusado !== null && acusado === partida.palhaco) somar(acusado, 3);
 
-  const grupoPegou = acusado !== null && ehImpostor(acusado) && !impostorAcertou;
+  const grupoPegou = acusado !== null && ehImpostor(acusado) && !impostorAcertou && !roubou;
+  if (grupoPegou && partida.testemunha) somar(partida.testemunha, 1);
   const acertaramNinguem = partida.impostores.length === 0 && acusado === NINGUEM;
   for (const [eleitor, suspeito] of Object.entries(votos)) {
     if (grupoPegou && !ehImpostor(eleitor) && suspeito === acusado) somar(eleitor, 1);
@@ -264,7 +293,7 @@ export function registrarPartida(
   acusado: string | null,
   impostorAcertou: boolean,
   ganhos: Placar,
-  extra: { desfecho?: Desfecho; eliminados?: string[] } = {},
+  extra: { desfecho?: Desfecho; eliminados?: string[]; apontada?: string | null } = {},
 ): RegistroPartida {
   return {
     data: Date.now(),
@@ -275,10 +304,12 @@ export function registrarPartida(
     jogadores: partida.jogadores,
     impostores: partida.impostores,
     palhaco: partida.palhaco,
+    testemunha: partida.testemunha,
+    apontada: extra.apontada ?? null,
     surpresa: partida.surpresa,
     acusado,
     eliminados: extra.eliminados,
-    desfecho: extra.desfecho ?? desfechoDe(partida, acusado, impostorAcertou),
+    desfecho: extra.desfecho ?? desfechoDe(partida, acusado, impostorAcertou, extra.apontada ?? null),
     ganhos,
   };
 }
@@ -310,7 +341,7 @@ export function estatisticas(historico: RegistroPartida[]): Estatisticas {
 
   for (const r of historico) {
     if (r.desfecho === 'grupo' || r.desfecho === 'semImpostor') vitoriasGrupo++;
-    if (r.desfecho === 'adivinhou' || r.desfecho === 'escapou' || r.desfecho === 'maioria' || (r.desfecho === 'inocente' && r.impostores.length > 0)) vitoriasImpostor++;
+    if (r.desfecho === 'adivinhou' || r.desfecho === 'escapou' || r.desfecho === 'maioria' || r.desfecho === 'testemunha' || (r.desfecho === 'inocente' && r.impostores.length > 0)) vitoriasImpostor++;
     if (r.desfecho === 'inocente' && r.acusado && r.acusado !== NINGUEM) acusadoInocente[r.acusado] = (acusadoInocente[r.acusado] ?? 0) + 1;
     // Rodada "todos impostores" não conta para os destaques de impostor (seria injusto).
     if (r.surpresa !== 'todos') {
@@ -351,6 +382,8 @@ export function renomearRegistro(r: RegistroPartida, antigo: string, novo: strin
     jogadores: r.jogadores.map(troca),
     impostores: r.impostores.map(troca),
     palhaco: r.palhaco ? troca(r.palhaco) : r.palhaco,
+    testemunha: r.testemunha ? troca(r.testemunha) : r.testemunha,
+    apontada: r.apontada ? troca(r.apontada) : r.apontada,
     eliminados: r.eliminados?.map(troca),
     acusado: r.acusado === null ? null : troca(r.acusado),
     ganhos: renomearPlacar(r.ganhos, antigo, novo),

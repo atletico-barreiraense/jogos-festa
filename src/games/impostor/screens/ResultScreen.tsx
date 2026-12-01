@@ -13,13 +13,13 @@ type Props = {
   resultado: Resultado;
   decisao: Decisao | null;   // null = ainda não decidido
   placar: Placar;
-  aoDecidir: (impostorAcertou: boolean) => void;
+  aoDecidir: (impostorAcertou: boolean, apontada?: string | null) => void;
   aoJogarDeNovo: () => void;
   aoSair: () => void;
   aoVerPlacar: () => void;
 };
 
-type Etapa = 'votos' | 'suspense' | 'revelado';
+type Etapa = 'votos' | 'suspense' | 'revelado' | 'testemunha';
 const TEMPO_SUSPENSE = 1800; // milissegundos
 
 // Revelação em etapas: votos -> suspense -> (última chance do impostor) -> palavra e placar.
@@ -71,6 +71,11 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
     );
   }
 
+  // Impostor pego errou a palavra, mas ainda pode apontar a testemunha.
+  if (acusadoEhImpostor && decisao === null && etapa === 'testemunha' && acusado) {
+    return <TelaTestemunha partida={partida} impostor={acusado} aoApontar={(nome) => aoDecidir(false, nome)} />;
+  }
+
   // Impostor pego tenta adivinhar a palavra.
   if (acusadoEhImpostor && decisao === null) {
     return (
@@ -92,13 +97,39 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
         <p>O grupo decide: acertou?</p>
         <div className="linha-botoes empurra">
           <Botao cor="verde" onClick={() => aoDecidir(true)}>✅ Acertou</Botao>
-          <Botao cor="vermelho" onClick={() => aoDecidir(false)}>❌ Errou</Botao>
+          <Botao cor="vermelho" onClick={() => (partida.testemunha && !usaEliminacao(partida) ? setEtapa('testemunha') : aoDecidir(false))}>❌ Errou</Botao>
         </div>
       </div>
     );
   }
 
   return <TelaFinal {...{ partida, acusado, decisao, placar, aoJogarDeNovo, aoSair, aoVerPlacar }} />;
+}
+
+// ---------- Última cartada: o impostor pego aponta a testemunha ----------
+function TelaTestemunha({ partida, impostor, aoApontar }: { partida: Partida; impostor: string; aoApontar: (nome: string) => void }) {
+  const [escolhido, setEscolhido] = useState<string | null>(null);
+  return (
+    <div className="tela tela-centro">
+      <div className="emoji-grande aparecer">🔍</div>
+      <h1>Última cartada!</h1>
+      <p className="cartao" style={{ fontSize: '1.1rem' }}>
+        Errou a palavra… mas tinha uma <strong>testemunha</strong> que sabia quem era o impostor.
+        {' '}{impostor}, aponte quem você acha que é: se acertar, rouba a vitória!
+      </p>
+      <div className="grade-jogadores" style={{ width: '100%' }}>
+        {partida.jogadores.filter((j) => j !== impostor).map((n) => (
+          <button key={n} className={`opcao ${escolhido === n ? 'ativa' : ''}`} onClick={() => { setEscolhido(n); vibrar('leve'); }}>
+            <Avatar nome={n} tamanho={44} />
+            <span>{n}</span>
+          </button>
+        ))}
+      </div>
+      <Botao cor="verde" className="empurra" disabled={!escolhido} onClick={() => escolhido && aoApontar(escolhido)}>
+        🔍 É {escolhido ?? '…'}!
+      </Botao>
+    </div>
+  );
 }
 
 // ---------- Etapa 1: contagem dos votos ----------
@@ -147,6 +178,7 @@ function tituloDoFinal(desfecho: Desfecho, partida: Partida, acusado: string | n
     case 'semImpostor': return ['🎉', 'Acertaram: não tinha impostor!'];
     case 'adivinhou': return ['😎', `${acusado} adivinhou a palavra!`];
     case 'palhaco': return ['🤡', `${acusado} era o palhaço e venceu!`];
+    case 'testemunha': return ['🔍', `${acusado} descobriu a testemunha!`];
     case 'inocente':
       if (partida.impostores.length === 0) return ['😅', 'Não tinha impostor nenhum!'];
       return ['😱', `${acusado} era inocente!`];
@@ -160,7 +192,7 @@ function tituloDoFinal(desfecho: Desfecho, partida: Partida, acusado: string | n
 
 function TelaFinal({ partida, acusado, decisao, placar, aoJogarDeNovo, aoSair, aoVerPlacar }: PropsFinal) {
   const ganhos = decisao?.ganhos ?? {};
-  const desfecho = decisao?.desfecho ?? desfechoDe(partida, acusado, decisao?.impostorAcertou ?? false);
+  const desfecho = decisao?.desfecho ?? desfechoDe(partida, acusado, decisao?.impostorAcertou ?? false, decisao?.apontada ?? null);
   const eliminados = decisao?.eliminados ?? [];
   const grupoVenceu = desfecho === 'grupo' || desfecho === 'semImpostor';
   const [emoji, titulo] = tituloDoFinal(desfecho, partida, acusado);
@@ -195,6 +227,12 @@ function TelaFinal({ partida, acusado, decisao, placar, aoJogarDeNovo, aoSair, a
         )}
         <p className="sutil"><strong>{quemEra}</strong></p>
         {partida.palhaco && <p className="sutil">🤡 Palhaço: <strong>{partida.palhaco}</strong></p>}
+        {partida.testemunha && (
+          <p className="sutil">
+            🔍 Testemunha: <strong>{partida.testemunha}</strong>
+            {decisao?.apontada && decisao.apontada !== partida.testemunha && <> (o impostor apontou {decisao.apontada})</>}
+          </p>
+        )}
       </div>
 
       {desfecho === 'maioria' && (

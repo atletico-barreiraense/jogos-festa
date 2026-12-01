@@ -3,7 +3,7 @@ import Topo from '../../../components/Topo';
 import Interruptor from '../../../components/Interruptor';
 import { useSalvo } from '../../../lib/useSalvo';
 import { CATEGORIAS, type Categoria } from '../../../data/palavras';
-import { maxImpostores, MIN_JOGADORES_PALHACO } from '../logic';
+import { maxImpostores, MIN_JOGADORES_PALHACO, MIN_JOGADORES_TESTEMUNHA, SEGUNDOS_RELAMPAGO, testemunhaVale } from '../logic';
 import type { Config, Modo, Rodadas, TipoDica } from '../types';
 
 type Props = {
@@ -27,6 +27,8 @@ const MODOS: { valor: Modo; icone: string; titulo: string; texto: string }[] = [
 const RODADAS: { valor: Rodadas; icone: string; titulo: string; texto: string }[] = [
   { valor: 'falas', icone: '🗣️', titulo: 'Falas', texto: 'Cada um diz algo sobre a palavra, na roda.' },
   { valor: 'perguntas', icone: '❓', titulo: 'Perguntas', texto: 'O app sorteia quem pergunta para quem.' },
+  { valor: 'mimica', icone: '🤸', titulo: 'Mímica', texto: 'Sem falar: cada um faz uma mímica da palavra.' },
+  { valor: 'relampago', icone: '⚡', titulo: 'Relâmpago', texto: 'Uma palavra, 5 segundos cada, e já vota!' },
 ];
 
 const OPCOES_DICA: { valor: TipoDica; texto: string; explica: string }[] = [
@@ -36,6 +38,9 @@ const OPCOES_DICA: { valor: TipoDica; texto: string; explica: string }[] = [
 ];
 
 const OPCOES_TEMPO = [0, 30, 60, 90];
+const OPCOES_TEMPO_MIMICA = [0, 10, 15, 20];
+/** As opções de tempo para cada tipo de rodada (o relâmpago tem tempo fixo). */
+const temposDe = (rodadas: Rodadas) => (rodadas === 'mimica' ? OPCOES_TEMPO_MIMICA : rodadas === 'relampago' ? [] : OPCOES_TEMPO);
 
 /** Os cúmplices estão bloqueados agora? (modo Parecida ou poucos jogadores para 2 impostores) */
 function motivoCumplicesAgora(config: Config, maximo: number): boolean {
@@ -58,10 +63,11 @@ export default function ConfigScreen({
   // Resumo do que está valendo nas "Mais opções" (aparece com o bloco fechado)
   const resumo = [
     config.modo === 'classico' ? OPCOES_DICA.find((o) => o.valor === config.dica)?.texto : null,
-    config.tempoFala ? `⏱️ ${config.tempoFala}s` : '⏱️ sem tempo',
+    config.rodadas === 'relampago' ? `⚡ ${SEGUNDOS_RELAMPAGO}s` : config.tempoFala ? `⏱️ ${config.tempoFala}s` : '⏱️ sem tempo',
     config.cumplices && !motivoCumplicesAgora(config, maximo) ? '🤝' : null,
     config.surpresa ? '🎲' : null,
     config.palhaco && totalJogadores >= MIN_JOGADORES_PALHACO ? '🤡' : null,
+    testemunhaVale(config, totalJogadores) ? '🔍' : null,
   ].filter(Boolean).join(' · ');
 
   // Quando um extra não pode ser usado agora, explicamos o porquê.
@@ -70,6 +76,10 @@ export default function ConfigScreen({
     : maximo < 2 ? 'Precisa de 7 jogadores ou mais (para ter 2 impostores)'
     : undefined;
   const motivoPalhaco = totalJogadores < MIN_JOGADORES_PALHACO ? `Precisa de ${MIN_JOGADORES_PALHACO} jogadores ou mais` : undefined;
+  const motivoTestemunha =
+    totalJogadores < MIN_JOGADORES_TESTEMUNHA ? `Precisa de ${MIN_JOGADORES_TESTEMUNHA} jogadores ou mais`
+    : impostores > 1 ? 'Só com 1 impostor'
+    : undefined;
 
   return (
     <div className="tela">
@@ -106,7 +116,7 @@ export default function ConfigScreen({
         <span className="rotulo">Rodadas</span>
         <div className="escolhas">
           {RODADAS.map((r) => (
-            <button key={r.valor} className={`escolha ${config.rodadas === r.valor ? 'ativa' : ''}`} onClick={() => mudar({ rodadas: r.valor })}>
+            <button key={r.valor} className={`escolha ${config.rodadas === r.valor ? 'ativa' : ''}`} onClick={() => mudar({ rodadas: r.valor, tempoFala: temposDe(r.valor).includes(config.tempoFala) ? config.tempoFala : 0 })}>
               <span className="escolha-icone">{r.icone}</span>
               <strong>{r.titulo}</strong>
               <small>{r.texto}</small>
@@ -205,16 +215,16 @@ export default function ConfigScreen({
         </section>
       )}
 
-      <section className="cartao">
-        <span className="rotulo">⏱️ Tempo por {config.rodadas === 'perguntas' ? 'pergunta' : 'fala'}</span>
+      {config.rodadas !== 'relampago' && <section className="cartao">
+        <span className="rotulo">⏱️ Tempo por {config.rodadas === 'perguntas' ? 'pergunta' : config.rodadas === 'mimica' ? 'mímica' : 'fala'}</span>
         <div className="opcoes">
-          {OPCOES_TEMPO.map((t) => (
+          {temposDe(config.rodadas).map((t) => (
             <button key={t} className={`opcao ${config.tempoFala === t ? 'ativa' : ''}`} onClick={() => mudar({ tempoFala: t })}>
               {t === 0 ? 'Sem tempo' : `${t}s`}
             </button>
           ))}
         </div>
-      </section>
+      </section>}
 
       <span className="rotulo" style={{ margin: '4px 0 -6px' }}>✨ Extras</span>
       <Interruptor
@@ -246,6 +256,19 @@ export default function ConfigScreen({
         aoMudar={(palhaco) => mudar({ palhaco })}
         desativado={!!motivoPalhaco}
         motivo={motivoPalhaco}
+      />
+      <Interruptor
+        icone="🔍"
+        titulo="Testemunha"
+        descricao={
+          config.testemunha && impostores > 1
+            ? '⚠️ Só vale com 1 impostor: com 2 ou mais, a testemunha não entra.'
+            : 'Um inocente sabe quem é o impostor. Se o impostor for pego, ainda pode apontar a testemunha e roubar a vitória!'
+        }
+        ligado={config.testemunha}
+        aoMudar={(testemunha) => mudar(testemunha ? { testemunha, numImpostores: 1 } : { testemunha })}
+        desativado={totalJogadores < MIN_JOGADORES_TESTEMUNHA}
+        motivo={motivoTestemunha}
       />
       </div>}
 

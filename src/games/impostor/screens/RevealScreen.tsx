@@ -4,18 +4,27 @@ import Avatar, { NomeComAvatar } from '../../../components/Avatar';
 import { useAjustes } from '../../../lib/ajustes';
 import { tocar, vibrar } from '../../../lib/sons';
 import { embaralhar } from '../../../lib/sorteio';
-import type { Config, Partida } from '../types';
+import type { Config, Partida, Rodadas } from '../types';
+
+/** O que fazer com a palavra, de acordo com o tipo de rodada (igual para todos os papéis). */
+const INSTRUCAO: Record<Rodadas, string> = {
+  falas: 'Fale sobre ela sem entregar demais!',
+  perguntas: 'Pergunte e responda sobre ela sem entregar demais!',
+  mimica: 'Faça mímica dela sem falar e sem entregar demais!',
+  relampago: 'Uma palavra só, bem rápido, sem entregar demais!',
+};
 
 type Props = {
   partida: Partida;
   dica: Config['dica'];
+  rodadas: Rodadas;
   cumplices: boolean;      // impostores veem os parceiros?
   numImpostores: number;   // quantos impostores foram configurados
   aoTerminar: () => void;
 };
 
 // Passa o celular de mão em mão: cada um vê o próprio papel em segredo.
-export default function RevealScreen({ partida, dica, cumplices, numImpostores, aoTerminar }: Props) {
+export default function RevealScreen({ partida, dica, rodadas, cumplices, numImpostores, aoTerminar }: Props) {
   const [indice, setIndice] = useState(0);
 
   // 🤝 Parceiros de cada impostor (calculado uma vez só por partida).
@@ -39,12 +48,13 @@ export default function RevealScreen({ partida, dica, cumplices, numImpostores, 
   }
 
   // A "key" faz o React criar uma carta nova (e animar) para cada jogador.
-  return <CartaDoJogador key={jogador} {...{ partida, dica, jogador, indice, ehUltimo, parceiros }} aoPassar={proximo} />;
+  return <CartaDoJogador key={jogador} {...{ partida, dica, rodadas, jogador, indice, ehUltimo, parceiros }} aoPassar={proximo} />;
 }
 
 type PropsCarta = {
   partida: Partida;
   dica: Config['dica'];
+  rodadas: Rodadas;
   jogador: string;
   indice: number;
   ehUltimo: boolean;
@@ -52,7 +62,7 @@ type PropsCarta = {
   aoPassar: () => void;
 };
 
-function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, parceiros, aoPassar }: PropsCarta) {
+function CartaDoJogador({ partida, dica, rodadas, jogador, indice, ehUltimo, parceiros, aoPassar }: PropsCarta) {
   const { ajustes } = useAjustes();
   const segurar = ajustes.revelar === 'segurar';
   const [virada, setVirada] = useState(false); // papel visível agora?
@@ -101,7 +111,7 @@ function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, parceiros, a
           <Frente jogador={jogador} segurar={segurar} />
 
           {/* Verso: o papel secreto */}
-          <Verso partida={partida} dica={dica} jogador={jogador} parceiros={parceirosDe(jogador)} />
+          <Verso partida={partida} dica={dica} rodadas={rodadas} jogador={jogador} parceiros={parceirosDe(jogador)} />
 
           {/* "Fantasmas" invisíveis com a frente e o verso de TODOS os jogadores:
               a carta fica com a altura do maior deles, igual para todo mundo.
@@ -109,7 +119,7 @@ function CartaDoJogador({ partida, dica, jogador, indice, ehUltimo, parceiros, a
           {partida.jogadores.map((j) => (
             <Fragment key={j}>
               <Frente jogador={j} segurar={segurar} fantasma />
-              <Verso partida={partida} dica={dica} jogador={j} parceiros={parceirosDe(j)} fantasma />
+              <Verso partida={partida} dica={dica} rodadas={rodadas} jogador={j} parceiros={parceirosDe(j)} fantasma />
             </Fragment>
           ))}
         </div>
@@ -146,16 +156,18 @@ function Frente({ jogador, segurar, fantasma = false }: { jogador: string; segur
 type PropsVerso = {
   partida: Partida;
   dica: Config['dica'];
+  rodadas: Rodadas;
   jogador: string;
   parceiros: string[];
   fantasma?: boolean; // cópia invisível, só para medir a altura
 };
 
-function Verso({ partida, dica, jogador, parceiros, fantasma = false }: PropsVerso) {
+function Verso({ partida, dica, rodadas, jogador, parceiros, fantasma = false }: PropsVerso) {
   const ehImpostor = partida.impostores.includes(jogador);
   // No modo "palavra parecida" o impostor vê uma carta normal, só que com outra palavra.
   const impostorDisfarcado = ehImpostor && partida.modo === 'parecida';
   const ehPalhaco = partida.palhaco === jogador;
+  const ehTestemunha = partida.testemunha === jogador;
   const classe = `carta-face carta-verso ${fantasma ? 'carta-fantasma' : ''}`;
 
   return (
@@ -188,13 +200,22 @@ function Verso({ partida, dica, jogador, parceiros, fantasma = false }: PropsVer
       <div className={classe}>
         <p className="sutil">{partida.categoria.icone} {partida.categoria.nome}</p>
         <p className="gigante">{partida.palavraImpostor}</p>
-        <p className="sutil">Fale sobre ela sem entregar demais!</p>
+        <p className="sutil">{INSTRUCAO[rodadas]}</p>
       </div>
     ) : (
       <div className={classe}>
         <p className="sutil">{partida.categoria.icone} {partida.categoria.nome}</p>
         <p className="gigante">{partida.palavra.palavra}</p>
-        <p className="sutil">Fale sobre ela sem entregar demais!</p>
+        {ehTestemunha && (
+          <div className="quadro-parceiros">
+            <p>🔍 Você é a <strong>TESTEMUNHA</strong>. O impostor é:</p>
+            <div className="parceiros">
+              {partida.impostores.map((n) => <NomeComAvatar key={n} nome={n} tamanho={34} />)}
+            </div>
+            <p className="sutil">Ajude o grupo sem se entregar: se o impostor descobrir você, ele vence!</p>
+          </div>
+        )}
+        <p className="sutil">{INSTRUCAO[rodadas]}</p>
       </div>
     )
   );

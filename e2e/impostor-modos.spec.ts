@@ -89,7 +89,7 @@ test('Impostor: modos (parecida, perguntas) e extras (palhaço, cúmplices, surp
   ok((await p.locator('button.mais-opcoes').getAttribute('aria-expanded')) === 'false', 'extras ficam em "Mais opções", recolhido');
   await p.click('button.mais-opcoes');
   ok(await p.locator('button.ajuste:has-text("Palhaço")').isDisabled(), 'palhaço bloqueado com 3 jogadores');
-  ok(await p.locator('text=Precisa de 5 jogadores ou mais').isVisible(), 'mostra o motivo do bloqueio');
+  ok(await p.locator('text=Precisa de 5 jogadores ou mais').first().isVisible(), 'mostra o motivo do bloqueio');
 
   // ---------- 5. Rodada surpresa "ninguém" (forçada) ----------
   await preparar(J5, { surpresa:true });

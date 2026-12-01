@@ -119,7 +119,7 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
     setFase({ nome: 'resultado', resultado: { votos, acusado: topo.length === 1 ? topo[0] : null } });
   }
 
-  function decidir(resultado: Resultado, impostorAcertou: boolean) {
+  function decidir(resultado: Resultado, impostorAcertou: boolean, apontada: string | null = null) {
     if (!partida || decisao) return; // garante que os pontos só entram uma vez
 
     let ganhos: Placar;
@@ -138,13 +138,13 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
       ({ ganhos, desfecho } = rodada);
       eliminados = rodada.estado.eliminados;
     } else {
-      ganhos = calcularPontos(partida, resultado.votos, resultado.acusado, impostorAcertou);
-      desfecho = desfechoDe(partida, resultado.acusado, impostorAcertou);
+      ganhos = calcularPontos(partida, resultado.votos, resultado.acusado, impostorAcertou, apontada);
+      desfecho = desfechoDe(partida, resultado.acusado, impostorAcertou, apontada);
     }
 
-    setDecisao({ impostorAcertou, ganhos, desfecho, eliminados });
+    setDecisao({ impostorAcertou, ganhos, desfecho, eliminados, apontada });
     setPlacar(somarPlacar(placar, ganhos));
-    const registro = registrarPartida(partida, resultado.acusado, impostorAcertou, ganhos, { desfecho, eliminados });
+    const registro = registrarPartida(partida, resultado.acusado, impostorAcertou, ganhos, { desfecho, eliminados, apontada });
     setHistorico([...historico, registro].slice(-MAX_HISTORICO)); // guarda só as últimas partidas
   }
 
@@ -257,6 +257,7 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
           <RevealScreen
             partida={partida}
             dica={config.dica}
+            rodadas={config.rodadas}
             cumplices={cumplicesValem(config, jogadores.length)}
             numImpostores={Math.min(config.numImpostores, maxImpostores(jogadores.length))}
             aoTerminar={() => setFase({ nome: 'falas' })}
@@ -325,7 +326,7 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
             resultado={fase.resultado}
             decisao={decisao}
             placar={placar}
-            aoDecidir={(acertou) => decidir(fase.resultado, acertou)}
+            aoDecidir={(acertou, apontada) => decidir(fase.resultado, acertou, apontada ?? null)}
             aoJogarDeNovo={comecar}
             aoSair={() => setFase({ nome: 'config' })}
             aoVerPlacar={() => setFase({ nome: 'placar' })}
