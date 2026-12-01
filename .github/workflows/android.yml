@@ -78,6 +78,15 @@ jobs:
           (cd android && ./gradlew bundleRelease --no-daemon)
           cp android/app/build/outputs/bundle/release/app-release.aab "jogos-de-festa-$VERSAO-play.aab"
           rm -f "$PLAY_UPLOAD_KEYSTORE_ARQUIVO"
+          # Confere se o pacote foi assinado com a chave de envio certa (a "impressão digital" é pública)
+          ESPERADA="08:D9:D4:13:3B:12:26:2D:B7:3B:E6:FB:28:82:B1:54:A4:E3:4A:9A:71:2C:53:C0:B4:6B:2B:6F:E2:DF:B1:ED"
+          ASSINATURA=$(keytool -printcert -jarfile "jogos-de-festa-$VERSAO-play.aab" | grep -m1 "SHA256:" | awk '{print $2}')
+          echo "Assinatura do pacote: $ASSINATURA"
+          if [ "$ASSINATURA" != "$ESPERADA" ]; then
+            echo "::error::O pacote não foi assinado com a chave de envio da Play Store."
+            exit 1
+          fi
+          echo "::notice::Pacote da Play Store assinado com a chave de envio certa ✅"
 
       - name: Guardar o pacote da Play Store (aba Actions)
         uses: actions/upload-artifact@v4
