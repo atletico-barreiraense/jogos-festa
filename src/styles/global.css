@@ -1105,3 +1105,18 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
   flex: 1 1 auto; text-align: center; padding: 10px 14px; border-radius: 999px; font-weight: 800; font-size: .92rem;
   color: var(--branco); text-decoration: none; background: var(--vidro); border: 1px solid var(--vidro-borda); box-shadow: var(--vidro-brilho);
 }
+
+/* ============================================================
+   Quem disse?
+   ============================================================ */
+.detetive-da-vez { display: flex; align-items: center; gap: 14px; }
+.detetive-da-vez > div { display: flex; flex-direction: column; gap: 2px; }
+.detetive-da-vez strong { font-size: 1.35rem; line-height: 1.1; }
+.detetive-da-vez small { opacity: .75; }
+.pergunta-quemdisse { text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.pergunta-quemdisse p { font-size: 1.35rem; font-weight: 850; line-height: 1.25; }
+.revelacao-resposta { display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 26px; border: 2px solid transparent; transition: border-color .3s, background .3s; }
+.revelacao-resposta.certa { border-color: var(--verde); background: rgba(16,185,129,.14); }
+.revelacao-resposta.errada { border-color: var(--vermelho); background: rgba(244,63,94,.12); }
+.revelacao-linha { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; }
+.destaques-quemdisse { display: flex; flex-direction: column; gap: 6px; text-align: center; }

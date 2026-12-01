@@ -9,6 +9,16 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.1.0 — 01/12/2026 (Brincadeira nova: Quem disse?)
+- 🗣️ **Quem disse?**: todos respondem a mesma pergunta escondido; o **detetive** da rodada lê as
+  respostas embaralhadas e escolhe quem escreveu cada uma.
+  - Pontos: detetive +1 por acerto; quem enganou o detetive também +1.
+  - Cada pessoa é detetive uma vez (ou 3, 5 ou 8 rodadas).
+  - **150 perguntas** em 3 temas (Leves, Imaginação, Sobre a turma), ou uma **pergunta da turma**.
+  - Revelação uma a uma (✅/❌), pontos da rodada, e no fim: 🕵️ melhor detetive e 🎭 cara de paisagem.
+  - Vitórias guardadas no perfil.
+- 🧪 Testes novos: 10 rápidos (regras e perguntas) e 1 no navegador (partida inteira).
+
 ## 1.0.0 — 01/12/2026 (🎉 Lançamento oficial: pronto para a Play Store)
 - 📱 **Android 16:** o app Android agora usa o Capacitor 8 e mira o **Android 16 (API 36)**, como a
   Play Store exige para apps novos. Funciona do Android 7 em diante.

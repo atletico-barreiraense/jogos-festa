@@ -27,6 +27,8 @@ const QuizGame = lazy(() => import('./quiz/QuizGame'));
 const MaisOuMenosGame = lazy(() => import('./maisoumenos/MaisOuMenosGame'));
 const StopGame = lazy(() => import('./stop/StopGame'));
 const EmojisGame = lazy(() => import('./emojis/EmojisGame'));
+const QuemDisseGame = lazy(() => import('./quemdisse/QuemDisseGame'));
+import { renomearNoQuemDisse } from './quemdisse/dados';
 import { renomearNaCidade } from './cidade/dados';
 
 export const JOGOS: FichaDoJogo[] = [
@@ -258,6 +260,23 @@ export const JOGOS: FichaDoJogo[] = [
     etiqueta: '🤝 juntos ou times',
     Componente: EmojisGame,
   },
+  {
+    id: 'quemdisse',
+    comoJogar: [
+      "Todos respondem a mesma pergunta, escondido. O detetive da rodada não escreve.",
+      "O detetive lê as respostas e escolhe quem escreveu cada uma.",
+      "Acertou? Ponto do detetive. Enganou o detetive? Ponto seu!",
+    ],
+    grupos: ['segredo', 'rir'],
+    cor: '#84cc16',
+    nome: 'Quem disse?',
+    icone: '🗣️',
+    descricao: 'Respostas secretas: o detetive descobre quem escreveu cada uma!',
+    minJogadores: 3,
+    etiqueta: '🆕 nova',
+    Componente: QuemDisseGame,
+    aoRenomearJogador: renomearNoQuemDisse,
+  },
 ];
 
 /** Baixa todas as brincadeiras em segundo plano (para abrirem na hora, mesmo offline). */
@@ -266,7 +285,7 @@ export function preCarregarJogos() {
     for (const caminho of [
       () => import('./impostor/ImpostorGame'), () => import('./batata/BatataGame'), () => import('./quemsou/QuemSouGame'),
       () => import('./mimica/MimicaGame'), () => import('./proibidas/ProibidasGame'), () => import('./provavel/ProvavelGame'),
-      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'), () => import('./quiz/QuizGame'), () => import('./maisoumenos/MaisOuMenosGame'), () => import('./stop/StopGame'), () => import('./emojis/EmojisGame'),
+      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'), () => import('./quiz/QuizGame'), () => import('./maisoumenos/MaisOuMenosGame'), () => import('./stop/StopGame'), () => import('./emojis/EmojisGame'), () => import('./quemdisse/QuemDisseGame'),
     ]) void caminho().catch(() => {});
   };
   if ('requestIdleCallback' in window) (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(carregar);

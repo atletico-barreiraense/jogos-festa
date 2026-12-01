@@ -19,7 +19,7 @@ const JOGADORES = [
 
 // O que vai em cada captura: título, subtítulo e como chegar na tela
 const CAPTURAS = [
-  { arquivo: '1-inicio', titulo: '14 brincadeiras', sub: 'Um celular só, passando de mão em mão', abrir: async () => {} },
+  { arquivo: '1-inicio', titulo: '15 brincadeiras', sub: 'Um celular só, passando de mão em mão', abrir: async () => {} },
   { arquivo: '2-impostor', titulo: 'Quem é o impostor?', sub: 'Todos sabem a palavra… menos um!', abrir: async (p) => {
     await jogo(p, 'Impostor'); await p.click('.rodape-fixo button'); await p.waitForTimeout(1200);
     const box = await p.locator('.carta').boundingBox();
@@ -152,7 +152,7 @@ async function destaque(navegador) {
     .icones span { width:52px; height:52px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:30px;
       background: linear-gradient(150deg, rgba(255,255,255,.3), rgba(255,255,255,.08)); border:1px solid rgba(255,255,255,.35); }
   </style></head><body><img class="logo" src="${logo}"><div class="titulo">Jogos de Festa</div>
-  <div class="sub">14 brincadeiras · um celular só</div><div class="icones">${icones.map((i) => `<span>${i}</span>`).join('')}</div></body></html>`);
+  <div class="sub">15 brincadeiras · um celular só</div><div class="icones">${icones.map((i) => `<span>${i}</span>`).join('')}</div></body></html>`);
   await p.waitForTimeout(300);
   await p.screenshot({ path: path.join(SAIDA, 'destaque-1024x500.png'), type: 'png' });
   await p.close();
