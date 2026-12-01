@@ -47,7 +47,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: Gerar o APK
         working-directory: android
@@ -66,6 +66,8 @@ jobs:
           path: jogos-de-festa-*.apk
 
       - name: Publicar na página de versões (Releases)
+        # Só publica a partir da main (testes em outros ramos não mexem nas versões publicadas)
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
