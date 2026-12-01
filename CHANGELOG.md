@@ -9,6 +9,16 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 0.26.0 — 01/12/2026 (Stop relâmpago)
+- 🔤 **Nova brincadeira: Stop relâmpago!** (2 a 15 pessoas)
+  - Celular no meio da roda; a letra aparece "girando" e cada vez tem uma categoria nova.
+  - Barra de tempo que muda de cor (verde, amarelo, vermelho) com tique-taque no final.
+  - ✅ Valeu passa a vez; ❌ Não valeu ou tempo esgotado: 💥 perde uma vida.
+  - 🔄 Trocar categoria (combinação impossível) sem perder vida.
+  - Opções: 5, 8 ou 12 segundos; 1 a 3 vidas; "fica mais rápido" a cada letra; letras difíceis.
+  - 60 categorias para todas as idades; o último que sobrar vence; vitórias por perfil.
+- 🧪 5 testes novos de regras e 1 teste no navegador (25 no total).
+
 ## 0.25.0 — 30/11/2026 (Mais ou menos)
 - ⚖️ **Nova brincadeira: Mais ou menos!** (2 a 15 pessoas)
   - Duas coisas lado a lado: qual é mais alto, mais pesado, mais rápido, o que aconteceu

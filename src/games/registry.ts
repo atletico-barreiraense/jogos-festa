@@ -25,6 +25,7 @@ const TelefoneGame = lazy(() => import('./telefone/TelefoneGame'));
 const TermometroGame = lazy(() => import('./termometro/TermometroGame'));
 const QuizGame = lazy(() => import('./quiz/QuizGame'));
 const MaisOuMenosGame = lazy(() => import('./maisoumenos/MaisOuMenosGame'));
+const StopGame = lazy(() => import('./stop/StopGame'));
 import { renomearNaCidade } from './cidade/dados';
 
 export const JOGOS: FichaDoJogo[] = [
@@ -152,6 +153,16 @@ export const JOGOS: FichaDoJogo[] = [
     etiqueta: '🔥 sequência',
     Componente: MaisOuMenosGame,
   },
+  {
+    id: 'stop',
+    cor: '#a855f7',
+    nome: 'Stop relâmpago',
+    icone: '🔤',
+    descricao: 'Uma letra, uma categoria e poucos segundos: responda ou perca uma vida!',
+    minJogadores: 2,
+    etiqueta: '⚡ rápido',
+    Componente: StopGame,
+  },
 ];
 
 /** Baixa todas as brincadeiras em segundo plano (para abrirem na hora, mesmo offline). */
@@ -160,7 +171,7 @@ export function preCarregarJogos() {
     for (const caminho of [
       () => import('./impostor/ImpostorGame'), () => import('./batata/BatataGame'), () => import('./quemsou/QuemSouGame'),
       () => import('./mimica/MimicaGame'), () => import('./proibidas/ProibidasGame'), () => import('./provavel/ProvavelGame'),
-      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'), () => import('./quiz/QuizGame'), () => import('./maisoumenos/MaisOuMenosGame'),
+      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'), () => import('./quiz/QuizGame'), () => import('./maisoumenos/MaisOuMenosGame'), () => import('./stop/StopGame'),
     ]) void caminho().catch(() => {});
   };
   if ('requestIdleCallback' in window) (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(carregar);

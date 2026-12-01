@@ -67,6 +67,11 @@ Duas coisas lado a lado e uma pergunta: qual é mais alto, mais pesado, mais rá
 é maior, qual rio é mais longo. Acertou, a sequência sobe e vem outra dupla; errou, passa o celular.
 Vence quem acertar mais; o app guarda o recorde de sequência do perfil.
 
+### 🔤 Stop relâmpago
+Celular no meio da roda: o app sorteia uma letra e, a cada vez, uma categoria ("Fruta com M — vez da Ana!").
+Responda antes da barra de tempo acabar; travou ou o grupo disse "não valeu", perde uma vida.
+O último que sobrar vence. 60 categorias, letras difíceis opcionais e tempo que fica mais rápido.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -126,6 +131,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 | `src/games/termometro/` | Tudo do Termômetro: regras, medidor (`Medidor.tsx`) e telas (escalas em `src/data/termometro/escalas.json`) |
 | `src/games/quiz/` | Tudo do Quiz: regras, trilha (`Trilha.tsx`) e telas (perguntas em `src/data/quiz/perguntas.json`) |
 | `src/games/maisoumenos/` | Tudo do Mais ou menos (dados em `src/data/maisoumenos/dados.json`) |
+| `src/games/stop/` | Tudo do Stop relâmpago (categorias em `src/data/stop/categorias.json`) |
 | `src/games/proibidas/` | Tudo do Palavras proibidas (cartas em `src/data/proibidas/cartas.json`) |
 | `src/lib/times.ts` + `src/components/TimesEditor.tsx` | Sistema de times (reaproveitável) |
 | `src/lib/baralho.ts` | Baralho de palavras (Quem sou eu?, Mímica) |

@@ -1,0 +1,244 @@
+{
+ "categorias": [
+  {
+   "icone": "🍎",
+   "nome": "Fruta"
+  },
+  {
+   "icone": "🐾",
+   "nome": "Animal"
+  },
+  {
+   "icone": "🙋",
+   "nome": "Nome de pessoa"
+  },
+  {
+   "icone": "🏙️",
+   "nome": "Cidade"
+  },
+  {
+   "icone": "🌍",
+   "nome": "País"
+  },
+  {
+   "icone": "🎨",
+   "nome": "Cor"
+  },
+  {
+   "icone": "👩‍🔧",
+   "nome": "Profissão"
+  },
+  {
+   "icone": "🍽️",
+   "nome": "Comida"
+  },
+  {
+   "icone": "🏠",
+   "nome": "Objeto de casa"
+  },
+  {
+   "icone": "🏷️",
+   "nome": "Marca"
+  },
+  {
+   "icone": "🦵",
+   "nome": "Parte do corpo"
+  },
+  {
+   "icone": "🎬",
+   "nome": "Filme ou série"
+  },
+  {
+   "icone": "⚽",
+   "nome": "Esporte"
+  },
+  {
+   "icone": "🎸",
+   "nome": "Instrumento musical"
+  },
+  {
+   "icone": "🥦",
+   "nome": "Legume ou verdura"
+  },
+  {
+   "icone": "🍰",
+   "nome": "Doce ou sobremesa"
+  },
+  {
+   "icone": "🥤",
+   "nome": "Bebida (sem álcool)"
+  },
+  {
+   "icone": "👕",
+   "nome": "Roupa ou acessório"
+  },
+  {
+   "icone": "🚗",
+   "nome": "Meio de transporte"
+  },
+  {
+   "icone": "🌸",
+   "nome": "Flor ou planta"
+  },
+  {
+   "icone": "🐦",
+   "nome": "Ave"
+  },
+  {
+   "icone": "🐟",
+   "nome": "Bicho do mar"
+  },
+  {
+   "icone": "🐛",
+   "nome": "Inseto"
+  },
+  {
+   "icone": "🧸",
+   "nome": "Brinquedo ou jogo"
+  },
+  {
+   "icone": "✏️",
+   "nome": "Material escolar"
+  },
+  {
+   "icone": "🔧",
+   "nome": "Ferramenta"
+  },
+  {
+   "icone": "🍳",
+   "nome": "Coisa da cozinha"
+  },
+  {
+   "icone": "📺",
+   "nome": "Personagem de desenho"
+  },
+  {
+   "icone": "🦸",
+   "nome": "Super-herói ou vilão"
+  },
+  {
+   "icone": "⭐",
+   "nome": "Famoso brasileiro"
+  },
+  {
+   "icone": "🎵",
+   "nome": "Cantor ou banda"
+  },
+  {
+   "icone": "📚",
+   "nome": "Coisa que tem na escola"
+  },
+  {
+   "icone": "🏖️",
+   "nome": "Coisa que se leva para a praia"
+  },
+  {
+   "icone": "🎁",
+   "nome": "Presente de aniversário"
+  },
+  {
+   "icone": "🏥",
+   "nome": "Coisa que tem no hospital"
+  },
+  {
+   "icone": "🛒",
+   "nome": "Coisa que se compra no mercado"
+  },
+  {
+   "icone": "🏞️",
+   "nome": "Lugar para passear"
+  },
+  {
+   "icone": "💼",
+   "nome": "Coisa que tem num escritório"
+  },
+  {
+   "icone": "🎉",
+   "nome": "Coisa de festa"
+  },
+  {
+   "icone": "❄️",
+   "nome": "Coisa gelada"
+  },
+  {
+   "icone": "🔥",
+   "nome": "Coisa quente"
+  },
+  {
+   "icone": "🔴",
+   "nome": "Coisa vermelha"
+  },
+  {
+   "icone": "🟢",
+   "nome": "Coisa verde"
+  },
+  {
+   "icone": "⚪",
+   "nome": "Coisa branca"
+  },
+  {
+   "icone": "🔵",
+   "nome": "Coisa azul"
+  },
+  {
+   "icone": "📦",
+   "nome": "Coisa que cabe numa caixa de sapato"
+  },
+  {
+   "icone": "😊",
+   "nome": "Sentimento ou emoção"
+  },
+  {
+   "icone": "👍",
+   "nome": "Adjetivo (qualidade)"
+  },
+  {
+   "icone": "🏃",
+   "nome": "Verbo (ação)"
+  },
+  {
+   "icone": "📱",
+   "nome": "Coisa que usa bateria"
+  },
+  {
+   "icone": "🧴",
+   "nome": "Coisa do banheiro"
+  },
+  {
+   "icone": "🛏️",
+   "nome": "Coisa do quarto"
+  },
+  {
+   "icone": "🌳",
+   "nome": "Coisa da natureza"
+  },
+  {
+   "icone": "🌧️",
+   "nome": "Coisa do tempo e do clima"
+  },
+  {
+   "icone": "🧀",
+   "nome": "Comida de café da manhã"
+  },
+  {
+   "icone": "🍕",
+   "nome": "Comida de lanchonete"
+  },
+  {
+   "icone": "🐶",
+   "nome": "Nome de animal de estimação"
+  },
+  {
+   "icone": "🗺️",
+   "nome": "Estado ou capital do Brasil"
+  },
+  {
+   "icone": "🎭",
+   "nome": "Coisa que tem no circo ou no teatro"
+  },
+  {
+   "icone": "🚀",
+   "nome": "Coisa do espaço"
+  }
+ ]
+}
