@@ -45,21 +45,47 @@ const CAPTURAS = [
     await p.waitForTimeout(900); await p.click('button:has-text(", começar")'); await p.waitForTimeout(900);
     await desenharGato(p); await p.waitForTimeout(400);
   } },
-  { arquivo: '6-termometro', titulo: 'Termômetro', sub: 'Uma dica, um ponteiro, muita discussão', abrir: async (p) => {
-    await jogo(p, 'Termômetro'); await p.click('.rodape-fixo button'); await p.waitForTimeout(1200);
-    await p.click('button:has-text(", ver o alvo")'); await p.waitForTimeout(700);
-    const alvo = Number(await p.locator('.medidor svg').getAttribute('data-alvo'));
-    await p.click('button:has-text("Esconder")'); await p.waitForTimeout(900);
-    await arrastar(p, alvo + 2); await p.click('button:has-text("Confirmar")'); await p.waitForTimeout(1500);
+  { arquivo: '6-quemdisse', titulo: 'Quem disse?', sub: 'Respostas secretas e um detetive', abrir: async (p) => {
+    await jogo(p, 'Quem disse?'); await p.click('.rodape-fixo button'); await p.waitForTimeout(1200);
+    await p.click('button:has-text("Escrever")'); await p.fill('input[aria-label="Pergunta da turma"]', 'Qual seria o nome do seu restaurante?');
+    await p.click('button:has-text("Usar esta pergunta")');
+    const respostas = ['Cantinho da Vó', 'Rango Supremo', 'Panela Feliz', 'Sabor de Casa', 'Toca do Lanche'];
+    for (const r of respostas) {
+      await p.click('button:has-text(", responder")'); await p.waitForTimeout(300);
+      await p.fill('input[aria-label="Sua resposta"]', r); await p.click('button:has-text("Pronto, passar")'); await p.waitForTimeout(300);
+    }
+    await p.click('button:has-text(", investigar")'); await p.waitForTimeout(500);
+    for (let i = 0; i < respostas.length; i++) {
+      await p.locator('.grade-jogadores .opcao:not([disabled])').first().click();
+      await p.click(i < respostas.length - 1 ? 'button:has-text("Próxima resposta")' : 'button:has-text("Revelar")'); await p.waitForTimeout(300);
+    }
+    for (let i = 0; i < 3; i++) { await p.click('button:has-text("Revelar (")'); await p.waitForTimeout(600); }
+    await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(500);
   } },
-  { arquivo: '7-maisoumenos', titulo: 'Mais ou menos', sub: 'Mais alto? Mais pesado? Mais antigo?', abrir: async (p) => {
-    await jogo(p, 'Mais ou menos'); await p.click('.rodape-fixo button'); await p.waitForTimeout(1200);
-    await p.click('button:has-text(", começar")'); await p.waitForTimeout(900);
-    await p.locator('.duelo-cartao').first().click(); await p.waitForTimeout(1400);
+  { arquivo: '7-festa', titulo: 'Modo festa', sub: 'Várias brincadeiras, um placar da noite', abrir: async (p) => {
+    await p.click('.botao-festa'); await p.waitForTimeout(700);
+    for (const nome of ['Quiz', 'Stop relâmpago', 'Quem disse?']) await p.click(`.escolha-festa[aria-label="${nome}"]`);
+    await p.click('.rodape-fixo button'); await p.waitForTimeout(600);
+    for (const podio of [['Ana', 'Bia', 'Caio'], ['Duda', 'Ana'], ['Ana', 'Fer', 'Bia']]) {
+      await p.locator('button', { hasText: /^▶️ Jogar/ }).click(); await p.waitForTimeout(800);
+      await p.click('[aria-label="Voltar"]'); await p.waitForTimeout(600);
+      for (const n of podio) await p.click(`.grade-jogadores button:has-text("${n}")`);
+      await p.click('button:has-text("Confirmar")'); await p.waitForTimeout(700);
+    }
+    await p.waitForTimeout(1200);
   } },
-  { arquivo: '8-emojis', titulo: 'Enigma de emojis', sub: 'Que filme os emojis escondem?', abrir: async (p) => {
-    await jogo(p, 'Enigma de emojis'); await p.click('.rodape-fixo button'); await p.waitForTimeout(1500);
-    await p.click('button:has-text("Pedir uma dica")'); await p.waitForTimeout(900);
+  { arquivo: '8-destaques', titulo: 'Destaques do grupo', sub: 'Quem mais venceu? Quem lidera cada jogo?', abrir: async (p) => {
+    await p.evaluate(() => {
+      const s = (k, v) => localStorage.setItem('jogos-festa:' + k, JSON.stringify(v));
+      s('menu:jogadas', { desde: Date.now() - 30 * 864e5, porJogo: { impostor: 14, quiz: 9, cidade: 6, stop: 5, quemdisse: 4 } });
+      s('quiz:placar', { Ana: 4, Bia: 6, Caio: 2, Duda: 1 });
+      s('cidade:placar', { Caio: { vitorias: 3, partidas: 6 }, Fer: { vitorias: 2, partidas: 6 } });
+      s('stop:placar', { Duda: 3, Edu: 1 });
+      s('impostor:historico', [{ ganhos: { Ana: 2 } }, { ganhos: { Ana: 2 } }, { ganhos: { Edu: 2 } }, { ganhos: { Bia: 1, Caio: 1 } }]);
+      s('festa:noites', [{ data: 1, jogos: [], pontos: {}, vencedores: ['Bia'] }, { data: 2, jogos: [], pontos: {}, vencedores: ['Ana'] }, { data: 3, jogos: [], pontos: {}, vencedores: ['Bia'] }]);
+    });
+    await p.reload(); await p.waitForTimeout(2500);
+    await p.click('.botao-destaques'); await p.waitForTimeout(1200);
   } },
 ];
 
@@ -138,7 +164,7 @@ async function montar(navegador, bruta, titulo, sub, destino) {
 async function destaque(navegador) {
   const p = await navegador.newPage({ viewport: { width: 1024, height: 500 }, deviceScaleFactor: 1 });
   const logo = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(__dirname, '..', '..', 'public', 'icons', 'logo-vidro.svg')).toString('base64');
-  const icones = ['🕵️', '🥔', '🙈', '🎭', '🐺', '✏️', '🌡️', '🧠', '⚖️', '🧩'];
+  const icones = ['🕵️', '🥔', '🙈', '🎭', '🐺', '✏️', '🧠', '🗣️', '💭', '🎉'];
   await p.setContent(`<!doctype html><html><head><style>
     body { margin:0; width:1024px; height:500px; overflow:hidden; font-family:'Nunito', system-ui, sans-serif; color:#fff;
       background: radial-gradient(45% 60% at 10% 15%, rgba(139,92,246,.95), transparent 70%),

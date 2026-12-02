@@ -120,7 +120,7 @@ Responda **Não** para todos.
 Copie os textos de [`loja/TEXTOS.md`](loja/TEXTOS.md) e envie as imagens da pasta `loja/`:
 - **Ícone:** `icone-512.png`
 - **Recurso gráfico:** `destaque-1024x500.png`
-- **Capturas de tela do telefone:** `captura-1-inicio.png` até `captura-8-emojis.png`
+- **Capturas de tela do telefone:** `captura-1-inicio.png` até `captura-8-destaques.png`
   (pode usar as mesmas para "tablet de 7 e 10 polegadas", se pedir — é opcional).
 
 ---

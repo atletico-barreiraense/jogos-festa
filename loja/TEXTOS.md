@@ -22,7 +22,7 @@ Chegou a turma? Pegue o celular e comece a brincadeira! 🎉
 Jogos de Festa reúne 16 brincadeiras para jogar em grupo com UM celular só, passando de mão em mão. Não precisa de internet, não precisa de cadastro e não tem anúncio.
 
 🎲 AS BRINCADEIRAS
-🕵️ Impostor – todos sabem a palavra secreta… menos o impostor!
+🕵️ Impostor – todos sabem a palavra secreta… menos o impostor! Com mímica, desenho, rodada relâmpago, pergunta diferente e testemunha
 🥔 Batata quente – fale rápido e passe adiante antes que exploda
 🙈 Quem sou eu? – celular na testa e os amigos dão as dicas
 🎭 Mímica – em times, só com gestos
@@ -34,18 +34,24 @@ Jogos de Festa reúne 16 brincadeiras para jogar em grupo com UM celular só, pa
 🌡️ Termômetro – uma dica, um ponteiro e um alvo secreto
 🧠 Quiz – 400 perguntas, roleta e trilha até a chegada
 ⚖️ Mais ou menos – mais alto, mais pesado ou mais antigo?
-⚡ Stop relâmpago – uma letra, uma categoria e poucos segundos
-🧩 Enigma de emojis – que filme ou ditado os emojis escondem?
+⚡ Stop relâmpago – uma letra, uma das 100 categorias e poucos segundos
+🧩 Enigma de emojis – 200 enigmas: que filme ou ditado os emojis escondem?
 🗣️ Quem disse? – respostas secretas e um detetive para descobrir quem escreveu
 💭 Pensando igual – escreva o que a maioria vai escrever
+
+🎉 MODO FESTA
+Escolham algumas brincadeiras (ou sorteiem) e joguem uma atrás da outra. Ao fim de cada uma, marquem quem ganhou: o placar da noite vai somando até o pódio final, com confete!
 
 ✨ FEITO PARA A RODA DE AMIGOS
 • Cadastre os jogadores uma vez, com nome, emoji e cor
 • Perfis de grupo: um para os amigos, outro para a família…
 • Placar, times e histórico de partidas
+• Destaques do grupo: as mais jogadas, quem mais venceu e o líder de cada brincadeira
+• Não sabe o que jogar? Uma roleta sorteia a brincadeira
 • Favoritas e filtros para achar a brincadeira certa rápido
 • Dicas de "como jogar" na primeira vez de cada jogo
 • Visual em vidro, animações suaves, sons e vibração (dá para desligar)
+• Texto maior para quem joga de longe ou enxerga pior
 
 🔒 SEUS DADOS SÃO SEUS
 Tudo fica guardado só no seu aparelho. O app não coleta, não envia e não vende nenhum dado. Dá para fazer uma cópia de segurança e levar para outro celular.
