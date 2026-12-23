@@ -6,6 +6,8 @@ import { useEffect, useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
+import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { tocar } from '../../lib/sons';
 import Botao from '../../components/Botao';
@@ -38,8 +40,9 @@ export default function CidadeGame({ jogadores, aoSair }: PropsDoJogo) {
   const config: ConfigCidade = { ...CONFIG_PADRAO_CIDADE, ...configSalva };
   const [placar, setPlacar] = useSalvo<PlacarCidade>('cidade:placar', {});
 
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
-  const [partida, setPartida] = useState<Partida | null>(null);
+  const salva = usePartidaSalva<{ fase: Fase; partida: Partida | null }>(); // 💾 continuando uma partida que parou no meio?
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
+  const [partida, setPartida] = useState<Partida | null>(salva?.partida ?? null);
   const [janela, setJanela] = useState<JanelaAberta>(null);
 
   const emPartida = fase.nome !== 'config';
@@ -50,6 +53,7 @@ export default function CidadeGame({ jogadores, aoSair }: PropsDoJogo) {
     else if (fase.nome === 'fim') setFase({ nome: 'config' });
     else aoSair();
   });
+  useGuardarPartida({ fase, partida }, [fase], situacaoDaFase(fase.nome), partida ? `Dia ${partida.dia}` : '');
 
   // De noite, o fundo do app escurece (e clareia de novo ao amanhecer)
   const noite = fase.nome === 'noite';

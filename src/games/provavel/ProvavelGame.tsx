@@ -6,6 +6,8 @@ import { useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
+import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
@@ -25,11 +27,12 @@ export default function ProvavelGame({ jogadores, aoSair }: PropsDoJogo) {
   const config: ConfigProvavel = { ...CONFIG_PADRAO_PROVAVEL, ...configSalva };
   const [usadas, setUsadas] = useSalvo<string[]>('provavel:usadas', []);
 
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
+  const salva = usePartidaSalva<{ fase: Fase; perguntas: string[]; indice: number; titulos: Titulos }>(); // 💾 continuando uma partida que parou no meio?
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
-  const [perguntas, setPerguntas] = useState<string[]>([]);
-  const [indice, setIndice] = useState(0);
-  const [titulos, setTitulos] = useState<Titulos>({});
+  const [perguntas, setPerguntas] = useState<string[]>(salva?.perguntas ?? []);
+  const [indice, setIndice] = useState(salva?.indice ?? 0);
+  const [titulos, setTitulos] = useState<Titulos>(salva?.titulos ?? {});
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
@@ -38,6 +41,7 @@ export default function ProvavelGame({ jogadores, aoSair }: PropsDoJogo) {
     else if (emPartida) setJanela('pausa');
     else aoSair();
   });
+  useGuardarPartida({ fase, perguntas, indice, titulos }, [fase, indice], situacaoDaFase(fase.nome), `Pergunta ${indice + 1} de ${perguntas.length}`);
 
   function novaPartida() {
     const lista = sortearPerguntas(config, usadas);

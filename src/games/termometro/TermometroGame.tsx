@@ -6,6 +6,8 @@ import { useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
+import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
 import Botao from '../../components/Botao';
@@ -44,11 +46,12 @@ export default function TermometroGame({ jogadores, aoSair }: PropsDoJogo) {
   const modo = config.modo === 'times' && times.length >= 2 ? 'times' : 'juntos';
   const configValida: ConfigTermometro = { ...config, modo };
 
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
+  const salva = usePartidaSalva<{ fase: Fase; vez: number; jogadas: Jogada[]; timesDaPartida: Time[] }>(); // 💾 continuando uma partida que parou no meio?
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
-  const [vez, setVez] = useState(0);
-  const [jogadas, setJogadas] = useState<Jogada[]>([]);
-  const [timesDaPartida, setTimesDaPartida] = useState<Time[]>(times);
+  const [vez, setVez] = useState(salva?.vez ?? 0);
+  const [jogadas, setJogadas] = useState<Jogada[]>(salva?.jogadas ?? []);
+  const [timesDaPartida, setTimesDaPartida] = useState<Time[]>(salva?.timesDaPartida ?? times);
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
@@ -60,6 +63,7 @@ export default function TermometroGame({ jogadores, aoSair }: PropsDoJogo) {
   });
 
   const total = totalDeVezes(configValida, timesDaPartida.length || 1);
+  useGuardarPartida({ fase, vez, jogadas, timesDaPartida }, [fase], situacaoDaFase(fase.nome), `Dica ${vez + 1} de ${total}`);
   const { pessoa, indiceTime } = quemDaDica(configValida, jogadores, timesDaPartida, vez);
   const timeDaVez = modo === 'times' ? timesDaPartida[indiceTime] : null;
   const pontosTimes = timesDaPartida.map((_, i) => jogadas.filter((j) => j.indiceTime === i).reduce((s, j) => s + j.pontos, 0));

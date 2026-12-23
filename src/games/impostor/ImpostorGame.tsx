@@ -7,6 +7,7 @@ import { useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { vibrar } from '../../lib/sons';
 import {
@@ -73,15 +74,16 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   };
   const { ajustes } = useAjustes();
   // Coisas só desta partida:
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
-  const [partida, setPartida] = useState<Partida | null>(null);
+  const salva = usePartidaSalva<{ fase: Fase; partida: Partida | null; eliminacao: EstadoEliminacao; numVotacao: number; respostas: Record<string, string> | null }>(); // 💾 continuando uma partida que parou no meio?
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
+  const [partida, setPartida] = useState<Partida | null>(salva?.partida ?? null);
   const [decisao, setDecisao] = useState<Decisao | null>(null);
   const [janela, setJanela] = useState<JanelaAberta>(null);
   // Modo eliminação (2+ impostores): quem já saiu e os votos certos até agora
-  const [eliminacao, setEliminacao] = useState<EstadoEliminacao>(ELIMINACAO_INICIAL);
-  const [numVotacao, setNumVotacao] = useState(1); // 1ª votação, 2ª votação...
+  const [eliminacao, setEliminacao] = useState<EstadoEliminacao>(salva?.eliminacao ?? ELIMINACAO_INICIAL);
+  const [numVotacao, setNumVotacao] = useState(salva?.numVotacao ?? 1); // 1ª votação, 2ª votação...
   // Modo "Pergunta diferente": as respostas de cada um (escritas uma vez só por partida)
-  const [respostas, setRespostas] = useState<Record<string, string> | null>(null);
+  const [respostas, setRespostas] = useState<Record<string, string> | null>(salva?.respostas ?? null);
 
   const emPartida = fase.nome !== 'config' && fase.nome !== 'placar' && fase.nome !== 'categorias';
   useTelaAcesa(emPartida);
@@ -94,6 +96,7 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
     else if (fase.nome === 'placar' || fase.nome === 'categorias') setFase({ nome: 'config' });
     else aoSair();
   });
+  useGuardarPartida({ fase, partida, eliminacao, numVotacao, respostas }, [fase, eliminacao, respostas, decisao], !emPartida ? 'fora' : decisao ? 'acabou' : 'guardar', numVotacao > 1 ? `${numVotacao}ª votação` : 'Papéis já sorteados');
 
   function comecar() {
     // 🎄 Pacote de Natal (opcional): esta partida é com a categoria de Natal?

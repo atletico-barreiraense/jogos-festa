@@ -6,6 +6,8 @@ import { useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
+import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
@@ -25,11 +27,12 @@ export default function MaisOuMenosGame({ jogadores, aoSair }: PropsDoJogo) {
   const config: ConfigMaisOuMenos = { ...CONFIG_PADRAO_MAIS_OU_MENOS, ...configSalva };
   const [placar, setPlacar] = useSalvo<PlacarMaisOuMenos>('maisoumenos:placar', { vitorias: {} });
 
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
+  const salva = usePartidaSalva<{ fase: Fase; vez: number; resultados: Record<string, ResultadoPessoa>; vistas: string[] }>(); // 💾 continuando uma partida que parou no meio?
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
-  const [vez, setVez] = useState(0);
-  const [resultados, setResultados] = useState<Record<string, ResultadoPessoa>>({});
-  const [vistas, setVistas] = useState<string[]>([]);
+  const [vez, setVez] = useState(salva?.vez ?? 0);
+  const [resultados, setResultados] = useState<Record<string, ResultadoPessoa>>(salva?.resultados ?? {});
+  const [vistas, setVistas] = useState<string[]>(salva?.vistas ?? []);
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
@@ -41,6 +44,7 @@ export default function MaisOuMenosGame({ jogadores, aoSair }: PropsDoJogo) {
   });
 
   const ordem = ordemDasVezes(jogadores, config.rodadas);
+  useGuardarPartida({ fase, vez, resultados, vistas }, [fase, vez], situacaoDaFase(fase.nome), `Vez ${vez + 1} de ${ordem.length}`);
 
   function comecar() {
     setVez(0);

@@ -150,6 +150,8 @@ se o impostor for pego, ainda pode apontar a testemunha e roubar a vitória).
 |---|---|
 | `src/App.tsx` | Decide qual tela aparece |
 | `src/screens/` | Telas gerais (início, jogadores, ajustes, destaques) |
+| `src/components/AbrirJogo.tsx` + `src/lib/partida.ts` | Partida que parou no meio: guarda o retrato de cada etapa e pergunta "Continuar?" |
+| `src/lib/presenca.ts` | "Fora hoje": quem está no grupo, mas não joga agora |
 | `src/screens/FestaScreen.tsx` + `src/lib/festa.ts` | Modo festa: escolher as brincadeiras, "quem ganhou?", placar e pódio da noite |
 | `src/lib/natal.ts` + `src/data/natal/` | Pacote de Natal e Ano-Novo (opcional): quando entra nas brincadeiras e o conteúdo |
 | `src/lib/destaques.ts` | Junta partidas e vitórias de todas as brincadeiras para os Destaques |

@@ -8,10 +8,11 @@ import Botao from '../components/Botao';
 import Avatar from '../components/Avatar';
 import Confete from '../components/Confete';
 import Confirmar from '../components/Confirmar';
+import { partidaGuardada } from '../components/AbrirJogo';
 import { JOGOS } from '../games/registry';
 import type { FichaDoJogo } from '../games/tipos';
 import {
-  alternarColocacao, alternarJogo, guardarNoite, jogosDaFesta, jogosJogados, JOGOS_SORTEADOS, MAX_JOGOS_FESTA, MIN_JOGOS_FESTA,
+  alternarColocacao, alternarJogo, guardarNoite, jogosDaFesta, jogosJogados, JOGOS_SORTEADOS, MAX_JOGOS_FESTA, MIN_JOGOS_FESTA, noPlacarDaNoite,
   PONTOS_COLOCACAO, rankingDaNoite, registrarResultado, sortearJogos, vencedoresDaNoite, type Festa, type Noite,
 } from '../lib/festa';
 import { useSalvo } from '../lib/useSalvo';
@@ -36,12 +37,13 @@ export default function FestaScreen({ festa, jogadores, aoMudar, aoJogar, aoSair
   const [confirmarFim, setConfirmarFim] = useState(false);
   const [noites, setNoites] = useSalvo<Noite[]>('festa:noites', []);
   const guardada = useRef(false);
+  const noPlacar = noPlacarDaNoite(jogadores, festa.pontos); // quem já foi embora continua no placar
 
   // A noite acabou: guarda uma vez só (para os Destaques)
   useEffect(() => {
     if (festa.fase !== 'fim' || guardada.current) return;
     guardada.current = true;
-    setNoites(guardarNoite(noites, festa, jogadores));
+    setNoites(guardarNoite(noites, festa, noPlacar));
   }, [festa.fase]); // eslint-disable-line
 
   useVoltar(() => {
@@ -62,7 +64,7 @@ export default function FestaScreen({ festa, jogadores, aoMudar, aoJogar, aoSair
   );
 
   if (festa.fase === 'escolher') return <Escolher festa={festa} jogadores={jogadores} aoMudar={aoMudar} aoSair={aoSair} />;
-  if (festa.fase === 'fim') return <Fim festa={festa} jogadores={jogadores} aoNovaFesta={aoNovaFesta} aoSair={aoSair} />;
+  if (festa.fase === 'fim') return <Fim festa={festa} jogadores={noPlacar} aoNovaFesta={aoNovaFesta} aoSair={aoSair} />;
   if (festa.fase === 'resultado') {
     return <>
       <Resultado festa={festa} jogadores={jogadores} aoMudar={aoMudar} aoVoltarAoJogo={() => aoJogar(jogo(festa.jogos[festa.atual]))} />
@@ -89,15 +91,17 @@ export default function FestaScreen({ festa, jogadores, aoMudar, aoJogar, aoSair
         <small>{proximo.descricao}</small>
       </div>
       {faltam > 0 ? (
-        <p className="aviso" style={{ textAlign: 'center' }}>⚠️ {faltam === 1 ? 'Falta 1 pessoa' : `Faltam ${faltam} pessoas`} para esta brincadeira. Pulem ou cadastrem mais gente.</p>
+        <p className="aviso" style={{ textAlign: 'center' }}>⚠️ {faltam === 1 ? 'Falta 1 pessoa' : `Faltam ${faltam} pessoas`} para esta brincadeira. Pulem, ou chamem mais gente em Jogadores.</p>
       ) : festa.interrompida ? (
         <p className="aviso" style={{ textAlign: 'center' }}>
-          O app fechou no meio desta brincadeira. O placar da noite está salvo: joguem de novo ou marquem quem ganhou.
+          O app fechou no meio desta brincadeira. {partidaGuardada(proximo.id)
+            ? 'A partida e o placar da noite estão salvos: toquem em Jogar para continuar.'
+            : 'O placar da noite está salvo: joguem de novo ou marquem quem ganhou.'}
         </p>
       ) : (
         <p className="sutil" style={{ textAlign: 'center' }}>Quando terminarem, saiam da brincadeira (←) para marcar quem ganhou.</p>
       )}
-      {temPontos && <PlacarNoite festa={festa} jogadores={jogadores} />}
+      {temPontos && <PlacarNoite festa={festa} jogadores={noPlacar} />}
       <div className="empurra" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <Botao cor="verde" disabled={faltam > 0} onClick={() => { vibrar('confirmar'); aoJogar(proximo); }}>▶️ Jogar {proximo.nome}</Botao>
         {festa.interrompida && <Botao cor="branco" onClick={() => aoMudar({ ...festa, fase: 'resultado', interrompida: false })}>🏆 Já terminamos essa</Botao>}

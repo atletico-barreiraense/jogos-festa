@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Botao from '../components/Botao';
 import SorteioJanela from '../components/SorteioJanela';
+import { partidaGuardada } from '../components/AbrirJogo';
 import FestaPendente from '../components/FestaPendente';
 import type { Festa } from '../lib/festa';
 import { ConviteNatal } from '../components/EscolhaNatal';
@@ -14,7 +15,8 @@ import { vibrar } from '../lib/sons';
 import { alternarFavorita, FILTROS, jogosDoMenu, type Filtro } from '../lib/menu';
 
 type Props = {
-  totalJogadores: number;
+  totalJogadores: number;   // quem joga hoje
+  totalFora: number;        // quem está no grupo, mas fora hoje
   aoEscolherJogo: (jogo: FichaDoJogo) => void;
   aoAbrirJogadores: () => void;
   aoAbrirAjustes: () => void;
@@ -28,7 +30,7 @@ type Props = {
 };
 
 // Tela inicial: as brincadeiras em grade, e o acesso aos jogadores e ajustes.
-export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes, perfil, aoAbrirPerfis, aoAbrirDestaques, aoAbrirFesta, festa, jogadores, aoContinuarFesta }: Props) {
+export default function HomeScreen({ totalJogadores, totalFora, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes, perfil, aoAbrirPerfis, aoAbrirDestaques, aoAbrirFesta, festa, jogadores, aoContinuarFesta }: Props) {
   const versaoNova = useVersaoNova();
   const [favoritas, setFavoritas] = useSalvo<string[]>('menu:favoritas', []);
   const [filtro, setFiltro] = useSalvo<Filtro>('menu:filtro', 'todas');
@@ -37,6 +39,9 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
   const lista = jogosDoMenu(JOGOS, filtroValido, favoritas);
   const ultimos = recentes.map((id) => JOGOS.find((j) => j.id === id)).filter((j): j is FichaDoJogo => !!j);
   const [sorteando, setSorteando] = useState(false);
+  // Brincadeiras com uma partida que parou no meio
+  const paradas = useMemo(() => JOGOS.filter((j) => partidaGuardada(j.id)).map((j) => j.id), []);
+  const cadastrados = totalJogadores + totalFora;
   return (
     <div className="tela">
       {versaoNova && (
@@ -67,16 +72,17 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
           </span>
           <span className="sutil" aria-hidden>⇅</span>
         </button>
-        {totalJogadores > 0 && (
+        {cadastrados > 0 && (
           <button className="faixa-jogadores" onClick={aoAbrirJogadores}>
             <span className="jogadores-numero">👥 <strong>{totalJogadores}</strong></span>
             <small> {totalJogadores === 1 ? 'jogador' : 'jogadores'} ✏️</small>
+            {totalFora > 0 && <small>💤 {totalFora} fora hoje</small>}
           </button>
         )}
       </div>
 
       {/* Perfil sem ninguém cadastrado ainda */}
-      {totalJogadores === 0 && (
+      {cadastrados === 0 && (
         <button className="boas-vindas aparecer" onClick={aoAbrirJogadores}>
           <span style={{ fontSize: '2.4rem' }}>👋</span>
           <span style={{ flex: 1 }}>
@@ -98,6 +104,7 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
               <button key={jogo.id} className="recente" style={{ ['--cor-jogo' as string]: jogo.cor }} onClick={() => aoEscolherJogo(jogo)}>
                 <span className="recente-icone">{jogo.icone}</span>
                 <span>{jogo.nome}</span>
+                {paradas.includes(jogo.id) && <span className="etiqueta parada">⏸️ continuar</span>}
               </button>
             ))}
           </div>
@@ -160,7 +167,7 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
                   <span className={`etiqueta ${faltam > 0 ? 'falta' : ''}`}>
                     {faltam > 0 ? `faltam ${faltam}` : `👥 ${jogo.minJogadores}+`}
                   </span>
-                  {jogo.etiqueta && <span className="etiqueta">{jogo.etiqueta}</span>}
+                  {paradas.includes(jogo.id) ? <span className="etiqueta parada">⏸️ continuar</span> : jogo.etiqueta && <span className="etiqueta">{jogo.etiqueta}</span>}
                 </span>
               </button>
               <button
@@ -178,7 +185,7 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
 
       <div className="empurra" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <BotaoInstalar />
-        {totalJogadores > 0 && <Botao cor="branco" onClick={aoAbrirJogadores}>👥 Jogadores ({totalJogadores})</Botao>}
+        {cadastrados > 0 && <Botao cor="branco" onClick={aoAbrirJogadores}>👥 Jogadores ({totalJogadores})</Botao>}
       </div>
 
       {sorteando && (

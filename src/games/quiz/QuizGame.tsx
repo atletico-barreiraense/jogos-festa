@@ -6,6 +6,8 @@ import { useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
+import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
 import { useTodosJogadores } from '../../components/Avatar';
@@ -47,11 +49,12 @@ export default function QuizGame({ jogadores, aoSair }: PropsDoJogo) {
 
   // 🎄 Pacote de Natal (opcional): mais uma categoria na roleta, ou a única
   const roleta = categoriasDaRoleta(config.categorias, useAjustes().ajustes.natal);
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
+  const salva = usePartidaSalva<{ fase: Fase; participantes: Participante[]; posicoes: number[]; vez: number }>(); // 💾 continuando uma partida que parou no meio?
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
-  const [participantes, setParticipantes] = useState<Participante[]>([]);
-  const [posicoes, setPosicoes] = useState<number[]>([]);
-  const [vez, setVez] = useState(0);
+  const [participantes, setParticipantes] = useState<Participante[]>(salva?.participantes ?? []);
+  const [posicoes, setPosicoes] = useState<number[]>(salva?.posicoes ?? []);
+  const [vez, setVez] = useState(salva?.vez ?? 0);
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
@@ -61,6 +64,7 @@ export default function QuizGame({ jogadores, aoSair }: PropsDoJogo) {
     else if (emPartida) setJanela('pausa');
     else aoSair();
   });
+  useGuardarPartida({ fase, participantes, posicoes, vez }, [fase], situacaoDaFase(fase.nome, ['pergunta']), `${vez + 1}ª pergunta`);
 
   const atual = participantes.length ? vez % participantes.length : 0;
 

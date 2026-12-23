@@ -67,7 +67,9 @@ test('Vibrações e ajustes', async ({ browser }) => {
 
   // Desligando a vibração nos Ajustes, nada vibra
   await p.evaluate(()=>localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false, som: true,vibracao:false,revelar:'segurar'})));
-  await p.reload(); await p.click('text=Impostor'); await p.click('text=Sortear e começar'); await p.waitForTimeout(300);
+  await p.reload(); await p.click('text=Impostor');
+  await p.click('text=Começar outra'); // a partida de cima parou no meio
+  await p.click('text=Sortear e começar'); await p.waitForTimeout(300);
   v = await pegar('com vibração desligada'); ok(v.length===0, 'vibração desligada: nada vibra');
   expect(errs, 'erros na página').toEqual([]);
 

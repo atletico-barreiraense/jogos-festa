@@ -1270,3 +1270,17 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
 .festa-pendente-texto { display: flex; flex-direction: column; gap: 2px; line-height: 1.3; }
 .festa-pendente-texto strong { font-size: 1.15rem; }
 .festa-pendente-botoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* 💾 Partida que parou no meio */
+.partida-guardada { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.partida-elenco { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+.etiqueta.parada { background: #fde68a; color: #3b1d00; white-space: nowrap; }
+
+/* 💤 Fora hoje */
+.botao-presenca {
+  flex: none; min-height: 44px; min-width: 88px; padding: 8px 10px; border-radius: 14px; cursor: pointer;
+  font: inherit; font-size: .95rem; font-weight: 800; color: var(--branco);
+  background: rgba(16, 185, 129, .35); border: 1px solid rgba(52, 211, 153, .7);
+}
+.botao-presenca[aria-pressed="false"] { background: rgba(255, 255, 255, .08); border: 1px dashed var(--vidro-borda); }
+.lista li.fora-hoje .avatar, .lista li.fora-hoje .nome { opacity: .45; }

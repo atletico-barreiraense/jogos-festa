@@ -7,6 +7,7 @@ import { AvatarDesenho } from '../components/Avatar';
 import { CORES, EMOJIS, mesmoNome, novoJogador, type Jogador } from '../lib/jogadores';
 import type { FichaDoJogo } from '../games/tipos';
 import type { Perfil } from '../lib/perfis';
+import { vibrar } from '../lib/sons';
 
 export const MIN_JOGADORES = 3;
 export const MAX_JOGADORES = 15;
@@ -19,10 +20,13 @@ type Props = {
   jogoDepois?: FichaDoJogo;   // se veio do menu querendo jogar algo
   aoVoltar: () => void;
   aoContinuar: () => void;
+  fora: string[];                              // 💤 no grupo, mas não joga hoje
+  aoAlternarPresenca: (nome: string) => void;
+  aoTodosVoltarem: () => void;
 };
 
 // Cadastro de jogadores: adicionar, editar (nome, emoji, cor), remover e reordenar.
-export default function PlayersScreen({ perfil, jogadores, aoMudar, aoRenomear, jogoDepois, aoVoltar, aoContinuar }: Props) {
+export default function PlayersScreen({ perfil, jogadores, aoMudar, aoRenomear, jogoDepois, aoVoltar, aoContinuar, fora, aoAlternarPresenca, aoTodosVoltarem }: Props) {
   const [nome, setNome] = useState('');
   const [erro, setErro] = useState('');
   const [editando, setEditando] = useState<number | null>(null); // índice do jogador aberto
@@ -31,7 +35,7 @@ export default function PlayersScreen({ perfil, jogadores, aoMudar, aoRenomear, 
 
   const cheio = jogadores.length >= MAX_JOGADORES;
   const minimo = jogoDepois?.minJogadores ?? MIN_JOGADORES;
-  const faltam = Math.max(0, minimo - jogadores.length);
+  const faltam = Math.max(0, minimo - (jogadores.length - fora.length));
 
   function adicionar(evento: FormEvent) {
     evento.preventDefault(); // impede a página de recarregar ao enviar o formulário
@@ -89,7 +93,7 @@ export default function PlayersScreen({ perfil, jogadores, aoMudar, aoRenomear, 
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
         <p className="sutil" style={{ flex: 1 }}>
-          {jogadores.length} de {MAX_JOGADORES}
+          {fora.length > 0 ? `Hoje jogam ${jogadores.length - fora.length} de ${jogadores.length}` : `${jogadores.length} de ${MAX_JOGADORES}`}
           {faltam > 0 && ` · faltam ${faltam} para jogar`}
         </p>
         {jogadores.length > 1 && (
@@ -103,7 +107,7 @@ export default function PlayersScreen({ perfil, jogadores, aoMudar, aoRenomear, 
 
       <ol className="lista">
         {jogadores.map((j, i) => (
-          <li key={j.nome} className={organizando ? '' : 'clicavel'} onClick={organizando ? undefined : () => setEditando(i)}>
+          <li key={j.nome} className={`${organizando ? '' : 'clicavel'} ${fora.includes(j.nome) ? 'fora-hoje' : ''}`} onClick={organizando ? undefined : () => setEditando(i)}>
             <AvatarDesenho emoji={j.emoji} cor={j.cor} tamanho={42} />
             <span className="nome">{j.nome}</span>
             {organizando ? (
@@ -112,7 +116,17 @@ export default function PlayersScreen({ perfil, jogadores, aoMudar, aoRenomear, 
                 <button className="botao-mini" onClick={() => mover(i, 1)} disabled={i === jogadores.length - 1} aria-label={`Descer ${j.nome}`}>⬇</button>
               </>
             ) : (
-              <span className="sutil" aria-hidden>✏️</span>
+              <>
+                <span className="sutil" aria-hidden>✏️</span>
+                <button
+                  className="botao-presenca"
+                  aria-pressed={!fora.includes(j.nome)}
+                  aria-label={`${j.nome} joga hoje`}
+                  onClick={(e) => { e.stopPropagation(); vibrar('leve'); aoAlternarPresenca(j.nome); }}
+                >
+                  {fora.includes(j.nome) ? '💤 Fora' : '✅ Joga'}
+                </button>
+              </>
             )}
           </li>
         ))}
@@ -123,7 +137,12 @@ export default function PlayersScreen({ perfil, jogadores, aoMudar, aoRenomear, 
           Digite o nome de cada pessoa da roda. A lista fica salva para a próxima vez! 😉
         </p>
       ) : (
-        !organizando && <p className="sutil" style={{ textAlign: 'center' }}>Toque num jogador para mudar nome, emoji ou cor.</p>
+        !organizando && (
+          <p className="sutil" style={{ textAlign: 'center' }}>
+            Toque num jogador para mudar nome, emoji ou cor. Alguém não vai jogar hoje? Toque em <strong>✅ Joga</strong>:
+            a pessoa continua no grupo, com os pontos dela, e volta sozinha depois de 12 horas.
+          </p>
+        )
       )}
 
       <div className="empurra" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -134,6 +153,7 @@ export default function PlayersScreen({ perfil, jogadores, aoMudar, aoRenomear, 
         ) : (
           <Botao onClick={aoVoltar}>Pronto</Botao>
         )}
+        {fora.length > 0 && <Botao cor="fantasma" onClick={aoTodosVoltarem}>✅ Todo mundo joga</Botao>}
         {jogadores.length > 0 && (
           <Botao cor="fantasma" onClick={() => setConfirmarLimpar(true)}>🧹 Limpar lista</Botao>
         )}

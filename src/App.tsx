@@ -17,6 +17,9 @@ import { useVoltar } from './lib/voltar';
 import type { FichaDoJogo } from './games/tipos';
 import { JOGOS, preCarregarJogos } from './games/registry';
 import ProtecaoErro from './components/ProtecaoErro';
+import AbrirJogo, { partidaGuardada } from './components/AbrirJogo';
+import { trocarNome } from './lib/partida';
+import { alternarPresenca, NINGUEM_FORA, quemEstaFora, type Ausentes } from './lib/presenca';
 import { JogadoresProvider } from './components/Avatar';
 import { migrarJogadores, type Jogador } from './lib/jogadores';
 import { apagarDadosDoPerfil, carregar, perfilAtivo, salvar, usarPerfil } from './lib/storage';
@@ -97,8 +100,12 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
   // O que está salvo pode estar no formato antigo (só nomes): migrarJogadores converte.
   const [salvos, setJogadores] = useSalvo<unknown>('jogadores', []);
   const jogadores = useMemo(() => migrarJogadores(salvos), [salvos]);
-  const nomes = useMemo(() => jogadores.map((j) => j.nome), [jogadores]);
   const [tela, setTela] = useState<Tela>(comecarNosJogadores ? { nome: 'jogadores' } : { nome: 'inicio' });
+  // 💤 Quem está no grupo mas não joga hoje. As brincadeiras só recebem os "nomes" de quem joga.
+  const [ausentes, setAusentes] = useSalvo<Ausentes>('ausentes', NINGUEM_FORA);
+  const fora = useMemo(() => quemEstaFora(ausentes, jogadores), [ausentes, jogadores, tela]); // eslint-disable-line
+  const nomes = useMemo(() => jogadores.map((j) => j.nome).filter((n) => !fora.includes(n)), [jogadores, fora]);
+  const mudarFora = (lista: string[]) => setAusentes({ nomes: lista, quando: Date.now() });
   const [verPerfis, setVerPerfis] = useState(false);
   const { ajustes, mudarAjustes } = useAjustes();
   // Brincadeiras que este perfil já abriu (para mostrar "como jogar" só na primeira vez)
@@ -142,7 +149,8 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
 
   function escolherJogo(jogo: FichaDoJogo) {
     // Sem jogadores suficientes? Vai primeiro para o cadastro.
-    if (jogadores.length < jogo.minJogadores) {
+    // (Uma partida que parou no meio já tem os próprios jogadores.)
+    if (nomes.length < jogo.minJogadores && !partidaGuardada(jogo.id)) {
       setTela({ nome: 'jogadores', depois: jogo });
     } else {
       setTela({ nome: 'jogo', jogo });
@@ -152,6 +160,11 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
   // Avisa todos os jogos que alguém mudou de nome (para manter os pontos da pessoa).
   function renomear(antigo: string, novo: string) {
     for (const jogo of JOGOS) jogo.aoRenomearJogador?.(antigo, novo);
+    for (const jogo of JOGOS) {
+      const partida = partidaGuardada(jogo.id);
+      if (partida) salvar(`${jogo.id}:partida`, trocarNome(partida, antigo, novo));
+    }
+    if (fora.includes(antigo)) mudarFora(fora.map((n) => (n === antigo ? novo : n)));
     if (pendente) setFesta(renomearNaFesta(pendente, antigo, novo));
     salvar('festa:noites', renomearNasNoites(carregar<Noite[]>('festa:noites', []), antigo, novo));
   }
@@ -161,7 +174,8 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
     <main className="app">
       {tela.nome === 'inicio' && (
         <HomeScreen
-          totalJogadores={jogadores.length}
+          totalJogadores={nomes.length}
+          totalFora={fora.length}
           aoEscolherJogo={escolherJogo}
           aoAbrirJogadores={() => setTela({ nome: 'jogadores' })}
           aoAbrirAjustes={() => setTela({ nome: 'ajustes' })}
@@ -187,7 +201,7 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
         />
       )}
 
-      {tela.nome === 'destaques' && <DestaquesScreen perfil={perfil} jogadores={nomes} aoVoltar={irParaInicio} />}
+      {tela.nome === 'destaques' && <DestaquesScreen perfil={perfil} jogadores={jogadores.map((j) => j.nome)} aoVoltar={irParaInicio} />}
 
       {tela.nome === 'inicio' && verPerfis && (
         <PerfisJanela
@@ -207,7 +221,15 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
         <PlayersScreen
           perfil={perfil}
           jogadores={jogadores}
-          aoMudar={(novos: Jogador[]) => setJogadores(novos)}
+          aoMudar={(novos: Jogador[]) => {
+            setJogadores(novos);
+            // Quem saiu do grupo também sai da lista de "fora hoje"
+            const ficam = fora.filter((n) => novos.some((j) => j.nome === n));
+            if (ficam.length !== fora.length) mudarFora(ficam);
+          }}
+          fora={fora}
+          aoAlternarPresenca={(nome) => mudarFora(alternarPresenca(fora, nome))}
+          aoTodosVoltarem={() => mudarFora([])}
           aoRenomear={renomear}
           jogoDepois={tela.depois}
           aoVoltar={irParaInicio}
@@ -219,7 +241,12 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
         // Se algo der errado dentro de uma brincadeira, mostra a tela de "Ops!" com volta ao início
         <ProtecaoErro key={tela.jogo.id} aoVoltar={tela.festa ? voltarParaFesta : irParaInicio}>
           <Suspense fallback={<Carregando />}>
-            <tela.jogo.Componente jogadores={nomes} aoSair={tela.festa ? voltarParaFesta : irParaInicio} />
+            <AbrirJogo
+              jogo={tela.jogo}
+              jogadores={nomes}
+              aoSair={tela.festa ? voltarParaFesta : irParaInicio}
+              aoFaltarGente={() => setTela({ nome: 'jogadores', depois: tela.jogo })}
+            />
           </Suspense>
         </ProtecaoErro>
       )}

@@ -6,6 +6,9 @@ import { useEffect, useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
+import { situacaoDaFase } from '../../lib/partida';
+import { embaralhar } from '../../lib/sorteio';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { ajustarTimes, maxTimes, pontosDosTimes, type Time } from '../../lib/times';
 import { PROIBIDAS_NATAL } from '../../data/natal';
@@ -54,13 +57,15 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
   const { natal } = useAjustes().ajustes;
   const novoBaralho = () => misturarBaralhos(montarBaralhoProibidas(usadas), montarBaralhoProibidas(usadas, PROIBIDAS_NATAL), natal);
 
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
+  const salva = usePartidaSalva<{ fase: Fase; baralho: CartaProibida[]; posicao: number; vez: number; totais: Record<string, number>; timesDaPartida: Time[] | null }>(); // 💾 continuando uma partida que parou no meio?
+  // (as cartas que faltam são embaralhadas de novo: alguém pode ter visto as primeiras)
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
-  const [baralho, setBaralho] = useState<CartaProibida[]>([]);
+  const [baralho, setBaralho] = useState<CartaProibida[]>(() => embaralhar(salva?.baralho.slice(salva.posicao) ?? []));
   const [posicao, setPosicao] = useState(0);
-  const [vez, setVez] = useState(0);
-  const [totais, setTotais] = useState<Record<string, number>>({}); // pontos de cada pessoa (o time soma os seus)
-  const [timesDaPartida, setTimesDaPartida] = useState<Time[] | null>(null); // null = cada um por si
+  const [vez, setVez] = useState(salva?.vez ?? 0);
+  const [totais, setTotais] = useState<Record<string, number>>(salva?.totais ?? {}); // pontos de cada pessoa (o time soma os seus)
+  const [timesDaPartida, setTimesDaPartida] = useState<Time[] | null>(salva?.timesDaPartida ?? null); // null = cada um por si
 
   // De quem é a vez: na testa, é quem adivinha; na mão, é quem explica
   const atorDa = (v: number) => (timesDaPartida ? quemJoga(timesDaPartida, v).ator : jogadores[v % jogadores.length]);
@@ -80,6 +85,7 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
     else if (emPartida) setJanela('pausa');
     else aoSair();
   });
+  useGuardarPartida({ fase, baralho, posicao, vez, totais, timesDaPartida }, [fase], situacaoDaFase(fase.nome, ['explicando']), `Rodada ${rodada} de ${totalRodadas}`);
 
   useEffect(() => {
     const aoSumir = () => { if (document.visibilityState === 'hidden' && fase.nome === 'explicando') setJanela('pausa'); };

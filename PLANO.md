@@ -53,7 +53,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   não é muito fácil. Os dois melhorados ✅ (v1.10.0): o celular vai na testa também no Palavras proibidas
   (o pedido foi facilitar o uso, NÃO as palavras: continuam 4 proibidas por carta).
   **Continuar a festa de onde parou** ✅ (v1.11.0).
-  Próximo: melhorar o resto; talvez continuar também as partidas longas (Quiz, Cidade dorme).
+  **Continuar as partidas longas e "fora hoje"** ✅ (v1.12.0).
+  Próximo: melhorar o resto, de preferência com o que a turma contar depois de jogar.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões

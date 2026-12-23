@@ -6,6 +6,9 @@ import { useEffect, useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
+import { situacaoDaFase } from '../../lib/partida';
+import { embaralhar } from '../../lib/sorteio';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { montarBaralho, type Carta } from '../../lib/baralho';
 import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
@@ -53,14 +56,16 @@ export default function MimicaGame({ jogadores, aoSair }: PropsDoJogo) {
     montarBaralho(categorias, config.categorias, usadas), montarBaralho([CATEGORIA_NATAL], [CATEGORIA_NATAL.id], usadas), natal,
   );
 
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
+  const salva = usePartidaSalva<{ fase: Fase; baralho: Carta[]; posicao: number; vez: number; pontos: PontosTimes; timesDaPartida: Time[] }>(); // 💾 continuando uma partida que parou no meio?
+  // (as cartas que faltam são embaralhadas de novo: alguém pode ter visto as primeiras)
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
-  const [baralho, setBaralho] = useState<Carta[]>([]);
+  const [baralho, setBaralho] = useState<Carta[]>(() => embaralhar(salva?.baralho.slice(salva.posicao) ?? []));
   const [posicao, setPosicao] = useState(0);
-  const [vez, setVez] = useState(0);
-  const [pontos, setPontos] = useState<PontosTimes>([]);
+  const [vez, setVez] = useState(salva?.vez ?? 0);
+  const [pontos, setPontos] = useState<PontosTimes>(salva?.pontos ?? []);
   // Os times "congelam" no começo da partida (mudar a lista no meio não bagunça o jogo)
-  const [timesDaPartida, setTimesDaPartida] = useState<Time[]>(times);
+  const [timesDaPartida, setTimesDaPartida] = useState<Time[]>(salva?.timesDaPartida ?? times);
 
   const { indiceTime, ator } = quemJoga(timesDaPartida, vez);
   const total = totalDeVezes(timesDaPartida, config);
@@ -73,6 +78,7 @@ export default function MimicaGame({ jogadores, aoSair }: PropsDoJogo) {
     else if (emPartida) setJanela('pausa');
     else aoSair();
   });
+  useGuardarPartida({ fase, baralho, posicao, vez, pontos, timesDaPartida }, [fase], situacaoDaFase(fase.nome, ['atuando']), `Rodada ${rodada} de ${config.rodadas}`);
 
   useEffect(() => {
     const aoSumir = () => { if (document.visibilityState === 'hidden' && fase.nome === 'atuando') setJanela('pausa'); };

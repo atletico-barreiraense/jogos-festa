@@ -24,6 +24,10 @@ export type Festa = {
   interrompida?: boolean;         // o app fechou no meio da brincadeira atual
 };
 
+/** Quem aparece no placar da noite: quem está jogando e quem já pontuou (mesmo que tenha ido embora). */
+export const noPlacarDaNoite = (jogadores: string[], pontos: Record<string, number>): string[] =>
+  [...jogadores, ...Object.keys(pontos).filter((n) => pontos[n] > 0 && !jogadores.includes(n))];
+
 /** Uma noite que terminou (fica guardada para os Destaques). */
 export type Noite = { data: number; jogos: string[]; pontos: Record<string, number>; vencedores: string[] };
 
@@ -93,7 +97,8 @@ const ehObjeto = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 /**
  * A festa guardada no aparelho, pronta para continuar (ou null, se não há o que continuar).
  * Quem ainda estava escolhendo, ou já tinha terminado, não conta. Se o app fechou no meio de uma
- * brincadeira, a festa volta para antes dela: a partida se perde, mas o placar da noite não.
+ * brincadeira, a festa volta para antes dela. (Quase todas as brincadeiras também guardam a própria
+ * partida: veja lib/partida.ts.)
  */
 export function festaParaContinuar(salva: unknown, idsExistentes: string[]): Festa | null {
   if (!ehObjeto(salva)) return null;

@@ -6,6 +6,8 @@ import { useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
+import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
@@ -25,12 +27,13 @@ export default function VerdadeGame({ jogadores, aoSair }: PropsDoJogo) {
   const config: ConfigVerdade = { ...CONFIG_PADRAO_VERDADE, ...configSalva };
   const [usadas, setUsadas] = useSalvo<string[]>('verdade:usadas', []);
 
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
+  const salva = usePartidaSalva<{ fase: Fase; rodada: number; escolhido: string; verdadesSeguidas: Record<string, number>; placar: PlacarVerdade }>(); // 💾 continuando uma partida que parou no meio?
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
-  const [rodada, setRodada] = useState(1);
-  const [escolhido, setEscolhido] = useState('');
-  const [verdadesSeguidas, setVerdadesSeguidas] = useState<Record<string, number>>({});
-  const [placar, setPlacar] = useState<PlacarVerdade>({});
+  const [rodada, setRodada] = useState(salva?.rodada ?? 1);
+  const [escolhido, setEscolhido] = useState(salva?.escolhido ?? '');
+  const [verdadesSeguidas, setVerdadesSeguidas] = useState<Record<string, number>>(salva?.verdadesSeguidas ?? {});
+  const [placar, setPlacar] = useState<PlacarVerdade>(salva?.placar ?? {});
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
@@ -39,6 +42,7 @@ export default function VerdadeGame({ jogadores, aoSair }: PropsDoJogo) {
     else if (emPartida) setJanela('pausa');
     else aoSair();
   });
+  useGuardarPartida({ fase, rodada, escolhido, verdadesSeguidas, placar }, [fase, rodada], situacaoDaFase(fase.nome), `Rodada ${rodada} de ${config.rodadas}`);
 
   function novaPartida() {
     setRodada(1);

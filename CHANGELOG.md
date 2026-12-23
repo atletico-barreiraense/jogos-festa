@@ -9,6 +9,18 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.12.0 — 23/12/2026 (Continuar partidas e "fora hoje")
+- 💾 **Partidas que continuam:** se o app fechar no meio, a brincadeira ganha a etiqueta "⏸️ continuar" na tela
+  inicial. Ao abrir, o app pergunta: ▶️ Continuar ou 🆕 Começar outra.
+  - Vale para 14 das 16 brincadeiras. Batata quente e Stop ficam de fora: são rápidas e têm bomba correndo.
+  - A vez que ficou pela metade recomeça (assim ninguém pontua duas vezes); os pontos de antes ficam.
+  - A partida é esquecida depois de 12 horas, ou quando o app muda de versão.
+  - No Modo festa, a partida interrompida também continua.
+- 💤 **Fora hoje:** em 👥 Jogadores, toque em "✅ Joga" para alguém ficar de fora sem sair do grupo. A pessoa
+  mantém os pontos e volta sozinha depois de 12 horas (ou em "✅ Todo mundo joga").
+- No Modo festa, quem já pontuou e foi embora continua no placar da noite.
+- 🧪 Testes novos: 8 rápidos e 4 no navegador.
+
 ## 1.11.0 — 23/12/2026 (Modo festa: continuar de onde parou)
 - 💾 **A festa fica guardada** a cada passo. Se o app fechar, a tela inicial mostra "🎉 Festa em andamento",
   com a brincadeira da vez, quem está na frente e quando começou: ▶️ Continuar ou 🏁 Encerrar.

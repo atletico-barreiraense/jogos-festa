@@ -6,6 +6,8 @@ import { useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
+import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
 import { useAjustes } from '../../lib/ajustes';
@@ -36,11 +38,12 @@ export default function EmojisGame({ jogadores, aoSair }: PropsDoJogo) {
   const config: ConfigEmojis = { ...CONFIG_PADRAO_EMOJIS, ...configSalva, modo };
 
   const { natal } = useAjustes().ajustes; // 🎄 pacote de Natal (opcional)
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
+  const salva = usePartidaSalva<{ fase: Fase; vez: number; jogadas: Jogada[]; timesDaPartida: Time[] }>(); // 💾 continuando uma partida que parou no meio?
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
-  const [vez, setVez] = useState(0);
-  const [jogadas, setJogadas] = useState<Jogada[]>([]);
-  const [timesDaPartida, setTimesDaPartida] = useState<Time[]>(times);
+  const [vez, setVez] = useState(salva?.vez ?? 0);
+  const [jogadas, setJogadas] = useState<Jogada[]>(salva?.jogadas ?? []);
+  const [timesDaPartida, setTimesDaPartida] = useState<Time[]>(salva?.timesDaPartida ?? times);
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
@@ -52,6 +55,7 @@ export default function EmojisGame({ jogadores, aoSair }: PropsDoJogo) {
   });
 
   const total = totalDeEnigmas(config, timesDaPartida.length || 1);
+  useGuardarPartida({ fase, vez, jogadas, timesDaPartida }, [fase], situacaoDaFase(fase.nome), `Enigma ${vez + 1} de ${total}`);
   const indiceTime = timeDaVez(timesDaPartida, vez);
   const pontosTimes = timesDaPartida.map((_, i) => jogadas.filter((j) => j.indiceTime === i).reduce((s, j) => s + j.pontos, 0));
   const totalJuntos = jogadas.reduce((s, j) => s + j.pontos, 0);

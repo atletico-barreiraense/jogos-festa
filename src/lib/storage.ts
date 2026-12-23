@@ -17,8 +17,8 @@ export const PERFIL_PRINCIPAL = 'principal';
 
 /** Este dado é de cada perfil? (jogadores, times, placares, históricos, palavras usadas…) */
 export function ehDoPerfil(chave: string): boolean {
-  return chave === 'jogadores' || chave === 'times'
-    || /:(placar|historico|usadas|desde-surpresa|temas-recentes|recentes|tutoriais|jogadas|noites|andamento)$/.test(chave);
+  return chave === 'jogadores' || chave === 'times' || chave === 'ausentes'
+    || /:(placar|historico|usadas|desde-surpresa|temas-recentes|recentes|tutoriais|jogadas|noites|andamento|partida)$/.test(chave);
 }
 
 /** O nome com que a chave é guardada de fato, para um perfil. */

@@ -1,12 +1,12 @@
 import { JOGOS } from '../games/registry';
-import { quandoComecou, vencedoresDaNoite, type Festa } from '../lib/festa';
+import { noPlacarDaNoite, quandoComecou, vencedoresDaNoite, type Festa } from '../lib/festa';
 import { vibrar } from '../lib/sons';
 
 type Props = { festa: Festa; jogadores: string[]; aoContinuar: (f: Festa) => void };
 
 // Na tela inicial, no lugar do botão do Modo festa: a festa que parou no meio.
 export default function FestaPendente({ festa, jogadores, aoContinuar }: Props) {
-  const lideres = vencedoresDaNoite(jogadores, festa.pontos);
+  const lideres = vencedoresDaNoite(noPlacarDaNoite(jogadores, festa.pontos), festa.pontos);
   const proxima = JOGOS.find((j) => j.id === festa.jogos[festa.atual]);
   const frente = lideres.length === 1 ? `${lideres[0]} está na frente` : lideres.length > 1 ? `${lideres.join(' e ')} empatam na frente` : 'Ninguém pontuou ainda';
   return (

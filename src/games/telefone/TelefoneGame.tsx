@@ -6,6 +6,8 @@ import { useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
+import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
@@ -26,11 +28,12 @@ export default function TelefoneGame({ jogadores, aoSair }: PropsDoJogo) {
   const config: ConfigTelefone = { ...CONFIG_PADRAO_TELEFONE, ...configSalva };
   const [usadas, setUsadas] = useSalvo<string[]>('telefone:usadas', []);
 
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
+  const salva = usePartidaSalva<{ fase: Fase; rodada: number; inicio: number; correntes: Corrente[] }>(); // 💾 continuando uma partida que parou no meio?
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
-  const [rodada, setRodada] = useState(0);
-  const [inicio, setInicio] = useState(0);       // quem começa a 1ª corrente (muda a cada partida)
-  const [correntes, setCorrentes] = useState<Corrente[]>([]);
+  const [rodada, setRodada] = useState(salva?.rodada ?? 0);
+  const [inicio, setInicio] = useState(salva?.inicio ?? 0);       // quem começa a 1ª corrente (muda a cada partida)
+  const [correntes, setCorrentes] = useState<Corrente[]>(salva?.correntes ?? []);
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
@@ -40,6 +43,7 @@ export default function TelefoneGame({ jogadores, aoSair }: PropsDoJogo) {
     else if (emPartida) setJanela('pausa');
     else aoSair();
   });
+  useGuardarPartida({ fase, rodada, inicio, correntes }, [fase, correntes], situacaoDaFase(fase.nome), `Rodada ${rodada + 1} de ${config.rodadas}`);
 
   const ordem = ordemDaCorrente(jogadores, inicio + rodada);
   const corrente = correntes[rodada] ?? { passos: [] };

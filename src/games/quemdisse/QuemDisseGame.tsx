@@ -6,6 +6,8 @@ import { useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
+import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { useAjustes } from '../../lib/ajustes';
 import { vezDoNatal } from '../../lib/natal';
@@ -41,11 +43,12 @@ export default function QuemDisseGame({ jogadores, aoSair }: PropsDoJogo) {
   const [usadas, setUsadas] = useSalvo<string[]>('quemdisse:usadas', []);
 
   const { natal } = useAjustes().ajustes; // 🎄 pacote de Natal (opcional)
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
+  const salva = usePartidaSalva<{ fase: Fase; numero: number; inicio: number; fichas: Record<string, Ficha> }>(); // 💾 continuando uma partida que parou no meio?
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
-  const [numero, setNumero] = useState(0);        // número da rodada
-  const [inicio, setInicio] = useState(0);        // quem é o primeiro detetive
-  const [fichas, setFichas] = useState<Record<string, Ficha>>({});
+  const [numero, setNumero] = useState(salva?.numero ?? 0);        // número da rodada
+  const [inicio, setInicio] = useState(salva?.inicio ?? 0);        // quem é o primeiro detetive
+  const [fichas, setFichas] = useState<Record<string, Ficha>>(salva?.fichas ?? {});
 
   const total = totalDeRodadas(config, jogadores.length);
   const detetive = detetiveDaRodada(jogadores, inicio, numero);
@@ -59,6 +62,7 @@ export default function QuemDisseGame({ jogadores, aoSair }: PropsDoJogo) {
     else if (emPartida) setJanela('pausa');
     else aoSair();
   });
+  useGuardarPartida({ fase, numero, inicio, fichas }, [fase], situacaoDaFase(fase.nome), `Rodada ${numero + 1} de ${total}`);
 
   function sortear(evitar: string[] = []): Pergunta {
     const pergunta = sortearPergunta(config.temas, [...usadas, ...evitar], vezDoNatal(natal));

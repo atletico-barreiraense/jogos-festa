@@ -6,6 +6,9 @@ import { useEffect, useState } from 'react';
 import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
+import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
+import { situacaoDaFase } from '../../lib/partida';
+import { embaralhar } from '../../lib/sorteio';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { pedirPermissaoMovimento } from '../../lib/queda';
 import { CATEGORIAS } from '../../data/palavras';
@@ -54,18 +57,20 @@ export default function QuemSouGame({ jogadores, aoSair }: PropsDoJogo) {
     montarBaralho(categorias, config.categorias, usadas), montarBaralho([CATEGORIA_NATAL], [CATEGORIA_NATAL.id], usadas), natal,
   );
 
-  const [fase, setFase] = useState<Fase>({ nome: 'config' });
+  const salva = usePartidaSalva<{ fase: Fase; baralho: Carta[]; posicao: number; vez: number; totais: Totais; timesDaPartida: Time[] | null }>(); // 💾 continuando uma partida que parou no meio?
+  // (as cartas que faltam são embaralhadas de novo: alguém pode ter visto as primeiras)
+  const [fase, setFase] = useState<Fase>(salva?.fase ?? { nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
-  const [baralho, setBaralho] = useState<Carta[]>([]);
+  const [baralho, setBaralho] = useState<Carta[]>(() => embaralhar(salva?.baralho.slice(salva.posicao) ?? []));
   const [posicao, setPosicao] = useState(0);     // próxima carta do baralho
-  const [vez, setVez] = useState(0);             // 0, 1, 2… (todas as vezes de todas as rodadas)
-  const [totais, setTotais] = useState<Totais>({});
+  const [vez, setVez] = useState(salva?.vez ?? 0);             // 0, 1, 2… (todas as vezes de todas as rodadas)
+  const [totais, setTotais] = useState<Totais>(salva?.totais ?? {});
 
   // Em times (opcional): os mesmos times da Mímica. Ficam "congelados" durante a partida.
   const [timesSalvos, setTimesSalvos] = useSalvo<Time[]>('times', []);
   const podeTimes = maxTimes(jogadores.length) >= 2;
   const times = podeTimes ? ajustarTimes(timesSalvos, jogadores, Math.min(Math.max(2, timesSalvos.length), maxTimes(jogadores.length))) : [];
-  const [timesDaPartida, setTimesDaPartida] = useState<Time[] | null>(null);
+  const [timesDaPartida, setTimesDaPartida] = useState<Time[] | null>(salva?.timesDaPartida ?? null);
 
   const porRodada = vezesPorRodada(jogadores, timesDaPartida);
   const totalVezes = porRodada * config.rodadas;
@@ -80,6 +85,7 @@ export default function QuemSouGame({ jogadores, aoSair }: PropsDoJogo) {
     else if (emPartida) setJanela('pausa');
     else aoSair();
   });
+  useGuardarPartida({ fase, baralho, posicao, vez, totais, timesDaPartida }, [fase], situacaoDaFase(fase.nome, ['jogando']), `Rodada ${rodada} de ${config.rodadas}`);
 
   // App em segundo plano no meio da vez: pausa
   useEffect(() => {

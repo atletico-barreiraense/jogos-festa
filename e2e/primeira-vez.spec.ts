@@ -18,6 +18,7 @@ test('Primeira vez: como jogar em 3 passos, só uma vez por brincadeira', async 
   const p = await browser.newPage({ ...devices['Pixel 5'] });
   const errs: string[] = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.goto('http://localhost:4173/');
+  await p.locator('.boas-vindas').waitFor(); // o app já abriu (senão ele ainda salva a lista vazia por cima)
   await p.evaluate(() => { localStorage.clear(); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana', 'Bia', 'Caio', 'Duda'])); });
 
   await abrir(p, 'Impostor');
