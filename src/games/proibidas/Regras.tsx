@@ -3,16 +3,25 @@ export default function RegrasProibidas() {
   return (
     <div className="regras">
       <h3>🎯 Objetivo</h3>
-      <p>Fazer o seu time adivinhar a palavra <strong>sem dizer as palavras proibidas</strong>.</p>
+      <p>Fazer alguém adivinhar a palavra <strong>sem dizer as 4 palavras proibidas</strong> (nem a própria palavra!).</p>
 
-      <h3>🚫 Como funciona</h3>
+      <h3>🙈 Celular na testa</h3>
       <ol>
-        <li>Os times se alternam. Na vez do seu time, alguém é o <strong>explicador</strong>.</li>
-        <li>Aparece uma palavra e, embaixo, <strong>4 palavras proibidas</strong>. Explique sem dizer nenhuma delas, nem a palavra!</li>
-        <li><strong>Um fiscal do outro time</strong> olha a tela junto. Falou uma proibida? Ele grita e toca em <strong>🚨 Falou proibida!</strong> (−1 ponto).</li>
-        <li>Time acertou: <strong>✅ Acertaram</strong> (+1 ponto). Difícil demais: <strong>⏭️ Pular</strong>.</li>
-        <li>Depois das rodadas, o time com mais pontos vence!</li>
+        <li>Quem adivinha põe o celular <strong>na testa, deitado de lado</strong>, sem olhar a tela.</li>
+        <li>Os amigos veem a palavra e as proibidas, e dão as explicações.</li>
+        <li><strong>⬇️ Abaixe a cabeça</strong> quando acertar (+1). <strong>⬆️ Levante</strong> para pular.</li>
+        <li>Alguém falou uma proibida? Qualquer um toca em <strong>🚨 Falou!</strong> (−1).</li>
       </ol>
+
+      <h3>✋ Celular na mão</h3>
+      <ol>
+        <li>Só quem explica vê a carta. Os outros adivinham.</li>
+        <li><strong>👉 Arraste a carta para a direita</strong> quando acertarem, ou <strong>👈 para a esquerda</strong> para pular. Os botões também funcionam.</li>
+        <li>Em times, alguém do outro time é o <strong>fiscal</strong> e olha a tela junto.</li>
+      </ol>
+
+      <h3>⭐ Pontos</h3>
+      <p>Os pontos são de quem está na vez (em times, do time). No fim da vez, marcou algo errado? Toque na palavra da lista para corrigir.</p>
 
       <h3>🙅 Também não vale</h3>
       <ul>

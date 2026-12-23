@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CARTAS, CONFIG_PADRAO_PROIBIDAS, montarBaralhoProibidas, pontosDaVez } from './logic';
+import { CARTAS, CONFIG_PADRAO_PROIBIDAS, corrigirJogada, montarBaralhoProibidas, pontosDaVez } from './logic';
 import type { JogadaProibida } from './types';
 
 const normalizar = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -42,5 +42,13 @@ describe('regras', () => {
   it('baralho: usadas vão para o fim', () => {
     const usadas = CARTAS.slice(0, 3).map((c) => c.palavra);
     expect(montarBaralhoProibidas(usadas).slice(-3).map((c) => c.palavra).sort()).toEqual([...usadas].sort());
+  });
+});
+
+describe('corrigir no resumo', () => {
+  it('cada toque troca: acertou → pulou → proibida → acertou', () => {
+    let j: JogadaProibida[] = [{ carta: CARTAS[0], resultado: 'tempo' }];
+    const vistos = [0, 1, 2, 3].map(() => { j = corrigirJogada(j, 0); return j[0].resultado; });
+    expect(vistos).toEqual(['acertou', 'pulou', 'proibida', 'acertou']);
   });
 });

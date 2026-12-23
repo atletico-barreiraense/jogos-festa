@@ -50,7 +50,9 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   3) ajustes: sortear brincadeira e texto maior ✅ (v1.6.0), destaques do grupo ✅ (v1.7.0) e modo festa ✅ (v1.8.0).
 - **Pacote de Natal e Ano-Novo** ✅ (v1.9.0), opcional e desligado no começo.
 - **Retorno de quem jogou:** a preferida é o Quem sou eu?; o Palavras proibidas agradou, mas o jeito dele
-  não é muito fácil. Próximo: melhorar esses dois, depois o resto (continuar a festa de onde parou…).
+  não é muito fácil. Os dois melhorados ✅ (v1.10.0): o celular vai na testa também no Palavras proibidas
+  (o pedido foi facilitar o uso, NÃO as palavras: continuam 4 proibidas por carta).
+  Próximo: melhorar o resto (continuar a festa de onde parou…).
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões

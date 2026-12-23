@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIAS } from '../../data/palavras';
-import { anguloTexto, lerGesto, montarBaralho, vencedores } from './logic';
+import {
+  anguloTexto, contarAcertos, corrigirJogada, jogadorDaVez, lerGesto, montarBaralho, vencedores, vezesPorRodada,
+} from './logic';
+import { pontosDosTimes, type Time } from '../../lib/times';
+import type { Jogada } from './types';
 
 describe('Quem sou eu?', () => {
   it('monta o baralho só com as categorias escolhidas', () => {
@@ -47,5 +51,27 @@ describe('Quem sou eu?', () => {
     expect(vencedores({ Ana: 5, Bia: 3 })).toEqual(['Ana']);
     expect(vencedores({ Ana: 4, Bia: 4, Caio: 1 }).sort()).toEqual(['Ana', 'Bia']);
     expect(vencedores({ Ana: 0, Bia: 0 })).toEqual([]);
+  });
+});
+
+describe('times e correção', () => {
+  const times = [{ jogadores: ['Ana', 'Bia', 'Caio'] }, { jogadores: ['Duda', 'Edu'] }] as Time[];
+
+  it('em times, todos jogam pelo menos uma vez e os times jogam o mesmo tanto', () => {
+    const J = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu'];
+    const n = vezesPorRodada(J, times);
+    const vezes = Array.from({ length: n }, (_, v) => jogadorDaVez(J, times, v));
+    expect(vezes).toEqual(['Ana', 'Duda', 'Bia', 'Edu', 'Caio', 'Duda']);
+    expect(new Set(vezes)).toEqual(new Set(J));
+    expect(vezesPorRodada(J, null)).toBe(5);
+    expect(jogadorDaVez(J, null, 6)).toBe('Bia');
+    expect(pontosDosTimes(times, { Ana: 2, Caio: 1, Edu: 4 })).toEqual([3, 4]);
+  });
+
+  it('corrigir troca entre acertou e não acertou, só na palavra tocada', () => {
+    const carta = { palavra: 'Gato', categoria: 'Animais', icone: '🐾' };
+    const j: Jogada[] = [{ carta, resultado: 'acertou' }, { carta, resultado: 'tempo' }];
+    expect(contarAcertos(corrigirJogada(j, 1))).toBe(2);
+    expect(corrigirJogada(j, 0).map((x) => x.resultado)).toEqual(['pulou', 'tempo']);
   });
 });

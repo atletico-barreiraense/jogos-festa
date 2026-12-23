@@ -16,7 +16,12 @@ import { paraCategoria, podeJogar, useCategoriasPersonalizadas } from '../../lib
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
-import { CONFIG_PADRAO_QUEMSOU, montarBaralho, vencedores } from './logic';
+import FimTimes from '../../components/FimTimes';
+import { ajustarTimes, maxTimes, pontosDosTimes, type Time } from '../../lib/times';
+import { quemJoga, timesVencedores } from '../mimica/logic';
+import {
+  CONFIG_PADRAO_QUEMSOU, contarAcertos, corrigirJogada, jogadorDaVez, montarBaralho, vencedores, vezesPorRodada,
+} from './logic';
 import type { Carta, ConfigQuemSou, Jogada, PlacarQuemSou, Totais } from './types';
 import RegrasQuemSou from './Regras';
 import ConfigScreen from './screens/ConfigScreen';
@@ -30,7 +35,8 @@ type Fase =
   | { nome: 'vez' }
   | { nome: 'jogando' }
   | { nome: 'resumo'; jogadas: Jogada[] }
-  | { nome: 'fim'; vencedores: string[] };
+  | { nome: 'fim'; vencedores: string[] }
+  | { nome: 'fim-times'; vencedores: number[] };
 
 type JanelaAberta = null | 'pausa' | 'regras' | 'confirmar-sair';
 
@@ -55,9 +61,17 @@ export default function QuemSouGame({ jogadores, aoSair }: PropsDoJogo) {
   const [vez, setVez] = useState(0);             // 0, 1, 2… (todas as vezes de todas as rodadas)
   const [totais, setTotais] = useState<Totais>({});
 
-  const totalVezes = jogadores.length * config.rodadas;
-  const jogador = jogadores[vez % jogadores.length];
-  const rodada = Math.floor(vez / jogadores.length) + 1;
+  // Em times (opcional): os mesmos times da Mímica. Ficam "congelados" durante a partida.
+  const [timesSalvos, setTimesSalvos] = useSalvo<Time[]>('times', []);
+  const podeTimes = maxTimes(jogadores.length) >= 2;
+  const times = podeTimes ? ajustarTimes(timesSalvos, jogadores, Math.min(Math.max(2, timesSalvos.length), maxTimes(jogadores.length))) : [];
+  const [timesDaPartida, setTimesDaPartida] = useState<Time[] | null>(null);
+
+  const porRodada = vezesPorRodada(jogadores, timesDaPartida);
+  const totalVezes = porRodada * config.rodadas;
+  const jogador = jogadorDaVez(jogadores, timesDaPartida, vez);
+  const rodada = Math.floor(vez / porRodada) + 1;
+  const timeDaVez = timesDaPartida ? timesDaPartida[quemJoga(timesDaPartida, vez).indiceTime] : null;
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
@@ -76,6 +90,9 @@ export default function QuemSouGame({ jogadores, aoSair }: PropsDoJogo) {
 
   function novaPartida() {
     void pedirPermissaoMovimento();
+    const emTimes = podeTimes && config.modo === 'times';
+    if (emTimes) setTimesSalvos(times);
+    setTimesDaPartida(emTimes ? times : null);
     setBaralho(novoBaralho());
     setPosicao(0);
     setVez(0);
@@ -97,19 +114,28 @@ export default function QuemSouGame({ jogadores, aoSair }: PropsDoJogo) {
   function fimDaVez(jogadas: Jogada[]) {
     setPosicao(posicao + jogadas.length);
     setUsadas([...usadas, ...jogadas.map((j) => j.carta.palavra)].slice(-200));
-    setTotais({ ...totais, [jogador]: (totais[jogador] ?? 0) + jogadas.filter((j) => j.acertou).length });
+    setTotais({ ...totais, [jogador]: (totais[jogador] ?? 0) + contarAcertos(jogadas) });
+    setFase({ nome: 'resumo', jogadas });
+  }
+
+  // O sensor errou? Tocar numa palavra do resumo corrige (e acerta a soma)
+  function corrigir(indice: number) {
+    if (fase.nome !== 'resumo') return;
+    const jogadas = corrigirJogada(fase.jogadas, indice);
+    setTotais({ ...totais, [jogador]: (totais[jogador] ?? 0) + contarAcertos(jogadas) - contarAcertos(fase.jogadas) });
     setFase({ nome: 'resumo', jogadas });
   }
 
   function depoisDoResumo() {
     if (vez + 1 >= totalVezes) {
-      const ganharam = vencedores(totais);
+      const timesGanharam = timesDaPartida ? timesVencedores(pontosDosTimes(timesDaPartida, totais)) : [];
+      const ganharam = timesDaPartida ? timesGanharam.flatMap((i) => timesDaPartida[i].jogadores) : vencedores(totais);
       if (ganharam.length > 0) {
         const novo = { ...placar };
         for (const g of ganharam) novo[g] = (novo[g] ?? 0) + 1;
         setPlacar(novo);
       }
-      setFase({ nome: 'fim', vencedores: ganharam });
+      setFase(timesDaPartida ? { nome: 'fim-times', vencedores: timesGanharam } : { nome: 'fim', vencedores: ganharam });
       return;
     }
     setVez(vez + 1);
@@ -151,6 +177,8 @@ export default function QuemSouGame({ jogadores, aoSair }: PropsDoJogo) {
           categorias={categorias}
           config={config}
           placar={placar}
+          times={times}
+          aoMudarTimes={setTimesSalvos}
           aoMudar={setConfig}
           aoComecar={novaPartida}
           aoVoltar={aoSair}
@@ -184,14 +212,24 @@ export default function QuemSouGame({ jogadores, aoSair }: PropsDoJogo) {
         <button className="botao-redondo acao-direita" onClick={() => setJanela('pausa')} aria-label="Pausar">⏸️</button>
       </div>
       {fase.nome === 'vez' && (
-        <VezScreen jogador={jogador} rodada={rodada} totalRodadas={config.rodadas} totais={totais} jogadores={jogadores} aoComecar={comecarVez} />
+        <VezScreen jogador={jogador} rodada={rodada} totalRodadas={config.rodadas} totais={totais} jogadores={jogadores} times={timesDaPartida} time={timeDaVez} aoComecar={comecarVez} />
       )}
       {fase.nome === 'resumo' && (
         <ResumoScreen
           jogador={jogador}
           jogadas={fase.jogadas}
-          textoContinuar={vez + 1 >= totalVezes ? '🏆 Ver resultado' : `▶️ Próximo: ${jogadores[(vez + 1) % jogadores.length]}`}
+          textoContinuar={vez + 1 >= totalVezes ? '🏆 Ver resultado' : `▶️ Próximo: ${jogadorDaVez(jogadores, timesDaPartida, vez + 1)}`}
+          aoCorrigir={corrigir}
           aoContinuar={depoisDoResumo}
+        />
+      )}
+      {fase.nome === 'fim-times' && timesDaPartida && (
+        <FimTimes
+          times={timesDaPartida}
+          pontos={pontosDosTimes(timesDaPartida, totais)}
+          vencedores={fase.vencedores}
+          aoJogarDeNovo={novaPartida}
+          aoSair={() => setFase({ nome: 'config' })}
         />
       )}
       {fase.nome === 'fim' && (

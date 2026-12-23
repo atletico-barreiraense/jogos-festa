@@ -1,7 +1,9 @@
 // ============================================================
 // Regras do Quem sou eu? (sem nada de tela).
 // ============================================================
-import type { ConfigQuemSou, Totais } from './types';
+import { quemJoga } from '../mimica/logic';
+import type { Time } from '../../lib/times';
+import type { ConfigQuemSou, Jogada, Totais } from './types';
 
 // O baralho fica em src/lib/baralho.ts (é usado também pela Mímica)
 export { montarBaralho } from '../../lib/baralho';
@@ -10,6 +12,7 @@ export const CONFIG_PADRAO_QUEMSOU: ConfigQuemSou = {
   categorias: ['famosos', 'animais', 'filmes', 'profissoes'],
   tempo: 60,
   rodadas: 1,
+  modo: 'cada',
 };
 
 // ------------------------------------------------------------
@@ -48,6 +51,20 @@ export function anguloTexto(x: number, y: number, anguloTela = 0): number {
   const normalizado = ((reto % 360) + 360) % 360; // 0..359
   return normalizado === 270 ? -90 : normalizado;
 }
+
+/** De quem é a vez: em roda, ou alternando os times. */
+export const jogadorDaVez = (jogadores: string[], times: Time[] | null, vez: number): string =>
+  times ? quemJoga(times, vez).ator : jogadores[vez % jogadores.length];
+
+/** Quantas vezes por rodada: todos jogam (em times, o time menor repete alguém, para ficar justo). */
+export const vezesPorRodada = (jogadores: string[], times: Time[] | null): number =>
+  times ? times.length * Math.max(...times.map((t) => t.jogadores.length)) : jogadores.length;
+
+export const contarAcertos = (jogadas: Jogada[]) => jogadas.filter((j) => j.resultado === 'acertou').length;
+
+/** O sensor errou? No resumo, tocar na palavra troca entre acertou e não acertou. */
+export const corrigirJogada = (jogadas: Jogada[], indice: number): Jogada[] =>
+  jogadas.map((j, i) => (i === indice ? { ...j, resultado: j.resultado === 'acertou' ? 'pulou' : 'acertou' } : j));
 
 /** Quem fez mais acertos (empatados vencem juntos). */
 export function vencedores(totais: Totais): string[] {

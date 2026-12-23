@@ -9,6 +9,18 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.10.0 — 23/12/2026 (Palavras proibidas mais fácil de usar e Quem sou eu? melhor)
+- 🚫 **Palavras proibidas**: as cartas são as mesmas (4 proibidas); mudou o **jeito de usar o celular**.
+  - 🙈 **Na testa** (o novo padrão): quem adivinha não vê a tela, e os amigos leem a palavra e as proibidas.
+    Abaixar a cabeça = acertou; levantar = pular. Sem fiscal e sem esconder a tela.
+  - ✋ **Na mão**: só quem explica vê. Agora dá para **arrastar a carta** (direita = acertaram, esquerda = pular),
+    com botões maiores.
+  - **Cada um por si** (a partir de 2 pessoas, sem montar times) ou **em times**, como antes.
+- 🙈 **Quem sou eu?**: partida **em times** opcional.
+- ✏️ Nos dois, **corrigir o resultado**: no fim da vez, toque na palavra marcada errado e a soma se acerta.
+- 📚 **+105 palavras** de famosos, filmes e animais (valem também para Impostor e Mímica).
+- 🧪 Testes novos: 3 rápidos e 3 no navegador.
+
 ## 1.9.0 — 23/12/2026 (Pacote de Natal e Ano-Novo, opcional)
 - 🎄 **Pacote de Natal e Ano-Novo**, que começa **desligado**. Uma escolha só para o app todo:
   - 🚫 **Desligado:** tudo como sempre;

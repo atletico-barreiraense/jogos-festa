@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { tocar, vibrar } from '../../../lib/sons';
 import type { Time } from '../../../lib/times';
 import { pontosDaVez } from '../logic';
@@ -7,13 +7,17 @@ import type { CartaProibida, ConfigProibidas, JogadaProibida, Resultado } from '
 type Props = {
   cartas: CartaProibida[];
   config: ConfigProibidas;
-  time: Time;
+  time: Time | null;      // null = cada um por si
+  comFiscal: boolean;
   pausado: boolean;
   aoTerminar: (jogadas: JogadaProibida[]) => void;
 };
 
-// A vez do explicador: contagem 3-2-1, depois as cartas até o tempo acabar.
-export default function ExplicandoScreen({ cartas, config, time, pausado, aoTerminar }: Props) {
+/** Quanto arrastar (em pixels) para valer. */
+const ARRASTE = 80;
+
+// ✋ Celular na mão de quem explica: contagem 3-2-1, depois as cartas até o tempo acabar.
+export default function ExplicandoScreen({ cartas, config, time, comFiscal, pausado, aoTerminar }: Props) {
   const [contagem, setContagem] = useState(3);
   const [indice, setIndice] = useState(0);
   const [restante, setRestante] = useState(config.tempo);
@@ -80,11 +84,32 @@ export default function ExplicandoScreen({ cartas, config, time, pausado, aoTerm
     }, resultado === 'proibida' ? 900 : 500);
   }
 
+  // Arrastar a carta: direita = acertaram, esquerda = pular
+  const [arrasto, setArrasto] = useState(0);
+  const inicioX = useRef<number | null>(null);
+  const arrastar = {
+    onPointerDown: (e: PointerEvent<HTMLDivElement>) => {
+      if (!jogando || feedback) return;
+      e.currentTarget.setPointerCapture(e.pointerId);
+      inicioX.current = e.clientX;
+    },
+    onPointerMove: (e: PointerEvent<HTMLDivElement>) => { if (inicioX.current !== null) setArrasto(e.clientX - inicioX.current); },
+    onPointerUp: (e: PointerEvent<HTMLDivElement>) => {
+      if (inicioX.current === null) return;
+      const andou = e.clientX - inicioX.current;
+      inicioX.current = null;
+      setArrasto(0);
+      if (Math.abs(andou) >= ARRASTE) responder(andou > 0 ? 'acertou' : 'pulou');
+    },
+    onPointerCancel: () => { inicioX.current = null; setArrasto(0); },
+  };
+  const lado = arrasto >= ARRASTE ? 'direita' : arrasto <= -ARRASTE ? 'esquerda' : '';
+
   if (contagem > 0) {
     return (
       <div className="tela tela-centro">
-        <div className="faixa-time" style={{ background: time.cor }}>Time {time.emoji} {time.nome}</div>
-        <p style={{ fontSize: '1.3rem' }}>Explicador e fiscal: olhem a tela!</p>
+        {time && <div className="faixa-time" style={{ background: time.cor }}>Time {time.emoji} {time.nome}</div>}
+        <p style={{ fontSize: '1.3rem' }}>{comFiscal ? 'Só quem explica e o fiscal olham a tela!' : 'Só quem explica olha a tela!'}</p>
         <p key={contagem} className="testa-contagem aparecer" style={{ fontSize: '9rem' }}>{contagem}</p>
       </div>
     );
@@ -97,13 +122,18 @@ export default function ExplicandoScreen({ cartas, config, time, pausado, aoTerm
   return (
     <div className={`tela tela-centro ${classePiscar}`}>
       <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
-        <span className="faixa-time" style={{ background: time.cor, fontSize: '1rem', padding: '6px 12px' }}>
-          {time.emoji} {pontos} {Math.abs(pontos) === 1 ? 'ponto' : 'pontos'}
+        <span className="faixa-time" style={{ background: time?.cor ?? 'rgba(255,255,255,.18)', fontSize: '1rem', padding: '6px 12px' }}>
+          {time?.emoji ?? '⭐'} {pontos} {Math.abs(pontos) === 1 ? 'ponto' : 'pontos'}
         </span>
         <span className={`cronometro ${restante <= 5 ? 'acabando' : ''}`} style={{ fontSize: '2.4rem' }}>⏱️ {restante}</span>
       </div>
 
       {carta && (
+        <div
+          className={`arrastavel ${lado}`}
+          style={{ transform: `translateX(${arrasto}px) rotate(${arrasto / 30}deg)`, transition: arrasto ? 'none' : undefined }}
+          {...arrastar}
+        >
         <div key={indice} className="carta-proibida aparecer">
           {feedback === 'proibida' ? (
             <p className="gigante">🚨 Proibida!</p>
@@ -118,17 +148,19 @@ export default function ExplicandoScreen({ cartas, config, time, pausado, aoTerm
             </>
           )}
         </div>
+        </div>
       )}
+      <p className="sutil">👈 pular · arraste a carta · acertaram 👉</p>
 
       <div className="empurra" style={{ display: 'flex', flexDirection: 'column', gap: 10, width: '100%' }}>
-        <button className="botao-passar verde" style={{ minHeight: 96 }} onClick={() => responder('acertou')} data-sem-som>
-          ✅ Acertaram!
+        <button className="botao-proibida" onClick={() => responder('proibida')} data-sem-som>
+          🚨 {comFiscal ? 'Falou proibida!' : 'Falei uma proibida'}
         </button>
         <div className="linha-botoes">
-          <button className="botao vermelho" onClick={() => responder('proibida')} data-sem-som>🚨 Falou proibida!</button>
-          <button className="botao fantasma" onClick={() => responder('pulou')} data-sem-som>
+          <button className="botao-passar botao-mao" onClick={() => responder('pulou')} data-sem-som>
             ⏭️ Pular{config.pularCusta ? ' (−1)' : ''}
           </button>
+          <button className="botao-passar verde botao-mao" onClick={() => responder('acertou')} data-sem-som>✅ Acertaram!</button>
         </div>
       </div>
     </div>

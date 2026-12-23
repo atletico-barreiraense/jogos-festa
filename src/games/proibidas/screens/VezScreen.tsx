@@ -1,38 +1,51 @@
 import PassarCelular from '../../../components/PassarCelular';
-import Avatar from '../../../components/Avatar';
 import PlacarTimes from '../../../components/PlacarTimes';
-import type { Time } from '../../../lib/times';
+import { pontosDosTimes, type Time } from '../../../lib/times';
+import type { Jeito } from '../types';
 
 type Props = {
-  times: Time[];
-  pontos: number[];
-  indiceTime: number;
-  explicador: string;
-  fiscal: string;
+  jeito: Jeito;
+  times: Time[] | null;        // null = cada um por si
+  time: Time | null;           // o time da vez
+  jogadores: string[];
+  totais: Record<string, number>;
+  ator: string;                // na testa: quem adivinha; na mão: quem explica
+  fiscal: string | null;
   rodada: number;
   totalRodadas: number;
   aoComecar: () => void;
 };
 
-// Antes de cada vez: qual time, quem explica, quem fiscaliza e o placar.
-export default function VezScreen({ times, pontos, indiceTime, explicador, fiscal, rodada, totalRodadas, aoComecar }: Props) {
-  const time = times[indiceTime];
+// Antes de cada vez: de quem é e o que fazer com o celular.
+export default function VezScreen({ jeito, times, time, jogadores, totais, ator, fiscal, rodada, totalRodadas, aoComecar }: Props) {
+  const temPontos = Object.values(totais).some((t) => t !== 0);
   return (
     <PassarCelular
-      nome={explicador}
+      nome={ator}
       contexto={`Rodada ${rodada} de ${totalRodadas}`}
-      antes={<>
-        <PlacarTimes times={times} pontos={pontos} />
+      antes={times && time && <>
+        <PlacarTimes times={times} pontos={pontosDosTimes(times, totais)} />
         <div className="faixa-time aparecer" style={{ background: time.cor }}>Vez do Time {time.emoji} {time.nome}</div>
       </>}
-      titulo="🗣️ Quem explica:"
-      dica={null}
-      textoBotao={`🗣️ Sou ${explicador}, vamos lá!`}
+      titulo={jeito === 'testa' ? '🙈 Quem adivinha:' : '🗣️ Quem explica:'}
+      dica={!times && temPontos ? `Placar: ${jogadores.map((j) => `${j} ${totais[j] ?? 0}`).join(' · ')}` : null}
+      textoBotao={`${jeito === 'testa' ? '🙈' : '🗣️'} Sou ${ator}, vamos lá!`}
       aoConfirmar={aoComecar}
     >
-      <div className="cartao nome-avatar" style={{ justifyContent: 'center', gap: 10 }}>
-        <span>🚨 Fiscal:</span> <Avatar nome={fiscal} tamanho={32} /> <strong>{fiscal}</strong>
-        <span className="sutil">(olha a tela junto)</span>
+      <div className="cartao" style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: 8 }}>
+        {jeito === 'testa' ? <>
+          <p>🙈 Coloque o celular <strong>na testa, deitado de lado</strong>, sem olhar a tela.</p>
+          <p>🗣️ {time ? <>O <strong>Time {time.emoji} {time.nome}</strong> explica</> : <>Os <strong>amigos</strong> explicam</>} sem dizer as 🚫 proibidas.</p>
+          <p>⬇️ <strong>Abaixe a cabeça</strong> quando acertar. ⬆️ <strong>Levante</strong> para pular.</p>
+          <p>🚨 Alguém falou uma proibida? {time ? 'O outro time toca' : 'Qualquer amigo toca'} em <strong>Falou!</strong></p>
+        </> : <>
+          <p>✋ Segure o celular <strong>virado só para você</strong> e explique a palavra.</p>
+          <p>👉 Acertaram? <strong>Arraste a carta para a direita.</strong></p>
+          <p>👈 Muito difícil? <strong>Arraste para a esquerda.</strong></p>
+          {fiscal
+            ? <p>🚨 Fiscal: <strong className="fiscal">{fiscal}</strong> olha a tela junto.</p>
+            : <p>🚨 Escapou uma proibida? Toque em <strong>Falei uma proibida</strong>.</p>}
+        </>}
       </div>
     </PassarCelular>
   );

@@ -2,6 +2,8 @@ import Botao from '../../../components/Botao';
 import Topo from '../../../components/Topo';
 import { AvisoNatal } from '../../../components/EscolhaNatal';
 import Avatar from '../../../components/Avatar';
+import EscolhaTimes from '../../../components/EscolhaTimes';
+import { timesValidos, type Time } from '../../../lib/times';
 import type { Categoria } from '../../../data/palavras';
 import type { ConfigQuemSou, PlacarQuemSou } from '../types';
 
@@ -10,7 +12,9 @@ type Props = {
   categorias: Categoria[];   // prontas + personalizadas jogáveis
   config: ConfigQuemSou;
   placar: PlacarQuemSou;
+  times: Time[];             // vazio = gente de menos para times
   aoMudar: (c: ConfigQuemSou) => void;
+  aoMudarTimes: (t: Time[]) => void;
   aoComecar: () => void;
   aoVoltar: () => void;
   aoVerRegras: () => void;
@@ -18,7 +22,7 @@ type Props = {
 
 const TEMPOS = [60, 90, 120];
 
-export default function ConfigScreen({ jogadores, categorias, config, placar, aoMudar, aoComecar, aoVoltar, aoVerRegras }: Props) {
+export default function ConfigScreen({ jogadores, categorias, config, placar, times, aoMudar, aoMudarTimes, aoComecar, aoVoltar, aoVerRegras }: Props) {
   const mudar = (parte: Partial<ConfigQuemSou>) => aoMudar({ ...config, ...parte });
   const escolhidas = config.categorias.filter((id) => categorias.some((c) => c.id === id));
   const totalPalavras = categorias.filter((c) => escolhidas.includes(c.id)).reduce((s, c) => s + c.palavras.length, 0);
@@ -70,6 +74,16 @@ export default function ConfigScreen({ jogadores, categorias, config, placar, ao
         </p>
       </section>
 
+      <EscolhaTimes
+        jogadores={jogadores}
+        times={times}
+        modo={config.modo}
+        aoMudarModo={(modo) => mudar({ modo })}
+        aoMudarTimes={aoMudarTimes}
+        textoCada="Todos dão dicas. Ganha quem acertar mais."
+        textoTimes="Só o seu time dá as dicas para você."
+      />
+
       <section className="cartao">
         <span className="rotulo">⏱️ Tempo de cada vez</span>
         <div className="opcoes">
@@ -92,7 +106,7 @@ export default function ConfigScreen({ jogadores, categorias, config, placar, ao
 
       {/* Botão de começar fixo no rodapé: sempre à mão, mesmo com a tela comprida */}
       <div className="rodape-fixo">
-        <Botao cor="verde" disabled={escolhidas.length === 0} onClick={aoComecar}>▶️ Começar</Botao>
+        <Botao cor="verde" disabled={escolhidas.length === 0 || (config.modo === 'times' && times.length > 0 && !timesValidos(times))} onClick={aoComecar}>▶️ Começar</Botao>
       </div>
       <Botao cor="fantasma" onClick={aoVerRegras}>❓ Como jogar</Botao>
     </div>

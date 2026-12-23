@@ -7,7 +7,7 @@ import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
-import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
+import { ajustarTimes, maxTimes, pontosDosTimes, type Time } from '../../lib/times';
 import { PROIBIDAS_NATAL } from '../../data/natal';
 import { misturarBaralhos } from '../../lib/natal';
 import { useAjustes } from '../../lib/ajustes';
@@ -16,7 +16,12 @@ import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
 import FimTimes from '../../components/FimTimes';
 import { quemJoga, timesVencedores } from '../mimica/logic';
-import { CONFIG_PADRAO_PROIBIDAS, montarBaralhoProibidas, pontosDaVez } from './logic';
+import { vencedores } from '../quemsou/logic';
+import FimScreen from '../quemsou/screens/FimScreen';
+import NaTesta from '../../components/NaTesta';
+import { pedirPermissaoMovimento } from '../../lib/queda';
+import CartaNaTesta from './CartaNaTesta';
+import { CONFIG_PADRAO_PROIBIDAS, corrigirJogada, montarBaralhoProibidas, pontosDaVez } from './logic';
 import type { CartaProibida, ConfigProibidas, JogadaProibida, PlacarProibidas } from './types';
 import RegrasProibidas from './Regras';
 import ConfigScreen from './screens/ConfigScreen';
@@ -29,7 +34,8 @@ type Fase =
   | { nome: 'vez' }
   | { nome: 'explicando' }
   | { nome: 'resumo'; jogadas: JogadaProibida[] }
-  | { nome: 'fim'; vencedores: number[] };
+  | { nome: 'fim'; vencedores: string[] }
+  | { nome: 'fim-times'; vencedores: number[] };
 
 type JanelaAberta = null | 'pausa' | 'regras' | 'confirmar-sair';
 
@@ -40,8 +46,9 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
   const [usadas, setUsadas] = useSalvo<string[]>('proibidas:usadas', []);
   // Os mesmos times da Mímica (chave "times")
   const [timesSalvos, setTimesSalvos] = useSalvo<Time[]>('times', []);
+  const podeTimes = maxTimes(jogadores.length) >= 2;
   const quantosTimes = Math.min(Math.max(2, timesSalvos.length), maxTimes(jogadores.length));
-  const times = ajustarTimes(timesSalvos, jogadores, quantosTimes);
+  const times = podeTimes ? ajustarTimes(timesSalvos, jogadores, quantosTimes) : [];
 
   // 🎄 Pacote de Natal (opcional)
   const { natal } = useAjustes().ajustes;
@@ -52,14 +59,19 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
   const [baralho, setBaralho] = useState<CartaProibida[]>([]);
   const [posicao, setPosicao] = useState(0);
   const [vez, setVez] = useState(0);
-  const [pontos, setPontos] = useState<number[]>([]);
-  const [timesDaPartida, setTimesDaPartida] = useState<Time[]>(times);
+  const [totais, setTotais] = useState<Record<string, number>>({}); // pontos de cada pessoa (o time soma os seus)
+  const [timesDaPartida, setTimesDaPartida] = useState<Time[] | null>(null); // null = cada um por si
 
-  const { indiceTime, ator: explicador } = quemJoga(timesDaPartida, vez);
-  // O fiscal é quem vai explicar na próxima vez (é de outro time)
-  const fiscal = quemJoga(timesDaPartida, vez + 1).ator;
-  const total = timesDaPartida.length * config.rodadas;
-  const rodada = Math.floor(vez / timesDaPartida.length) + 1;
+  // De quem é a vez: na testa, é quem adivinha; na mão, é quem explica
+  const atorDa = (v: number) => (timesDaPartida ? quemJoga(timesDaPartida, v).ator : jogadores[v % jogadores.length]);
+  const ator = atorDa(vez);
+  const time = timesDaPartida ? timesDaPartida[quemJoga(timesDaPartida, vez).indiceTime] : null;
+  // O fiscal (só em times, com o celular na mão) é quem joga na próxima vez: é de outro time
+  const fiscal = time && config.jeito === 'mao' ? atorDa(vez + 1) : null;
+  const porRodada = timesDaPartida ? timesDaPartida.length : jogadores.length;
+  const totalRodadas = timesDaPartida ? config.rodadas : config.rodadasCada;
+  const total = porRodada * totalRodadas;
+  const rodada = Math.floor(vez / porRodada) + 1;
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
@@ -76,17 +88,20 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
   }, [fase.nome]);
 
   function novaPartida() {
-    setTimesSalvos(times);
-    setTimesDaPartida(times);
+    const emTimes = podeTimes && config.modo === 'times';
+    if (config.jeito === 'testa') void pedirPermissaoMovimento();
+    if (emTimes) setTimesSalvos(times);
+    setTimesDaPartida(emTimes ? times : null);
     setBaralho(novoBaralho());
     setPosicao(0);
     setVez(0);
-    setPontos(times.map(() => 0));
+    setTotais(Object.fromEntries(jogadores.map((j) => [j, 0])));
     setJanela(null);
     setFase({ nome: 'vez' });
   }
 
   function comecarVez() {
+    if (config.jeito === 'testa') void pedirPermissaoMovimento();
     if (baralho.length - posicao < 30) {
       setBaralho(novoBaralho());
       setPosicao(0);
@@ -97,21 +112,28 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
   function fimDaVez(jogadas: JogadaProibida[]) {
     setPosicao(posicao + jogadas.length);
     setUsadas([...usadas, ...jogadas.map((j) => j.carta.palavra)].slice(-100));
-    const novos = [...pontos];
-    novos[indiceTime] += pontosDaVez(jogadas, config);
-    setPontos(novos);
+    setTotais({ ...totais, [ator]: (totais[ator] ?? 0) + pontosDaVez(jogadas, config) });
+    setFase({ nome: 'resumo', jogadas });
+  }
+
+  // Marcou errado? Tocar numa palavra do resumo corrige (e acerta os pontos)
+  function corrigir(indice: number) {
+    if (fase.nome !== 'resumo') return;
+    const jogadas = corrigirJogada(fase.jogadas, indice);
+    setTotais({ ...totais, [ator]: (totais[ator] ?? 0) + pontosDaVez(jogadas, config) - pontosDaVez(fase.jogadas, config) });
     setFase({ nome: 'resumo', jogadas });
   }
 
   function depoisDoResumo() {
     if (vez + 1 >= total) {
-      const ganharam = timesVencedores(pontos);
+      const timesGanharam = timesDaPartida ? timesVencedores(pontosDosTimes(timesDaPartida, totais)) : [];
+      const ganharam = timesDaPartida ? timesGanharam.flatMap((i) => timesDaPartida[i].jogadores) : vencedores(totais);
       if (ganharam.length > 0) {
         const novo = { ...placar };
-        for (const i of ganharam) for (const j of timesDaPartida[i].jogadores) novo[j] = (novo[j] ?? 0) + 1;
+        for (const j of ganharam) novo[j] = (novo[j] ?? 0) + 1;
         setPlacar(novo);
       }
-      setFase({ nome: 'fim', vencedores: ganharam });
+      setFase(timesDaPartida ? { nome: 'fim-times', vencedores: timesGanharam } : { nome: 'fim', vencedores: ganharam });
       return;
     }
     setVez(vez + 1);
@@ -163,6 +185,27 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
     );
   }
 
+  // 🙈 Celular na testa: tela cheia, igual ao Quem sou eu?
+  if (fase.nome === 'explicando' && config.jeito === 'testa') {
+    return (
+      <>
+        <NaTesta
+          key={vez}
+          cartas={baralho.slice(posicao)}
+          tempo={config.tempo}
+          pausado={janela !== null}
+          aoPausar={() => setJanela('pausa')}
+          aoTerminar={fimDaVez}
+          rotulo={() => (time ? `${time.emoji} ${time.nome}` : ator)}
+          comProibida
+        >
+          {(carta) => <CartaNaTesta carta={carta} />}
+        </NaTesta>
+        {janelas}
+      </>
+    );
+  }
+
   return (
     <>
       <div className="topo">
@@ -171,13 +214,15 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
       </div>
       {fase.nome === 'vez' && (
         <VezScreen
+          jeito={config.jeito}
           times={timesDaPartida}
-          pontos={pontos}
-          indiceTime={indiceTime}
-          explicador={explicador}
+          time={time}
+          jogadores={jogadores}
+          totais={totais}
+          ator={ator}
           fiscal={fiscal}
           rodada={rodada}
-          totalRodadas={config.rodadas}
+          totalRodadas={totalRodadas}
           aoComecar={comecarVez}
         />
       )}
@@ -186,27 +231,42 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
           key={vez}
           cartas={baralho.slice(posicao)}
           config={config}
-          time={timesDaPartida[indiceTime]}
+          time={time}
+          comFiscal={fiscal !== null}
           pausado={janela !== null}
           aoTerminar={fimDaVez}
         />
       )}
       {fase.nome === 'resumo' && (
         <ResumoScreen
-          time={timesDaPartida[indiceTime]}
-          explicador={explicador}
+          time={time}
+          ator={ator}
           jogadas={fase.jogadas}
           config={config}
           times={timesDaPartida}
-          pontos={pontos}
-          textoContinuar={vez + 1 >= total ? '🏆 Ver resultado' : `▶️ Próximo: Time ${timesDaPartida[(vez + 1) % timesDaPartida.length].nome}`}
+          jogadores={jogadores}
+          totais={totais}
+          aoCorrigir={corrigir}
+          textoContinuar={vez + 1 >= total ? '🏆 Ver resultado'
+            : `▶️ Próximo: ${timesDaPartida ? `Time ${timesDaPartida[(vez + 1) % timesDaPartida.length].nome}` : atorDa(vez + 1)}`}
           aoContinuar={depoisDoResumo}
         />
       )}
       {fase.nome === 'fim' && (
+        <FimScreen
+          vencedores={fase.vencedores}
+          jogadores={jogadores}
+          totais={totais}
+          placar={placar}
+          rotulo="⭐ Pontos nesta partida"
+          aoJogarDeNovo={novaPartida}
+          aoSair={() => setFase({ nome: 'config' })}
+        />
+      )}
+      {fase.nome === 'fim-times' && timesDaPartida && (
         <FimTimes
           times={timesDaPartida}
-          pontos={pontos}
+          pontos={pontosDosTimes(timesDaPartida, totais)}
           vencedores={fase.vencedores}
           aoJogarDeNovo={novaPartida}
           aoSair={() => setFase({ nome: 'config' })}

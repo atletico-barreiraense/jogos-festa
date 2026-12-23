@@ -7,7 +7,7 @@ import type { CartaProibida, ConfigProibidas, JogadaProibida } from './types';
 
 export const CARTAS: CartaProibida[] = dados.cartas;
 
-export const CONFIG_PADRAO_PROIBIDAS: ConfigProibidas = { tempo: 60, rodadas: 3, pularCusta: false };
+export const CONFIG_PADRAO_PROIBIDAS: ConfigProibidas = { jeito: 'testa', modo: 'cada', tempo: 60, rodadas: 3, rodadasCada: 1, pularCusta: false };
 
 /** Embaralha as cartas (as usadas há pouco vão para o fim). */
 export function montarBaralhoProibidas(usadas: string[] = [], cartas: CartaProibida[] = CARTAS): CartaProibida[] {
@@ -25,6 +25,11 @@ export function pontosDa(jogada: JogadaProibida, config: ConfigProibidas): numbe
     case 'tempo': return 0;
   }
 }
+
+/** Marcou errado? No resumo, cada toque troca: acertou → pulou → proibida → acertou. */
+export const corrigirJogada = (jogadas: JogadaProibida[], indice: number): JogadaProibida[] =>
+  jogadas.map((j, i) => (i !== indice ? j
+    : { ...j, resultado: j.resultado === 'acertou' ? 'pulou' : j.resultado === 'pulou' ? 'proibida' : 'acertou' }));
 
 /** Pontos de uma vez inteira (pode ser negativo, se falar muitas proibidas!). */
 export function pontosDaVez(jogadas: JogadaProibida[], config: ConfigProibidas): number {

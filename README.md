@@ -30,8 +30,9 @@ Em times: quem faz a mímica vê a palavra e faz o próprio time adivinhar só c
 contra o relógio. Cada acerto vale 1 ponto; o time com mais pontos vence.
 
 ### 🚫 Palavras proibidas
-Em times: explique a palavra sem dizer as 4 palavras proibidas. Um fiscal do outro time
-olha a tela e aperta "Falou proibida!" (−1 ponto). Cada acerto vale +1.
+Explique a palavra sem dizer as 4 proibidas. Com o celular **na testa** (o padrão), quem adivinha não vê a tela e os
+amigos explicam; abaixar a cabeça = acertou, levantar = pular. Ou **na mão** de quem explica: arrastar a carta para a
+direita = acertaram, para a esquerda = pular. Cada um por si ou em times. Marcou errado? Dá para corrigir no resumo.
 
 ### 🙋 Quem é mais provável…
 O app mostra uma frase ("…de esquecer o próprio aniversário?") e todo mundo aponta para alguém
@@ -168,6 +169,7 @@ se o impostor for pego, ainda pode apontar a testemunha e roubar a vitória).
 | `src/games/emojis/` | Tudo do Enigma de emojis (enigmas em `src/data/emojis/enigmas.json`) |
 | `src/games/quemdisse/` | Tudo do Quem disse? (perguntas em `src/data/quemdisse/perguntas.json`) |
 | `src/games/pensando/` | Tudo do Pensando igual (temas em `src/data/pensando/temas.json`) |
+| `src/components/NaTesta.tsx` | O celular na testa (sensor, tempo e botões): usado pelo Quem sou eu? e pelo Palavras proibidas |
 | `src/games/proibidas/` | Tudo do Palavras proibidas (cartas em `src/data/proibidas/cartas.json`) |
 | `src/lib/times.ts` + `src/components/TimesEditor.tsx` | Sistema de times (reaproveitável) |
 | `src/lib/baralho.ts` | Baralho de palavras (Quem sou eu?, Mímica) |

@@ -10,12 +10,13 @@ type Props = {
   jogadores: string[];
   totais: Totais;
   placar: PlacarQuemSou;
+  rotulo?: string;
   aoJogarDeNovo: () => void;
   aoSair: () => void;
 };
 
 // 🏆 Fim da partida: quem acertou mais.
-export default function FimScreen({ vencedores, jogadores, totais, placar, aoJogarDeNovo, aoSair }: Props) {
+export default function FimScreen({ vencedores, jogadores, totais, placar, rotulo = '🎯 Acertos nesta partida', aoJogarDeNovo, aoSair }: Props) {
   useEffect(() => {
     tocar('vitoria');
     const id = setTimeout(() => vibrar('vitoria'), 300);
@@ -32,11 +33,11 @@ export default function FimScreen({ vencedores, jogadores, totais, placar, aoJog
           {vencedores.map((v) => <Avatar key={v} nome={v} tamanho={72} />)}
         </div>
         <h1 className="aparecer">
-          {vencedores.length === 0 ? 'Ninguém acertou!' : vencedores.length === 1 ? `${vencedores[0]} venceu!` : `Empate: ${vencedores.join(' e ')}!`}
+          {vencedores.length === 0 ? 'Ninguém pontuou!' : vencedores.length === 1 ? `${vencedores[0]} venceu!` : `Empate: ${vencedores.join(' e ')}!`}
         </h1>
       </div>
 
-      <h2>🎯 Acertos nesta partida</h2>
+      <h2>{rotulo}</h2>
       <ol className="lista">
         {ranking.map((j) => (
           <li key={j}>

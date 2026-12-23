@@ -1,10 +1,10 @@
 import Botao from '../../../components/Botao';
 import Topo from '../../../components/Topo';
 import { AvisoNatal } from '../../../components/EscolhaNatal';
-import TimesEditor from '../../../components/TimesEditor';
+import EscolhaTimes from '../../../components/EscolhaTimes';
 import Interruptor from '../../../components/Interruptor';
 import { timesValidos, type Time } from '../../../lib/times';
-import type { ConfigProibidas } from '../types';
+import type { ConfigProibidas, Jeito } from '../types';
 
 type Props = {
   jogadores: string[];
@@ -19,8 +19,17 @@ type Props = {
 
 const TEMPOS = [60, 90, 120];
 
+const JEITOS: { valor: Jeito; icone: string; titulo: string; texto: string }[] = [
+  { valor: 'testa', icone: '🙈', titulo: 'Na testa', texto: 'Quem adivinha não vê. Os amigos leem e explicam. Sem fiscal!' },
+  { valor: 'mao', icone: '✋', titulo: 'Na mão', texto: 'Só quem explica vê a carta. O resto adivinha.' },
+];
+
 export default function ConfigScreen({ jogadores, config, times, aoMudar, aoMudarTimes, aoComecar, aoVoltar, aoVerRegras }: Props) {
   const mudar = (parte: Partial<ConfigProibidas>) => aoMudar({ ...config, ...parte });
+  const emTimes = config.modo === 'times' && times.length >= 2;
+  // Em times, conta quantas vezes cada time joga; cada um por si, quantas vezes cada pessoa joga
+  const rodadas = emTimes ? config.rodadas : config.rodadasCada;
+  const mudarRodadas = (n: number) => mudar(emTimes ? { rodadas: n } : { rodadasCada: n });
 
   return (
     <div className="tela">
@@ -34,10 +43,31 @@ export default function ConfigScreen({ jogadores, config, times, aoMudar, aoMuda
 
       <div className="cartao" style={{ textAlign: 'center' }}>
         <div className="emoji-grande balancar">🤐</div>
-        <p>Explique a palavra para o seu time <strong>sem dizer as proibidas</strong>!</p>
+        <p>Explique a palavra <strong>sem dizer as proibidas</strong>!</p>
       </div>
 
-      <TimesEditor jogadores={jogadores} times={times} aoMudar={aoMudarTimes} />
+      <section className="cartao">
+        <span className="rotulo">📱 Onde fica o celular</span>
+        <div className="escolhas">
+          {JEITOS.map((j) => (
+            <button key={j.valor} className={`escolha ${config.jeito === j.valor ? 'ativa' : ''}`} aria-pressed={config.jeito === j.valor} onClick={() => mudar({ jeito: j.valor })}>
+              <span className="escolha-icone">{j.icone}</span>
+              <strong>{j.titulo}</strong>
+              <small>{j.texto}</small>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <EscolhaTimes
+        jogadores={jogadores}
+        times={times}
+        modo={config.modo}
+        aoMudarModo={(modo) => mudar({ modo })}
+        aoMudarTimes={aoMudarTimes}
+        textoCada="Todo mundo joga junto. Ganha quem somar mais pontos."
+        textoTimes="Um time contra o outro."
+      />
 
       <section className="cartao">
         <span className="rotulo">⏱️ Tempo de cada vez</span>
@@ -51,11 +81,11 @@ export default function ConfigScreen({ jogadores, config, times, aoMudar, aoMuda
       </section>
 
       <section className="cartao">
-        <span className="rotulo">🔁 Rodadas (vezes que cada time joga)</span>
+        <span className="rotulo">🔁 Rodadas (vezes que cada {emTimes ? 'time' : 'um'} joga)</span>
         <div className="contador">
-          <button onClick={() => mudar({ rodadas: config.rodadas - 1 })} disabled={config.rodadas <= 1} aria-label="Menos">−</button>
-          <span>{config.rodadas}</span>
-          <button onClick={() => mudar({ rodadas: config.rodadas + 1 })} disabled={config.rodadas >= 6} aria-label="Mais">+</button>
+          <button onClick={() => mudarRodadas(rodadas - 1)} disabled={rodadas <= 1} aria-label="Menos">−</button>
+          <span>{rodadas}</span>
+          <button onClick={() => mudarRodadas(rodadas + 1)} disabled={rodadas >= (emTimes ? 6 : 3)} aria-label="Mais">+</button>
         </div>
       </section>
 
@@ -69,7 +99,7 @@ export default function ConfigScreen({ jogadores, config, times, aoMudar, aoMuda
 
       {/* Botão de começar fixo no rodapé: sempre à mão, mesmo com a tela comprida */}
       <div className="rodape-fixo">
-        <Botao cor="verde" disabled={!timesValidos(times)} onClick={aoComecar}>▶️ Começar</Botao>
+        <Botao cor="verde" disabled={emTimes && !timesValidos(times)} onClick={aoComecar}>▶️ Começar</Botao>
       </div>
       <Botao cor="fantasma" onClick={aoVerRegras}>❓ Como jogar</Botao>
     </div>

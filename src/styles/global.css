@@ -1236,3 +1236,29 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
   align-self: center; padding: 8px 16px; border-radius: 999px; font: inherit; font-size: .92rem; color: inherit; cursor: pointer;
   border: 1px solid rgba(134,239,172,.55); background: rgba(22,163,74,.3);
 }
+
+/* ============================================================
+   Palavras proibidas: na testa e na mão · resumo que dá para corrigir
+   ============================================================ */
+.tela-testa.testa-proibida { background: linear-gradient(150deg, #fb7185, #be123c); }
+.testa-carta { display: flex; flex-direction: column; align-items: center; gap: 4vmin; width: 100%; }
+.testa-palavra-menor { font-size: 12vmin; }
+.testa-proibidas { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4vmin 3vmin; width: min(100%, 130vmin); }
+.testa-proibidas span {
+  font-size: 6.4vmin; font-weight: 850; line-height: 1.15; color: #be123c; background: #ffe4ea;
+  border-radius: 999px; padding: 1.6vmin 3vmin; word-break: break-word;
+}
+.testa-botoes button.testa-proibida { background: linear-gradient(135deg, #fb7185, #be123c); }
+.arrastavel { width: 100%; touch-action: pan-y; cursor: grab; transition: transform .25s cubic-bezier(.34,1.56,.64,1); border-radius: 30px; }
+.arrastavel.direita { box-shadow: 0 0 0 6px #10b981; }
+.arrastavel.esquerda { box-shadow: 0 0 0 6px #f97316; }
+.botao-mao { min-height: 96px; font-size: 1.3rem; }
+.botao-proibida {
+  align-self: center; padding: 10px 22px; border-radius: 999px; font: inherit; font-size: 1rem; font-weight: 850; color: #fff; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.45); background: linear-gradient(135deg, #fb7185, #be123c);
+}
+.lista li.corrigivel { padding: 0; }
+.lista li.corrigivel button {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 10px 14px;
+  font: inherit; color: inherit; background: none; border: none; text-align: left; cursor: pointer;
+}

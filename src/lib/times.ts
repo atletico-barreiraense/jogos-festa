@@ -67,6 +67,10 @@ export function moverParaProximoTime(times: Time[], jogador: string): Time[] {
   });
 }
 
+/** Pontos de cada time: a soma dos pontos das pessoas dele. */
+export const pontosDosTimes = (times: Time[], totais: Record<string, number>): number[] =>
+  times.map((t) => t.jogadores.reduce((soma, j) => soma + (totais[j] ?? 0), 0));
+
 /** Todos os times têm gente suficiente? */
 export function timesValidos(times: Time[]): boolean {
   return times.length >= 2 && times.every((t) => t.jogadores.length >= MIN_POR_TIME);

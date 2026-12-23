@@ -11,8 +11,12 @@ export default function RegrasQuemSou() {
         <li>Os amigos dão dicas (sem falar a palavra, nem pedaços dela).</li>
         <li><strong>⬇️ Abaixe a cabeça</strong> quando acertar. <strong>⬆️ Levante a cabeça</strong> para pular.</li>
         <li>Quando o tempo acabar, aparece a lista do que você acertou e pulou.</li>
+        <li>Marcou errado sem querer? Toque na palavra da lista para corrigir.</li>
         <li>Todos jogam uma vez por rodada. Quem somar mais acertos vence!</li>
       </ol>
+
+      <h3>⚔️ Em times (opcional)</h3>
+      <p>Os times se alternam, e só o seu time dá as dicas para você. Vence o time com mais acertos.</p>
 
       <h3>💡 Dicas</h3>
       <ul>
