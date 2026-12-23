@@ -12,6 +12,7 @@ import type { FichaDoJogo } from '../games/tipos';
 import type { Perfil } from '../lib/perfis';
 import { useSalvo } from '../lib/useSalvo';
 import { vibrar } from '../lib/sons';
+import { useTelona } from '../lib/telona';
 import { alternarFavorita, FILTROS, jogosDoMenu, type Filtro } from '../lib/menu';
 
 type Props = {
@@ -31,6 +32,7 @@ type Props = {
 
 // Tela inicial: as brincadeiras em grade, e o acesso aos jogadores e ajustes.
 export default function HomeScreen({ totalJogadores, totalFora, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes, perfil, aoAbrirPerfis, aoAbrirDestaques, aoAbrirFesta, festa, jogadores, aoContinuarFesta }: Props) {
+  const telona = useTelona();
   const versaoNova = useVersaoNova();
   const [favoritas, setFavoritas] = useSalvo<string[]>('menu:favoritas', []);
   const [filtro, setFiltro] = useSalvo<Filtro>('menu:filtro', 'todas');
@@ -57,7 +59,7 @@ export default function HomeScreen({ totalJogadores, totalFora, aoEscolherJogo, 
         <img className="logo-app" src={`${import.meta.env.BASE_URL}icons/logo-vidro.svg`} alt="" width={58} height={58} />
         <div style={{ flex: 1 }}>
           <h1 style={{ textAlign: 'left', margin: 0, fontSize: '1.9rem' }}>Jogos de Festa</h1>
-          <p className="sutil" style={{ fontSize: '.9rem' }}>Um celular só, passando de mão em mão</p>
+          <p className="sutil" style={{ fontSize: '.9rem' }}>{telona ? 'Na tela grande: toque, use o mouse ou as setas' : 'Um celular só, passando de mão em mão'}</p>
         </div>
         <button className="botao-redondo" onClick={aoAbrirAjustes} aria-label="Ajustes">⚙️</button>
       </div>
@@ -167,7 +169,8 @@ export default function HomeScreen({ totalJogadores, totalFora, aoEscolherJogo, 
                   <span className={`etiqueta ${faltam > 0 ? 'falta' : ''}`}>
                     {faltam > 0 ? `faltam ${faltam}` : `👥 ${jogo.minJogadores}+`}
                   </span>
-                  {paradas.includes(jogo.id) ? <span className="etiqueta parada">⏸️ continuar</span> : jogo.etiqueta && <span className="etiqueta">{jogo.etiqueta}</span>}
+                  {paradas.includes(jogo.id) ? <span className="etiqueta parada">⏸️ continuar</span> : telona ? <span className={`etiqueta ${jogo.tela === 'celular' ? '' : 'boa-na-tv'}`}>{jogo.tela === 'celular' ? '📱 melhor no celular' : '📺 boa na TV'}</span>
+                    : jogo.etiqueta && <span className="etiqueta">{jogo.etiqueta}</span>}
                 </span>
               </button>
               <button

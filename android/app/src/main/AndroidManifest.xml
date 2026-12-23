@@ -10,13 +10,17 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|touchscreen|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
             android:name=".MainActivity"
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
-            android:screenOrientation="portrait"
             android:exported="true">
+
+            <!-- Samsung DeX: 0 = abre em tela cheia (e a janela pode mudar de tamanho) -->
+            <meta-data android:name="com.samsung.android.dex.launchwidth" android:value="0" />
+            <meta-data android:name="com.samsung.android.dex.launchheight" android:value="0" />
 
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -39,4 +43,7 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Também funciona com mouse, teclado ou controle, sem tela de toque -->
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
 </manifest>

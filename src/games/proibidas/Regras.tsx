@@ -29,6 +29,8 @@ export default function RegrasProibidas() {
         <li>Fazer gestos ou mímica, soletrar, ou dizer "rima com…".</li>
         <li>Falar em outra língua a palavra proibida.</li>
       </ul>
+      <h3>📺 Na TV ou no DeX</h3>
+      <p>Ninguém põe a tela na testa: <strong>uns olham, os outros ficam de costas</strong>. Para marcar, use o toque, o mouse ou as setas: <strong>→ acertou</strong>, <strong>← pular</strong>.</p>
     </div>
   );
 }

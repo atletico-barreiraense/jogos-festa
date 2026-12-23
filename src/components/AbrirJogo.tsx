@@ -13,6 +13,8 @@ import { partidaValida, type PartidaGuardada, type Situacao } from '../lib/parti
 import { quandoComecou } from '../lib/festa';
 import { useVoltar } from '../lib/voltar';
 import { vibrar } from '../lib/sons';
+import { useTelona } from '../lib/telona';
+import AvisoTela from './AvisoTela';
 import Topo from './Topo';
 import Botao from './Botao';
 import { NomeComAvatar } from './Avatar';
@@ -22,12 +24,18 @@ const chave = (id: string) => `${id}:partida`;
 /** A partida que parou no meio nesta brincadeira (ou null). */
 export const partidaGuardada = (id: string): PartidaGuardada | null => partidaValida(carregar<unknown>(chave(id), null), __VERSAO__);
 
-type Valor = { id: string; jogadores: string[]; salva: PartidaGuardada | null; aoFicarFora: () => void };
+type Valor = { id: string; tela: FichaDoJogo['tela']; jogadores: string[]; salva: PartidaGuardada | null; aoFicarFora: () => void };
 const Contexto = createContext<Valor | null>(null);
 
 /** O retrato que a brincadeira deve usar para começar (null = partida nova). */
 export function usePartidaSalva<T>(): T | null {
   return (useContext(Contexto)?.salva?.estado as T | undefined) ?? null;
+}
+
+/** 📺 true quando a turma está jogando na tela grande uma brincadeira que funciona nela (ninguém passa o celular). */
+export function useNaTv(): boolean {
+  const ctx = useContext(Contexto);
+  return useTelona() && ctx !== null && ctx.tela !== 'celular';
 }
 
 /** Guarda o retrato da partida sempre que um dos "marcos" muda (ex.: a fase). */
@@ -60,10 +68,10 @@ export default function AbrirJogo({ jogo, jogadores, aoSair, aoFaltarGente }: Pr
 
   // Continuando uma partida, joga quem já estava nela. Ao voltar para a configuração, vale o grupo de agora.
   const elenco = salva ? salva.jogadores : jogadores;
-  const valor = useMemo(() => ({ id: jogo.id, jogadores: elenco, salva, aoFicarFora: () => setSalva(null) }), [jogo.id, elenco, salva]);
+  const valor = useMemo(() => ({ id: jogo.id, tela: jogo.tela, jogadores: elenco, salva, aoFicarFora: () => setSalva(null) }), [jogo.id, jogo.tela, elenco, salva]);
 
   if (pergunta) {
-    return (
+    return (<>
       <Perguntar
         jogo={jogo}
         partida={pergunta}
@@ -80,11 +88,13 @@ export default function AbrirJogo({ jogo, jogadores, aoSair, aoFaltarGente }: Pr
         }}
         aoVoltar={aoSair}
       />
-    );
+      <AvisoTela jogo={jogo} aoVoltar={aoSair} />
+    </>);
   }
   return (
     <Contexto.Provider value={valor}>
       <jogo.Componente jogadores={elenco} aoSair={aoSair} />
+      <AvisoTela jogo={jogo} aoVoltar={aoSair} />
     </Contexto.Provider>
   );
 }

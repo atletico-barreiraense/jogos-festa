@@ -38,11 +38,11 @@
 
 html, body, #root { margin: 0; min-height: 100%; }
 /* Tamanho do texto (Ajustes): tudo que usa rem cresce junto */
-html { font-size: calc(100% * var(--escala-texto, 1)); }
+html { font-size: calc(100% * var(--escala-texto, 1) * var(--escala-tela, 1)); }
 
 body {
   font-family: 'Nunito Variable', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-size: calc(18px * var(--escala-texto, 1));
+  font-size: calc(18px * var(--escala-texto, 1) * var(--escala-tela, 1));
   color: var(--branco);
   background-color: var(--fundo);
   -webkit-tap-highlight-color: transparent;
@@ -75,7 +75,7 @@ body::before {
   100% { transform: translate3d(3%, -2%, 0) scale(1.04) rotate(-3deg); }
 }
 
-/* Coluna central com largura de celular, mesmo em telas grandes */
+/* Coluna com largura de celular (nas telas grandes, veja "Telas grandes" no fim do arquivo) */
 .app {
   max-width: 480px;
   margin: 0 auto;
@@ -1284,3 +1284,84 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
 }
 .botao-presenca[aria-pressed="false"] { background: rgba(255, 255, 255, .08); border: 1px dashed var(--vidro-borda); }
 .lista li.fora-hoje .avatar, .lista li.fora-hoje .nome { opacity: .45; }
+
+/* ============================================================
+   ⌨️ Teclado e controle: o item escolhido tem um contorno bem visível
+   (só aparece para quem usa teclado; no toque, nada muda)
+   ============================================================ */
+:is(button, [tabindex], a):focus-visible {
+  outline: 4px solid #fde047; outline-offset: 3px;
+  box-shadow: 0 0 0 9px rgba(28,19,54,.55), 0 0 34px rgba(253,224,71,.55);
+}
+.medidor svg:focus-visible { box-shadow: none; border-radius: 24px; }
+
+/* ============================================================
+   📺 Telas grandes: tablet, monitor, Samsung DeX e TV
+   A medida é a mesma de src/lib/telona.ts (um celular deitado não entra aqui).
+   ============================================================ */
+@media (min-width: 700px) and (min-height: 480px) {
+  :root { --escala-tela: 1.1; }
+  .app {
+    max-width: none;
+    padding-left: max(3vw, var(--inset-esq)); padding-right: max(3vw, var(--inset-dir));
+  }
+  /* Telas de jogo: uma coluna mais larga, no meio */
+  .app > .tela, .app > .topo { width: 100%; max-width: 46rem; margin-left: auto; margin-right: auto; }
+
+  /* Tela inicial: quantas brincadeiras couberem por linha */
+  .app > .tela:has(> .grade-jogos) { max-width: 88rem; }
+  .grade-jogos { grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 16px; }
+  .grade-jogos > .cartao-mini-envoltorio:last-child:nth-child(odd) { grid-column: auto; }
+  .cartao-mini { min-height: 11.5rem; }
+  .cartao-mini-icone { width: 3.4rem; height: 3.4rem; }
+  .botoes-inicio { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+  .botao-festa { grid-column: auto; }
+  .etiqueta.boa-na-tv { background: rgba(16,185,129,.35); border-color: rgba(110,231,183,.6); }
+
+  /* Configurações e Ajustes: duas colunas */
+  .app > .tela:has(> .rodape-fixo), .app > .tela.duas-colunas {
+    max-width: 78rem; display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; align-content: start; flex: none;
+  }
+  .tela:has(> .rodape-fixo) > :not(.cartao, .ajuste), .tela.duas-colunas > :not(.cartao, .ajuste) { grid-column: 1 / -1; }
+  .tela:has(> .rodape-fixo) > *, .tela.duas-colunas > * { min-width: 0; }
+
+  /* Botões do fim da tela: largos, mas não de ponta a ponta */
+  .rodape-fixo, .tela:has(> .rodape-fixo) > .botao, .tela:has(> .grade-jogos) > .empurra, .tela.duas-colunas > .botao {
+    width: 100%; max-width: 34rem; justify-self: center; align-self: center;
+  }
+
+  .janela { max-width: 36rem; padding: 30px; }
+  .botao { min-height: 3.6rem; }
+  .botao-redondo { width: 3.2rem; height: 3.2rem; }
+
+  /* Jogando: tudo junto no meio da tela (no celular, o botão fica lá embaixo por causa do polegar) */
+  .app > .tela:not(:has(> .topo)) { justify-content: center; }
+  .tela .empurra { margin-top: 12px; }
+  .alternativas { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .testa-botoes button { font-size: 4.2vmin; }
+  .garrafa-desenho { zoom: var(--escala-tela); }
+  .letra-stop { width: 8.5rem; height: 8.5rem; border-radius: 2.2rem; }
+  .stop-desafio .letra-stop { width: 6.6rem; height: 6.6rem; border-radius: 1.9rem; }
+  .logo-app { width: 4rem; height: 4rem; }
+  .letra-stop.pequena { width: 5.6rem; height: 5.6rem; border-radius: 1.7rem; }
+  .roda { --raio-roda: min(24vh, 36vw); }
+  .pista-casas { height: 1.1rem; }
+  .peca { width: 2rem; height: 2rem; }
+
+  /* O que é quadrado ou redondo não pode ficar mais alto que a tela */
+  .quadro-tela, .desenho-img { width: min(100%, 62vh); margin-left: auto; margin-right: auto; }
+  .medidor { max-width: min(100%, 95vh); margin-left: auto; margin-right: auto; }
+}
+/* TV com poucos pontos de altura (960×540): aperta um pouco para o botão caber */
+@media (min-width: 700px) and (min-height: 480px) and (max-height: 640px) {
+  :root { --escala-tela: .92; }
+  .botao-passar { min-height: 80px; }
+  .app { padding-top: 10px; padding-bottom: 12px; }
+  .app > .tela { gap: 10px; }
+  .passar-pessoa { flex-direction: row; justify-content: center; gap: 18px; }
+  .quadro-tela, .desenho-img { width: min(100%, 54vh); }
+}
+/* Monitor e DeX em Full HD: letras ainda maiores, para ler do sofá */
+@media (min-width: 1200px) and (min-height: 680px) { :root { --escala-tela: 1.25; } }
+@media (min-width: 1700px) and (min-height: 850px) { :root { --escala-tela: 1.7; } }
+@media (min-width: 2400px) and (min-height: 1250px) { :root { --escala-tela: 2.1; } }

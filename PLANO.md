@@ -54,6 +54,7 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   (o pedido foi facilitar o uso, NÃO as palavras: continuam 4 proibidas por carta).
   **Continuar a festa de onde parou** ✅ (v1.11.0).
   **Continuar as partidas longas e "fora hoje"** ✅ (v1.12.0).
+  **Telas grandes: DeX, monitor, tablet e TV** ✅ (v1.13.0).
   Próximo: melhorar o resto, de preferência com o que a turma contar depois de jogar.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
@@ -114,3 +115,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   só entre as prontas.
 - **"Ninguém é impostor" na votação:** aparece em TODA partida quando a surpresa está ligada,
   para não entregar quando é uma rodada surpresa.
+- **Pergunta diferente (Impostor):** sem última chance para o impostor pego, porque a pergunta do grupo já
+  apareceu para todos. Com a testemunha ligada, ele ainda pode apontar quem ela é.
+- **Telas grandes:** as etiquetas e o aviso de segredo só aparecem nelas. O aviso surge uma vez por brincadeira
+  até o app fechar, e também se o celular for ligado na TV no meio da partida.
+- **Ideia para a 1.14.0 (ainda não aprovada):** celular + TV juntos, com o segredo no celular e o placar na TV.

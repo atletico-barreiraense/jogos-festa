@@ -98,6 +98,16 @@ No app, a vibração usa a resposta tátil do sistema (funciona no modo silencio
 - **Código nativo:** `android/app/src/main/java/com/jogosdefesta/app/` (plugin `TatilPlugin`).
 - **Para testar no computador** (precisa do Android Studio): `npm run android` e abrir a pasta `android/`.
 
+## 📺 Telas grandes (Samsung DeX, monitor, tablet e TV)
+
+O app percebe a tela grande sozinho (a partir de 700 × 480 pontos: `src/lib/telona.ts` e o fim do `global.css`).
+
+- **Setas** andam pelos botões, **Enter** escolhe, **Esc** volta (`src/lib/teclado.ts`).
+- Cada brincadeira tem o campo `tela` na ficha (`src/games/registry.ts`): `tv` (boa na TV), `costas` (quem adivinha
+  fica de costas para a tela) ou `celular` (tem segredo ou passa o aparelho de mão em mão: o app avisa antes).
+- No Android, `MainActivity.java` deixa a tela livre para deitar só em tablet, DeX ou outra tela.
+- O site instalado pelo navegador (PWA) continua travado em pé: no DeX, use o app Android ou abra o site no navegador.
+
 ## 🛍️ Play Store
 
 - **Pacote da loja (`.aab`):** gerado pelo GitHub a cada envio, assinado com a chave de envio
@@ -134,7 +144,7 @@ Todos recebem a mesma palavra secreta, menos o(s) impostor(es).
 2. Passe o celular: cada um vê o próprio papel e esconde antes de passar.
 3. Rodadas de falas: cada um diz uma palavra ou frase curta sobre a palavra secreta.
 4. Votação secreta (com desempate, se precisar).
-5. Se pegarem o impostor, ele tem uma última chance de adivinhar a palavra.
+5. Se pegarem o impostor, ele tem uma última chance de adivinhar a palavra (menos na Pergunta diferente: todos já viram a pergunta).
 
 **Modos:** clássico, 🔀 palavra parecida ou 💬 pergunta diferente (o impostor responde outra pergunta sem saber).
 **Rodadas:** falas, perguntas, 🤸 mímica (sem falar), ⚡ relâmpago (uma palavra, 5 segundos cada) ou

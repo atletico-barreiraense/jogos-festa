@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState, type PointerEvent } from 'react';
+import { Fragment, useEffect, useMemo, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import Botao from '../../../components/Botao';
 import Avatar, { NomeComAvatar } from '../../../components/Avatar';
 import { useAjustes } from '../../../lib/ajustes';
@@ -89,6 +89,17 @@ function CartaDoJogador({ partida, dica, rodadas, jogador, indice, ehUltimo, par
     onPointerUp: () => setVirada(false),
     onPointerCancel: () => setVirada(false),
   };
+  // No teclado, o Enter faz o papel do dedo: apertado, mostra; soltou, esconde.
+  const eventosTeclas = {
+    onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      if (e.repeat) return;
+      if (!segurar && virada) setVirada(false); else mostrar();
+    },
+    onKeyUp: () => { if (segurar) setVirada(false); },
+    onBlur: () => setVirada(false),
+  };
   // Modo "tocar": cada toque vira a carta.
   const eventosTocar = { onClick: () => (virada ? setVirada(false) : mostrar()) };
 
@@ -106,6 +117,10 @@ function CartaDoJogador({ partida, dica, rodadas, jogador, indice, ehUltimo, par
       <div
         className={`carta ${virada ? 'virada' : ''}`}
         onContextMenu={(e) => e.preventDefault()}
+        role="button"
+        tabIndex={0}
+        aria-label="Carta com o papel secreto"
+        {...eventosTeclas}
         {...(segurar ? eventosSegurar : eventosTocar)}
       >
         <div className="carta-miolo">

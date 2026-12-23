@@ -9,6 +9,18 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.13.0 — 23/12/2026 (Telas grandes: Samsung DeX, monitor, tablet e TV)
+- 📺 **Usa a tela toda:** mais brincadeiras por linha, configurações e Ajustes em duas colunas, letras, avatares e
+  botões maiores. No celular (em pé ou deitado), nada muda.
+- ⌨️ **Mouse, teclado e controle:** as setas andam pelos botões (com um contorno amarelo no escolhido), Enter escolhe
+  e Esc volta. No Quem sou eu? e no Palavras proibidas, → é "acertou" e ← é "pular".
+- 🖥️ **Samsung DeX:** o app Android pede para abrir em tela cheia, a janela pode mudar de tamanho, e ligar ou
+  desligar da TV não reinicia a partida. No celular, continua sempre em pé.
+- 🏷️ **Etiquetas nas telas grandes:** "📺 boa na TV" (8 brincadeiras) ou "📱 melhor no celular" (as que têm segredo
+  ou precisam passar o aparelho). Antes de abrir uma com segredo, o app avisa que todo mundo veria.
+- 🙈 **Quem sou eu? e Palavras proibidas na TV:** em vez do celular na testa, quem adivinha fica de costas para a
+  tela, e a turma marca os acertos. O sensor de movimento fica desligado nesse caso.
+
 ## 1.12.1 — 23/12/2026 (Impostor: Pergunta diferente sem "última chance")
 - 💬 **Pergunta diferente:** o impostor pego não tenta mais adivinhar a pergunta, porque ela já apareceu para
   todos junto com as respostas. Pegaram o impostor, o grupo vence na hora.

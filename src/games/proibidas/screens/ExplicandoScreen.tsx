@@ -84,6 +84,20 @@ export default function ExplicandoScreen({ cartas, config, time, comFiscal, paus
     }, resultado === 'proibida' ? 900 : 500);
   }
 
+  // Teclado e controle: ← pular · → acertaram (o mesmo sentido de arrastar a carta)
+  const responderRef = useRef(responder);
+  responderRef.current = responder;
+  useEffect(() => {
+    if (!jogando) return;
+    const aoApertar = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      if (!e.repeat) responderRef.current(e.key === 'ArrowRight' ? 'acertou' : 'pulou');
+    };
+    window.addEventListener('keydown', aoApertar, true);
+    return () => window.removeEventListener('keydown', aoApertar, true);
+  }, [jogando]);
+
   // Arrastar a carta: direita = acertaram, esquerda = pular
   const [arrasto, setArrasto] = useState(0);
   const inicioX = useRef<number | null>(null);

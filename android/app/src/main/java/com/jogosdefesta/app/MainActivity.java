@@ -1,8 +1,11 @@
 package com.jogosdefesta.app;
 
+import android.content.pm.ActivityInfo;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Display;
 import android.view.Window;
 import android.webkit.WebView;
 
@@ -29,6 +32,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(TatilPlugin.class);
         super.onCreate(savedInstanceState);
 
+        ajustarOrientacao(getResources().getConfiguration());
         telaDePontaAPonta();
 
         // Botão "voltar" do Android: repassa para o jogo, como num navegador.
@@ -45,6 +49,30 @@ public class MainActivity extends BridgeActivity {
                 }
             }
         });
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration nova) {
+        super.onConfigurationChanged(nova);
+        ajustarOrientacao(nova); // ex.: o celular foi ligado ou desligado da TV
+    }
+
+    /**
+     * No celular, o jogo fica sempre em pé. No tablet, no Samsung DeX ou em outra tela
+     * (monitor, TV), ele fica livre para usar a tela deitada inteira.
+     */
+    private void ajustarOrientacao(Configuration config) {
+        boolean modoMesa = (config.uiMode & Configuration.UI_MODE_TYPE_MASK) == Configuration.UI_MODE_TYPE_DESK;
+        boolean telaGrande = config.smallestScreenWidthDp >= 600;
+        boolean outraTela = false;
+        if (Build.VERSION.SDK_INT >= 30) {
+            Display tela = getDisplay();
+            outraTela = tela != null && tela.getDisplayId() != Display.DEFAULT_DISPLAY;
+        }
+        int desejada = (modoMesa || telaGrande || outraTela)
+            ? ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+            : ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
+        if (getRequestedOrientation() != desejada) setRequestedOrientation(desejada);
     }
 
     /**

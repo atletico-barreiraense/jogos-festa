@@ -24,6 +24,8 @@ export default function RegrasQuemSou() {
         <li>Também dá para tocar nos botões <strong>Pular</strong> e <strong>Acertou</strong>, se preferir.</li>
         <li>Suas categorias personalizadas também aparecem aqui!</li>
       </ul>
+      <h3>📺 Na TV ou no DeX</h3>
+      <p>Em vez do celular na testa, quem adivinha fica <strong>de costas para a tela</strong>. Quem dá as dicas marca os acertos com o toque, o mouse ou as setas: <strong>→ acertou</strong>, <strong>← pular</strong>.</p>
     </div>
   );
 }

@@ -1,11 +1,13 @@
 // ============================================================
 // O celular na testa: contagem 3-2-1 e depois uma carta de cada vez até o tempo acabar.
 // Abaixar a cabeça = acertou · levantar = pulou (ou tocar nos botões).
+// Na TV (ou no DeX), quem adivinha fica de costas para a tela, e a turma marca com os botões ou as setas.
 // Usado pelo Quem sou eu? e pelo Palavras proibidas.
 // ============================================================
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { tocar, vibrar } from '../lib/sons';
 import { useSensorTesta } from '../games/quemsou/useSensor';
+import { useNaTv } from './AbrirJogo';
 import { ehAppNativo, Tatil } from '../lib/nativo';
 
 export type ResultadoTesta = 'acertou' | 'pulou' | 'proibida' | 'tempo'; // tempo = estava na tela quando acabou
@@ -26,6 +28,7 @@ const TEXTO_FEEDBACK = { acertou: '✅ Acertou!', pulou: '⏭️ Pulou', proibid
 type Feedback = keyof typeof TEXTO_FEEDBACK;
 
 export default function NaTesta<T>({ cartas, tempo, pausado, aoPausar, aoTerminar, rotulo, children, comProibida = false }: Props<T>) {
+  const naTv = useNaTv();
   const [contagem, setContagem] = useState(3);  // 3, 2, 1… 0 = jogando
   const [indice, setIndice] = useState(0);
   const [restante, setRestante] = useState(tempo);
@@ -99,8 +102,23 @@ export default function NaTesta<T>({ cartas, tempo, pausado, aoPausar, aoTermina
   }
 
   // Abaixou a cabeça = acertou; levantou = passou
-  const angulo = useSensorTesta(contagem === 0 && !pausado, (gesto) => responder(gesto === 'acertou' ? 'acertou' : 'pulou'));
-  const deitado = angulo === 90 || angulo === -90;
+  const angulo = useSensorTesta(contagem === 0 && !pausado && !naTv, (gesto) => responder(gesto === 'acertou' ? 'acertou' : 'pulou'));
+
+  // Teclado e controle: ← pular · → acertou (↓ e ↑ chegam nos outros botões)
+  const responderRef = useRef(responder);
+  responderRef.current = responder;
+  useEffect(() => {
+    if (!jogando) return;
+    const aoApertar = (e: KeyboardEvent) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      if (!e.repeat) responderRef.current(e.key === 'ArrowRight' ? 'acertou' : 'pulou');
+    };
+    window.addEventListener('keydown', aoApertar, true);
+    return () => window.removeEventListener('keydown', aoApertar, true);
+  }, [jogando]);
+
+  const deitado = !naTv && (angulo === 90 || angulo === -90);
   const carta = cartas[indice];
 
   return (
@@ -108,7 +126,7 @@ export default function NaTesta<T>({ cartas, tempo, pausado, aoPausar, aoTermina
       <div
         className="testa-conteudo"
         style={{
-          transform: `translate(-50%, -50%) rotate(${angulo}deg)`,
+          transform: `translate(-50%, -50%) rotate(${naTv ? 0 : angulo}deg)`,
           width: deitado ? '100vh' : '100vw',
           height: deitado ? '100vw' : '100vh',
         }}
@@ -122,7 +140,7 @@ export default function NaTesta<T>({ cartas, tempo, pausado, aoPausar, aoTermina
 
         {contagem > 0 ? (
           <>
-            <p className="testa-dica">Celular na testa, tela para os amigos!</p>
+            <p className="testa-dica">{naTv ? 'Quem adivinha: de costas para a tela!' : 'Celular na testa, tela para os amigos!'}</p>
             <p key={contagem} className="testa-contagem aparecer">{contagem}</p>
           </>
         ) : feedback ? (
@@ -131,9 +149,9 @@ export default function NaTesta<T>({ cartas, tempo, pausado, aoPausar, aoTermina
           <>
             <div key={indice} className="testa-carta aparecer">{children(carta)}</div>
             <div className="testa-botoes">
-              <button onClick={() => responder('pulou')} data-sem-som>⏭️ Pular</button>
+              <button onClick={() => responder('pulou')} data-sem-som>{naTv && '← '}⏭️ Pular</button>
               {comProibida && <button className="testa-proibida" onClick={() => responder('proibida')} data-sem-som>🚨 Falou!</button>}
-              <button onClick={() => responder('acertou')} data-sem-som>✅ Acertou</button>
+              <button onClick={() => responder('acertou')} data-sem-som>✅ Acertou{naTv && ' →'}</button>
             </div>
           </>
         ) : null}

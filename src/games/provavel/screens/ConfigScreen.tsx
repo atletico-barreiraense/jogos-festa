@@ -1,4 +1,5 @@
 import Botao from '../../../components/Botao';
+import { useNaTv } from '../../../components/AbrirJogo';
 import Topo from '../../../components/Topo';
 import Interruptor from '../../../components/Interruptor';
 import type { ConfigProvavel, ModoProvavel } from '../types';
@@ -17,6 +18,7 @@ const MODOS: { valor: ModoProvavel; icone: string; titulo: string; texto: string
 ];
 
 export default function ConfigScreen({ config, aoMudar, aoComecar, aoVoltar, aoVerRegras }: Props) {
+  const naTv = useNaTv();
   const mudar = (parte: Partial<ConfigProvavel>) => aoMudar({ ...config, ...parte });
   return (
     <div className="tela">
@@ -38,7 +40,7 @@ export default function ConfigScreen({ config, aoMudar, aoComecar, aoVoltar, aoV
             <button key={m.valor} className={`escolha ${config.modo === m.valor ? 'ativa' : ''}`} onClick={() => mudar({ modo: m.valor })}>
               <span className="escolha-icone">{m.icone}</span>
               <strong>{m.titulo}</strong>
-              <small>{m.texto}</small>
+              <small>{naTv && m.valor === 'secreto' ? 'Precisa do celular na mão: na TV, todos veem os votos.' : m.texto}</small>
             </button>
           ))}
         </div>

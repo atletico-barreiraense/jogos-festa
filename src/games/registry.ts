@@ -36,6 +36,7 @@ import { renomearNaCidade } from './cidade/dados';
 export const JOGOS: FichaDoJogo[] = [
   {
     id: 'impostor',
+    tela: 'celular',
     comoJogar: [
       "Cada um segura a carta e vê a palavra secreta. O impostor não sabe a palavra!",
       "Na roda, cada um fala algo sobre a palavra, sem entregar demais.",
@@ -53,6 +54,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'batata',
+    tela: 'celular',
     comoJogar: [
       "O app mostra um tema; quem está com o celular fala algo dele.",
       "Falou? Passe o celular rapidinho para o próximo.",
@@ -70,6 +72,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'quemsou',
+    tela: 'costas',
     comoJogar: [
       "Coloque o celular na testa, com a tela virada para os amigos.",
       "Os amigos dão dicas da palavra que aparece na tela.",
@@ -87,6 +90,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'mimica',
+    tela: 'celular',
     comoJogar: [
       "Separem-se em times; o app sorteia quem faz a mímica.",
       "Só quem faz a mímica olha a tela. Nada de falar!",
@@ -104,6 +108,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'proibidas',
+    tela: 'costas',
     comoJogar: [
       "Quem adivinha põe o celular na testa. Os amigos veem a palavra e 4 proibidas.",
       "Os amigos explicam a palavra sem dizer as proibidas. Alguém falou? Toquem em 🚨.",
@@ -121,6 +126,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'provavel',
+    tela: 'tv',
     comoJogar: [
       "O app mostra uma frase: \"Quem é mais provável de…\".",
       "No 3, 2, 1, todo mundo aponta para alguém (ou vota em segredo).",
@@ -136,6 +142,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'verdade',
+    tela: 'tv',
     comoJogar: [
       "Gire a garrafa: ela aponta para alguém.",
       "A pessoa escolhe verdade (responder) ou desafio (fazer).",
@@ -151,6 +158,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'cidade',
+    tela: 'celular',
     comoJogar: [
       "Cada um recebe um papel secreto: lobisomem, vidente, anjo ou aldeia.",
       "À noite, o celular passa por todos e cada um age escondido.",
@@ -168,6 +176,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'telefone',
+    tela: 'celular',
     comoJogar: [
       "Quem começa escreve uma frase.",
       "O próximo desenha a frase; o seguinte adivinha o desenho, e assim vai.",
@@ -184,6 +193,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'termometro',
+    tela: 'celular',
     comoJogar: [
       "Quem dá a dica vê sozinho onde está o alvo na escala.",
       "Essa pessoa fala UMA dica que caia naquele ponto.",
@@ -200,6 +210,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'quiz',
+    tela: 'tv',
     comoJogar: [
       "A roleta sorteia a categoria e o time escolhe a dificuldade.",
       "Acertou, anda na trilha (1, 2 ou 3 casas). Errou, o próximo pode roubar.",
@@ -216,6 +227,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'maisoumenos',
+    tela: 'tv',
     comoJogar: [
       "Aparecem duas coisas e uma pergunta: qual é mais alto, mais pesado…",
       "Toque na sua resposta. Acertou, vem outra dupla!",
@@ -232,6 +244,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'stop',
+    tela: 'tv',
     comoJogar: [
       "Celular no meio da roda: o app sorteia uma letra.",
       "Na sua vez, responda a categoria com aquela letra antes do tempo acabar.",
@@ -248,6 +261,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'emojis',
+    tela: 'tv',
     comoJogar: [
       "Os emojis escondem um filme, ditado, lugar, comida ou personagem.",
       "Todo mundo chuta em voz alta. Travou? Peça uma dica.",
@@ -264,6 +278,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'quemdisse',
+    tela: 'celular',
     comoJogar: [
       "Todos respondem a mesma pergunta, escondido. O detetive da rodada não escreve.",
       "O detetive lê as respostas e escolhe quem escreveu cada uma.",
@@ -281,6 +296,7 @@ export const JOGOS: FichaDoJogo[] = [
   },
   {
     id: 'pensando',
+    tela: 'celular',
     comoJogar: [
       "Aparece um tema, como \"uma fruta amarela\". Cada um escreve uma resposta, escondido.",
       "O app junta as respostas iguais. Querem dizer a mesma coisa? Toquem nas duas para juntar.",

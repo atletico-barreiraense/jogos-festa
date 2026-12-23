@@ -1,4 +1,5 @@
 import PassarCelular from '../../../components/PassarCelular';
+import { useNaTv } from '../../../components/AbrirJogo';
 import PlacarTimes from '../../../components/PlacarTimes';
 import { pontosDosTimes, type Time } from '../../../lib/times';
 import type { Jeito } from '../types';
@@ -18,6 +19,7 @@ type Props = {
 
 // Antes de cada vez: de quem é e o que fazer com o celular.
 export default function VezScreen({ jeito, times, time, jogadores, totais, ator, fiscal, rodada, totalRodadas, aoComecar }: Props) {
+  const naTv = useNaTv();
   const temPontos = Object.values(totais).some((t) => t !== 0);
   return (
     <PassarCelular
@@ -34,12 +36,18 @@ export default function VezScreen({ jeito, times, time, jogadores, totais, ator,
     >
       <div className="cartao" style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: 8 }}>
         {jeito === 'testa' ? <>
-          <p>🙈 Coloque o celular <strong>na testa, deitado de lado</strong>, sem olhar a tela.</p>
+          {naTv
+            ? <p>🙈 Fique <strong>de costas para a tela</strong>, sem olhar.</p>
+            : <p>🙈 Coloque o celular <strong>na testa, deitado de lado</strong>, sem olhar a tela.</p>}
           <p>🗣️ {time ? <>O <strong>Time {time.emoji} {time.nome}</strong> explica</> : <>Os <strong>amigos</strong> explicam</>} sem dizer as 🚫 proibidas.</p>
-          <p>⬇️ <strong>Abaixe a cabeça</strong> quando acertar. ⬆️ <strong>Levante</strong> para pular.</p>
+          {naTv
+            ? <p>✅ Quem explica marca <strong>Acertou</strong> ou <strong>Pular</strong>: com o toque, o mouse ou as setas → e ←.</p>
+            : <p>⬇️ <strong>Abaixe a cabeça</strong> quando acertar. ⬆️ <strong>Levante</strong> para pular.</p>}
           <p>🚨 Alguém falou uma proibida? {time ? 'O outro time toca' : 'Qualquer amigo toca'} em <strong>Falou!</strong></p>
         </> : <>
-          <p>✋ Segure o celular <strong>virado só para você</strong> e explique a palavra.</p>
+          {naTv
+            ? <p>✋ Só você{fiscal && ' e o fiscal'} olha{fiscal && 'm'} a tela. <strong>O resto fica de costas!</strong></p>
+            : <p>✋ Segure o celular <strong>virado só para você</strong> e explique a palavra.</p>}
           <p>👉 Acertaram? <strong>Arraste a carta para a direita.</strong></p>
           <p>👈 Muito difícil? <strong>Arraste para a esquerda.</strong></p>
           {fiscal

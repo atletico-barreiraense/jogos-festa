@@ -36,6 +36,11 @@ if (typeof window !== 'undefined') {
   });
 }
 
+/** Volta por outro caminho (tecla Esc). Na tela inicial, ninguém cuida do voltar e nada acontece. */
+export function voltarAgora() {
+  if (armado && pilha.length > 0) history.back();
+}
+
 /**
  * Faz o botão voltar chamar "aoVoltar" enquanto a tela estiver aberta.
  * Passe null para não tratar o voltar.

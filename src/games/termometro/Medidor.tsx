@@ -3,7 +3,7 @@
 // com as faixas de pontos do alvo e um ponteiro que se arrasta com o dedo.
 // Desenhado em SVG (vetor): fica nítido em qualquer tela.
 // ============================================================
-import { useRef, type PointerEvent } from 'react';
+import { useRef, type KeyboardEvent, type PointerEvent } from 'react';
 import { vibrar } from '../../lib/sons';
 import { anguloDe, FAIXAS, valorDoPonto } from './logic';
 import type { Escala } from './types';
@@ -49,6 +49,13 @@ export default function Medidor({ escala, alvo = null, ponteiro = null, aoMover,
     aoMover(valor);
   }
 
+  // Teclado: as setas dos lados empurram o ponteiro
+  function empurrar(e: KeyboardEvent<SVGSVGElement>) {
+    if (!aoMover || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    e.preventDefault();
+    aoMover(Math.min(100, Math.max(0, (ponteiro ?? 50) + (e.key === 'ArrowRight' ? 2 : -2))));
+  }
+
   const editavel = !!aoMover;
   const [px, py] = ponto(ponteiro ?? 50, R + 4);
   const [kx, ky] = ponto(ponteiro ?? 50, R);
@@ -64,6 +71,8 @@ export default function Medidor({ escala, alvo = null, ponteiro = null, aoMover,
         aria-valuemax={100}
         aria-valuenow={ponteiro ?? undefined}
         data-alvo={alvo ?? undefined}
+        tabIndex={editavel ? 0 : undefined}
+        onKeyDown={empurrar}
         onPointerDown={(e) => { if (!editavel) return; e.currentTarget.setPointerCapture(e.pointerId); mover(e); }}
         onPointerMove={(e) => { if (e.buttons || e.pointerType === 'touch') mover(e); }}
       >

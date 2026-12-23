@@ -1,4 +1,5 @@
 import Botao from '../../../components/Botao';
+import { useNaTv } from '../../../components/AbrirJogo';
 import Topo from '../../../components/Topo';
 import { AvisoNatal } from '../../../components/EscolhaNatal';
 import EscolhaTimes from '../../../components/EscolhaTimes';
@@ -24,7 +25,14 @@ const JEITOS: { valor: Jeito; icone: string; titulo: string; texto: string }[] =
   { valor: 'mao', icone: '✋', titulo: 'Na mão', texto: 'Só quem explica vê a carta. O resto adivinha.' },
 ];
 
+// 📺 Na TV ninguém põe a tela na testa: uns olham, os outros ficam de costas
+const JEITOS_TV: typeof JEITOS = [
+  { valor: 'testa', icone: '🙈', titulo: 'Um de costas', texto: 'Quem adivinha fica de costas. Os amigos leem e explicam. Sem fiscal!' },
+  { valor: 'mao', icone: '✋', titulo: 'Um olhando', texto: 'Só quem explica olha a tela. O resto fica de costas e adivinha.' },
+];
+
 export default function ConfigScreen({ jogadores, config, times, aoMudar, aoMudarTimes, aoComecar, aoVoltar, aoVerRegras }: Props) {
+  const naTv = useNaTv();
   const mudar = (parte: Partial<ConfigProibidas>) => aoMudar({ ...config, ...parte });
   const emTimes = config.modo === 'times' && times.length >= 2;
   // Em times, conta quantas vezes cada time joga; cada um por si, quantas vezes cada pessoa joga
@@ -47,9 +55,9 @@ export default function ConfigScreen({ jogadores, config, times, aoMudar, aoMuda
       </div>
 
       <section className="cartao">
-        <span className="rotulo">📱 Onde fica o celular</span>
+        <span className="rotulo">{naTv ? '📺 Quem olha a tela' : '📱 Onde fica o celular'}</span>
         <div className="escolhas">
-          {JEITOS.map((j) => (
+          {(naTv ? JEITOS_TV : JEITOS).map((j) => (
             <button key={j.valor} className={`escolha ${config.jeito === j.valor ? 'ativa' : ''}`} aria-pressed={config.jeito === j.valor} onClick={() => mudar({ jeito: j.valor })}>
               <span className="escolha-icone">{j.icone}</span>
               <strong>{j.titulo}</strong>

@@ -53,7 +53,7 @@ export default function CategoriasScreen({ minhas, setMinhas, aoVoltar }: Props)
           const faltam = Math.max(0, MIN_PALAVRAS - c.palavras.length);
           const pares = paresDe(c).length;
           return (
-            <li key={c.id} className="clicavel" onClick={() => setEditando(c.id)}>
+            <li key={c.id} className="clicavel" tabIndex={0} onClick={() => setEditando(c.id)}>
               <span style={{ fontSize: '1.8rem' }}>{c.icone}</span>
               <span className="nome">
                 {c.nome.trim() || 'Sem nome'}
@@ -179,7 +179,7 @@ function EditorCategoria({ categoria, aoMudar, aoApagar, aoFechar }: PropsEditor
 
       <ul className="lista">
         {categoria.palavras.map((p, i) => (
-          <li key={p.palavra} className="clicavel" onClick={() => editarPalavra(i)}>
+          <li key={p.palavra} className="clicavel" tabIndex={0} onClick={() => editarPalavra(i)}>
             <span className="nome">
               {p.palavra}
               {(p.dica || p.parecida) && (

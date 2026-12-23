@@ -20,6 +20,11 @@ export type FichaDoJogo = {
   etiqueta?: string;
   /** Cor de destaque do jogo no menu (o quadradinho do ícone). */
   cor?: string;
+  /**
+   * 📺 Numa tela grande, todo mundo vê tudo. Esta brincadeira funciona assim?
+   *   tv = sim · costas = sim, com quem adivinha de costas para a tela · celular = tem segredo, melhor no celular
+   */
+  tela: 'tv' | 'costas' | 'celular';
   /** Em quais filtros da tela inicial ela aparece. */
   grupos?: GrupoDoJogo[];
   /** Como jogar, em 3 passos curtos (aparece na primeira vez que a brincadeira é aberta). */

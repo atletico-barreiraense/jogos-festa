@@ -1,4 +1,5 @@
 import Botao from '../../../components/Botao';
+import { useNaTv } from '../../../components/AbrirJogo';
 import Topo from '../../../components/Topo';
 import { AvisoNatal } from '../../../components/EscolhaNatal';
 import Avatar from '../../../components/Avatar';
@@ -23,6 +24,7 @@ type Props = {
 const TEMPOS = [60, 90, 120];
 
 export default function ConfigScreen({ jogadores, categorias, config, placar, times, aoMudar, aoMudarTimes, aoComecar, aoVoltar, aoVerRegras }: Props) {
+  const naTv = useNaTv();
   const mudar = (parte: Partial<ConfigQuemSou>) => aoMudar({ ...config, ...parte });
   const escolhidas = config.categorias.filter((id) => categorias.some((c) => c.id === id));
   const totalPalavras = categorias.filter((c) => escolhidas.includes(c.id)).reduce((s, c) => s + c.palavras.length, 0);
@@ -44,7 +46,9 @@ export default function ConfigScreen({ jogadores, categorias, config, placar, ti
 
       <div className="cartao" style={{ textAlign: 'center' }}>
         <div className="emoji-grande balancar">🙈</div>
-        <p>Celular na testa, os amigos dão dicas. <strong>Abaixe a cabeça</strong> para acertar, <strong>levante</strong> para pular!</p>
+        {naTv
+          ? <p>Quem adivinha fica <strong>de costas para a tela</strong>. Os amigos dão dicas e marcam os acertos!</p>
+          : <p>Celular na testa, os amigos dão dicas. <strong>Abaixe a cabeça</strong> para acertar, <strong>levante</strong> para pular!</p>}
       </div>
 
       {ranking.length > 0 && (

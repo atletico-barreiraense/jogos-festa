@@ -107,7 +107,7 @@ export default function PlayersScreen({ perfil, jogadores, aoMudar, aoRenomear, 
 
       <ol className="lista">
         {jogadores.map((j, i) => (
-          <li key={j.nome} className={`${organizando ? '' : 'clicavel'} ${fora.includes(j.nome) ? 'fora-hoje' : ''}`} onClick={organizando ? undefined : () => setEditando(i)}>
+          <li key={j.nome} className={`${organizando ? '' : 'clicavel'} ${fora.includes(j.nome) ? 'fora-hoje' : ''}`} tabIndex={organizando ? undefined : 0} onClick={organizando ? undefined : () => setEditando(i)}>
             <AvatarDesenho emoji={j.emoji} cor={j.cor} tamanho={42} />
             <span className="nome">{j.nome}</span>
             {organizando ? (

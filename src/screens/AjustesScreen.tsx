@@ -26,7 +26,7 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
   const [diagnostico, setDiagnostico] = useState<ReturnType<typeof diagnosticarVibracao> | null>(null);
 
   return (
-    <div className="tela">
+    <div className="tela duas-colunas">
       <Topo titulo="⚙️ Ajustes" aoVoltar={aoVoltar} />
 
       <Interruptor

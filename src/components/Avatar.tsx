@@ -32,10 +32,11 @@ export default function Avatar({ nome, tamanho = 40 }: Props) {
 
 /** O desenho em si (usado também na tela de editar, antes de salvar). */
 export function AvatarDesenho({ emoji, cor, tamanho = 40 }: { emoji: string; cor: string; tamanho?: number }) {
+  const medida = (px: number) => `calc(${px}px * var(--escala-tela, 1))`; // cresce nas telas grandes, junto com as letras
   return (
     <span
       className="avatar"
-      style={{ width: tamanho, height: tamanho, fontSize: tamanho * 0.58, background: cor }}
+      style={{ width: medida(tamanho), height: medida(tamanho), fontSize: medida(tamanho * 0.58), background: cor }}
       aria-hidden
     >
       {emoji}
