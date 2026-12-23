@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import Botao from '../components/Botao';
 import SorteioJanela from '../components/SorteioJanela';
+import FestaPendente from '../components/FestaPendente';
+import type { Festa } from '../lib/festa';
 import { ConviteNatal } from '../components/EscolhaNatal';
 import BotaoInstalar from '../components/BotaoInstalar';
 import { atualizacaoEhDownload, atualizarAgora, useVersaoNova } from '../lib/atualizacao';
@@ -20,10 +22,13 @@ type Props = {
   aoAbrirPerfis: () => void;
   aoAbrirDestaques: () => void;
   aoAbrirFesta: () => void;
+  festa: Festa | null;                    // festa que parou no meio
+  jogadores: string[];
+  aoContinuarFesta: (f: Festa) => void;
 };
 
 // Tela inicial: as brincadeiras em grade, e o acesso aos jogadores e ajustes.
-export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes, perfil, aoAbrirPerfis, aoAbrirDestaques, aoAbrirFesta }: Props) {
+export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJogadores, aoAbrirAjustes, perfil, aoAbrirPerfis, aoAbrirDestaques, aoAbrirFesta, festa, jogadores, aoContinuarFesta }: Props) {
   const versaoNova = useVersaoNova();
   const [favoritas, setFavoritas] = useSalvo<string[]>('menu:favoritas', []);
   const [filtro, setFiltro] = useSalvo<Filtro>('menu:filtro', 'todas');
@@ -101,7 +106,8 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
 
       {/* 🎲 Não sei o que jogar · 📊 Destaques do grupo */}
       <div className="botoes-inicio">
-        {totalJogadores >= 2 && (
+        {totalJogadores >= 2 && festa && <FestaPendente festa={festa} jogadores={jogadores} aoContinuar={aoContinuarFesta} />}
+        {totalJogadores >= 2 && !festa && (
           <button className="botao-festa" onClick={() => { vibrar('confirmar'); aoAbrirFesta(); }}>
             <span aria-hidden>🎉</span> Modo festa
           </button>

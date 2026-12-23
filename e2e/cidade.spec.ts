@@ -102,8 +102,10 @@ test('Cidade dorme: a cidade vence (votação aberta) e os lobisomens vencem (vo
     if (!(await aparece(votar, 3000))) break;
     await votar.click();
     const opcoes = (await p.locator('.grade-jogadores .opcao').allInnerTexts()).map(nomeDaOpcao).filter((o) => !o.includes('Ninguém'));
-    if (!alvoVoto || !opcoes.includes(alvoVoto)) alvoVoto = opcoes.find((o) => o !== lobo2)!;
-    await p.click(`.grade-jogadores .opcao:has-text("${alvoVoto}")`);
+    alvoVoto ||= opcoes.find((o) => o !== lobo2)!;
+    // O próprio alvo não pode votar em si: vota em outra pessoa, sem mudar o alvo dos demais (senão dá empate)
+    const voto = opcoes.includes(alvoVoto) ? alvoVoto : opcoes.find((o) => o !== lobo2)!;
+    await p.click(`.grade-jogadores .opcao:has-text("${voto}")`);
     await p.click('button:has-text("Confirmar voto")');
   }
   ok(await aparece(p.locator('text=saiu da cidade!')), 'votação secreta tira o mais votado');

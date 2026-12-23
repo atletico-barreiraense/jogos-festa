@@ -52,7 +52,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Retorno de quem jogou:** a preferida é o Quem sou eu?; o Palavras proibidas agradou, mas o jeito dele
   não é muito fácil. Os dois melhorados ✅ (v1.10.0): o celular vai na testa também no Palavras proibidas
   (o pedido foi facilitar o uso, NÃO as palavras: continuam 4 proibidas por carta).
-  Próximo: melhorar o resto (continuar a festa de onde parou…).
+  **Continuar a festa de onde parou** ✅ (v1.11.0).
+  Próximo: melhorar o resto; talvez continuar também as partidas longas (Quiz, Cidade dorme).
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões

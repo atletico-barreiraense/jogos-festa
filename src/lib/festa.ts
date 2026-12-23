@@ -21,6 +21,7 @@ export type Festa = {
   pontos: Record<string, number>; // placar da noite
   podios: (string[] | null)[];    // 1º, 2º, 3º de cada brincadeira ([] = ninguém pontuou; null = pulou)
   fase: Fase;
+  interrompida?: boolean;         // o app fechou no meio da brincadeira atual
 };
 
 /** Uma noite que terminou (fica guardada para os Destaques). */
@@ -54,7 +55,7 @@ export function registrarResultado(festa: Festa, podio: string[] | null): Festa 
   const pontos = { ...festa.pontos };
   (podio ?? []).forEach((nome, i) => { pontos[nome] = (pontos[nome] ?? 0) + PONTOS_COLOCACAO[i]; });
   const atual = festa.atual + 1;
-  return { ...festa, pontos, podios: [...festa.podios, podio], atual, fase: atual >= festa.jogos.length ? 'fim' : 'proxima' };
+  return { ...festa, pontos, podios: [...festa.podios, podio], atual, fase: atual >= festa.jogos.length ? 'fim' : 'proxima', interrompida: false };
 }
 
 /** Placar da noite: quem tem mais pontos primeiro. */
@@ -83,4 +84,52 @@ export function vitoriasDeNoites(noites: Noite[]): Record<string, number> {
   const v: Record<string, number> = {};
   for (const n of noites) for (const nome of n.vencedores ?? []) v[nome] = (v[nome] ?? 0) + 1;
   return v;
+}
+
+// ---------- 💾 Continuar de onde parou ----------
+
+const ehObjeto = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/**
+ * A festa guardada no aparelho, pronta para continuar (ou null, se não há o que continuar).
+ * Quem ainda estava escolhendo, ou já tinha terminado, não conta. Se o app fechou no meio de uma
+ * brincadeira, a festa volta para antes dela: a partida se perde, mas o placar da noite não.
+ */
+export function festaParaContinuar(salva: unknown, idsExistentes: string[]): Festa | null {
+  if (!ehObjeto(salva)) return null;
+  const f = salva as Partial<Festa>;
+  const certo = Array.isArray(f.jogos) && f.jogos.length > 0 && f.jogos.every((id) => idsExistentes.includes(id))
+    && Number.isInteger(f.atual) && f.atual! >= 0 && f.atual! < f.jogos.length
+    && ehObjeto(f.pontos) && Array.isArray(f.podios) && typeof f.inicio === 'number';
+  if (!certo) return null;
+  if (f.fase === 'jogando') return { ...(f as Festa), fase: 'proxima', interrompida: true };
+  return f.fase === 'proxima' || f.fase === 'resultado' ? (f as Festa) : null;
+}
+
+/** Quando alguém muda de nome, os pontos da noite vão junto. */
+export function renomearNaFesta(festa: Festa, antigo: string, novo: string): Festa {
+  const troca = (n: string) => (n === antigo ? novo : n);
+  return {
+    ...festa,
+    pontos: Object.fromEntries(Object.entries(festa.pontos).map(([n, p]) => [troca(n), p])),
+    podios: festa.podios.map((p) => p && p.map(troca)),
+  };
+}
+
+/** O mesmo para as noites que já terminaram (elas aparecem nos Destaques). */
+export const renomearNasNoites = (noites: Noite[], antigo: string, novo: string): Noite[] =>
+  noites.map((n) => ({
+    ...n,
+    pontos: Object.fromEntries(Object.entries(n.pontos ?? {}).map(([k, p]) => [k === antigo ? novo : k, p])),
+    vencedores: (n.vencedores ?? []).map((v) => (v === antigo ? novo : v)),
+  }));
+
+/** Quando a festa começou, de um jeito fácil de ler: "hoje às 21:30", "ontem às 23:10" ou "20/12 às 20:00". */
+export function quandoComecou(inicio: number, agora = Date.now()): string {
+  const d = new Date(inicio);
+  const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const dia = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const dias = Math.round((dia(new Date(agora)) - dia(d)) / 864e5);
+  const nome = dias === 0 ? 'hoje' : dias === 1 ? 'ontem' : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+  return `${nome} às ${hora}`;
 }

@@ -90,3 +90,70 @@ test('Modo festa: escolher, jogar, marcar quem ganhou, pular e pódio da noite',
 
   expect(errs, 'sem erros na página').toEqual([]);
 });
+
+test('Modo festa: o app fecha no meio e a festa continua de onde parou', async ({ browser }) => {
+  const p = await browser.newPage({ ...devices['Pixel 5'] });
+  const errs: string[] = []; p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto('http://localhost:4173/');
+  await p.evaluate(() => {
+    localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));
+    localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana', 'Bia', 'Caio']));
+  });
+  await p.reload();
+  const cartao = p.locator('.festa-pendente');
+
+  // Só escolhendo, ainda não é uma festa para continuar
+  await p.click('.botao-festa');
+  for (const nome of ['Quiz', 'Stop relâmpago', 'Impostor']) await p.click(`.escolha-festa[aria-label="${nome}"]`);
+  await p.reload();
+  await expect(p.locator('.botao-festa')).toBeVisible();
+  await expect(cartao).toHaveCount(0);
+
+  // Joga a 1ª e fecha o app no meio da 2ª
+  await p.click('.botao-festa');
+  for (const nome of ['Quiz', 'Stop relâmpago', 'Impostor']) await p.click(`.escolha-festa[aria-label="${nome}"]`);
+  await p.click('.rodape-fixo button');
+  await p.click('button:has-text("Jogar Quiz")');
+  await p.click('[aria-label="Voltar"]');
+  await p.click('.grade-jogadores button:has-text("Bia")');
+  await p.click('.grade-jogadores button:has-text("Ana")');
+  await p.click('button:has-text("Confirmar")');
+  await p.click('button:has-text("Jogar Stop")');
+  await p.locator('.rodape-fixo').waitFor();
+  await p.reload();
+  await expect(cartao).toContainText('Brincadeira 2 de 3');
+  await expect(cartao).toContainText('Bia está na frente');
+  await expect(p.locator('.botao-festa')).toHaveCount(0);
+
+  // Continua: o placar está lá, e dá para marcar quem ganhou a que foi interrompida
+  await p.click('.festa-pendente button:has-text("Continuar")');
+  await expect(p.locator('text=O app fechou no meio desta brincadeira')).toBeVisible();
+  await expect(p.locator('section:has-text("Placar da noite") li').first()).toContainText('Bia');
+  await p.click('button:has-text("Já terminamos essa")');
+  // Fecha também aqui, na hora de marcar
+  await p.reload();
+  await p.click('.festa-pendente button:has-text("Continuar")');
+  await expect(p.locator('text=Quem ganhou essa?')).toBeVisible();
+  await p.click('.grade-jogadores button:has-text("Ana")');
+  await p.click('button:has-text("Confirmar")');
+  await expect(p.locator('text=Brincadeira 3 de 3')).toBeVisible();
+
+  // "Continuar depois", e alguém sai do perfil: falta gente para o Impostor
+  await p.click('button:has-text("Continuar depois")');
+  await expect(cartao).toContainText('Ana está na frente');
+  await p.evaluate(() => localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana', 'Bia'])));
+  await p.reload();
+  await p.click('.festa-pendente button:has-text("Continuar")');
+  await expect(p.locator('text=Falta 1 pessoa')).toBeVisible();
+  await expect(p.locator('button:has-text("Jogar Impostor")')).toBeDisabled();
+  await p.click('button:has-text("Continuar depois")');
+
+  // Encerrar pela tela inicial: vai para o pódio, guarda a noite uma vez só e não sobra festa pendente
+  await p.click('.festa-pendente button:has-text("Encerrar")');
+  await expect(p.locator('h1:has-text("Ana venceu a noite!")')).toBeVisible();
+  await p.reload();
+  await expect(p.locator('.botao-festa')).toBeVisible();
+  const noites = await p.evaluate(() => JSON.parse(localStorage.getItem('jogos-festa:festa:noites') || '[]'));
+  ok(noites.length === 1 && noites[0].pontos.Ana === 5 && noites[0].pontos.Bia === 3, 'a noite foi guardada uma vez: ' + JSON.stringify(noites));
+  expect(errs, 'sem erros na página').toEqual([]);
+});

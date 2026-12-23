@@ -25,13 +25,14 @@ type Props = {
   aoJogar: (jogo: FichaDoJogo) => void;
   aoSair: () => void;
   aoNovaFesta: () => void;
+  aoPausar: () => void;      // vai ao início sem perder a festa
 };
 
 const jogo = (id: string) => JOGOS.find((j) => j.id === id)!;
 const MEDALHAS = ['🥇', '🥈', '🥉'];
 const nomes = (lista: string[]) => (lista.length > 1 ? `${lista.slice(0, -1).join(', ')} e ${lista[lista.length - 1]}` : lista[0]);
 
-export default function FestaScreen({ festa, jogadores, aoMudar, aoJogar, aoSair, aoNovaFesta }: Props) {
+export default function FestaScreen({ festa, jogadores, aoMudar, aoJogar, aoSair, aoNovaFesta, aoPausar }: Props) {
   const [confirmarFim, setConfirmarFim] = useState(false);
   const [noites, setNoites] = useSalvo<Noite[]>('festa:noites', []);
   const guardada = useRef(false);
@@ -72,6 +73,7 @@ export default function FestaScreen({ festa, jogadores, aoMudar, aoJogar, aoSair
   // Próxima brincadeira (ou voltando de uma)
   const proximo = jogo(festa.jogos[festa.atual]);
   const temPontos = Object.values(festa.pontos).some((p) => p > 0);
+  const faltam = proximo.minJogadores - jogadores.length; // alguém pode ter saído do perfil no meio da festa
   return (
     <div className="tela">
       <Topo titulo="🎉 Modo festa" aoVoltar={() => setConfirmarFim(true)} />
@@ -86,11 +88,21 @@ export default function FestaScreen({ festa, jogadores, aoMudar, aoJogar, aoSair
         <strong>{proximo.nome}</strong>
         <small>{proximo.descricao}</small>
       </div>
-      <p className="sutil" style={{ textAlign: 'center' }}>Quando terminarem, saiam da brincadeira (←) para marcar quem ganhou.</p>
+      {faltam > 0 ? (
+        <p className="aviso" style={{ textAlign: 'center' }}>⚠️ {faltam === 1 ? 'Falta 1 pessoa' : `Faltam ${faltam} pessoas`} para esta brincadeira. Pulem ou cadastrem mais gente.</p>
+      ) : festa.interrompida ? (
+        <p className="aviso" style={{ textAlign: 'center' }}>
+          O app fechou no meio desta brincadeira. O placar da noite está salvo: joguem de novo ou marquem quem ganhou.
+        </p>
+      ) : (
+        <p className="sutil" style={{ textAlign: 'center' }}>Quando terminarem, saiam da brincadeira (←) para marcar quem ganhou.</p>
+      )}
       {temPontos && <PlacarNoite festa={festa} jogadores={jogadores} />}
       <div className="empurra" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-        <Botao cor="verde" onClick={() => { vibrar('confirmar'); aoJogar(proximo); }}>▶️ Jogar {proximo.nome}</Botao>
+        <Botao cor="verde" disabled={faltam > 0} onClick={() => { vibrar('confirmar'); aoJogar(proximo); }}>▶️ Jogar {proximo.nome}</Botao>
+        {festa.interrompida && <Botao cor="branco" onClick={() => aoMudar({ ...festa, fase: 'resultado', interrompida: false })}>🏆 Já terminamos essa</Botao>}
         <Botao cor="fantasma" onClick={() => aoMudar(registrarResultado(festa, null))}>⏭️ Pular esta brincadeira</Botao>
+        <Botao cor="fantasma" onClick={aoPausar}>⏸️ Continuar depois</Botao>
         <Botao cor="fantasma" onClick={() => setConfirmarFim(true)}>🏁 Encerrar a festa</Botao>
       </div>
       {janela}

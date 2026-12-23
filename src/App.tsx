@@ -8,7 +8,7 @@ import PlayersScreen from './screens/PlayersScreen';
 import AjustesScreen from './screens/AjustesScreen';
 import DestaquesScreen from './screens/DestaquesScreen';
 import FestaScreen from './screens/FestaScreen';
-import { novaFesta, type Festa } from './lib/festa';
+import { festaParaContinuar, novaFesta, renomearNaFesta, renomearNasNoites, type Festa, type Noite } from './lib/festa';
 import { registrarJogada, type Jogadas } from './lib/destaques';
 import { useSalvo } from './lib/useSalvo';
 import { AjustesProvider, useAjustes } from './lib/ajustes';
@@ -104,8 +104,10 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
   // Brincadeiras que este perfil já abriu (para mostrar "como jogar" só na primeira vez)
   const [vistas, setVistas] = useSalvo<string[]>('menu:tutoriais', []);
   const irParaInicio = () => setTela({ nome: 'inicio' });
-  // 🎉 Modo festa em andamento (null = sem festa)
-  const [festa, setFesta] = useState<Festa | null>(null);
+  // 🎉 Modo festa em andamento (null = sem festa). Fica guardado: se o app fechar, dá para continuar.
+  const [festa, setFesta] = useSalvo<Festa | null>('festa:andamento', null);
+  const pendente = useMemo(() => festaParaContinuar(festa, JOGOS.map((j) => j.id)), [festa]);
+  const continuarFesta = (f: Festa) => { setFesta(f); setTela({ nome: 'festa' }); };
   const abrirFesta = () => { setFesta(novaFesta()); setTela({ nome: 'festa' }); };
   // Saiu de uma brincadeira da festa: hora de marcar quem ganhou
   const voltarParaFesta = () => {
@@ -150,6 +152,8 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
   // Avisa todos os jogos que alguém mudou de nome (para manter os pontos da pessoa).
   function renomear(antigo: string, novo: string) {
     for (const jogo of JOGOS) jogo.aoRenomearJogador?.(antigo, novo);
+    if (pendente) setFesta(renomearNaFesta(pendente, antigo, novo));
+    salvar('festa:noites', renomearNasNoites(carregar<Noite[]>('festa:noites', []), antigo, novo));
   }
 
   return (
@@ -165,6 +169,9 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
           aoAbrirPerfis={() => setVerPerfis(true)}
           aoAbrirDestaques={() => setTela({ nome: 'destaques' })}
           aoAbrirFesta={abrirFesta}
+          festa={pendente}
+          jogadores={nomes}
+          aoContinuarFesta={continuarFesta}
         />
       )}
 
@@ -173,9 +180,10 @@ function Telas({ perfil, perfis, comecarNosJogadores, aoTrocarPerfil, aoCriarPer
           festa={festa}
           jogadores={nomes}
           aoMudar={setFesta}
-          aoJogar={(jogo) => { setFesta({ ...festa, fase: 'jogando' }); setTela({ nome: 'jogo', jogo, festa: true }); }}
+          aoJogar={(jogo) => { setFesta({ ...festa, fase: 'jogando', interrompida: false }); setTela({ nome: 'jogo', jogo, festa: true }); }}
           aoSair={() => { setFesta(null); irParaInicio(); }}
           aoNovaFesta={abrirFesta}
+          aoPausar={irParaInicio}
         />
       )}
 

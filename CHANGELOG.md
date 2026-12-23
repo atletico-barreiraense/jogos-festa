@@ -9,6 +9,17 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.11.0 — 23/12/2026 (Modo festa: continuar de onde parou)
+- 💾 **A festa fica guardada** a cada passo. Se o app fechar, a tela inicial mostra "🎉 Festa em andamento",
+  com a brincadeira da vez, quem está na frente e quando começou: ▶️ Continuar ou 🏁 Encerrar.
+  - Fechou no meio de uma brincadeira? A partida se perde, mas o placar da noite não: dá para jogar de novo
+    ou tocar em "🏆 Já terminamos essa" e marcar quem ganhou.
+  - ⏸️ **Continuar depois:** vai para a tela inicial sem perder a festa.
+  - Cada perfil tem a própria festa em andamento.
+- Mudar o nome de alguém no meio da festa leva os pontos junto (e também nas noites dos Destaques).
+- Se alguém sair do perfil e faltar gente para a próxima brincadeira, o app avisa.
+- 🧪 Testes novos: 5 rápidos e 1 no navegador.
+
 ## 1.10.0 — 23/12/2026 (Palavras proibidas mais fácil de usar e Quem sou eu? melhor)
 - 🚫 **Palavras proibidas**: as cartas são as mesmas (4 proibidas); mudou o **jeito de usar o celular**.
   - 🙈 **Na testa** (o novo padrão): quem adivinha não vê a tela, e os amigos leem a palavra e as proibidas.
