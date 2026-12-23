@@ -1,6 +1,6 @@
 // Teste automático: pacote de Natal e Ano-Novo (opcional)
 // Roda com: npm run test:e2e
-import { test, expect, devices, type Page } from '@playwright/test';
+import { test, expect, devices, type Page } from './base';
 import { readFileSync } from 'node:fs';
 
 const ok = (condicao: unknown, mensagem: string) => expect.soft(Boolean(condicao), mensagem).toBe(true);
@@ -82,7 +82,7 @@ test('Natal: no "Só Natal", as brincadeiras usam o conteúdo das festas', async
 
   await comecar('Palavras proibidas');
   await p.click('button:has-text("vamos lá")');
-  const alvo = (await p.locator('.palavra-alvo').innerText({ timeout: 9000 })).trim();
+  const alvo = (await p.locator('.testa-palavra').innerText({ timeout: 9000 })).trim();
   ok(NATAL.proibidas.some((c: { palavra: string }) => c.palavra === alvo), 'Palavras proibidas: ' + alvo);
 
   await comecar('Quem sou eu?');

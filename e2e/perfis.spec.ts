@@ -1,6 +1,6 @@
 // Teste automático: Perfis de grupo (Amigos, Família…)
 // Roda com: npm run test:e2e
-import { test, expect, devices, type Locator } from '@playwright/test';
+import { test, expect, devices, type Locator } from './base';
 
 const ok = (condicao: unknown, mensagem: string) => expect.soft(Boolean(condicao), mensagem).toBe(true);
 const aparece = (l: Locator) => l.waitFor({ timeout: 5000 }).then(() => true, () => false);
@@ -61,6 +61,8 @@ test('Perfis: criar, trocar, separar jogadores e placares, editar e apagar', asy
   await p.click('[aria-label="Voltar"]'); await p.click('[aria-label="Voltar"]');
 
   // Ao reabrir o app, continua na Família
+  // (o "voltar" mexe no histórico do navegador: espera ele terminar, senão cancela o reload)
+  await p.locator('.grade-jogos').waitFor(); await p.waitForTimeout(400);
   await p.reload();
   ok(await aparece(p.locator('.faixa-perfil:has-text("Família")')), 'reabrindo o app, continua no perfil Família');
 

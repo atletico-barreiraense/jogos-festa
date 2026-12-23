@@ -1,6 +1,6 @@
 // Teste automático: Quem sou eu?
 // Roda com: npm run test:e2e
-import { test, expect, devices } from '@playwright/test';
+import { test, expect, devices } from './base';
 
 const ok = (condicao: unknown, mensagem: string) => expect.soft(Boolean(condicao), mensagem).toBe(true);
 const sensor = (p, x, y, z, vezes=4) => p.evaluate(async ([x,y,z,vezes])=>{ for(let i=0;i<vezes;i++){ window.dispatchEvent(new DeviceMotionEvent('devicemotion',{accelerationIncludingGravity:{x,y,z}})); await new Promise(r=>setTimeout(r,20)); } }, [x,y,z,vezes]);
@@ -56,6 +56,12 @@ test('Quem sou eu?', async ({ browser }) => {
   ok(resumo.includes(palavra1) && resumo.includes('⏰'), 'resumo mostra as palavras e a que estava na tela no fim (⏰)');
   ok(await p.locator('text=2 acertos').isVisible(), 'total de acertos da vez');
   await p.screenshot({ path: S+'q5-resumo.png', fullPage: true });
+  // corrigir: o que o sensor marcou errado vira acerto, e volta
+  const pulada = p.locator('.corrigivel button', { hasText: '⏭️' }).first();
+  await pulada.click();
+  await expect(p.locator('text=3 acertos')).toBeVisible();
+  await p.locator('.corrigivel button').nth(1).click();
+  await expect(p.locator('text=2 acertos')).toBeVisible();
   await p.click('text=Próximo: Bia');
   await p.click('text=vamos lá');
   await p.waitForSelector('.testa-palavra', { timeout: 5000 });
@@ -73,4 +79,34 @@ test('Quem sou eu?', async ({ browser }) => {
   ok(JSON.parse(await p.evaluate(()=>localStorage.getItem('jogos-festa:quemsou:placar'))).Ana === 1, 'vitória salva no placar');
   expect(errs, 'erros na página').toEqual([]);
 
+});
+
+test('Quem sou eu? em times (opcional)', async ({ browser }) => {
+  const p = await browser.newPage({ ...devices['Pixel 5'] });
+  await p.goto('http://localhost:4173/');
+  await p.evaluate(() => {
+    localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false }));
+    localStorage.setItem('jogos-festa:jogadores', JSON.stringify(['Ana', 'Bia', 'Caio', 'Duda']));
+    localStorage.setItem('jogos-festa:times', JSON.stringify([
+      { nome: 'Laranja', emoji: '🔶', cor: '#ff8c42', jogadores: ['Ana', 'Caio'] }, { nome: 'Azul', emoji: '🔷', cor: '#118ab2', jogadores: ['Bia', 'Duda'] }]));
+    localStorage.setItem('jogos-festa:quemsou:config', JSON.stringify({ categorias: ['animais'], tempo: 3, rodadas: 1 }));
+  });
+  await p.reload();
+  await p.click('.cartao-mini:has-text("Quem sou eu?")');
+  ok(await p.locator('.cartao-time').count() === 0, 'sem escolher times, o editor de times não aparece');
+  await p.click('.escolha:has-text("Em times")');
+  await expect(p.locator('.cartao-time')).toHaveCount(2);
+  await p.click('.rodape-fixo button');
+  for (const [i, quem] of ['Ana', 'Bia', 'Caio', 'Duda'].entries()) {
+    await expect(p.locator('.gigante')).toHaveText(quem);
+    ok((await p.locator('.faixa-time').innerText()).includes(i % 2 ? 'Azul' : 'Laranja'), `${quem}: os times se alternam`);
+    await p.click('text=vamos lá');
+    await p.locator('.testa-botoes').waitFor({ timeout: 6000 });
+    if (i % 2) await p.click('.testa-botoes button:has-text("Acertou")');
+    await p.waitForSelector('text=Tempo!', { timeout: 9000 });
+    await p.click('text=/Próximo:|Ver resultado/');
+  }
+  await expect(p.locator('h1:has-text("Azul venceu")')).toBeVisible();
+  const placar = JSON.parse(await p.evaluate(() => localStorage.getItem('jogos-festa:quemsou:placar') ?? '{}'));
+  ok(placar.Bia === 1 && placar.Duda === 1 && !placar.Ana, 'vitória para todo o time: ' + JSON.stringify(placar));
 });

@@ -1,6 +1,6 @@
 // Teste automático: Impostor: eliminação com 2+ impostores
 // Roda com: npm run test:e2e
-import { test, expect, devices } from '@playwright/test';
+import { test, expect, devices } from './base';
 
 const ok = (condicao: unknown, mensagem: string) => expect.soft(Boolean(condicao), mensagem).toBe(true);
 const J = ['Ana','Bia','Caio','Duda','Edu','Fer','Gabi'];

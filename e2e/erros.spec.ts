@@ -1,6 +1,6 @@
 // Teste automático: Tela de erro e dados corrompidos
 // Roda com: npm run test:e2e
-import { test, expect, devices } from '@playwright/test';
+import { test, expect, devices } from './base';
 
 const ok = (condicao: unknown, mensagem: string) => expect.soft(Boolean(condicao), mensagem).toBe(true);
 

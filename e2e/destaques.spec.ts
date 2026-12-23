@@ -1,6 +1,6 @@
 // Teste automático: Destaques do grupo
 // Roda com: npm run test:e2e
-import { test, expect, devices, type Locator } from '@playwright/test';
+import { test, expect, devices, type Locator } from './base';
 
 const ok = (condicao: unknown, mensagem: string) => expect.soft(Boolean(condicao), mensagem).toBe(true);
 const aparece = (l: Locator, ms = 5000) => l.waitFor({ timeout: ms }).then(() => true, () => false);

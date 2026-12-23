@@ -1,6 +1,6 @@
 // Teste automático: Mais ou menos
 // Roda com: npm run test:e2e
-import { test, expect, devices, type Page, type Locator } from '@playwright/test';
+import { test, expect, devices, type Page, type Locator } from './base';
 import { readFileSync } from 'node:fs';
 
 const ok = (condicao: unknown, mensagem: string) => expect.soft(Boolean(condicao), mensagem).toBe(true);

@@ -1,10 +1,10 @@
 // Teste automático: "Não sei o que jogar" (sorteio) e tamanho do texto
 // Roda com: npm run test:e2e
-import { test, expect, devices } from '@playwright/test';
+import { test, expect, devices } from './base';
 
 const ok = (condicao: unknown, mensagem: string) => expect.soft(Boolean(condicao), mensagem).toBe(true);
 // Brincadeiras que dá para jogar com 2 pessoas
-const PARA_DOIS = ['Quem sou eu?', 'Verdade ou desafio', 'Termômetro', 'Quiz', 'Mais ou menos', 'Stop relâmpago', 'Enigma de emojis'];
+const PARA_DOIS = ['Quem sou eu?', 'Palavras proibidas', 'Verdade ou desafio', 'Termômetro', 'Quiz', 'Mais ou menos', 'Stop relâmpago', 'Enigma de emojis'];
 
 test('Sorteio de brincadeira e tamanho do texto', async ({ browser }) => {
   const p = await browser.newPage({ ...devices['Pixel 5'] });

@@ -1,6 +1,6 @@
 // Teste automático: Impostor: rodadas de mímica e relâmpago, e a testemunha
 // Roda com: npm run test:e2e
-import { test, expect, devices, type Page } from '@playwright/test';
+import { test, expect, devices, type Page } from './base';
 
 const ok = (condicao: unknown, mensagem: string) => expect.soft(Boolean(condicao), mensagem).toBe(true);
 const J5 = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu'];

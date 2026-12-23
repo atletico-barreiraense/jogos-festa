@@ -1,6 +1,6 @@
 // Teste automático: Vibrações e ajustes
 // Roda com: npm run test:e2e
-import { test, expect, devices } from '@playwright/test';
+import { test, expect, devices } from './base';
 import { readFileSync } from 'node:fs';
 
 // Versão atual do app (do package.json), para conferir nos Ajustes
