@@ -9,6 +9,8 @@ import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
 import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { placarDePessoas } from '../../lib/painel';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import { vibrar } from '../../lib/sons';
 import {
   avaliarRodada, calcularPontos, CONFIG_PADRAO, cumplicesValem, desfechoDe, ELIMINACAO_INICIAL, maisVotados,
@@ -87,6 +89,7 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config' && fase.nome !== 'placar' && fase.nome !== 'categorias';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
 
   // Botão voltar do celular: fecha janelas, abre a pausa no meio da partida
   // ou volta uma tela fora dela.
@@ -166,6 +169,18 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   const noJogo = partida ? vivos(partida, eliminacao.eliminados) : [];
 
   // Janelas por cima da tela (pausa, regras, confirmações)
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePlacarNaTv(emPartida && jogadores.some((j) => placar[j]) ? placarDePessoas(jogadores, placar) : null);
+  usePainel(
+    fase.nome === 'aviso-empate'
+      ? { emojis: '⚖️', titulo: 'Empate!', pessoas: fase.empatados.filter((n) => n !== NINGUEM), texto: 'Vamos votar de novo, só entre eles.' }
+      : fase.nome === 'eliminacao' && partida
+        ? fase.eliminado === null
+          ? { emojis: '⚖️', titulo: 'Empate!', texto: 'Ninguém saiu desta vez.' }
+          : { chamada: 'Saiu do jogo', pessoas: [fase.eliminado], titulo: partida.impostores.includes(fase.eliminado) ? '🎯 Era impostor!' : '😱 Era inocente!', texto: 'Ainda tem impostor entre vocês…' }
+        : null,
+  );
+
   const janelas = (
     <>
       {janela === 'regras' && (

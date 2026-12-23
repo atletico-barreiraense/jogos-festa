@@ -3,6 +3,7 @@ import { tocar, vibrar } from '../../../lib/sons';
 import type { Time } from '../../../lib/times';
 import { pontosDaVez } from '../logic';
 import type { CartaProibida, ConfigProibidas, JogadaProibida, Resultado } from '../types';
+import { useTempoNaTv } from '../../../lib/usePainel';
 
 type Props = {
   cartas: CartaProibida[];
@@ -28,6 +29,7 @@ export default function ExplicandoScreen({ cartas, config, time, comFiscal, paus
   const acabou = useRef(false);
   const restanteMs = useRef(config.tempo * 1000);
   const jogando = contagem === 0 && !pausado && !acabou.current;
+  useTempoNaTv(contagem === 0 ? restante : null); // 📺 só o tempo: a carta nunca vai para a TV
 
   useEffect(() => {
     if (pausado || contagem === 0) return;

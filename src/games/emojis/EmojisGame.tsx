@@ -9,6 +9,9 @@ import { useVoltar } from '../../lib/voltar';
 import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { painelDosTimes, placarDeTimes } from '../../lib/painel';
+import { plural } from '../../lib/texto';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
 import { useAjustes } from '../../lib/ajustes';
 import { vezDoNatal } from '../../lib/natal';
@@ -47,6 +50,7 @@ export default function EmojisGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (fase.nome === 'fim') setFase({ nome: 'config' });
@@ -92,6 +96,10 @@ export default function EmojisGame({ jogadores, aoSair }: PropsDoJogo) {
     setVez(vez + 1);
     setFase({ nome: 'enigma', enigma: proximoEnigma(usadas) });
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePlacarNaTv(!emPartida ? null : modo === 'times' ? placarDeTimes(timesDaPartida, pontosTimes) : [{ nome: 'Grupo', emoji: '🧩', cor: '#7c3aed', pontos: String(totalJuntos) }]);
+  usePainel(fase.nome !== 'fim' ? null : modo === 'times' ? painelDosTimes(timesDaPartida, timesVencedores(pontosTimes)) : { emojis: '🧩', titulo: `${plural(totalJuntos, 'ponto', 'pontos')} do grupo!`, festa: true });
 
   const janelas = (
     <>

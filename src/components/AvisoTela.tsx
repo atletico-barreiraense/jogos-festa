@@ -3,6 +3,7 @@ import Botao from './Botao';
 import Janela from './Janela';
 import { useVoltar } from '../lib/voltar';
 import { useTelona } from '../lib/telona';
+import { ehAppNativo } from '../lib/nativo';
 import type { FichaDoJogo } from '../games/tipos';
 
 const avisadas = new Set<string>(); // só uma vez por brincadeira, até o app fechar
@@ -26,6 +27,7 @@ function Aviso({ jogo, aoVoltar, aoContinuar }: { jogo: FichaDoJogo; aoVoltar: (
         <strong>{jogo.nome}</strong> tem coisas que só uma pessoa pode ver. Numa TV ou monitor, <strong>todo mundo veria</strong>!
       </p>
       <p className="sutil" style={{ textAlign: 'center' }}>Num tablet que passa de mão em mão, pode jogar normalmente.</p>
+      {ehAppNativo && <p className="cartao" style={{ textAlign: 'center' }}>💡 Está no DeX? Feche o jogo aqui e abra na <strong>tela do celular</strong>: ele guarda os segredos, e a TV mostra o placar.</p>}
       <Botao cor="verde" onClick={aoVoltar}>📺 Escolher outra brincadeira</Botao>
       <Botao cor="branco" onClick={aoContinuar}>Jogar assim mesmo</Botao>
     </Janela>

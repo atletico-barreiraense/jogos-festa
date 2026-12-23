@@ -9,6 +9,9 @@ import { useVoltar } from '../../lib/voltar';
 import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { painelDosTimes, placarDeTimes } from '../../lib/painel';
+import { plural } from '../../lib/texto';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
@@ -55,6 +58,7 @@ export default function TermometroGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (fase.nome === 'fim') setFase({ nome: 'config' });
@@ -105,6 +109,15 @@ export default function TermometroGame({ jogadores, aoSair }: PropsDoJogo) {
     setVez(vez + 1);
     setFase({ nome: 'dica', escala: novaEscala(), alvo: sortearAlvo(), trocou: false });
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePlacarNaTv(!emPartida ? null : modo === 'times' ? placarDeTimes(timesDaPartida, pontosTimes) : [{ nome: 'Grupo', emoji: '🌡️', cor: '#7c3aed', pontos: String(totalJuntos) }]);
+  const jogadaTv = jogadas[jogadas.length - 1];
+  usePainel(
+    fase.nome === 'dica' ? { etapa: `Dica ${vez + 1} de ${total}`, time: timeDaVez, chamada: `${pessoa} está pensando numa dica…`, medidor: { ...fase.escala } } // sem o alvo!
+      : fase.nome === 'revelacao' && jogadaTv ? { etapa: `Dica ${vez + 1} de ${total}`, medidor: { ...jogadaTv.escala, ponteiro: jogadaTv.palpite, alvo: jogadaTv.alvo }, titulo: `+${plural(jogadaTv.pontos, 'ponto', 'pontos')}`, festa: jogadaTv.pontos === 4 }
+        : fase.nome === 'fim' ? (modo === 'times' ? painelDosTimes(timesDaPartida, timesVencedores(pontosTimes)) : { emojis: '🌡️', titulo: `${plural(totalJuntos, 'ponto', 'pontos')} do grupo!`, festa: true }) : null,
+  );
 
   const janelas = (
     <>

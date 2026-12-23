@@ -5,6 +5,7 @@ import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
 import { PAPEIS } from '../logic';
 import type { Partida, ResultadoNoite } from '../types';
+import { usePainel } from '../../../lib/usePainel';
 
 type Props = {
   partida: Partida;            // já com o resultado da noite
@@ -27,6 +28,12 @@ export default function AmanhecerScreen({ partida, resultado, revelarPapel, temp
     tocar(saiu ? 'derrota' : 'revelar');
     vibrar(saiu ? 'errou' : 'alerta');
   }, []); // eslint-disable-line
+
+  usePainel(
+    conversando ? { etapa: `☀️ Dia ${partida.dia}`, emojis: '🗣️', titulo: 'Hora de conversar!', texto: 'Quem parece lobisomem? Defendam-se, acusem… e vale blefar!' }
+      : saiu && atacado ? { etapa: `☀️ Dia ${partida.dia}`, chamada: '😱 Não acordou…', pessoas: [atacado], texto: revelarPapel ? `${PAPEIS[partida.papeis[atacado]].icone} Era ${PAPEIS[partida.papeis[atacado]].nome}` : undefined }
+        : { etapa: `☀️ Dia ${partida.dia}`, emojis: salvo ? '😇' : '🌤️', titulo: salvo ? 'O anjo salvou!' : 'Noite tranquila', texto: salvo ? 'Ninguém saiu da cidade.' : 'Ninguém foi atacado esta noite.' },
+  );
 
   if (conversando) {
     return (

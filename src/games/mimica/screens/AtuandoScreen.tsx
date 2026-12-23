@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { tocar, vibrar } from '../../../lib/sons';
 import type { Time } from '../../../lib/times';
 import type { Carta, Jogada } from '../types';
+import { useTempoNaTv } from '../../../lib/usePainel';
 
 type Props = {
   cartas: Carta[];
@@ -25,6 +26,8 @@ export default function AtuandoScreen({ cartas, tempo, time, pausado, aoTerminar
   const acabou = useRef(false);
   const restanteMs = useRef(tempo * 1000);
   const jogando = contagem === 0 && !pausado && !acabou.current;
+
+  useTempoNaTv(contagem === 0 ? restante : null);
 
   // Contagem regressiva
   useEffect(() => {

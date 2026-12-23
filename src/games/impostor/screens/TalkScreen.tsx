@@ -5,6 +5,7 @@ import Timer from '../../../components/Timer';
 import Avatar from '../../../components/Avatar';
 import { SEGUNDOS_RELAMPAGO, sortearPerguntas } from '../logic';
 import type { Rodadas } from '../types';
+import { usePainel, useTempoNaTv } from '../../../lib/usePainel';
 
 type Props = {
   ordemFala: string[];
@@ -37,6 +38,20 @@ export default function TalkScreen({ ordemFala, rodadas, tempoFala, pausado, aoV
     if (fimDaRodada) vibrar('alerta');
     else if (vez > 0 || rodada > 1) vibrar('toque');
   }, [vez, rodada]); // eslint-disable-line
+
+  const perguntando = perguntas && !fimDaRodada ? pares[vez] : null;
+  usePainel(
+    !comecou ? { emojis: '⚡', titulo: 'Relâmpago!', texto: `UMA palavra por pessoa, em ${SEGUNDOS_RELAMPAGO} segundos!` }
+      : fimDaRodada ? { emojis: '🤔', titulo: relampago ? 'Acabou a volta!' : `Fim da rodada ${rodada}!`, texto: 'Já dá para desconfiar de alguém?' }
+        : {
+          etapa: `${relampago ? '⚡ Relâmpago' : `Rodada ${rodada}`} · vez ${vez + 1} de ${ordemFala.length}`,
+          chamada: perguntando ? `${perguntando.quem} pergunta, ${perguntando.para} responde` : 'É a vez de',
+          pessoas: perguntando ? [perguntando.quem, perguntando.para] : [ordemFala[vez]],
+          texto: perguntas ? 'Uma pergunta sobre a palavra secreta. Resposta curta!'
+            : rodadas === 'mimica' ? '🤸 Mímica da palavra secreta: sem falar!'
+              : relampago ? 'UMA palavra. Rápido!' : '🎤 Uma palavra ou frase curta, sem entregar demais!',
+        },
+  );
 
   if (!comecou) {
     return (
@@ -123,6 +138,7 @@ export default function TalkScreen({ ordemFala, rodadas, tempoFala, pausado, aoV
 /** Os 5 segundos do relâmpago: uma barra que esvazia; no fim, a vez passa sozinha. */
 function ContagemRelampago({ pausado, aoAcabar }: { pausado: boolean; aoAcabar: () => void }) {
   const [restante, setRestante] = useState(SEGUNDOS_RELAMPAGO);
+  useTempoNaTv(restante);
 
   useEffect(() => {
     if (pausado) return;

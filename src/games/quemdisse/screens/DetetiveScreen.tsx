@@ -4,6 +4,7 @@ import Botao from '../../../components/Botao';
 import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
 import type { Resposta } from '../types';
+import { usePainel } from '../../../lib/usePainel';
 
 type Props = {
   detetive: string;
@@ -21,6 +22,11 @@ export default function DetetiveScreen({ detetive, pergunta, respostas, aoTermin
   const suspeitos = respostas.map((r) => r.autor).sort((a, b) => a.localeCompare(b));
 
   useEffect(() => { vibrar('passar'); }, []);
+
+  usePainel(vendo ? {
+    etapa: `🕵️ ${detetive} investiga · ${atual + 1} de ${respostas.length}`, chamada: pergunta,
+    titulo: `“${respostas[atual].texto}”`, texto: 'Quem disse isso? Cara de paisagem! 😐',
+  } : null);
 
   if (!vendo) {
     return (

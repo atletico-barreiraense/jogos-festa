@@ -5,6 +5,7 @@ import Confete from '../../../components/Confete';
 import { tocar, vibrar } from '../../../lib/sons';
 import { gruposVencedores, juntar } from '../logic';
 import type { Ficha, Grupo } from '../types';
+import { usePainel } from '../../../lib/usePainel';
 
 type Props = {
   tema: string;
@@ -33,6 +34,13 @@ export default function RevelacaoScreen({ tema, inicial, rodada, totalRodadas, j
     vibrar(vencedores.length ? 'vitoria' : 'errou');
     fim.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [contado]); // eslint-disable-line
+
+  usePainel({
+    etapa: `Rodada ${rodada + 1} de ${totalRodadas}`, chamada: `💭 ${tema}`,
+    itens: grupos.map((g, i) => ({ rotulo: String(g.autores.length), texto: g.textos.join(' = '), detalhe: g.autores.join(', '), marca: contado ? (vencedores.includes(i) ? 'certa' as const : 'apagada' as const) : undefined })),
+    texto: !contado ? 'Tem respostas que querem dizer a mesma coisa?' : vencedores.length ? '🎉 +1 para quem pensou igual à maioria!' : '🤷 Cada um pensou uma coisa: ninguém pontua.',
+    festa: contado && vencedores.length > 0,
+  });
 
   function tocarGrupo(i: number) {
     if (contado) return;

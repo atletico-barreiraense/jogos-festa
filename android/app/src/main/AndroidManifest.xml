@@ -29,6 +29,20 @@
 
         </activity>
 
+        <!-- Painel da TV, quando a tela só aceita uma janela comum (ver SegundaTelaPlugin.java) -->
+        <activity
+            android:name=".PainelActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:taskAffinity=".painel"
+            android:launchMode="singleInstance"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|touchscreen|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|navigation|density"
+            android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+            <meta-data android:name="com.samsung.android.dex.launchwidth" android:value="0" />
+            <meta-data android:name="com.samsung.android.dex.launchheight" android:value="0" />
+        </activity>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

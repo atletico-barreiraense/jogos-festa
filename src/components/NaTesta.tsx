@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { tocar, vibrar } from '../lib/sons';
 import { useSensorTesta } from '../games/quemsou/useSensor';
 import { useNaTv } from './AbrirJogo';
+import { useTempoNaTv } from '../lib/usePainel';
 import { ehAppNativo, Tatil } from '../lib/nativo';
 
 export type ResultadoTesta = 'acertou' | 'pulou' | 'proibida' | 'tempo'; // tempo = estava na tela quando acabou
@@ -102,6 +103,7 @@ export default function NaTesta<T>({ cartas, tempo, pausado, aoPausar, aoTermina
   }
 
   // Abaixou a cabeça = acertou; levantou = passou
+  useTempoNaTv(contagem === 0 ? restante : null); // 📺 só o tempo: a palavra nunca vai para a TV
   const angulo = useSensorTesta(contagem === 0 && !pausado && !naTv, (gesto) => responder(gesto === 'acertou' ? 'acertou' : 'pulou'));
 
   // Teclado e controle: ← pular · → acertou (↓ e ↑ chegam nos outros botões)

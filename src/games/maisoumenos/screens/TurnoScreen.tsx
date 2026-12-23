@@ -5,6 +5,7 @@ import Confete from '../../../components/Confete';
 import { tocar, vibrar } from '../../../lib/sons';
 import { chaveDupla, formatar, MAX_SEQUENCIA, respostaCerta, sortearDupla, tipoPorId } from '../logic';
 import type { Dupla, Item, ResultadoPessoa } from '../types';
+import { usePainel, useTempoNaTv } from '../../../lib/usePainel';
 
 type Props = {
   pessoa: string;
@@ -86,6 +87,19 @@ export default function TurnoScreen({ pessoa, vez, totalVezes, tipos, tempo, pau
     setDupla(sortearDupla(tipos, vistasAqui.current));
     setEscolha(null);
   }
+
+  const tipoTv = tipoPorId(dupla.tipo);
+  useTempoNaTv(jogando && tempo > 0 && !respondido ? restante : null);
+  usePainel(jogando ? {
+    etapa: `${pessoa} · 🔥 ${sequencia}`,
+    titulo: `${tipoTv.icone} ${tipoTv.pergunta}`,
+    itens: [dupla.a, dupla.b].map((item) => ({
+      rotulo: item.emoji, texto: item.nome,
+      // Os números só vão para a TV depois da resposta
+      ...(respondido ? { detalhe: formatar(item, tipoTv), marca: item.nome === certa.nome ? 'certa' as const : 'errada' as const } : {}),
+    })),
+    texto: !respondido ? undefined : perfeito ? '🌟 Sequência perfeita!' : acertou ? '✅ Acertou!' : escolha === 'tempo' ? '⏰ Acabou o tempo!' : '❌ Errou!',
+  } : null);
 
   if (!jogando) {
     return (

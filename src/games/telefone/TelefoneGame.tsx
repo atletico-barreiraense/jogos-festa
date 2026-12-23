@@ -9,6 +9,7 @@ import { useVoltar } from '../../lib/voltar';
 import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { useEntradaNaTv, usePainel } from '../../lib/usePainel';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
@@ -37,6 +38,7 @@ export default function TelefoneGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (fase.nome === 'fim') setFase({ nome: 'config' });
@@ -77,6 +79,9 @@ export default function TelefoneGame({ jogadores, aoSair }: PropsDoJogo) {
     setUsadas([...usadas, frase].slice(-60));
     return frase;
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePainel(fase.nome === 'fim' ? { emojis: '🎬', titulo: 'Fim! Qual foi a corrente mais engraçada?', festa: true } : null);
 
   const janelas = (
     <>

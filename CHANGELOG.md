@@ -9,6 +9,15 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.14.0 — 23/12/2026 (Celular + TV juntos)
+- 📺 **Os segredos no celular, o placar na TV:** com o celular ligado numa TV ou monitor (por cabo ou sem fio), o app
+  Android abre nela um painel com a vez de cada um, o cronômetro, o placar e os resultados. Papéis, palavras e votos
+  só vão para a TV depois de aparecerem no celular.
+  - Funciona com as 16 brincadeiras, inclusive as que têm segredo (Impostor, Cidade dorme…).
+  - No DeX, o jogo precisa estar aberto na tela do celular.
+  - Dá para desligar em ⚙️ Ajustes → "Painel na TV", ou tocando no aviso "📺" da tela inicial.
+- 🧪 Testes novos conferem que nenhum segredo aparece na TV antes da hora.
+
 ## 1.13.0 — 23/12/2026 (Telas grandes: Samsung DeX, monitor, tablet e TV)
 - 📺 **Usa a tela toda:** mais brincadeiras por linha, configurações e Ajustes em duas colunas, letras, avatares e
   botões maiores. No celular (em pé ou deitado), nada muda.

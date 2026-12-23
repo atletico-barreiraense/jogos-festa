@@ -30,6 +30,12 @@ export function ranking(jogadores: string[], titulos: Titulos): string[] {
   return [...jogadores].sort((a, b) => (titulos[b]?.length ?? 0) - (titulos[a]?.length ?? 0));
 }
 
+/** Quem levou mais títulos (empate: todos; sem títulos: ninguém). */
+export function campeoes(jogadores: string[], titulos: Titulos): string[] {
+  const maior = Math.max(0, ...jogadores.map((j) => titulos[j]?.length ?? 0));
+  return maior === 0 ? [] : ranking(jogadores, titulos).filter((j) => (titulos[j]?.length ?? 0) === maior);
+}
+
 /** Conta os votos do modo secreto e devolve quem teve mais (empate: todos). */
 export function maisVotadosSecreto(votos: Record<string, string>): { ganhadores: string[]; contagem: Record<string, number> } {
   const contagem: Record<string, number> = {};

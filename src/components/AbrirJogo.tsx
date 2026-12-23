@@ -14,6 +14,7 @@ import { quandoComecou } from '../lib/festa';
 import { useVoltar } from '../lib/voltar';
 import { vibrar } from '../lib/sons';
 import { useTelona } from '../lib/telona';
+import { contarParaTv, limparTv } from '../lib/painel';
 import AvisoTela from './AvisoTela';
 import Topo from './Topo';
 import Botao from './Botao';
@@ -65,6 +66,12 @@ type Props = {
 export default function AbrirJogo({ jogo, jogadores, aoSair, aoFaltarGente }: Props) {
   const [pergunta, setPergunta] = useState(() => partidaGuardada(jogo.id));
   const [salva, setSalva] = useState<PartidaGuardada | null>(null);
+
+  // 📺 A TV fica sabendo qual brincadeira está aberta
+  useEffect(() => {
+    contarParaTv({ jogo: { nome: jogo.nome, icone: jogo.icone, cor: jogo.cor } });
+    return limparTv;
+  }, [jogo.id]); // eslint-disable-line
 
   // Continuando uma partida, joga quem já estava nela. Ao voltar para a configuração, vale o grupo de agora.
   const elenco = salva ? salva.jogadores : jogadores;

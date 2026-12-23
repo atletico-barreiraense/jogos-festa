@@ -4,6 +4,7 @@ import Avatar from '../../../components/Avatar';
 import Timer from '../../../components/Timer';
 import { tocar, vibrar } from '../../../lib/sons';
 import type { Carta, Tipo } from '../types';
+import { usePainel } from '../../../lib/usePainel';
 
 type Props = {
   rodada: number;
@@ -52,6 +53,14 @@ export default function TurnoScreen({ rodada, totalRodadas, jogadores, escolhido
     setEtapa('carta');
     tocar('revelar');
   }
+
+  const rodadaTv = `Rodada ${rodada} de ${totalRodadas}`;
+  usePainel(
+    etapa === 'girar' ? { etapa: rodadaTv, emojis: '🍾', titulo: 'Quem a garrafa vai escolher?' }
+      : etapa === 'girando' ? { etapa: rodadaTv, emojis: '🍾', titulo: 'Girando…' }
+        : etapa === 'escolher' ? { etapa: rodadaTv, pessoas: [escolhido], titulo: 'Verdade ou desafio?', texto: obrigadoDesafio ? '🎯 Já foram 2 verdades seguidas: agora é desafio!' : undefined }
+          : carta && { etapa: rodadaTv, chamada: `${carta.tipo === 'verdade' ? '🗣️ Verdade' : '🎯 Desafio'} para ${escolhido}`, titulo: carta.texto },
+  );
 
   // ---------- A garrafa ----------
   if (etapa === 'girar' || etapa === 'girando') {

@@ -108,6 +108,17 @@ O app percebe a tela grande sozinho (a partir de 700 × 480 pontos: `src/lib/tel
 - No Android, `MainActivity.java` deixa a tela livre para deitar só em tablet, DeX ou outra tela.
 - O site instalado pelo navegador (PWA) continua travado em pé: no DeX, use o app Android ou abra o site no navegador.
 
+### Celular + TV juntos (painel na TV)
+
+O jogo fica no celular e a TV mostra só o que é de todos. No Android, abre sozinho quando há uma TV ligada.
+
+- **O que cada tela conta para a TV:** `usePainel`, `usePlacarNaTv` e `useTempoNaTv` (`src/lib/usePainel.ts`).
+  Regra de ouro: só mande o que a turma inteira já pode ver. Nada vai para a TV sozinho.
+- **O desenho do painel:** `src/tv/TvPainel.tsx` e `tv.css`. É o mesmo app aberto com `?tv` no endereço.
+- **Para testar no computador:** abra o app numa aba e o mesmo endereço com `?tv` no fim em outra janela.
+- **Lado Android:** `SegundaTelaPlugin.java` acha a TV e abre o painel (`PainelPresentation`; se a tela recusar,
+  `PainelActivity`).
+
 ## 🛍️ Play Store
 
 - **Pacote da loja (`.aab`):** gerado pelo GitHub a cada envio, assinado com a chave de envio

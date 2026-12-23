@@ -9,10 +9,12 @@ import { useVoltar } from '../../lib/voltar';
 import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { placarDePessoas } from '../../lib/painel';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
-import { CONFIG_PADRAO_VERDADE, girarGarrafa, MAX_VERDADES_SEGUIDAS, registrar, sortearCarta } from './logic';
+import { CONFIG_PADRAO_VERDADE, girarGarrafa, MAX_VERDADES_SEGUIDAS, registrar, sortearCarta, lideres } from './logic';
 import type { ConfigVerdade, PlacarVerdade, Tipo } from './types';
 import RegrasVerdade from './Regras';
 import ConfigScreen from './screens/ConfigScreen';
@@ -37,6 +39,7 @@ export default function VerdadeGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (emPartida) setJanela('pausa');
@@ -69,6 +72,11 @@ export default function VerdadeGame({ jogadores, aoSair }: PropsDoJogo) {
     setRodada(rodada + 1);
     setEscolhido(girarGarrafa(jogadores, escolhido));
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  const pontosVd = Object.fromEntries(jogadores.map((j) => [j, placar[j]?.pontos ?? 0]));
+  usePlacarNaTv(emPartida ? placarDePessoas(jogadores, pontosVd) : null);
+  usePainel(fase.nome === 'fim' ? { chamada: '🏆 Quem mais cumpriu', pessoas: lideres(placar, 'pontos'), festa: true } : null);
 
   const janelas = (
     <>

@@ -28,8 +28,9 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        // Nosso plugin precisa ser registrado antes de o app começar
+        // Nossos plugins precisam ser registrados antes de o app começar
         registerPlugin(TatilPlugin.class);
+        registerPlugin(SegundaTelaPlugin.class); // painel na TV
         super.onCreate(savedInstanceState);
 
         ajustarOrientacao(getResources().getConfiguration());

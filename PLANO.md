@@ -55,6 +55,7 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   **Continuar a festa de onde parou** ✅ (v1.11.0).
   **Continuar as partidas longas e "fora hoje"** ✅ (v1.12.0).
   **Telas grandes: DeX, monitor, tablet e TV** ✅ (v1.13.0).
+  **Celular + TV juntos (painel na TV)** ✅ (v1.14.0): falta conferir num DeX e numa TV de verdade.
   Próximo: melhorar o resto, de preferência com o que a turma contar depois de jogar.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 

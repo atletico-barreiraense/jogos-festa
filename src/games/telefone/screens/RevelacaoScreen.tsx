@@ -4,6 +4,7 @@ import Avatar from '../../../components/Avatar';
 import Confete from '../../../components/Confete';
 import { tocar, vibrar } from '../../../lib/sons';
 import type { Corrente } from '../types';
+import { usePainel } from '../../../lib/usePainel';
 
 type Props = {
   corrente: Corrente;
@@ -25,6 +26,15 @@ export default function RevelacaoScreen({ corrente, rodada, totalRodadas, aoCont
     // Leva a tela até o passo novo
     fim.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [mostrando]); // eslint-disable-line
+
+  const passo = passos[mostrando - 1];
+  usePainel({
+    etapa: `🎬 ${totalRodadas > 1 ? `Corrente ${rodada + 1} · ` : ''}${mostrando} de ${passos.length}`,
+    chamada: `${passo.autor} ${passo.tipo === 'desenho' ? 'desenhou' : mostrando === 1 ? 'escreveu' : 'achou que era'}`,
+    ...(passo.tipo === 'desenho' ? { imagem: passo.conteudo } : { titulo: `“${passo.conteudo}”` }),
+    texto: acabou && passos.length > 1 ? `Começou como “${passos[0].conteudo}” 😂` : undefined,
+    festa: acabou,
+  });
 
   return (
     <div className="tela">

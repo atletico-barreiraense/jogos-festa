@@ -10,6 +10,9 @@ import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { situacaoDaFase } from '../../lib/partida';
 import { embaralhar } from '../../lib/sorteio';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { painelDosTimes, placarDePessoas, placarDeTimes, SELO_TV } from '../../lib/painel';
+import { plural } from '../../lib/texto';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import { pedirPermissaoMovimento } from '../../lib/queda';
 import { CATEGORIAS } from '../../data/palavras';
 import { CATEGORIA_NATAL } from '../../data/natal';
@@ -80,6 +83,7 @@ export default function QuemSouGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (emPartida) setJanela('pausa');
@@ -147,6 +151,15 @@ export default function QuemSouGame({ jogadores, aoSair }: PropsDoJogo) {
     setVez(vez + 1);
     setFase({ nome: 'vez' });
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePlacarNaTv(!emPartida ? null : timesDaPartida ? placarDeTimes(timesDaPartida, pontosDosTimes(timesDaPartida, totais)) : placarDePessoas(jogadores, totais));
+  usePainel(
+    fase.nome === 'jogando' ? { etapa: `Rodada ${rodada} de ${config.rodadas}`, time: timeDaVez, chamada: '🙈 Quem adivinha', pessoas: [jogador], texto: timeDaVez ? `Só o time ${timeDaVez.nome} dá dicas!` : 'Deem dicas da palavra que está na testa!' }
+      : fase.nome === 'resumo' ? { chamada: `${jogador} fez ${plural(contarAcertos(fase.jogadas), 'acerto', 'acertos')}`, itens: fase.jogadas.map((j) => ({ rotulo: SELO_TV[j.resultado], texto: j.carta.palavra })) }
+        : fase.nome === 'fim' ? { chamada: fase.vencedores.length ? '🏆 Venceu a partida' : 'Ninguém pontuou desta vez', pessoas: fase.vencedores, festa: fase.vencedores.length > 0 }
+          : fase.nome === 'fim-times' && timesDaPartida ? painelDosTimes(timesDaPartida, fase.vencedores) : null,
+  );
 
   const janelas = (
     <>

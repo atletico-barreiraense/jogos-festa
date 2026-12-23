@@ -3,7 +3,7 @@ import Botao from '../../../components/Botao';
 import Avatar from '../../../components/Avatar';
 import Confete from '../../../components/Confete';
 import { tocar, vibrar } from '../../../lib/sons';
-import { ranking } from '../logic';
+import { campeoes as quemTemMais, ranking } from '../logic';
 import type { Titulos } from '../types';
 
 type Props = {
@@ -23,7 +23,7 @@ export default function FimScreen({ jogadores, titulos, aoJogarDeNovo, aoSair }:
 
   const ordem = ranking(jogadores, titulos);
   const maior = titulos[ordem[0]]?.length ?? 0;
-  const campeoes = ordem.filter((j) => (titulos[j]?.length ?? 0) === maior && maior > 0);
+  const campeoes = quemTemMais(jogadores, titulos);
 
   return (
     <div className="tela">

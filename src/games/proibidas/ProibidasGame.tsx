@@ -10,6 +10,8 @@ import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { situacaoDaFase } from '../../lib/partida';
 import { embaralhar } from '../../lib/sorteio';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { painelDosTimes, placarDePessoas, placarDeTimes, SELO_TV } from '../../lib/painel';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import { ajustarTimes, maxTimes, pontosDosTimes, type Time } from '../../lib/times';
 import { PROIBIDAS_NATAL } from '../../data/natal';
 import { misturarBaralhos } from '../../lib/natal';
@@ -80,6 +82,7 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (emPartida) setJanela('pausa');
@@ -145,6 +148,15 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
     setVez(vez + 1);
     setFase({ nome: 'vez' });
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePlacarNaTv(!emPartida ? null : timesDaPartida ? placarDeTimes(timesDaPartida, pontosDosTimes(timesDaPartida, totais)) : placarDePessoas(jogadores, totais));
+  usePainel(
+    fase.nome === 'explicando' ? { etapa: `Rodada ${rodada} de ${totalRodadas}`, time, chamada: config.jeito === 'testa' ? '🙈 Quem adivinha' : '🗣️ Quem explica', pessoas: [ator], texto: fiscal ? `De olho nas proibidas: ${fiscal}` : 'Não vale falar as palavras proibidas! 🚫' }
+      : fase.nome === 'resumo' ? { chamada: `A vez de ${ator}`, itens: fase.jogadas.map((j) => ({ rotulo: SELO_TV[j.resultado], texto: j.carta.palavra })) }
+        : fase.nome === 'fim' ? { chamada: fase.vencedores.length ? '🏆 Venceu a partida' : 'Ninguém pontuou desta vez', pessoas: fase.vencedores, festa: fase.vencedores.length > 0 }
+          : fase.nome === 'fim-times' && timesDaPartida ? painelDosTimes(timesDaPartida, fase.vencedores) : null,
+  );
 
   const janelas = (
     <>

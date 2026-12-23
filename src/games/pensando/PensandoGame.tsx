@@ -9,6 +9,8 @@ import { useVoltar } from '../../lib/voltar';
 import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { placarDePessoas } from '../../lib/painel';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import { useAjustes } from '../../lib/ajustes';
 import { vezDoNatal } from '../../lib/natal';
 import { TEMAS_NATAL } from '../../data/natal';
@@ -50,6 +52,7 @@ export default function PensandoGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (fase.nome === 'fim') setFase({ nome: 'config' });
@@ -96,6 +99,14 @@ export default function PensandoGame({ jogadores, aoSair }: PropsDoJogo) {
     setPlacar(registrarVitoria(placar, finais));
     setFase({ nome: 'fim', vencedores: finais });
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePlacarNaTv(emPartida ? placarDePessoas(jogadores, Object.fromEntries(jogadores.map((j) => [j, fichas[j]?.pontos ?? 0]))) : null);
+  usePainel(
+    fase.nome === 'tema' ? { etapa: `Rodada ${numero + 1} de ${config.rodadas}`, chamada: '💭 Pensem igual à maioria!', titulo: fase.tema }
+      : fase.nome === 'escrever' ? { etapa: `Rodada ${numero + 1} de ${config.rodadas}`, titulo: fase.tema, texto: `✍️ Agora escreve: ${ordem[fase.respostas.length]} (${fase.respostas.length + 1} de ${ordem.length})` }
+        : fase.nome === 'fim' ? { chamada: '🏆 Venceu a partida', pessoas: fase.vencedores, festa: true } : null,
+  );
 
   const janelas = (
     <>

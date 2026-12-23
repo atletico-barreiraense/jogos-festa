@@ -6,6 +6,7 @@ import Confete from '../../../components/Confete';
 import { tocar, vibrar } from '../../../lib/sons';
 import { APIMENTADAS, maisVotadosSecreto } from '../logic';
 import type { ModoProvavel } from '../types';
+import { usePainel } from '../../../lib/usePainel';
 
 type Props = {
   pergunta: string;
@@ -57,6 +58,18 @@ export default function PerguntaScreen({ pergunta, numero, total, jogadores, mod
       tocar('vitoria'); vibrar('vitoria');
     }
   }, [etapa]);
+
+  const frase = { etapa: `Pergunta ${numero} de ${total}`, chamada: 'Quem é mais provável de…', titulo: `${pergunta}?` };
+  usePainel(
+    etapa.nome === 'contagem' ? { ...frase, letra: String(etapa.n) }
+      : etapa.nome === 'agora' ? { emojis: '🫵', titulo: 'AGORA! Todo mundo aponta!' }
+        : etapa.nome === 'votando' ? { ...frase, texto: `🤫 Voto ${etapa.indice + 1} de ${jogadores.length}: ${jogadores[etapa.indice]}` }
+          : etapa.nome === 'suspense' ? { ...frase, texto: '🥁 ???' }
+            : etapa.nome === 'resultado' ? (etapa.ganhadores.length
+              ? { chamada: `👑 ${pergunta}?`, pessoas: etapa.ganhadores, texto: etapa.contagem && Object.entries(etapa.contagem).sort((a, b) => b[1] - a[1]).map(([n, v]) => `${n} ${v}`).join(' · '), festa: true }
+              : { chamada: `${pergunta}?`, titulo: '🤷 Ninguém levou essa!' })
+              : frase,
+  );
 
   const cartaoPergunta = (
     <div className="papel aparecer" style={{ width: '100%', padding: '28px 18px' }}>

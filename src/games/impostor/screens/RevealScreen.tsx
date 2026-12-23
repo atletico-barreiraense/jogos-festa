@@ -4,6 +4,7 @@ import Avatar, { NomeComAvatar } from '../../../components/Avatar';
 import { useAjustes } from '../../../lib/ajustes';
 import { tocar, vibrar } from '../../../lib/sons';
 import { embaralhar } from '../../../lib/sorteio';
+import { usePainel } from '../../../lib/usePainel';
 import type { Config, Partida, Rodadas } from '../types';
 
 /** O que fazer com a palavra, de acordo com o tipo de rodada (igual para todos os papéis). */
@@ -43,6 +44,9 @@ export default function RevealScreen({ partida, dica, rodadas, cumplices, numImp
   }, [partida, cumplices, numImpostores]);
   const jogador = partida.jogadores[indice];
   const ehUltimo = indice === partida.jogadores.length - 1;
+
+  // 📺 Só de quem é a vez de ver: a carta fica no celular
+  usePainel({ etapa: `Papel ${indice + 1} de ${partida.jogadores.length}`, chamada: '📱 Vendo o papel em segredo', pessoas: [jogador] });
 
   function proximo() {
     if (ehUltimo) aoTerminar();

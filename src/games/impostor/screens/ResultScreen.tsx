@@ -5,8 +5,10 @@ import { tocar, vibrar } from '../../../lib/sons';
 import { contarVotos, desfechoDe, NINGUEM, temUltimaChance, usaEliminacao } from '../logic';
 import Avatar from '../../../components/Avatar';
 import type { Decisao, Desfecho, Partida, Placar, Resultado } from '../types';
+import type { Painel } from '../../../lib/painel';
 import PlacarLista from './PlacarLista';
 import { AvatarCandidato, nomeCandidato } from './Candidato';
+import { usePainel } from '../../../lib/usePainel';
 
 type Props = {
   partida: Partida;
@@ -56,6 +58,8 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
     }, TEMPO_SUSPENSE);
     return () => clearTimeout(id);
   }, [etapa]); // eslint-disable-line
+
+  usePainel(painelDoResultado(partida, resultado, etapa, decisao));
 
   if (etapa === 'votos') return <TelaVotos votos={votos} acusado={acusado} aoRevelar={revelar} />;
 
@@ -109,6 +113,37 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
   }
 
   return <TelaFinal {...{ partida, acusado, decisao, placar, aoJogarDeNovo, aoSair, aoVerPlacar }} />;
+}
+
+/** 📺 A TV acompanha as mesmas etapas do celular: nada aparece nela antes da hora. */
+export function painelDoResultado(partida: Partida, { acusado, votos }: Resultado, etapa: Etapa, decisao: Decisao | null): Painel | null {
+  const pessoa = acusado !== null && acusado !== NINGUEM ? [acusado] : [];
+  if (etapa === 'votos') {
+    return {
+      chamada: '🗳️ Os votos',
+      itens: Object.entries(contarVotos(votos)).sort((a, b) => b[1] - a[1]).map(([n, q]) => ({ texto: nomeCandidato(n), detalhe: `✋ ${q}` })),
+      texto: acusado === null ? 'Empatou de novo! Ninguém foi acusado.' : acusado === NINGUEM ? 'O grupo acha que não tem impostor!' : `O grupo acusou ${acusado}!`,
+    };
+  }
+  if (etapa === 'suspense') return { chamada: acusado === NINGUEM ? 'Será que não tinha impostor…' : `${acusado} é…`, pessoas: pessoa, titulo: '🥁 ???' };
+  if (decisao === null) {
+    if (acusado === null || !partida.impostores.includes(acusado)) return null;
+    return {
+      chamada: '🎯 Pegaram o impostor!', pessoas: pessoa,
+      texto: etapa === 'testemunha' ? '🔍 Última cartada: quem era a testemunha?' : partida.modo === 'parecida' ? 'Última chance: qual era a palavra do grupo?' : 'Última chance: qual é a palavra secreta?',
+    };
+  }
+  const [emoji, titulo] = tituloDoFinal(decisao.desfecho, partida, acusado);
+  return {
+    emojis: emoji, titulo,
+    itens: [
+      { texto: partida.modo === 'pergunta' ? 'A pergunta' : 'A palavra', detalhe: partida.palavra.palavra },
+      { texto: partida.impostores.length > 1 ? 'Impostores' : 'Impostor', detalhe: partida.impostores.join(', ') || 'ninguém!' },
+      ...(partida.palhaco ? [{ texto: '🤡 Palhaço', detalhe: partida.palhaco }] : []),
+      ...(partida.testemunha ? [{ texto: '🔍 Testemunha', detalhe: partida.testemunha }] : []),
+    ],
+    festa: decisao.desfecho === 'grupo' || decisao.desfecho === 'semImpostor' || decisao.desfecho === 'palhaco',
+  };
 }
 
 // ---------- Última cartada: o impostor pego aponta a testemunha ----------

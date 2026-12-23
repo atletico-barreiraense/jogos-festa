@@ -4,6 +4,7 @@ import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
 import { NINGUEM_SAI, PAPEIS } from '../logic';
 import type { Partida } from '../types';
+import { usePainel } from '../../../lib/usePainel';
 
 type Props = {
   partida: Partida;                  // antes de tirar o eliminado
@@ -33,6 +34,12 @@ export default function ResultadoVotoScreen({ partida, eliminado, contagem, secr
     }, TEMPO_SUSPENSE);
     return () => clearTimeout(id);
   }, []); // eslint-disable-line
+
+  usePainel(
+    !revelado ? { emojis: '🥁', titulo: 'A cidade decidiu…' }
+      : eliminado ? { chamada: '🗳️ Saiu da cidade', pessoas: [eliminado], texto: revelarPapel ? `${PAPEIS[partida.papeis[eliminado]].icone} Era ${PAPEIS[partida.papeis[eliminado]].nome}` : 'O papel só será revelado no fim… 🤫' }
+        : { emojis: '⚖️', titulo: 'Ninguém saiu hoje' },
+  );
 
   if (!revelado) {
     return (

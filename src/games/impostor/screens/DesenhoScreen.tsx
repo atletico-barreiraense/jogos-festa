@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Botao from '../../../components/Botao';
 import Avatar from '../../../components/Avatar';
 import QuadroDesenho, { imagemDosTracos, type QuadroDesenhoRef, type Traco } from '../../../components/QuadroDesenho';
 import { tocar, vibrar } from '../../../lib/sons';
 import { corNoDesenho, VOLTAS_DESENHO } from '../logic';
+import { usePainel } from '../../../lib/usePainel';
 
 type Props = {
   ordem: string[];         // quem desenha, na ordem da roda
@@ -22,11 +23,19 @@ export default function DesenhoScreen({ ordem, aoVotar }: Props) {
 
   useEffect(() => { vibrar(acabou ? 'alerta' : 'passar'); }, [vez, acabou]);
 
+  const imagem = useMemo(() => (acabou ? imagemDosTracos(tracos) : ''), [acabou, tracos]);
+  usePainel(acabou
+    ? { chamada: '🎨 O desenho da turma', imagem, texto: 'Quem fez um traço estranho? 🤔' }
+    : {
+      etapa: `🎨 Volta ${Math.floor(vez / ordem.length) + 1} de ${voltas}`, chamada: 'Desenha agora', pessoas: [ordem[vez % ordem.length]],
+      texto: 'Um traço só, sem letras!',
+    });
+
   if (acabou) {
     return (
       <div className="tela" key="fim">
         <h2 style={{ textAlign: 'center' }}>🎨 O desenho da turma</h2>
-        <img className="desenho-img aparecer" src={imagemDosTracos(tracos)} alt="Desenho feito por todos" />
+        <img className="desenho-img aparecer" src={imagem} alt="Desenho feito por todos" />
         <div className="legenda-desenho">
           {ordem.map((n) => (
             <span key={n} className="legenda-item">

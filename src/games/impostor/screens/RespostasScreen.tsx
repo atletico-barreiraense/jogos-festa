@@ -4,6 +4,7 @@ import Botao from '../../../components/Botao';
 import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
 import type { Partida } from '../types';
+import { usePainel } from '../../../lib/usePainel';
 
 export const MAX_LETRAS_RESPOSTA = 40;
 
@@ -18,6 +19,12 @@ type Props = {
 // 💬 Pergunta diferente: cada um responde escondido; depois aparecem a pergunta do grupo e todas as respostas.
 export default function RespostasScreen({ partida, vivos, respostas, aoResponder, aoVotar }: Props) {
   const [escritas, setEscritas] = useState<Record<string, string>>({});
+
+  usePainel(respostas && {
+    chamada: 'A pergunta era', titulo: partida.palavra.palavra,
+    itens: partida.ordemFala.filter((n) => vivos.includes(n)).map((n) => ({ texto: n, detalhe: respostas[n] })),
+    texto: 'Alguém respondeu outra pergunta! Quem destoou? 🤔',
+  });
 
   if (!respostas) {
     const ordem = partida.ordemFala;

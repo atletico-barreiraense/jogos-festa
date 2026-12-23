@@ -9,14 +9,14 @@ import { useVoltar } from '../../lib/voltar';
 import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import { tocar } from '../../lib/sons';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
 import {
   apurarVotos, CONFIG_PADRAO_CIDADE, eliminarNaVotacao, novaPartida as sortearPartida,
-  registrarPartida, resolverNoite, vencedor,
-} from './logic';
+  registrarPartida, resolverNoite, vencedor, PAPEIS } from './logic';
 import type { AcoesNoite, ConfigCidade, Partida, PlacarCidade, ResultadoNoite, Vencedor } from './types';
 import RegrasCidade from './Regras';
 import ConfigScreen from './screens/ConfigScreen';
@@ -47,6 +47,7 @@ export default function CidadeGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (emPartida && fase.nome !== 'fim') setJanela('pausa');
@@ -94,6 +95,19 @@ export default function CidadeGame({ jogadores, aoSair }: PropsDoJogo) {
     if (quem) terminar(depois, quem);
     else setFase({ nome: 'noite' });
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePlacarNaTv(emPartida && partida ? partida.jogadores.map((nome) => {
+    const saida = partida.saidas.find((s) => s.nome === nome);
+    return { nome, pontos: saida ? (config.revelarPapel || fase.nome === 'fim' ? PAPEIS[saida.papel].icone : '💤') : '', fora: !!saida };
+  }) : null);
+  usePainel(
+    fase.nome === 'votacao' && config.votacao === 'aberta' ? { emojis: '🗳️', titulo: 'Quem sai da cidade?', texto: 'Contem até 3 e apontem todos juntos!' }
+      : fase.nome === 'fim' && partida ? {
+        emojis: fase.vencedor === 'cidade' ? '🏘️' : '🐺', titulo: fase.vencedor === 'cidade' ? 'A cidade venceu!' : 'Os lobisomens venceram!', festa: true,
+        itens: partida.jogadores.map((n) => ({ rotulo: PAPEIS[partida.papeis[n]].icone, texto: n, detalhe: PAPEIS[partida.papeis[n]].nome })),
+      } : null,
+  );
 
   const janelas = (
     <>

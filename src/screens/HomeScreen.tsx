@@ -5,6 +5,7 @@ import { partidaGuardada } from '../components/AbrirJogo';
 import FestaPendente from '../components/FestaPendente';
 import type { Festa } from '../lib/festa';
 import { ConviteNatal } from '../components/EscolhaNatal';
+import FaixaTv from '../components/FaixaTv';
 import BotaoInstalar from '../components/BotaoInstalar';
 import { atualizacaoEhDownload, atualizarAgora, useVersaoNova } from '../lib/atualizacao';
 import { JOGOS } from '../games/registry';
@@ -54,6 +55,8 @@ export default function HomeScreen({ totalJogadores, totalFora, aoEscolherJogo, 
           </span> ➜
         </button>
       )}
+
+      <FaixaTv />
 
       <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
         <img className="logo-app" src={`${import.meta.env.BASE_URL}icons/logo-vidro.svg`} alt="" width={58} height={58} />

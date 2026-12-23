@@ -4,6 +4,7 @@ import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
 import { pontuarRodada } from '../logic';
 import type { Ficha, Rodada } from '../types';
+import { usePainel } from '../../../lib/usePainel';
 
 type Props = {
   rodada: Rodada;
@@ -30,6 +31,14 @@ export default function RevelacaoScreen({ rodada, numero, totalRodadas, fichas, 
     vibrar(acertou ? 'pegou' : 'errou');
     fim.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [mostrando]); // eslint-disable-line
+
+  usePainel({
+    etapa: `Rodada ${numero + 1} de ${totalRodadas}`, chamada: rodada.pergunta.texto,
+    itens: rodada.respostas.map((r, i) => (i < mostrando
+      ? { rotulo: rodada.palpites[i] === r.autor ? '✅' : '❌', texto: `“${r.texto}”`, detalhe: r.autor, marca: rodada.palpites[i] === r.autor ? 'certa' as const : 'errada' as const }
+      : { rotulo: '❔', texto: `“${r.texto}”` })),
+    texto: acabou ? `🕵️ ${rodada.detetive} acertou ${acertos} de ${total}` : '🔍 Quem disse?',
+  });
 
   return (
     <div className="tela">

@@ -4,6 +4,7 @@ import { tocar, vibrar } from '../../../lib/sons';
 import type { Time } from '../../../lib/times';
 import Medidor from '../Medidor';
 import type { Escala } from '../types';
+import { usePainel, useTempoNaTv } from '../../../lib/usePainel';
 
 type Props = {
   pessoa: string;
@@ -19,6 +20,9 @@ export default function PalpiteScreen({ pessoa, time, escala, tempo, pausado, ao
   const [ponteiro, setPonteiro] = useState(50);
   const [restante, setRestante] = useState(tempo);
   const [mexeu, setMexeu] = useState(false);
+
+  usePainel({ time, chamada: `Onde fica a dica de ${pessoa}?`, medidor: { ...escala, ponteiro } });
+  useTempoNaTv(tempo ? restante : null);
 
   function confirmar() {
     tocar('voto');

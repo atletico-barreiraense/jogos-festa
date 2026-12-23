@@ -5,6 +5,7 @@ import { tocar, vibrar } from '../../../lib/sons';
 import { categoria as dadosCategoria, NIVEIS, TODAS_CATEGORIAS } from '../logic';
 import Trilha from '../Trilha';
 import type { Nivel, Participante } from '../types';
+import { usePainel } from '../../../lib/usePainel';
 
 type Props = {
   participantes: Participante[];
@@ -49,6 +50,9 @@ export default function VezScreen({ participantes, posicoes, trilha, atual, quem
   }
 
   const cat = dadosCategoria(sorteada);
+  usePainel(parou
+    ? { time: p, chamada: 'Categoria', emojis: cat.icone, titulo: cat.nome, texto: 'Fácil, média ou difícil?' }
+    : { time: p, emojis: '🎡', titulo: girando ? 'Girando a roleta…' : 'Hora de girar a roleta!', texto: p.individual ? undefined : `${quemLe} lê a pergunta em voz alta` });
   return (
     <div className="tela">
       <Trilha participantes={participantes} posicoes={posicoes} trilha={trilha} destaque={atual} />

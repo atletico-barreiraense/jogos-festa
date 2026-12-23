@@ -10,6 +10,8 @@ import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { situacaoDaFase } from '../../lib/partida';
 import { embaralhar } from '../../lib/sorteio';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { painelDosTimes, placarDeTimes } from '../../lib/painel';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import { montarBaralho, type Carta } from '../../lib/baralho';
 import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
 import { CATEGORIAS } from '../../data/palavras';
@@ -73,6 +75,7 @@ export default function MimicaGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (emPartida) setJanela('pausa');
@@ -128,6 +131,15 @@ export default function MimicaGame({ jogadores, aoSair }: PropsDoJogo) {
     setVez(vez + 1);
     setFase({ nome: 'vez' });
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  const timeDaVez = timesDaPartida[indiceTime];
+  usePlacarNaTv(emPartida ? placarDeTimes(timesDaPartida, pontos) : null);
+  usePainel(
+    fase.nome === 'atuando' ? { etapa: `Rodada ${rodada} de ${config.rodadas}`, time: timeDaVez, chamada: '🎭 Fazendo mímica', pessoas: [ator], texto: `Só o time ${timeDaVez.nome} adivinha!` }
+      : fase.nome === 'resumo' ? { time: timeDaVez, chamada: `${ator} fez a mímica`, itens: fase.jogadas.map((j) => ({ rotulo: j.acertou ? '✅' : j.tempo ? '⏰' : '⏭️', texto: j.carta.palavra })) }
+        : fase.nome === 'fim' ? painelDosTimes(timesDaPartida, fase.vencedores) : null,
+  );
 
   const janelas = (
     <>

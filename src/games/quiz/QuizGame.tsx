@@ -9,6 +9,8 @@ import { useVoltar } from '../../lib/voltar';
 import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { placarDeTimes } from '../../lib/painel';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
 import { useTodosJogadores } from '../../components/Avatar';
 import { useAjustes } from '../../lib/ajustes';
@@ -58,6 +60,7 @@ export default function QuizGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (fase.nome === 'fim') setFase({ nome: 'config' });
@@ -97,6 +100,10 @@ export default function QuizGame({ jogadores, aoSair }: PropsDoJogo) {
     setVez(vez + 1);
     setFase({ nome: 'vez', categoria: sortearCategoria(roleta) });
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePlacarNaTv(emPartida && participantes.length ? placarDeTimes(participantes, posicoes, config.trilha) : null);
+  usePainel(fase.nome === 'fim' && participantes[fase.vencedor] ? { chamada: '🏆 Chegou primeiro', emojis: participantes[fase.vencedor].emoji, titulo: participantes[fase.vencedor].nome, festa: true } : null);
 
   const janelas = (
     <>

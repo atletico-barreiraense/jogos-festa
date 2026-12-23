@@ -13,6 +13,7 @@ import { COMMIT, DATA_BUILD, VERSAO } from '../lib/atualizacao';
 const URL_PRIVACIDADE = 'https://atletico-barreiraense.github.io/jogos-festa/privacidade.html';
 const URL_CONTATO = 'https://github.com/atletico-barreiraense/jogos-festa/issues';
 import { ehAppNativo } from '../lib/nativo';
+import { ligarPainelNaTv, useSegundaTela } from '../lib/segundaTela';
 
 // Ajustes gerais: som, vibração e jeito de revelar o papel secreto.
 const TAMANHOS: { valor: TamanhoTexto; nome: string; amostra: number }[] = [
@@ -23,6 +24,7 @@ const TAMANHOS: { valor: TamanhoTexto; nome: string; amostra: number }[] = [
 
 export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
   const { ajustes, mudarAjustes } = useAjustes();
+  const tv = useSegundaTela();
   const [diagnostico, setDiagnostico] = useState<ReturnType<typeof diagnosticarVibracao> | null>(null);
 
   return (
@@ -64,6 +66,16 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
           if (dicasPrimeiraVez) salvar('menu:tutoriais', []);
         }}
       />
+
+      {ehAppNativo && (
+        <Interruptor
+          icone="📺"
+          titulo="Painel na TV"
+          descricao="Com o celular ligado numa TV (cabo, Smart View ou DeX), ela mostra o placar, o tempo e de quem é a vez. Os segredos ficam no celular. No DeX, abra o jogo na tela do celular."
+          ligado={tv.ligado}
+          aoMudar={ligarPainelNaTv}
+        />
+      )}
 
       <section className="cartao">
         <span className="rotulo">🔠 Tamanho do texto</span>

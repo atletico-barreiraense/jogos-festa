@@ -4,6 +4,7 @@ import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
 import { LETRAS_COMUNS } from '../logic';
 import type { Categoria } from '../types';
+import { usePainel, useTempoNaTv } from '../../../lib/usePainel';
 
 type Props = {
   jogadores: string[];
@@ -48,6 +49,8 @@ export default function JogoScreen(props: Props) {
     return () => clearTimeout(id);
   }, [letra, numeroLetra]);
 
+  usePainel(valendo ? null : { etapa: `Letra ${numeroLetra + 1}`, chamada: revelada ? 'A letra é' : 'Sorteando a letra…', letra: revelada ? letra : '?', texto: `Quem começa: ${props.atual}` });
+
   if (!valendo) {
     return (
       <div className="tela tela-centro">
@@ -88,6 +91,9 @@ function Rodando({ jogadores, vidas, atual, letra, categoria, tempo, pausado, ao
     quadro = requestAnimationFrame(passo);
     return () => cancelAnimationFrame(quadro);
   }, [pausado]); // eslint-disable-line
+
+  useTempoNaTv(Math.ceil(restante / 1000));
+  usePainel({ letra, titulo: `${categoria.icone} ${categoria.nome}`, chamada: `Vez de ${atual}` });
 
   const fracao = restante / total;
   const cor = fracao > 0.5 ? 'ok' : fracao > 0.25 ? 'atencao' : 'perigo';

@@ -7,6 +7,8 @@ import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { placarDeVidas } from '../../lib/painel';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
@@ -40,6 +42,7 @@ export default function StopGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (fase.nome === 'fim') setFase({ nome: 'config' });
@@ -87,6 +90,13 @@ export default function StopGame({ jogadores, aoSair }: PropsDoJogo) {
     }
     novaLetra(proximoVivo(jogadores, vidas, fase.quem), rodada.numeroLetra + 1, rodada.letra);
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePlacarNaTv(emPartida ? placarDeVidas(jogadores, vidas) : null);
+  usePainel(
+    fase.nome === 'explosao' ? { emojis: '💥', chamada: fase.motivo === 'tempo' ? 'Acabou o tempo de' : 'Não valeu a resposta de', pessoas: [fase.quem] }
+      : fase.nome === 'fim' ? { chamada: '🏆 Venceu a partida', pessoas: [fase.vencedor], festa: true } : null,
+  );
 
   const janelas = (
     <>

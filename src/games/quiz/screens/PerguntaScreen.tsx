@@ -5,6 +5,8 @@ import { tocar, vibrar } from '../../../lib/sons';
 import { CASAS_ROUBADA, categoria, NIVEIS, proximo } from '../logic';
 import Trilha from '../Trilha';
 import type { Participante, Pergunta } from '../types';
+import type { MarcaTv } from '../../../lib/painel';
+import { usePainel, useTempoNaTv } from '../../../lib/usePainel';
 
 type Props = {
   participantes: Participante[];
@@ -74,6 +76,17 @@ export default function PerguntaScreen({ participantes, posicoes, trilha, atual,
     }
     return '';
   }
+
+  useTempoNaTv(tempo > 0 && respondendo ? restante : null);
+  usePainel({
+    etapa: `${cat.icone} ${cat.nome} · ${nivel.nome}`,
+    time: participantes[etapa.nome === 'roubar' ? ladrao : atual],
+    titulo: pergunta.pergunta,
+    itens: opcoes.map((op, i) => ({ rotulo: 'ABCD'[i], texto: op, marca: (classe(op) || undefined) as MarcaTv | undefined })),
+    texto: etapa.nome === 'errou' ? `${etapa.escolhida ? '❌ Errou!' : '⏰ Acabou o tempo!'} ${quem(ladrao)} pode roubar!`
+      : etapa.nome === 'roubar' ? '🔁 Valendo a roubada!'
+        : etapa.nome === 'fim' ? `💡 ${pergunta.curiosidade}` : undefined,
+  });
 
   return (
     <div className="tela">

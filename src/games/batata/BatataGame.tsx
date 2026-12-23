@@ -7,6 +7,8 @@ import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { placarDeVidas } from '../../lib/painel';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import { pedirPermissaoMovimento } from '../../lib/queda';
 import { sortearUm } from '../../lib/sorteio';
 import Botao from '../../components/Botao';
@@ -46,6 +48,7 @@ export default function BatataGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
 
   // Botão voltar: fecha janelas; no meio da partida abre a pausa; na configuração, sai.
   useVoltar(() => {
@@ -94,6 +97,14 @@ export default function BatataGame({ jogadores, aoSair }: PropsDoJogo) {
     setRodada(rodada + 1);
     setFase({ nome: 'preparar' });
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePlacarNaTv(emPartida ? placarDeVidas(jogadores, vidas) : null);
+  usePainel(
+    fase.nome === 'rodada' ? { etapa: `Rodada ${rodada}`, chamada: '🥔 Falem algo do tema e passem!', titulo: fase.tema, texto: 'A bomba pode explodir a qualquer momento… 💣' }
+      : fase.nome === 'explosao' ? { emojis: '💥', chamada: 'Explodiu com', pessoas: [fase.quem], texto: fase.motivo === 'jogou' ? 'Celular jogado não vale!' : 'Perdeu uma vida!' }
+        : fase.nome === 'fim' ? { chamada: '🏆 Venceu a partida', pessoas: [fase.vencedor], festa: true } : null,
+  );
 
   const janelas = (
     <>

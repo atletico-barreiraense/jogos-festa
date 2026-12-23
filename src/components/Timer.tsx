@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { tocar, vibrar } from '../lib/sons';
+import { useTempoNaTv } from '../lib/usePainel';
 
 type Props = {
   segundos: number;
@@ -13,6 +14,7 @@ export default function Timer({ segundos, pausadoDeFora = false }: Props) {
   const [pausado, setPausado] = useState(false);
 
   const parado = pausado || pausadoDeFora;
+  useTempoNaTv(restante);
 
   useEffect(() => {
     if (parado || restante <= 0) return;

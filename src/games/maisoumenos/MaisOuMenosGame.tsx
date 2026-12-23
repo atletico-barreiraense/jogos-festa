@@ -9,6 +9,8 @@ import { useVoltar } from '../../lib/voltar';
 import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { placarDePessoas } from '../../lib/painel';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
@@ -36,6 +38,7 @@ export default function MaisOuMenosGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (fase.nome === 'fim') setFase({ nome: 'config' });
@@ -71,6 +74,10 @@ export default function MaisOuMenosGame({ jogadores, aoSair }: PropsDoJogo) {
     setPlacar({ vitorias, recorde });
     setFase({ nome: 'fim', novoRecorde: bateu ? recorde! : null });
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePlacarNaTv(emPartida ? placarDePessoas(jogadores, Object.fromEntries(jogadores.map((j) => [j, resultados[j]?.acertos ?? 0]))) : null);
+  usePainel(fase.nome === 'fim' ? { chamada: '🏆 Venceu a partida', pessoas: vencedores(resultados), festa: true } : null);
 
   const janelas = (
     <>

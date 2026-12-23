@@ -9,10 +9,12 @@ import { useVoltar } from '../../lib/voltar';
 import { useGuardarPartida, usePartidaSalva } from '../../components/AbrirJogo';
 import { situacaoDaFase } from '../../lib/partida';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { placarDePessoas } from '../../lib/painel';
+import { useEntradaNaTv, usePainel, usePlacarNaTv } from '../../lib/usePainel';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
-import { CONFIG_PADRAO_PROVAVEL, darTitulo, sortearPerguntas } from './logic';
+import { CONFIG_PADRAO_PROVAVEL, darTitulo, sortearPerguntas, campeoes } from './logic';
 import type { ConfigProvavel, Titulos } from './types';
 import RegrasProvavel from './Regras';
 import ConfigScreen from './screens/ConfigScreen';
@@ -36,6 +38,7 @@ export default function ProvavelGame({ jogadores, aoSair }: PropsDoJogo) {
 
   const emPartida = fase.nome !== 'config';
   useTelaAcesa(emPartida);
+  useEntradaNaTv(!emPartida, jogadores);
   useVoltar(() => {
     if (janela) setJanela(null);
     else if (emPartida) setJanela('pausa');
@@ -58,6 +61,10 @@ export default function ProvavelGame({ jogadores, aoSair }: PropsDoJogo) {
     if (indice + 1 >= perguntas.length) setFase({ nome: 'fim' });
     else setIndice(indice + 1);
   }
+
+  // 📺 O que a TV mostra (só o que todos já podem ver)
+  usePlacarNaTv(emPartida && Object.keys(titulos).length ? placarDePessoas(jogadores, Object.fromEntries(jogadores.map((j) => [j, titulos[j]?.length ?? 0]))) : null);
+  usePainel(fase.nome === 'fim' ? { emojis: '👑', chamada: 'Quem ganhou mais títulos na noite', pessoas: campeoes(jogadores, titulos), festa: true } : null);
 
   const janelas = (
     <>

@@ -6,6 +6,7 @@ import { tocar, vibrar } from '../../../lib/sons';
 import type { Time } from '../../../lib/times';
 import { categoriaEmojis, dicaDasLetras, pontosDoAcerto } from '../logic';
 import type { Enigma } from '../types';
+import { usePainel, useTempoNaTv } from '../../../lib/usePainel';
 
 type Props = {
   enigma: Enigma;
@@ -50,6 +51,14 @@ export default function EnigmaScreen({ enigma, vez, total, time, times, pontosTi
     const id = setTimeout(() => setRestante((r) => r - 1), 1000);
     return () => clearTimeout(id);
   }, [restante, pausado, revelado]); // eslint-disable-line
+
+  useTempoNaTv(tempo > 0 && !revelado ? restante : null);
+  usePainel({
+    etapa: `${vez + 1} de ${total} · ${cat.icone} ${cat.nome}`, time, emojis: enigma.emojis,
+    titulo: revelado ? enigma.resposta : dicas >= 2 ? dicaDasLetras(enigma.resposta).map((p) => p.join('\u00A0')).join('\u2003') : undefined,
+    texto: acertou !== null ? (acertou ? `🎉 +${valendo}` : '😅 Dessa vez não') : dicas >= 1 ? `💡 ${enigma.dica}` : undefined,
+    festa: acertou === true,
+  });
 
   function pedirDica() {
     if (dicas >= 2) return;
