@@ -3,6 +3,7 @@
 // ============================================================
 import perguntas from '../../data/quemdisse/perguntas.json';
 import { embaralhar } from '../../lib/sorteio';
+import { QUEMDISSE_NATAL } from '../../data/natal';
 import type { ConfigQuemDisse, Ficha, Pergunta, PlacarQuemDisse, Resposta, Rodada, Tema } from './types';
 
 export const PERGUNTAS: Record<Tema, string[]> = perguntas;
@@ -19,9 +20,9 @@ export const CONFIG_PADRAO_QUEMDISSE: ConfigQuemDisse = { rodadas: 0, temas: ['l
 /** Quantas rodadas a partida tem (0 = uma por pessoa). */
 export const totalDeRodadas = (config: ConfigQuemDisse, jogadores: number) => config.rodadas || jogadores;
 
-/** Sorteia uma pergunta dos temas escolhidos, evitando as que saíram há pouco. */
-export function sortearPergunta(temas: Tema[], usadas: string[] = []): Pergunta {
-  const lista = (temas.length ? temas : CONFIG_PADRAO_QUEMDISSE.temas).flatMap((tema) => PERGUNTAS[tema].map((texto) => ({ tema, texto })));
+/** Sorteia uma pergunta dos temas escolhidos (ou do pacote de Natal), evitando as que saíram há pouco. */
+export function sortearPergunta(temas: Tema[], usadas: string[] = [], natal = false): Pergunta {
+  const lista: Pergunta[] = natal ? QUEMDISSE_NATAL.map((texto) => ({ tema: 'natal', texto })) : (temas.length ? temas : CONFIG_PADRAO_QUEMDISSE.temas).flatMap((tema) => PERGUNTAS[tema].map((texto) => ({ tema, texto })));
   const novas = lista.filter((p) => !usadas.includes(p.texto));
   const opcoes = novas.length ? novas : lista;
   return opcoes[Math.floor(Math.random() * opcoes.length)];

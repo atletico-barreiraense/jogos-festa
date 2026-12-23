@@ -17,6 +17,9 @@ import {
 import EliminacaoScreen from './screens/EliminacaoScreen';
 import CategoriasScreen from '../../screens/CategoriasScreen';
 import { CATEGORIAS, PARECIDAS } from '../../data/palavras';
+import { CATEGORIA_NATAL, PARECIDAS_NATAL } from '../../data/natal';
+import { vezDoNatal } from '../../lib/natal';
+import { useAjustes } from '../../lib/ajustes';
 import {
   MIN_PARES, paraCategoria, paresDe, podeJogar, useCategoriasPersonalizadas,
 } from '../../lib/categoriasPersonalizadas';
@@ -68,6 +71,7 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
     ...PARECIDAS,
     ...Object.fromEntries(minhasJogaveis.map((c) => [c.id, paresDe(c).length >= MIN_PARES ? paresDe(c) : []])),
   };
+  const { ajustes } = useAjustes();
   // Coisas só desta partida:
   const [fase, setFase] = useState<Fase>({ nome: 'config' });
   const [partida, setPartida] = useState<Partida | null>(null);
@@ -92,10 +96,12 @@ export default function ImpostorGame({ jogadores, aoSair }: PropsDoJogo) {
   });
 
   function comecar() {
-    const nova = novaPartida(jogadores, config, usadas, {
+    // 🎄 Pacote de Natal (opcional): esta partida é com a categoria de Natal?
+    const configDaPartida = vezDoNatal(ajustes.natal) ? { ...config, categoriaId: CATEGORIA_NATAL.id } : config;
+    const nova = novaPartida(jogadores, configDaPartida, usadas, {
       podeSurpresa: desdeSurpresa >= PARTIDAS_ENTRE_SURPRESAS,
-      categorias,
-      pares,
+      categorias: [...categorias, CATEGORIA_NATAL],
+      pares: { ...pares, [CATEGORIA_NATAL.id]: PARECIDAS_NATAL },
     });
     setDesdeSurpresa(nova.surpresa ? 0 : desdeSurpresa + 1);
     setUsadas([...usadas, nova.palavra.palavra].slice(-150)); // guarda só as últimas 150

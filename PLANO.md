@@ -48,6 +48,9 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   1) brincadeiras novas: **Quem disse?** ✅ (v1.1.0) e **Pensando igual** ✅ (v1.2.0);
   2) modos novos do Impostor (mímica, relâmpago e testemunha ✅ v1.3.0; desenhado e pergunta diferente ✅ v1.4.0) e mais conteúdo ✅ v1.5.0 (Quiz 400, Emojis 200, Termômetro 120, Stop 100);
   3) ajustes: sortear brincadeira e texto maior ✅ (v1.6.0), destaques do grupo ✅ (v1.7.0) e modo festa ✅ (v1.8.0).
+- **Pacote de Natal e Ano-Novo** ✅ (v1.9.0), opcional e desligado no começo.
+- **Retorno de quem jogou:** a preferida é o Quem sou eu?; o Palavras proibidas agradou, mas o jeito dele
+  não é muito fácil. Próximo: melhorar esses dois, depois o resto (continuar a festa de onde parou…).
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
 ## 🔢 Versões

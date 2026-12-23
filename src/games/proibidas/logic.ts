@@ -1,18 +1,18 @@
 // ============================================================
 // Regras do Palavras proibidas (sem nada de tela).
 // ============================================================
-import cartas from '../../data/proibidas/cartas.json';
+import dados from '../../data/proibidas/cartas.json';
 import { embaralhar } from '../../lib/sorteio';
 import type { CartaProibida, ConfigProibidas, JogadaProibida } from './types';
 
-export const CARTAS: CartaProibida[] = cartas.cartas;
+export const CARTAS: CartaProibida[] = dados.cartas;
 
 export const CONFIG_PADRAO_PROIBIDAS: ConfigProibidas = { tempo: 60, rodadas: 3, pularCusta: false };
 
 /** Embaralha as cartas (as usadas há pouco vão para o fim). */
-export function montarBaralhoProibidas(usadas: string[] = []): CartaProibida[] {
-  const novas = embaralhar(CARTAS.filter((c) => !usadas.includes(c.palavra)));
-  const repetidas = embaralhar(CARTAS.filter((c) => usadas.includes(c.palavra)));
+export function montarBaralhoProibidas(usadas: string[] = [], cartas: CartaProibida[] = CARTAS): CartaProibida[] {
+  const novas = embaralhar(cartas.filter((c) => !usadas.includes(c.palavra)));
+  const repetidas = embaralhar(cartas.filter((c) => usadas.includes(c.palavra)));
   return [...novas, ...repetidas];
 }
 

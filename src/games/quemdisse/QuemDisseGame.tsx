@@ -7,6 +7,8 @@ import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { useAjustes } from '../../lib/ajustes';
+import { vezDoNatal } from '../../lib/natal';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
@@ -38,6 +40,7 @@ export default function QuemDisseGame({ jogadores, aoSair }: PropsDoJogo) {
   const [placar, setPlacar] = useSalvo<PlacarQuemDisse>('quemdisse:placar', {});
   const [usadas, setUsadas] = useSalvo<string[]>('quemdisse:usadas', []);
 
+  const { natal } = useAjustes().ajustes; // 🎄 pacote de Natal (opcional)
   const [fase, setFase] = useState<Fase>({ nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
   const [numero, setNumero] = useState(0);        // número da rodada
@@ -58,7 +61,7 @@ export default function QuemDisseGame({ jogadores, aoSair }: PropsDoJogo) {
   });
 
   function sortear(evitar: string[] = []): Pergunta {
-    const pergunta = sortearPergunta(config.temas, [...usadas, ...evitar]);
+    const pergunta = sortearPergunta(config.temas, [...usadas, ...evitar], vezDoNatal(natal));
     setUsadas([...usadas, pergunta.texto].slice(-80));
     return pergunta;
   }

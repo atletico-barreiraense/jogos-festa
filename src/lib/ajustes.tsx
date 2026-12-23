@@ -7,6 +7,7 @@ import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import { useSalvo } from './useSalvo';
 import { configurarSons } from './sons';
 import { carregar } from './storage';
+import type { ModoNatal } from './natal';
 
 export type Ajustes = {
   som: boolean;
@@ -15,6 +16,7 @@ export type Ajustes = {
   forcaVibracao: 'suave' | 'forte';
   dicasPrimeiraVez: boolean;     // mostrar "como jogar" na primeira vez de cada brincadeira
   tamanhoTexto: TamanhoTexto;    // letras do app todo
+  natal: ModoNatal;              // pacote de Natal e Ano-Novo (opcional, começa desligado)
 };
 
 export type TamanhoTexto = 'normal' | 'grande' | 'enorme';
@@ -27,7 +29,7 @@ export function aplicarTamanhoSalvo() {
   document.documentElement.style.setProperty('--escala-texto', String(ESCALA_TEXTO[salvo.tamanhoTexto ?? 'normal'] ?? 1));
 }
 
-const PADRAO: Ajustes = { som: true, vibracao: true, revelar: 'segurar', forcaVibracao: 'suave', dicasPrimeiraVez: true, tamanhoTexto: 'normal' };
+const PADRAO: Ajustes = { som: true, vibracao: true, revelar: 'segurar', forcaVibracao: 'suave', dicasPrimeiraVez: true, tamanhoTexto: 'normal', natal: 'nao' };
 
 type ValorContexto = { ajustes: Ajustes; mudarAjustes: (parte: Partial<Ajustes>) => void };
 const Contexto = createContext<ValorContexto>({ ajustes: PADRAO, mudarAjustes: () => {} });

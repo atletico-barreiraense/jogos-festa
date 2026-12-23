@@ -4,6 +4,7 @@
 import dados from '../../data/emojis/enigmas.json';
 import { embaralhar } from '../../lib/sorteio';
 import type { Time } from '../../lib/times';
+import { ENIGMAS_NATAL } from '../../data/natal';
 import type { ConfigEmojis, Enigma } from './types';
 
 export const ENIGMAS = dados.enigmas as Enigma[];
@@ -16,7 +17,9 @@ export const CATEGORIAS_EMOJIS = [
   { id: 'comida', nome: 'Comidas', icone: '🍽️' },
   { id: 'personagem', nome: 'Personagens', icone: '🧸' },
 ];
-export const categoriaEmojis = (id: string) => CATEGORIAS_EMOJIS.find((c) => c.id === id) ?? CATEGORIAS_EMOJIS[0];
+/** 🎄 Só vale com o pacote de Natal ligado (por isso fica fora da lista de cima). */
+export const CATEGORIA_NATAL_EMOJIS = { id: 'natal', nome: 'Natal e Ano-Novo', icone: '🎄' };
+export const categoriaEmojis = (id: string) => [...CATEGORIAS_EMOJIS, CATEGORIA_NATAL_EMOJIS].find((c) => c.id === id) ?? CATEGORIAS_EMOJIS[0];
 
 export const CONFIG_PADRAO_EMOJIS: ConfigEmojis = { modo: 'juntos', rodadas: 10, tempo: 60, categorias: CATEGORIAS_EMOJIS.map((c) => c.id) };
 
@@ -41,9 +44,9 @@ export function dicaDasLetras(resposta: string): string[][] {
 }
 
 /** Sorteia um enigma das categorias escolhidas que ainda não saiu (quando acabam, recomeça). */
-export function sortearEnigma(categorias: string[], usadas: string[], banco: Enigma[] = ENIGMAS): Enigma {
+export function sortearEnigma(categorias: string[], usadas: string[], banco: Enigma[] = [...ENIGMAS, ...ENIGMAS_NATAL]): Enigma {
   const daqui = banco.filter((e) => categorias.includes(e.categoria));
-  const lista = daqui.length ? daqui : banco;
+  const lista = daqui.length ? daqui : ENIGMAS;
   const livres = lista.filter((e) => !usadas.includes(e.id));
   return embaralhar(livres.length ? livres : lista)[0];
 }

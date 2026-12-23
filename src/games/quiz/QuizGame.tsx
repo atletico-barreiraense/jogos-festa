@@ -9,11 +9,12 @@ import { useVoltar } from '../../lib/voltar';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
 import { useTodosJogadores } from '../../components/Avatar';
+import { useAjustes } from '../../lib/ajustes';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
 import {
-  alternativas, avancar, CONFIG_PADRAO_QUIZ, MAX_INDIVIDUAL, montarParticipantes, quemLe, sortearCategoria, sortearPergunta, vencedor,
+  alternativas, avancar, categoriasDaRoleta, CONFIG_PADRAO_QUIZ, MAX_INDIVIDUAL, montarParticipantes, quemLe, sortearCategoria, sortearPergunta, vencedor,
 } from './logic';
 import type { ConfigQuiz, Nivel, Participante, PlacarQuiz, Pergunta } from './types';
 import RegrasQuiz from './Regras';
@@ -44,6 +45,8 @@ export default function QuizGame({ jogadores, aoSair }: PropsDoJogo) {
   if (modo === 'individual' && jogadores.length > MAX_INDIVIDUAL) modo = 'times';
   const config: ConfigQuiz = { ...CONFIG_PADRAO_QUIZ, ...configSalva, modo };
 
+  // 🎄 Pacote de Natal (opcional): mais uma categoria na roleta, ou a única
+  const roleta = categoriasDaRoleta(config.categorias, useAjustes().ajustes.natal);
   const [fase, setFase] = useState<Fase>({ nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
   const [participantes, setParticipantes] = useState<Participante[]>([]);
@@ -68,7 +71,7 @@ export default function QuizGame({ jogadores, aoSair }: PropsDoJogo) {
     setPosicoes(ps.map(() => 0));
     setVez(0);
     setJanela(null);
-    setFase({ nome: 'vez', categoria: sortearCategoria(config.categorias) });
+    setFase({ nome: 'vez', categoria: sortearCategoria(roleta) });
   }
 
   function escolherNivel(nivel: Nivel) {
@@ -88,7 +91,7 @@ export default function QuizGame({ jogadores, aoSair }: PropsDoJogo) {
       return;
     }
     setVez(vez + 1);
-    setFase({ nome: 'vez', categoria: sortearCategoria(config.categorias) });
+    setFase({ nome: 'vez', categoria: sortearCategoria(roleta) });
   }
 
   const janelas = (
@@ -154,7 +157,7 @@ export default function QuizGame({ jogadores, aoSair }: PropsDoJogo) {
           trilha={config.trilha}
           atual={atual}
           quemLe={quemLe(p, Math.floor(vez / participantes.length))}
-          categorias={config.categorias}
+          categorias={roleta}
           sorteada={fase.categoria}
           aoEscolherNivel={escolherNivel}
         />

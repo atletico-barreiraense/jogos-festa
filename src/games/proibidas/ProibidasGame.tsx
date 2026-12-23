@@ -8,6 +8,9 @@ import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
+import { PROIBIDAS_NATAL } from '../../data/natal';
+import { misturarBaralhos } from '../../lib/natal';
+import { useAjustes } from '../../lib/ajustes';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
@@ -40,6 +43,10 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
   const quantosTimes = Math.min(Math.max(2, timesSalvos.length), maxTimes(jogadores.length));
   const times = ajustarTimes(timesSalvos, jogadores, quantosTimes);
 
+  // 🎄 Pacote de Natal (opcional)
+  const { natal } = useAjustes().ajustes;
+  const novoBaralho = () => misturarBaralhos(montarBaralhoProibidas(usadas), montarBaralhoProibidas(usadas, PROIBIDAS_NATAL), natal);
+
   const [fase, setFase] = useState<Fase>({ nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
   const [baralho, setBaralho] = useState<CartaProibida[]>([]);
@@ -71,7 +78,7 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
   function novaPartida() {
     setTimesSalvos(times);
     setTimesDaPartida(times);
-    setBaralho(montarBaralhoProibidas(usadas));
+    setBaralho(novoBaralho());
     setPosicao(0);
     setVez(0);
     setPontos(times.map(() => 0));
@@ -81,7 +88,7 @@ export default function ProibidasGame({ jogadores, aoSair }: PropsDoJogo) {
 
   function comecarVez() {
     if (baralho.length - posicao < 30) {
-      setBaralho(montarBaralhoProibidas(usadas));
+      setBaralho(novoBaralho());
       setPosicao(0);
     }
     setFase({ nome: 'explicando' });

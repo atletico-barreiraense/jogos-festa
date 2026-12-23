@@ -130,6 +130,7 @@ async function prepararPagina(navegador) {
     localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J));
     localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false, som: false }));
     localStorage.setItem('jogos-festa:perfis', JSON.stringify([{ id: 'principal', nome: 'Amigos', emoji: '🎉' }]));
+    localStorage.setItem('jogos-festa:menu:natal-dispensado', JSON.stringify(new Date().getFullYear())); // sem o convite de Natal
     localStorage.setItem('jogos-festa:menu:favoritas', JSON.stringify(['impostor']));
     localStorage.setItem('jogos-festa:quiz:config', JSON.stringify({ modo: 'times', trilha: 10, tempo: 0, categorias: ['brasil', 'geografia', 'ciencia', 'historia', 'esportes', 'cinema', 'musica', 'comidas'] }));
     localStorage.setItem('jogos-festa:termometro:config', JSON.stringify({ modo: 'juntos', rodadas: 8, tempo: 0 }));

@@ -7,10 +7,13 @@ import type { PropsDoJogo } from '../tipos';
 import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
+import { useAjustes } from '../../lib/ajustes';
+import { vezDoNatal } from '../../lib/natal';
+import { TEMAS_NATAL } from '../../data/natal';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
-import { agrupar, CONFIG_PADRAO_PENSANDO, destaques, ordemDaRodada, registrarVitoria, somarRodada, sortearTema } from './logic';
+import { agrupar, CONFIG_PADRAO_PENSANDO, destaques, ordemDaRodada, registrarVitoria, somarRodada, sortearTema, TEMAS } from './logic';
 import type { ConfigPensando, Ficha, Grupo, PlacarPensando, Resposta } from './types';
 import RegrasPensando from './Regras';
 import ConfigScreen from './screens/ConfigScreen';
@@ -33,6 +36,7 @@ export default function PensandoGame({ jogadores, aoSair }: PropsDoJogo) {
   const [placar, setPlacar] = useSalvo<PlacarPensando>('pensando:placar', {});
   const [usados, setUsados] = useSalvo<string[]>('pensando:usadas', []);
 
+  const { natal } = useAjustes().ajustes; // 🎄 pacote de Natal (opcional)
   const [fase, setFase] = useState<Fase>({ nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
   const [numero, setNumero] = useState(0);
@@ -51,7 +55,7 @@ export default function PensandoGame({ jogadores, aoSair }: PropsDoJogo) {
   });
 
   function sortear(evitar: string[] = []) {
-    const tema = sortearTema([...usados, ...evitar]);
+    const tema = sortearTema([...usados, ...evitar], vezDoNatal(natal) ? TEMAS_NATAL : TEMAS);
     setUsados([...usados, tema].slice(-120));
     return tema;
   }

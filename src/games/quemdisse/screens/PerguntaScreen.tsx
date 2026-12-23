@@ -19,7 +19,7 @@ export default function PerguntaScreen({ rodada, totalRodadas, detetive, pergunt
   const [escrevendo, setEscrevendo] = useState(false);
   const [texto, setTexto] = useState('');
   const propria = limparTexto(texto, MAX_LETRAS_PERGUNTA);
-  const tema = TEMAS.find((t) => t.id === pergunta.tema);
+  const tema = pergunta.tema === 'natal' ? { icone: '🎄', nome: 'Natal e Ano-Novo' } : TEMAS.find((t) => t.id === pergunta.tema);
 
   function usarPropria(e?: FormEvent) {
     e?.preventDefault();

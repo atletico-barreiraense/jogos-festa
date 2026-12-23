@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Botao from '../components/Botao';
 import SorteioJanela from '../components/SorteioJanela';
+import { ConviteNatal } from '../components/EscolhaNatal';
 import BotaoInstalar from '../components/BotaoInstalar';
 import { atualizacaoEhDownload, atualizarAgora, useVersaoNova } from '../lib/atualizacao';
 import { JOGOS } from '../games/registry';
@@ -80,6 +81,8 @@ export default function HomeScreen({ totalJogadores, aoEscolherJogo, aoAbrirJoga
           <span aria-hidden>➜</span>
         </button>
       )}
+
+      <ConviteNatal />
 
       {/* Jogar de novo: as últimas brincadeiras abertas neste perfil */}
       {ultimos.length > 0 && (

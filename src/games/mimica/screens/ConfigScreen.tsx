@@ -1,5 +1,6 @@
 import Botao from '../../../components/Botao';
 import Topo from '../../../components/Topo';
+import { AvisoNatal } from '../../../components/EscolhaNatal';
 import TimesEditor from '../../../components/TimesEditor';
 import type { Categoria } from '../../../data/palavras';
 import { timesValidos, type Time } from '../../../lib/times';
@@ -33,6 +34,8 @@ export default function ConfigScreen({ jogadores, categorias, config, times, aoM
         aoVoltar={aoVoltar}
         direita={<button className="botao-redondo" onClick={aoVerRegras} aria-label="Como jogar">❓</button>}
       />
+
+      <AvisoNatal />
 
       <div className="cartao" style={{ textAlign: 'center' }}>
         <div className="emoji-grande balancar">🎭</div>

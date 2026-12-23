@@ -8,12 +8,14 @@ import { useSalvo } from '../../lib/useSalvo';
 import { useVoltar } from '../../lib/voltar';
 import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
+import { useAjustes } from '../../lib/ajustes';
+import { vezDoNatal } from '../../lib/natal';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
 import Confirmar from '../../components/Confirmar';
 import FimTimes from '../../components/FimTimes';
 import { timesVencedores } from '../mimica/logic';
-import { CONFIG_PADRAO_EMOJIS, sortearEnigma, timeDaVez, totalDeEnigmas } from './logic';
+import { CATEGORIA_NATAL_EMOJIS, CONFIG_PADRAO_EMOJIS, sortearEnigma, timeDaVez, totalDeEnigmas } from './logic';
 import type { ConfigEmojis, Enigma, Jogada, PlacarEmojis } from './types';
 import RegrasEmojis from './Regras';
 import ConfigScreen from './screens/ConfigScreen';
@@ -33,6 +35,7 @@ export default function EmojisGame({ jogadores, aoSair }: PropsDoJogo) {
   const modo = configSalva.modo === 'times' && times.length >= 2 ? 'times' : 'juntos';
   const config: ConfigEmojis = { ...CONFIG_PADRAO_EMOJIS, ...configSalva, modo };
 
+  const { natal } = useAjustes().ajustes; // 🎄 pacote de Natal (opcional)
   const [fase, setFase] = useState<Fase>({ nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
   const [vez, setVez] = useState(0);
@@ -54,7 +57,7 @@ export default function EmojisGame({ jogadores, aoSair }: PropsDoJogo) {
   const totalJuntos = jogadas.reduce((s, j) => s + j.pontos, 0);
 
   function proximoEnigma(lista: string[]) {
-    const enigma = sortearEnigma(config.categorias, lista);
+    const enigma = sortearEnigma(vezDoNatal(natal) ? [CATEGORIA_NATAL_EMOJIS.id] : config.categorias, lista);
     setUsadas([...lista, enigma.id].slice(-110));
     return enigma;
   }

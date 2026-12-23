@@ -1223,3 +1223,16 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
 .lugar-festa { font-weight: 900; font-size: .9rem; }
 /* Listas (placares) em telas centralizadas: nomes alinhados à esquerda, como no resto do app */
 .tela-centro .lista li { text-align: left; }
+
+/* ============================================================
+   🎄 Pacote de Natal e Ano-Novo
+   ============================================================ */
+.cartao-natal { border-color: rgba(134,239,172,.55); background: linear-gradient(140deg, rgba(22,163,74,.38), rgba(190,18,60,.32)); }
+.convite-natal { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 8px 12px; padding: 14px 16px; }
+.convite-natal-icone { font-size: 2.2rem; line-height: 1; }
+.convite-natal-texto { display: flex; flex-direction: column; line-height: 1.25; }
+.convite-natal-botoes { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lembrete-natal {
+  align-self: center; padding: 8px 16px; border-radius: 999px; font: inherit; font-size: .92rem; color: inherit; cursor: pointer;
+  border: 1px solid rgba(134,239,172,.55); background: rgba(22,163,74,.3);
+}

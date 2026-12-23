@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Botao from '../../../components/Botao';
 import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
-import { categoria as dadosCategoria, CATEGORIAS, NIVEIS } from '../logic';
+import { categoria as dadosCategoria, NIVEIS, TODAS_CATEGORIAS } from '../logic';
 import Trilha from '../Trilha';
 import type { Nivel, Participante } from '../types';
 
@@ -20,7 +20,7 @@ type Props = {
 // A vez: a trilha, a roleta da categoria e a escolha da dificuldade.
 export default function VezScreen({ participantes, posicoes, trilha, atual, quemLe, categorias, sorteada, aoEscolherNivel }: Props) {
   const p = participantes[atual];
-  const lista = CATEGORIAS.filter((c) => categorias.includes(c.id));
+  const lista = TODAS_CATEGORIAS.filter((c) => categorias.includes(c.id));
   const [girando, setGirando] = useState(false);
   const [parou, setParou] = useState(false);
   const [destaque, setDestaque] = useState(0);

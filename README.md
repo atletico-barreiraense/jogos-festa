@@ -150,6 +150,7 @@ se o impostor for pego, ainda pode apontar a testemunha e roubar a vitória).
 | `src/App.tsx` | Decide qual tela aparece |
 | `src/screens/` | Telas gerais (início, jogadores, ajustes, destaques) |
 | `src/screens/FestaScreen.tsx` + `src/lib/festa.ts` | Modo festa: escolher as brincadeiras, "quem ganhou?", placar e pódio da noite |
+| `src/lib/natal.ts` + `src/data/natal/` | Pacote de Natal e Ano-Novo (opcional): quando entra nas brincadeiras e o conteúdo |
 | `src/lib/destaques.ts` | Junta partidas e vitórias de todas as brincadeiras para os Destaques |
 | `src/games/registry.ts` | Lista de brincadeiras do menu (adicione jogos novos aqui) |
 | `src/games/impostor/` | Tudo do Impostor: regras (`logic.ts`) e telas (`screens/`) |

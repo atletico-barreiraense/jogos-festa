@@ -1,5 +1,6 @@
 import Botao from '../../../components/Botao';
 import Topo from '../../../components/Topo';
+import { AvisoNatal } from '../../../components/EscolhaNatal';
 import Avatar from '../../../components/Avatar';
 import type { Categoria } from '../../../data/palavras';
 import type { ConfigQuemSou, PlacarQuemSou } from '../types';
@@ -34,6 +35,8 @@ export default function ConfigScreen({ jogadores, categorias, config, placar, ao
         aoVoltar={aoVoltar}
         direita={<button className="botao-redondo" onClick={aoVerRegras} aria-label="Como jogar">❓</button>}
       />
+
+      <AvisoNatal />
 
       <div className="cartao" style={{ textAlign: 'center' }}>
         <div className="emoji-grande balancar">🙈</div>

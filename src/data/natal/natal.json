@@ -1,0 +1,1408 @@
+{
+ "palavras": [
+  {
+   "palavra": "Papai Noel",
+   "dica": "Entra sem usar a porta"
+  },
+  {
+   "palavra": "Árvore de Natal",
+   "dica": "Fica enfeitada na sala"
+  },
+  {
+   "palavra": "Pisca-pisca",
+   "dica": "Acende e apaga"
+  },
+  {
+   "palavra": "Presépio",
+   "dica": "Cena em miniatura"
+  },
+  {
+   "palavra": "Rena",
+   "dica": "Trabalha uma noite por ano"
+  },
+  {
+   "palavra": "Trenó",
+   "dica": "Veículo sem rodas"
+  },
+  {
+   "palavra": "Panetone",
+   "dica": "Divide opiniões por causa das frutinhas"
+  },
+  {
+   "palavra": "Chocotone",
+   "dica": "A versão que muita gente prefere"
+  },
+  {
+   "palavra": "Rabanada",
+   "dica": "Pão que virou sobremesa"
+  },
+  {
+   "palavra": "Peru assado",
+   "dica": "Passa horas no forno"
+  },
+  {
+   "palavra": "Amigo secreto",
+   "dica": "Mistério que dura semanas"
+  },
+  {
+   "palavra": "Presente",
+   "dica": "Ninguém pode espiar antes"
+  },
+  {
+   "palavra": "Papel de embrulho",
+   "dica": "Dura pouco na mão das crianças"
+  },
+  {
+   "palavra": "Guirlanda",
+   "dica": "Recebe as visitas na porta"
+  },
+  {
+   "palavra": "Estrela de Belém",
+   "dica": "Serviu de mapa no céu"
+  },
+  {
+   "palavra": "Meia na lareira",
+   "dica": "Pendurada à espera de algo"
+  },
+  {
+   "palavra": "Chaminé",
+   "dica": "Entrada pouco comum"
+  },
+  {
+   "palavra": "Duende",
+   "dica": "Ajudante de orelha pontuda"
+  },
+  {
+   "palavra": "Boneco de neve",
+   "dica": "Não aguenta o calor"
+  },
+  {
+   "palavra": "Floco de neve",
+   "dica": "Cada um é diferente"
+  },
+  {
+   "palavra": "Gorro vermelho",
+   "dica": "Tem um pompom na ponta"
+  },
+  {
+   "palavra": "Saco de presentes",
+   "dica": "Pesado e cheio de surpresas"
+  },
+  {
+   "palavra": "Cartinha",
+   "dica": "Pedidos por escrito"
+  },
+  {
+   "palavra": "Ceia",
+   "dica": "Refeição que começa tarde"
+  },
+  {
+   "palavra": "Missa do Galo",
+   "dica": "Acontece perto da meia-noite"
+  },
+  {
+   "palavra": "Três Reis Magos",
+   "dica": "Viajantes do Oriente"
+  },
+  {
+   "palavra": "Manjedoura",
+   "dica": "Berço improvisado"
+  },
+  {
+   "palavra": "Sino",
+   "dica": "Som que lembra a data"
+  },
+  {
+   "palavra": "Vela",
+   "dica": "Ilumina a mesa"
+  },
+  {
+   "palavra": "Bola de Natal",
+   "dica": "Frágil e brilhante"
+  },
+  {
+   "palavra": "Laço",
+   "dica": "Toque final do pacote"
+  },
+  {
+   "palavra": "Biscoito de gengibre",
+   "dica": "Costuma ter formato de gente"
+  },
+  {
+   "palavra": "Nozes",
+   "dica": "Precisam de força para abrir"
+  },
+  {
+   "palavra": "Uva-passa",
+   "dica": "Aparece onde ninguém pediu"
+  },
+  {
+   "palavra": "Salpicão",
+   "dica": "Leva batata palha por cima"
+  },
+  {
+   "palavra": "Farofa",
+   "dica": "Acompanha quase tudo"
+  },
+  {
+   "palavra": "Tender",
+   "dica": "Vai ao forno com cravos"
+  },
+  {
+   "palavra": "Lentilha",
+   "dica": "Grão que dizem dar sorte"
+  },
+  {
+   "palavra": "Romã",
+   "dica": "Fruta com sementes que vão para a carteira"
+  },
+  {
+   "palavra": "Pavê",
+   "dica": "Sobremesa que sempre rende piada"
+  },
+  {
+   "palavra": "Tio do pavê",
+   "dica": "Conta a mesma piada todo ano"
+  },
+  {
+   "palavra": "Fogos de artifício",
+   "dica": "Barulho e cor no céu"
+  },
+  {
+   "palavra": "Contagem regressiva",
+   "dica": "De dez até zero"
+  },
+  {
+   "palavra": "Roupa branca",
+   "dica": "Tradição da virada"
+  },
+  {
+   "palavra": "Pular sete ondas",
+   "dica": "Superstição na beira do mar"
+  },
+  {
+   "palavra": "Calendário",
+   "dica": "Vai ser trocado em breve"
+  },
+  {
+   "palavra": "Lista de promessas",
+   "dica": "Muita gente esquece em fevereiro"
+  },
+  {
+   "palavra": "Abraço da meia-noite",
+   "dica": "Acontece logo depois do zero"
+  },
+  {
+   "palavra": "Foto em família",
+   "dica": "Alguém sempre sai de olho fechado"
+  },
+  {
+   "palavra": "Especial de fim de ano",
+   "dica": "Passa na televisão em dezembro"
+  },
+  {
+   "palavra": "Décimo terceiro",
+   "dica": "Chega na conta e some rápido"
+  },
+  {
+   "palavra": "Férias",
+   "dica": "Todo mundo conta os dias"
+  },
+  {
+   "palavra": "Shopping lotado",
+   "dica": "Cheio de gente com sacolas"
+  },
+  {
+   "palavra": "Jingle Bells",
+   "dica": "Gruda na cabeça em dezembro"
+  },
+  {
+   "palavra": "Noite Feliz",
+   "dica": "Cantada bem baixinho"
+  },
+  {
+   "palavra": "Grinch",
+   "dica": "Queria acabar com a festa"
+  },
+  {
+   "palavra": "Rudolph",
+   "dica": "Tem um nariz que brilha"
+  },
+  {
+   "palavra": "Quebra-nozes",
+   "dica": "Soldadinho de madeira de um balé"
+  },
+  {
+   "palavra": "Polo Norte",
+   "dica": "Endereço de uma oficina famosa"
+  },
+  {
+   "palavra": "Troca de presentes",
+   "dica": "Momento mais esperado pelas crianças"
+  },
+  {
+   "palavra": "Toalha de mesa",
+   "dica": "Sai do armário em dia especial"
+  },
+  {
+   "palavra": "Sobras da ceia",
+   "dica": "Almoço do dia 25"
+  },
+  {
+   "palavra": "Virada do ano",
+   "dica": "Acontece a cada 12 meses"
+  }
+ ],
+ "parecidas": [
+  [
+   "Papai Noel",
+   "Duende"
+  ],
+  [
+   "Panetone",
+   "Chocotone"
+  ],
+  [
+   "Árvore de Natal",
+   "Guirlanda"
+  ],
+  [
+   "Pisca-pisca",
+   "Vela"
+  ],
+  [
+   "Rena",
+   "Cavalo"
+  ],
+  [
+   "Trenó",
+   "Carroça"
+  ],
+  [
+   "Peru assado",
+   "Frango assado"
+  ],
+  [
+   "Rabanada",
+   "Pudim"
+  ],
+  [
+   "Amigo secreto",
+   "Troca de presentes"
+  ],
+  [
+   "Ceia de Natal",
+   "Almoço de domingo"
+  ],
+  [
+   "Fogos de artifício",
+   "Estrela cadente"
+  ],
+  [
+   "Boneco de neve",
+   "Espantalho"
+  ],
+  [
+   "Presépio",
+   "Casa de bonecas"
+  ],
+  [
+   "Lentilha",
+   "Feijão"
+  ],
+  [
+   "Roupa branca",
+   "Pijama"
+  ],
+  [
+   "Sino",
+   "Buzina"
+  ],
+  [
+   "Natal",
+   "Ano-Novo"
+  ],
+  [
+   "Nozes",
+   "Amendoim"
+  ]
+ ],
+ "quiz": [
+  {
+   "id": "natal-facil-1",
+   "categoria": "natal",
+   "nivel": "facil",
+   "pergunta": "Em que dia se comemora o Natal no Brasil?",
+   "certa": "25 de dezembro",
+   "erradas": [
+    "25 de novembro",
+    "31 de dezembro",
+    "6 de janeiro"
+   ],
+   "curiosidade": "Na Rússia, muita gente comemora em 7 de janeiro, porque a Igreja de lá segue outro calendário."
+  },
+  {
+   "id": "natal-facil-2",
+   "categoria": "natal",
+   "nivel": "facil",
+   "pergunta": "Que animais puxam o trenó do Papai Noel?",
+   "certa": "Renas",
+   "erradas": [
+    "Cavalos",
+    "Cachorros",
+    "Ursos"
+   ],
+   "curiosidade": "As renas existem de verdade e vivem em lugares muito frios do norte do planeta."
+  },
+  {
+   "id": "natal-facil-3",
+   "categoria": "natal",
+   "nivel": "facil",
+   "pergunta": "Qual pão doce com frutas secas é tradicional no Natal?",
+   "certa": "Panetone",
+   "erradas": [
+    "Brioche",
+    "Pão de mel",
+    "Croissant"
+   ],
+   "curiosidade": "A versão com gotas de chocolate ficou conhecida no Brasil como chocotone."
+  },
+  {
+   "id": "natal-facil-4",
+   "categoria": "natal",
+   "nivel": "facil",
+   "pergunta": "Qual é a cor de roupa mais tradicional do Ano-Novo no Brasil?",
+   "certa": "Branco",
+   "erradas": [
+    "Preto",
+    "Roxo",
+    "Cinza"
+   ],
+   "curiosidade": "O costume tem influência das religiões de matriz africana, e a cor simboliza a paz."
+  },
+  {
+   "id": "natal-facil-5",
+   "categoria": "natal",
+   "nivel": "facil",
+   "pergunta": "Em que cidade Jesus nasceu, segundo a Bíblia?",
+   "certa": "Belém",
+   "erradas": [
+    "Nazaré",
+    "Jerusalém",
+    "Roma"
+   ],
+   "curiosidade": "O presépio representa a cena desse nascimento."
+  },
+  {
+   "id": "natal-facil-6",
+   "categoria": "natal",
+   "nivel": "facil",
+   "pergunta": "O que costuma ficar no topo da árvore de Natal?",
+   "certa": "Uma estrela",
+   "erradas": [
+    "Uma meia",
+    "Uma vela",
+    "Um gorro"
+   ],
+   "curiosidade": "Ela lembra a estrela que guiou os Reis Magos."
+  },
+  {
+   "id": "natal-facil-7",
+   "categoria": "natal",
+   "nivel": "facil",
+   "pergunta": "Quantos são os Reis Magos do presépio?",
+   "certa": "3",
+   "erradas": [
+    "2",
+    "4",
+    "7"
+   ],
+   "curiosidade": "Os nomes mais conhecidos são Melquior, Gaspar e Baltazar."
+  },
+  {
+   "id": "natal-facil-8",
+   "categoria": "natal",
+   "nivel": "facil",
+   "pergunta": "De que cor é o nariz da rena Rudolph?",
+   "certa": "Vermelho",
+   "erradas": [
+    "Azul",
+    "Verde",
+    "Dourado"
+   ],
+   "curiosidade": "Na história, o nariz brilhante ilumina o caminho do trenó na neblina."
+  },
+  {
+   "id": "natal-facil-9",
+   "categoria": "natal",
+   "nivel": "facil",
+   "pergunta": "Quantas ondas a tradição manda pular no Ano-Novo?",
+   "certa": "7",
+   "erradas": [
+    "3",
+    "5",
+    "12"
+   ],
+   "curiosidade": "A tradição está ligada a Iemanjá, rainha do mar nas religiões de matriz africana."
+  },
+  {
+   "id": "natal-facil-10",
+   "categoria": "natal",
+   "nivel": "facil",
+   "pergunta": "Em qual brincadeira cada pessoa sorteia alguém para presentear em segredo?",
+   "certa": "Amigo secreto",
+   "erradas": [
+    "Batata quente",
+    "Bingo",
+    "Correio elegante"
+   ],
+   "curiosidade": "Em alguns lugares do Brasil, ela se chama amigo oculto."
+  },
+  {
+   "id": "natal-facil-11",
+   "categoria": "natal",
+   "nivel": "facil",
+   "pergunta": "Qual personagem verde e rabugento quis acabar com o Natal?",
+   "certa": "Grinch",
+   "erradas": [
+    "Shrek",
+    "Hulk",
+    "Yoda"
+   ],
+   "curiosidade": "O Grinch nasceu num livro do Dr. Seuss, de 1957."
+  },
+  {
+   "id": "natal-facil-12",
+   "categoria": "natal",
+   "nivel": "facil",
+   "pergunta": "Em que estação do ano o Natal acontece no Brasil?",
+   "certa": "Verão",
+   "erradas": [
+    "Inverno",
+    "Outono",
+    "Primavera"
+   ],
+   "curiosidade": "No hemisfério norte é inverno, e por isso há tanta neve nos filmes de Natal."
+  },
+  {
+   "id": "natal-medio-1",
+   "categoria": "natal",
+   "nivel": "medio",
+   "pergunta": "De que país veio o panetone?",
+   "certa": "Itália",
+   "erradas": [
+    "França",
+    "Alemanha",
+    "Portugal"
+   ],
+   "curiosidade": "Ele é uma receita típica da cidade de Milão."
+  },
+  {
+   "id": "natal-medio-2",
+   "categoria": "natal",
+   "nivel": "medio",
+   "pergunta": "Quais foram os presentes dos Reis Magos?",
+   "certa": "Ouro, incenso e mirra",
+   "erradas": [
+    "Ouro, seda e mel",
+    "Prata, trigo e vinagre",
+    "Incenso, sal e lã"
+   ],
+   "curiosidade": "A mirra é uma resina perfumada, usada na Antiguidade em perfumes e remédios."
+  },
+  {
+   "id": "natal-medio-3",
+   "categoria": "natal",
+   "nivel": "medio",
+   "pergunta": "Rovaniemi, que se diz a \"casa oficial do Papai Noel\", fica em que país?",
+   "certa": "Finlândia",
+   "erradas": [
+    "Canadá",
+    "Islândia",
+    "Rússia"
+   ],
+   "curiosidade": "A cidade fica na região da Lapônia, bem perto do Círculo Polar Ártico."
+  },
+  {
+   "id": "natal-medio-4",
+   "categoria": "natal",
+   "nivel": "medio",
+   "pergunta": "Em que data é o Dia de Reis?",
+   "certa": "6 de janeiro",
+   "erradas": [
+    "1º de janeiro",
+    "24 de dezembro",
+    "2 de fevereiro"
+   ],
+   "curiosidade": "É o dia em que muita gente desmonta a árvore de Natal."
+  },
+  {
+   "id": "natal-medio-5",
+   "categoria": "natal",
+   "nivel": "medio",
+   "pergunta": "Qual santo inspirou a figura do Papai Noel?",
+   "certa": "São Nicolau",
+   "erradas": [
+    "São Pedro",
+    "Santo Antônio",
+    "São Francisco"
+   ],
+   "curiosidade": "Ele foi bispo na região da atual Turquia e tinha fama de muito generoso."
+  },
+  {
+   "id": "natal-medio-6",
+   "categoria": "natal",
+   "nivel": "medio",
+   "pergunta": "Quantas uvas os espanhóis comem à meia-noite do Ano-Novo?",
+   "certa": "12",
+   "erradas": [
+    "3",
+    "7",
+    "24"
+   ],
+   "curiosidade": "É uma uva para cada badalada do relógio."
+  },
+  {
+   "id": "natal-medio-7",
+   "categoria": "natal",
+   "nivel": "medio",
+   "pergunta": "Qual grão se come na virada do ano para atrair dinheiro?",
+   "certa": "Lentilha",
+   "erradas": [
+    "Soja",
+    "Milho",
+    "Ervilha"
+   ],
+   "curiosidade": "O formato achatado do grão lembra moedas."
+  },
+  {
+   "id": "natal-medio-8",
+   "categoria": "natal",
+   "nivel": "medio",
+   "pergunta": "Qual balé se passa na noite de Natal e tem um soldadinho de madeira?",
+   "certa": "O Quebra-Nozes",
+   "erradas": [
+    "O Lago dos Cisnes",
+    "Giselle",
+    "A Bela Adormecida"
+   ],
+   "curiosidade": "A música é do compositor russo Tchaikovsky."
+  },
+  {
+   "id": "natal-medio-9",
+   "categoria": "natal",
+   "nivel": "medio",
+   "pergunta": "Como se chama a missa da noite de 24 de dezembro?",
+   "certa": "Missa do Galo",
+   "erradas": [
+    "Missa de Ramos",
+    "Missa de Cinzas",
+    "Missa do Divino"
+   ],
+   "curiosidade": "Diz a lenda que um galo cantou à meia-noite para anunciar o nascimento de Jesus."
+  },
+  {
+   "id": "natal-medio-10",
+   "categoria": "natal",
+   "nivel": "medio",
+   "pergunta": "Quem escreveu \"Um Conto de Natal\", com o avarento Scrooge?",
+   "certa": "Charles Dickens",
+   "erradas": [
+    "Mark Twain",
+    "Oscar Wilde",
+    "Victor Hugo"
+   ],
+   "curiosidade": "O livro, de 1843, inspirou até o nome do Tio Patinhas em inglês: Scrooge McDuck."
+  },
+  {
+   "id": "natal-medio-11",
+   "categoria": "natal",
+   "nivel": "medio",
+   "pergunta": "De que língua vem a palavra \"Réveillon\"?",
+   "certa": "Francês",
+   "erradas": [
+    "Inglês",
+    "Italiano",
+    "Alemão"
+   ],
+   "curiosidade": "Ela vem de \"réveiller\", que quer dizer acordar."
+  },
+  {
+   "id": "natal-medio-12",
+   "categoria": "natal",
+   "nivel": "medio",
+   "pergunta": "Em \"Esqueceram de Mim\", para que cidade a família viaja sem o Kevin?",
+   "certa": "Paris",
+   "erradas": [
+    "Londres",
+    "Roma",
+    "Miami"
+   ],
+   "curiosidade": "No segundo filme, é o Kevin quem vai parar em Nova York."
+  },
+  {
+   "id": "natal-dificil-1",
+   "categoria": "natal",
+   "nivel": "dificil",
+   "pergunta": "Em que país nasceu a música \"Noite Feliz\"?",
+   "certa": "Áustria",
+   "erradas": [
+    "Alemanha",
+    "Suíça",
+    "Polônia"
+   ],
+   "curiosidade": "Ela foi cantada pela primeira vez em 1818, na cidade de Oberndorf."
+  },
+  {
+   "id": "natal-dificil-2",
+   "categoria": "natal",
+   "nivel": "dificil",
+   "pergunta": "Quem montou um presépio famoso em 1223, com pessoas e animais vivos?",
+   "certa": "São Francisco de Assis",
+   "erradas": [
+    "São Bento",
+    "Santo Agostinho",
+    "São Nicolau"
+   ],
+   "curiosidade": "Foi em Greccio, na Itália, e ajudou a espalhar o costume."
+  },
+  {
+   "id": "natal-dificil-3",
+   "categoria": "natal",
+   "nivel": "dificil",
+   "pergunta": "De que país veio o costume de enfeitar a árvore de Natal?",
+   "certa": "Alemanha",
+   "erradas": [
+    "Estados Unidos",
+    "Espanha",
+    "Grécia"
+   ],
+   "curiosidade": "Antes das luzinhas elétricas, as árvores eram iluminadas com velas."
+  },
+  {
+   "id": "natal-dificil-4",
+   "categoria": "natal",
+   "nivel": "dificil",
+   "pergunta": "Que país dá todo ano uma árvore de Natal para Londres?",
+   "certa": "Noruega",
+   "erradas": [
+    "Suécia",
+    "Canadá",
+    "Dinamarca"
+   ],
+   "curiosidade": "É um agradecimento pela ajuda na Segunda Guerra Mundial, e a árvore fica na Trafalgar Square."
+  },
+  {
+   "id": "natal-dificil-5",
+   "categoria": "natal",
+   "nivel": "dificil",
+   "pergunta": "Qual destes países entra primeiro no Ano-Novo?",
+   "certa": "Kiribati",
+   "erradas": [
+    "Japão",
+    "Austrália",
+    "Nova Zelândia"
+   ],
+   "curiosidade": "Parte desse país de ilhas do Pacífico usa o fuso horário mais adiantado do mundo."
+  },
+  {
+   "id": "natal-dificil-6",
+   "categoria": "natal",
+   "nivel": "dificil",
+   "pergunta": "Qual papa dá nome ao calendário que usamos hoje?",
+   "certa": "Gregório XIII",
+   "erradas": [
+    "João Paulo II",
+    "Pio X",
+    "Urbano II"
+   ],
+   "curiosidade": "O calendário gregoriano começou a valer em 1582."
+  },
+  {
+   "id": "natal-dificil-7",
+   "categoria": "natal",
+   "nivel": "dificil",
+   "pergunta": "Na Itália, qual velhinha de vassoura leva doces às crianças no Dia de Reis?",
+   "certa": "Befana",
+   "erradas": [
+    "La Catrina",
+    "Baba Yaga",
+    "Mary Poppins"
+   ],
+   "curiosidade": "Diz a tradição que quem não se comportou ganha carvão."
+  },
+  {
+   "id": "natal-dificil-8",
+   "categoria": "natal",
+   "nivel": "dificil",
+   "pergunta": "Que planta de folhas vermelhas, nativa do México, é símbolo do Natal?",
+   "certa": "Bico-de-papagaio",
+   "erradas": [
+    "Hibisco",
+    "Tulipa",
+    "Azaleia"
+   ],
+   "curiosidade": "O que parece flor são folhas coloridas; as flores de verdade são as bolinhas do centro."
+  },
+  {
+   "id": "natal-dificil-9",
+   "categoria": "natal",
+   "nivel": "dificil",
+   "pergunta": "Quem compôs a música brasileira de Natal \"Boas Festas\"?",
+   "certa": "Assis Valente",
+   "erradas": [
+    "Noel Rosa",
+    "Ary Barroso",
+    "Braguinha"
+   ],
+   "curiosidade": "O compositor baiano também escreveu \"Brasil Pandeiro\"."
+  },
+  {
+   "id": "natal-dificil-10",
+   "categoria": "natal",
+   "nivel": "dificil",
+   "pergunta": "Segundo a tradição, quantos dias vão do Natal até o Dia de Reis?",
+   "certa": "12",
+   "erradas": [
+    "7",
+    "10",
+    "25"
+   ],
+   "curiosidade": "Daí vem a canção inglesa \"The Twelve Days of Christmas\"."
+  },
+  {
+   "id": "natal-dificil-11",
+   "categoria": "natal",
+   "nivel": "dificil",
+   "pergunta": "Em que país virou tradição comer frango frito de uma rede de lanchonetes no Natal?",
+   "certa": "Japão",
+   "erradas": [
+    "China",
+    "Tailândia",
+    "Vietnã"
+   ],
+   "curiosidade": "Muita gente encomenda o balde de frango com semanas de antecedência."
+  },
+  {
+   "id": "natal-dificil-12",
+   "categoria": "natal",
+   "nivel": "dificil",
+   "pergunta": "Em que ano os astronautas da Apollo 8 passaram a véspera de Natal em órbita da Lua?",
+   "certa": "1968",
+   "erradas": [
+    "1961",
+    "1972",
+    "1975"
+   ],
+   "curiosidade": "Foi nessa missão que fizeram a famosa foto \"Nascer da Terra\"."
+  }
+ ],
+ "emojis": [
+  {
+   "id": "natal-1",
+   "categoria": "natal",
+   "emojis": "🎄⭐✨",
+   "resposta": "Árvore de Natal",
+   "dica": "Enfeitada com bolas e luzes no canto da sala."
+  },
+  {
+   "id": "natal-2",
+   "categoria": "natal",
+   "emojis": "🦌🛷🌙",
+   "resposta": "Trenó do Papai Noel",
+   "dica": "Transporte voador puxado por renas."
+  },
+  {
+   "id": "natal-3",
+   "categoria": "natal",
+   "emojis": "🍞🍇🎄",
+   "resposta": "Panetone",
+   "dica": "Pão doce com frutas secas que lota as prateleiras."
+  },
+  {
+   "id": "natal-4",
+   "categoria": "natal",
+   "emojis": "🍞🍫🎄",
+   "resposta": "Chocotone",
+   "dica": "A versão preferida de quem não gosta de frutas secas."
+  },
+  {
+   "id": "natal-5",
+   "categoria": "natal",
+   "emojis": "🤫🎁👥",
+   "resposta": "Amigo secreto",
+   "dica": "Cada pessoa tira um papelzinho e não conta o nome para ninguém."
+  },
+  {
+   "id": "natal-6",
+   "categoria": "natal",
+   "emojis": "🌙🎶😊",
+   "resposta": "Noite Feliz",
+   "dica": "Canção calma, cantada à luz de velas."
+  },
+  {
+   "id": "natal-7",
+   "categoria": "natal",
+   "emojis": "🔔🎶🛷",
+   "resposta": "Jingle Bells",
+   "dica": "Música em inglês que todo mundo canta em dezembro."
+  },
+  {
+   "id": "natal-8",
+   "categoria": "natal",
+   "emojis": "⭐👑👑👑",
+   "resposta": "Três Reis Magos",
+   "dica": "Vieram do Oriente com ouro, incenso e mirra."
+  },
+  {
+   "id": "natal-9",
+   "categoria": "natal",
+   "emojis": "👶🐄🐑⭐",
+   "resposta": "Presépio",
+   "dica": "Cena montada com figuras e palha."
+  },
+  {
+   "id": "natal-10",
+   "categoria": "natal",
+   "emojis": "🧦🔥🎁",
+   "resposta": "Meia na lareira",
+   "dica": "Pendurada perto do fogo, à espera de uma surpresa."
+  },
+  {
+   "id": "natal-11",
+   "categoria": "natal",
+   "emojis": "⛄🥕🎩",
+   "resposta": "Boneco de neve",
+   "dica": "Tem nariz de cenoura e não gosta de calor."
+  },
+  {
+   "id": "natal-12",
+   "categoria": "natal",
+   "emojis": "💡✨🎄",
+   "resposta": "Pisca-pisca",
+   "dica": "Luzinhas que acendem e apagam."
+  },
+  {
+   "id": "natal-13",
+   "categoria": "natal",
+   "emojis": "🎆🥳🕛",
+   "resposta": "Virada do ano",
+   "dica": "À meia-noite, todo mundo se abraça."
+  },
+  {
+   "id": "natal-14",
+   "categoria": "natal",
+   "emojis": "🌊🏃🌊",
+   "resposta": "Pular sete ondas",
+   "dica": "Superstição feita na beira da praia."
+  },
+  {
+   "id": "natal-15",
+   "categoria": "natal",
+   "emojis": "👕⚪🕊️",
+   "resposta": "Roupa branca",
+   "dica": "Muita gente veste para pedir paz."
+  },
+  {
+   "id": "natal-16",
+   "categoria": "natal",
+   "emojis": "⏰🔟🔢",
+   "resposta": "Contagem regressiva",
+   "dica": "De dez até zero, com todo mundo gritando."
+  },
+  {
+   "id": "natal-17",
+   "categoria": "natal",
+   "emojis": "💚😠🎄",
+   "resposta": "Grinch",
+   "dica": "Criatura rabugenta que quis acabar com a festa."
+  },
+  {
+   "id": "natal-18",
+   "categoria": "natal",
+   "emojis": "🌰🔨💃",
+   "resposta": "O Quebra-Nozes",
+   "dica": "Balé com um soldadinho de madeira."
+  },
+  {
+   "id": "natal-19",
+   "categoria": "natal",
+   "emojis": "🍞🥛🥚🔥",
+   "resposta": "Rabanada",
+   "dica": "Fatia passada no leite e no ovo, com açúcar e canela."
+  },
+  {
+   "id": "natal-20",
+   "categoria": "natal",
+   "emojis": "✉️🎅✍️",
+   "resposta": "Cartinha de Natal",
+   "dica": "Pedidos enviados ao Polo Norte."
+  },
+  {
+   "id": "natal-21",
+   "categoria": "natal",
+   "emojis": "🥘👨‍👩‍👧‍👦🕛",
+   "resposta": "Ceia de Natal",
+   "dica": "Jantar bem tarde, com a família toda."
+  },
+  {
+   "id": "natal-22",
+   "categoria": "natal",
+   "emojis": "🍗🔥🎄",
+   "resposta": "Peru assado",
+   "dica": "Ave que passa horas no forno."
+  },
+  {
+   "id": "natal-23",
+   "categoria": "natal",
+   "emojis": "⭐➡️🐪",
+   "resposta": "Estrela de Belém",
+   "dica": "Brilhou no céu e mostrou o caminho."
+  },
+  {
+   "id": "natal-24",
+   "categoria": "natal",
+   "emojis": "🧝🔨🎁",
+   "resposta": "Oficina do Papai Noel",
+   "dica": "Onde os duendes fabricam os brinquedos."
+  }
+ ],
+ "quemdisse": [
+  "Qual foi o melhor presente de Natal da sua vida?",
+  "Qual presente você ganhou e nunca usou?",
+  "O que não pode faltar na sua ceia de Natal?",
+  "O que você sempre deixa no prato na ceia?",
+  "Qual foi o maior mico que você já viu numa festa de fim de ano?",
+  "O que você pediria ao Papai Noel hoje?",
+  "Qual promessa de Ano-Novo você nunca cumpre?",
+  "Qual é a sua superstição na virada do ano?",
+  "Que música de Natal você não aguenta mais ouvir?",
+  "Qual é a frase mais ouvida nas festas da sua família?",
+  "Qual foi a travessura mais lembrada das festas da sua família?",
+  "O que você faria se fosse Papai Noel por uma noite?",
+  "Qual seria o nome da sua décima rena?",
+  "Que presente você daria para esta turma?",
+  "Que palavra resume o seu ano?",
+  "O que você quer aprender no ano que vem?",
+  "Qual foi o momento mais engraçado do seu ano?",
+  "Que filme você sempre assiste no fim do ano?",
+  "Que comida de Natal deveria existir o ano todo?",
+  "Se você fosse um enfeite de Natal, qual seria?",
+  "Qual é a pior desculpa para faltar à festa da família?",
+  "O que você estaria fazendo se fosse duende na oficina do Papai Noel?",
+  "Qual seria o seu discurso de Ano-Novo em uma frase?",
+  "Que lugar do mundo é perfeito para passar a virada?"
+ ],
+ "pensando": [
+  "Um enfeite da árvore de Natal",
+  "Uma comida da ceia",
+  "Uma sobremesa de Natal",
+  "Uma música de Natal",
+  "Um filme de Natal",
+  "Um presente para criança",
+  "Um presente de última hora",
+  "Um presente de amigo secreto",
+  "Um presente que ninguém quer ganhar",
+  "Uma cor do Natal",
+  "Uma promessa de Ano-Novo",
+  "Uma superstição da virada",
+  "Uma cor de roupa para o Ano-Novo",
+  "Uma praia para passar o Ano-Novo",
+  "Uma cidade famosa pelo Natal",
+  "Uma fruta da ceia",
+  "Um animal do presépio",
+  "Alguém que está no presépio",
+  "Uma ave que vai ao forno",
+  "Algo que o Papai Noel usa",
+  "Algo que tem no saco do Papai Noel",
+  "Algo que brilha no Natal",
+  "Algo que se diz à meia-noite",
+  "Algo que se come na virada para dar sorte",
+  "Uma frase de parente na ceia",
+  "Algo que sempre acaba antes na ceia",
+  "Algo que sobra no dia 25",
+  "Algo que se faz no dia 1º de janeiro",
+  "Algo que se compra em dezembro",
+  "Algo que lembra o Polo Norte"
+ ],
+ "proibidas": [
+  {
+   "palavra": "Bola de Natal",
+   "proibidas": [
+    "Árvore",
+    "Redonda",
+    "Pendurar",
+    "Enfeite"
+   ]
+  },
+  {
+   "palavra": "Árvore de Natal",
+   "proibidas": [
+    "Enfeite",
+    "Verde",
+    "Estrela",
+    "Bola"
+   ]
+  },
+  {
+   "palavra": "Panetone",
+   "proibidas": [
+    "Frutas",
+    "Pão",
+    "Chocolate",
+    "Caixa"
+   ]
+  },
+  {
+   "palavra": "Presépio",
+   "proibidas": [
+    "Jesus",
+    "Maria",
+    "Manjedoura",
+    "Igreja"
+   ]
+  },
+  {
+   "palavra": "Rena",
+   "proibidas": [
+    "Trenó",
+    "Chifre",
+    "Nariz",
+    "Puxar"
+   ]
+  },
+  {
+   "palavra": "Pisca-pisca",
+   "proibidas": [
+    "Luz",
+    "Acender",
+    "Enfeite",
+    "Tomada"
+   ]
+  },
+  {
+   "palavra": "Amigo secreto",
+   "proibidas": [
+    "Sortear",
+    "Papel",
+    "Presente",
+    "Adivinhar"
+   ]
+  },
+  {
+   "palavra": "Rabanada",
+   "proibidas": [
+    "Pão",
+    "Ovo",
+    "Canela",
+    "Fritar"
+   ]
+  },
+  {
+   "palavra": "Peru de Natal",
+   "proibidas": [
+    "Ave",
+    "Forno",
+    "Assar",
+    "Ceia"
+   ]
+  },
+  {
+   "palavra": "Ceia",
+   "proibidas": [
+    "Jantar",
+    "Comida",
+    "Família",
+    "Mesa"
+   ]
+  },
+  {
+   "palavra": "Fogos de artifício",
+   "proibidas": [
+    "Céu",
+    "Barulho",
+    "Estourar",
+    "Colorido"
+   ]
+  },
+  {
+   "palavra": "Réveillon",
+   "proibidas": [
+    "Ano",
+    "Meia-noite",
+    "Festa",
+    "Branco"
+   ]
+  },
+  {
+   "palavra": "Boneco de neve",
+   "proibidas": [
+    "Frio",
+    "Cenoura",
+    "Derreter",
+    "Gelo"
+   ]
+  },
+  {
+   "palavra": "Duende",
+   "proibidas": [
+    "Orelha",
+    "Ajudante",
+    "Pequeno",
+    "Brinquedo"
+   ]
+  },
+  {
+   "palavra": "Guirlanda",
+   "proibidas": [
+    "Porta",
+    "Redonda",
+    "Folha",
+    "Pendurar"
+   ]
+  },
+  {
+   "palavra": "Chaminé",
+   "proibidas": [
+    "Fumaça",
+    "Telhado",
+    "Casa",
+    "Lareira"
+   ]
+  },
+  {
+   "palavra": "Trenó",
+   "proibidas": [
+    "Renas",
+    "Neve",
+    "Voar",
+    "Puxar"
+   ]
+  },
+  {
+   "palavra": "Estrela de Belém",
+   "proibidas": [
+    "Céu",
+    "Brilhar",
+    "Noite",
+    "Guiar"
+   ]
+  },
+  {
+   "palavra": "Três Reis Magos",
+   "proibidas": [
+    "Ouro",
+    "Incenso",
+    "Camelo",
+    "Jesus"
+   ]
+  },
+  {
+   "palavra": "Lentilha",
+   "proibidas": [
+    "Grão",
+    "Sorte",
+    "Feijão",
+    "Dinheiro"
+   ]
+  },
+  {
+   "palavra": "Uva-passa",
+   "proibidas": [
+    "Seca",
+    "Arroz",
+    "Fruta",
+    "Enrugada"
+   ]
+  },
+  {
+   "palavra": "Farofa",
+   "proibidas": [
+    "Farinha",
+    "Mandioca",
+    "Bacon",
+    "Manteiga"
+   ]
+  },
+  {
+   "palavra": "Pavê",
+   "proibidas": [
+    "Biscoito",
+    "Camada",
+    "Sobremesa",
+    "Piada"
+   ]
+  },
+  {
+   "palavra": "Chocotone",
+   "proibidas": [
+    "Chocolate",
+    "Panetone",
+    "Gotas",
+    "Pão"
+   ]
+  },
+  {
+   "palavra": "Meia na lareira",
+   "proibidas": [
+    "Pé",
+    "Pendurar",
+    "Fogo",
+    "Presente"
+   ]
+  },
+  {
+   "palavra": "Sino",
+   "proibidas": [
+    "Igreja",
+    "Tocar",
+    "Barulho",
+    "Badalar"
+   ]
+  },
+  {
+   "palavra": "Salpicão",
+   "proibidas": [
+    "Frango",
+    "Maionese",
+    "Salada",
+    "Batata palha"
+   ]
+  },
+  {
+   "palavra": "Contagem regressiva",
+   "proibidas": [
+    "Dez",
+    "Zero",
+    "Número",
+    "Segundos"
+   ]
+  },
+  {
+   "palavra": "Pular sete ondas",
+   "proibidas": [
+    "Mar",
+    "Praia",
+    "Sorte",
+    "Água"
+   ]
+  },
+  {
+   "palavra": "Roupa branca",
+   "proibidas": [
+    "Paz",
+    "Vestir",
+    "Cor",
+    "Virada"
+   ]
+  },
+  {
+   "palavra": "Promessa de Ano-Novo",
+   "proibidas": [
+    "Academia",
+    "Cumprir",
+    "Lista",
+    "Dieta"
+   ]
+  },
+  {
+   "palavra": "Décimo terceiro",
+   "proibidas": [
+    "Salário",
+    "Dinheiro",
+    "Trabalho",
+    "Dezembro"
+   ]
+  },
+  {
+   "palavra": "Grinch",
+   "proibidas": [
+    "Verde",
+    "Roubar",
+    "Filme",
+    "Natal"
+   ]
+  },
+  {
+   "palavra": "Jingle Bells",
+   "proibidas": [
+    "Música",
+    "Cantar",
+    "Inglês",
+    "Sino"
+   ]
+  },
+  {
+   "palavra": "Missa do Galo",
+   "proibidas": [
+    "Igreja",
+    "Padre",
+    "Noite",
+    "Rezar"
+   ]
+  },
+  {
+   "palavra": "Papel de presente",
+   "proibidas": [
+    "Embrulhar",
+    "Rasgar",
+    "Fita",
+    "Caixa"
+   ]
+  },
+  {
+   "palavra": "Cartinha para o Papai Noel",
+   "proibidas": [
+    "Escrever",
+    "Pedir",
+    "Correio",
+    "Criança"
+   ]
+  },
+  {
+   "palavra": "Nozes",
+   "proibidas": [
+    "Quebrar",
+    "Casca",
+    "Castanha",
+    "Fruta"
+   ]
+  },
+  {
+   "palavra": "Manjedoura",
+   "proibidas": [
+    "Jesus",
+    "Bebê",
+    "Palha",
+    "Berço"
+   ]
+  },
+  {
+   "palavra": "Shopping lotado",
+   "proibidas": [
+    "Loja",
+    "Comprar",
+    "Gente",
+    "Fila"
+   ]
+  },
+  {
+   "palavra": "Foto em família",
+   "proibidas": [
+    "Câmera",
+    "Sorriso",
+    "Parente",
+    "Pose"
+   ]
+  },
+  {
+   "palavra": "Polo Norte",
+   "proibidas": [
+    "Frio",
+    "Gelo",
+    "Papai Noel",
+    "Mapa"
+   ]
+  }
+ ]
+}

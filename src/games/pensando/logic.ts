@@ -10,9 +10,9 @@ export const RODADAS = [5, 8, 12];
 export const CONFIG_PADRAO_PENSANDO: ConfigPensando = { rodadas: 8 };
 
 /** Sorteia um tema, evitando os que saíram há pouco. */
-export function sortearTema(usados: string[] = []): string {
-  const novos = TEMAS.filter((t) => !usados.includes(t));
-  const opcoes = novos.length ? novos : TEMAS;
+export function sortearTema(usados: string[] = [], banco: string[] = TEMAS): string {
+  const novos = banco.filter((t) => !usados.includes(t));
+  const opcoes = novos.length ? novos : banco;
   return opcoes[Math.floor(Math.random() * opcoes.length)];
 }
 

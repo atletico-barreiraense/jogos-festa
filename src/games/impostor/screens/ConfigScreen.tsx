@@ -1,5 +1,6 @@
 import Botao from '../../../components/Botao';
 import Topo from '../../../components/Topo';
+import { AvisoNatal } from '../../../components/EscolhaNatal';
 import Interruptor from '../../../components/Interruptor';
 import { useSalvo } from '../../../lib/useSalvo';
 import { CATEGORIAS, type Categoria } from '../../../data/palavras';
@@ -95,6 +96,8 @@ export default function ConfigScreen({
         aoVoltar={aoVoltar}
         direita={<button className="botao-redondo" onClick={aoVerRegras} aria-label="Como jogar">❓</button>}
       />
+
+      <AvisoNatal />
 
       {/* Acesso bem visível ao placar, histórico e destaques */}
       <button className="cartao-jogo" style={{ padding: '14px 18px' }} onClick={aoVerPlacar}>

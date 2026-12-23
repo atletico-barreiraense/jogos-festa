@@ -7,7 +7,7 @@ export type ConfigQuemDisse = {
   temas: Tema[];
 };
 
-export type Pergunta = { tema: Tema | 'propria'; texto: string };
+export type Pergunta = { tema: Tema | 'propria' | 'natal'; texto: string };
 
 export type Resposta = { autor: string; texto: string };
 

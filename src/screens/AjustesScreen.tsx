@@ -4,6 +4,8 @@ import { salvar } from '../lib/storage';
 import { useAjustes, type TamanhoTexto } from '../lib/ajustes';
 import Botao from '../components/Botao';
 import SeusDados from '../components/SeusDados';
+import EscolhaNatal from '../components/EscolhaNatal';
+import { JOGOS_COM_NATAL } from '../lib/natal';
 import { useState } from 'react';
 import { ajustarForca, configurarSons, diagnosticarVibracao, tocar, vibrar, VIBRACOES } from '../lib/sons';
 import { COMMIT, DATA_BUILD, VERSAO } from '../lib/atualizacao';
@@ -78,6 +80,12 @@ export default function AjustesScreen({ aoVoltar }: { aoVoltar: () => void }) {
           ))}
         </div>
         <p className="sutil" style={{ marginTop: 8 }}>Letras maiores no app todo: bom para quem enxerga pior ou joga de longe.</p>
+      </section>
+
+      <section className="cartao">
+        <span className="rotulo">🎄 Pacote de Natal e Ano-Novo</span>
+        <EscolhaNatal />
+        <p className="sutil">Vale para {JOGOS_COM_NATAL}.</p>
       </section>
 
       <section className="cartao">

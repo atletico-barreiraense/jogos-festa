@@ -9,6 +9,17 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.9.0 — 23/12/2026 (Pacote de Natal e Ano-Novo, opcional)
+- 🎄 **Pacote de Natal e Ano-Novo**, que começa **desligado**. Uma escolha só para o app todo:
+  - 🚫 **Desligado:** tudo como sempre;
+  - 🎲 **Misturado:** mais ou menos 1 em cada 3 é de Natal;
+  - 🎄 **Só Natal:** tudo das festas (as categorias escolhidas ficam de lado).
+- Conteúdo: 63 palavras e 18 pares parecidos (Impostor, Quem sou eu? e Mímica), 42 cartas de Palavras
+  proibidas, 36 perguntas de Quiz, 24 enigmas de emojis, 24 perguntas de Quem disse? e 30 temas de Pensando igual.
+- De 1º de dezembro a 6 de janeiro, a tela inicial oferece o pacote; "Agora não" dispensa até o ano seguinte.
+  Fora da época, ele continua em ⚙️ Ajustes. Ligado, aparece um lembrete para mudar ou desligar.
+- 🧪 Testes novos: 10 rápidos e 2 no navegador.
+
 ## 1.8.0 — 01/12/2026 (Modo festa)
 - 🎉 **Modo festa** (na tela inicial, com 2 ou mais jogadores): várias brincadeiras em sequência,
   com um **placar da noite**.

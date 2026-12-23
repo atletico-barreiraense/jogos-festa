@@ -4,6 +4,8 @@
 import dados from '../../data/quiz/perguntas.json';
 import { embaralhar } from '../../lib/sorteio';
 import type { Time } from '../../lib/times';
+import { QUIZ_NATAL } from '../../data/natal';
+import type { ModoNatal } from '../../lib/natal';
 import type { ConfigQuiz, Nivel, Participante, Pergunta } from './types';
 
 export const PERGUNTAS = dados.perguntas as Pergunta[];
@@ -20,7 +22,16 @@ export const CATEGORIAS = [
   { id: 'musica', nome: 'Música', icone: '🎵' },
   { id: 'comidas', nome: 'Comidas e animais', icone: '🍕' },
 ];
-export const categoria = (id: string) => CATEGORIAS.find((c) => c.id === id) ?? CATEGORIAS[0];
+/** 🎄 Só vale com o pacote de Natal ligado (por isso fica fora da lista de cima). */
+export const CATEGORIA_NATAL_QUIZ = { id: 'natal', nome: 'Natal e Ano-Novo', icone: '🎄' };
+export const TODAS_CATEGORIAS = [...CATEGORIAS, CATEGORIA_NATAL_QUIZ];
+export const categoria = (id: string) => TODAS_CATEGORIAS.find((c) => c.id === id) ?? CATEGORIAS[0];
+
+/** As categorias da roleta, com ou sem o pacote de Natal. */
+export function categoriasDaRoleta(escolhidas: string[], natal: ModoNatal): string[] {
+  if (natal === 'so') return [CATEGORIA_NATAL_QUIZ.id];
+  return natal === 'misturar' ? [...escolhidas, CATEGORIA_NATAL_QUIZ.id] : escolhidas;
+}
 
 export const NIVEIS: Record<Nivel, { nome: string; casas: number; icone: string }> = {
   facil: { nome: 'Fácil', casas: 1, icone: '🟢' },
@@ -55,7 +66,7 @@ export function sortearCategoria(categorias: string[], aleatorio: () => number =
 }
 
 /** Sorteia uma pergunta da categoria e do nível, evitando as que já saíram neste perfil. */
-export function sortearPergunta(cat: string, nivel: Nivel, usadas: string[], banco: Pergunta[] = PERGUNTAS): Pergunta {
+export function sortearPergunta(cat: string, nivel: Nivel, usadas: string[], banco: Pergunta[] = [...PERGUNTAS, ...QUIZ_NATAL]): Pergunta {
   const daqui = banco.filter((p) => p.categoria === cat && p.nivel === nivel);
   const livres = daqui.filter((p) => !usadas.includes(p.id));
   return embaralhar(livres.length ? livres : daqui)[0];

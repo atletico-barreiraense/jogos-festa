@@ -10,6 +10,9 @@ import { useTelaAcesa } from '../../lib/useTelaAcesa';
 import { montarBaralho, type Carta } from '../../lib/baralho';
 import { ajustarTimes, maxTimes, type Time } from '../../lib/times';
 import { CATEGORIAS } from '../../data/palavras';
+import { CATEGORIA_NATAL } from '../../data/natal';
+import { misturarBaralhos } from '../../lib/natal';
+import { useAjustes } from '../../lib/ajustes';
 import { paraCategoria, podeJogar, useCategoriasPersonalizadas } from '../../lib/categoriasPersonalizadas';
 import Botao from '../../components/Botao';
 import Janela from '../../components/Janela';
@@ -44,6 +47,12 @@ export default function MimicaGame({ jogadores, aoSair }: PropsDoJogo) {
   const [minhas] = useCategoriasPersonalizadas();
   const categorias = [...CATEGORIAS, ...minhas.filter(podeJogar).map(paraCategoria)];
 
+  // 🎄 Pacote de Natal (opcional): entra no lugar das categorias, ou misturado com elas
+  const { natal } = useAjustes().ajustes;
+  const novoBaralho = () => misturarBaralhos(
+    montarBaralho(categorias, config.categorias, usadas), montarBaralho([CATEGORIA_NATAL], [CATEGORIA_NATAL.id], usadas), natal,
+  );
+
   const [fase, setFase] = useState<Fase>({ nome: 'config' });
   const [janela, setJanela] = useState<JanelaAberta>(null);
   const [baralho, setBaralho] = useState<Carta[]>([]);
@@ -74,7 +83,7 @@ export default function MimicaGame({ jogadores, aoSair }: PropsDoJogo) {
   function novaPartida() {
     setTimesSalvos(times);
     setTimesDaPartida(times);
-    setBaralho(montarBaralho(categorias, config.categorias, usadas));
+    setBaralho(novoBaralho());
     setPosicao(0);
     setVez(0);
     setPontos(times.map(() => 0));
@@ -84,7 +93,7 @@ export default function MimicaGame({ jogadores, aoSair }: PropsDoJogo) {
 
   function comecarVez() {
     if (baralho.length - posicao < 40) {
-      setBaralho(montarBaralho(categorias, config.categorias, usadas));
+      setBaralho(novoBaralho());
       setPosicao(0);
     }
     setFase({ nome: 'atuando' });
