@@ -10,7 +10,7 @@ export default function Regras() {
         <li><strong>Passe o celular:</strong> cada um vê o próprio papel escondido dos outros.</li>
         <li><strong>Falas:</strong> na sua vez, diga <em>uma palavra ou frase curta</em> sobre a palavra secreta. Nem óbvio demais (o impostor descobre), nem vago demais (vão desconfiar de você!).</li>
         <li><strong>Votação:</strong> cada um vota em segredo em quem acha que é o impostor.</li>
-        <li><strong>Última chance:</strong> se o impostor for pego, ele ainda pode adivinhar a palavra e virar o jogo.</li>
+        <li><strong>Última chance:</strong> se o impostor for pego, ele ainda pode adivinhar a palavra e virar o jogo. (Menos na Pergunta diferente, em que todos já viram a pergunta.)</li>
       </ol>
 
       <h3>🏆 Pontos</h3>
@@ -35,7 +35,7 @@ export default function Regras() {
       <ul>
         <li><strong>Clássico:</strong> o impostor sabe que é o impostor (e pode receber uma dica).</li>
         <li><strong>🔀 Palavra parecida:</strong> o impostor recebe uma palavra <em>parecida</em> (ex.: Praia × Piscina) e <strong>não sabe que é o impostor</strong>. Todo mundo desconfia de todo mundo!</li>
-        <li><strong>💬 Pergunta diferente:</strong> todos recebem uma pergunta (ex.: "Quantas horas você dorme?") e o impostor recebe outra parecida ("Quantas horas você passa no celular?"), sem saber. Cada um responde escondido; depois aparecem a pergunta do grupo e todas as respostas. Quem destoou?</li>
+        <li><strong>💬 Pergunta diferente:</strong> todos recebem uma pergunta (ex.: "Quantas horas você dorme?") e o impostor recebe outra parecida ("Quantas horas você passa no celular?"), sem saber. Cada um responde escondido; depois aparecem a pergunta do grupo e todas as respostas. Quem destoou? Como todos já viram a pergunta, o impostor pego <strong>não tem última chance</strong>: o grupo vence na hora.</li>
       </ul>
 
       <h3>🗣️ Rodadas</h3>

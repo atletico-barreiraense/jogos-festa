@@ -148,10 +148,9 @@ test('Impostor: pergunta diferente e rodada desenhada', async ({ browser }) => {
   await p.click('text=Ir para a votação');
   await votarTodos(p, (n) => (n === impostor ? J5.find((x) => x !== impostor)! : impostor));
   await p.click('text=é o impostor?');
-  await p.waitForSelector('text=Última chance', { timeout: 4000 });
-  ok(await p.locator('text=qual era a pergunta do grupo').isVisible(), 'última chance: adivinhar a pergunta');
-  await p.click('text=Errou'); await p.waitForTimeout(500);
-  ok(await p.locator('text=O grupo venceu').isVisible(), 'grupo vence');
+  // Todos já viram a pergunta: não há o que adivinhar, o grupo vence direto
+  await expect(p.locator('text=O grupo venceu')).toBeVisible();
+  ok(await p.locator('text=Última chance').count() === 0, 'pergunta: sem última chance');
   ok(await p.locator('.papel:has-text("A pergunta era")').isVisible(), 'resultado: "A pergunta era"');
 
   // ---------- 2. Rodada desenhada ----------
@@ -182,5 +181,32 @@ test('Impostor: pergunta diferente e rodada desenhada', async ({ browser }) => {
   await p.click('text=Ir para a votação');
   ok(await p.locator('text=votar').first().isVisible(), 'vai para a votação');
 
+  expect(errs, 'sem erros na página').toEqual([]);
+});
+
+test('Impostor: na Pergunta diferente, o impostor pego vai direto apontar a testemunha', async ({ browser }) => {
+  const p = await browser.newPage({ ...devices['Pixel 5'] });
+  const errs: string[] = []; p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto('/');
+  await preparar(p, { modo: 'pergunta', testemunha: true });
+  await p.click('text=Sortear e começar');
+  await expect.poll(() => p.evaluate(() => JSON.parse(localStorage.getItem('jogos-festa:impostor:partida') ?? 'null')?.estado?.partida?.testemunha)).toBeTruthy();
+  const { impostores, testemunha } = await p.evaluate(() => JSON.parse(localStorage.getItem('jogos-festa:impostor:partida')!).estado.partida);
+  // Pula para a votação já decidida (o caminho até lá é testado acima)
+  await p.evaluate((impostor) => {
+    const k = 'jogos-festa:impostor:partida'; const x = JSON.parse(localStorage.getItem(k)!);
+    const votos = Object.fromEntries(x.jogadores.filter((n: string) => n !== impostor).map((n: string) => [n, impostor]));
+    x.estado.fase = { nome: 'resultado', resultado: { votos, acusado: impostor } };
+    localStorage.setItem(k, JSON.stringify(x));
+  }, impostores[0]);
+  await p.reload();
+  await p.click('.cartao-mini[aria-label="Impostor"]');
+  await p.click('button:has-text("▶️ Continuar")');
+  await p.click('text=é o impostor?');
+  await expect(p.locator('h1:has-text("Última cartada")')).toBeVisible();
+  await expect(p.locator('main')).not.toContainText('Errou');
+  await p.click(`.grade-jogadores .opcao:has-text("${testemunha}")`);
+  await p.click('button.verde:has-text("🔍")');
+  await expect(p.locator('text=descobriu a testemunha')).toBeVisible();
   expect(errs, 'sem erros na página').toEqual([]);
 });

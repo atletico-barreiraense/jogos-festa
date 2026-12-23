@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Botao from '../../../components/Botao';
 import Confete from '../../../components/Confete';
 import { tocar, vibrar } from '../../../lib/sons';
-import { contarVotos, desfechoDe, NINGUEM, usaEliminacao } from '../logic';
+import { contarVotos, desfechoDe, NINGUEM, temUltimaChance, usaEliminacao } from '../logic';
 import Avatar from '../../../components/Avatar';
 import type { Decisao, Desfecho, Partida, Placar, Resultado } from '../types';
 import PlacarLista from './PlacarLista';
@@ -28,6 +28,9 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
   const { acusado, votos } = resultado;
   const acusadoEhImpostor = acusado !== null && partida.impostores.includes(acusado);
 
+  // A testemunha só existe com 1 impostor: pego (e sem adivinhar), ele ainda pode apontar quem é
+  const temTestemunha = partida.testemunha !== null && !usaEliminacao(partida);
+
   function revelar() {
     if (acusado === null) {
       // Ninguém acusado: não há suspense, vai direto para o resultado.
@@ -47,7 +50,9 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
       setEtapa('revelado');
       const acertaram = acusadoEhImpostor || (acusado === NINGUEM && partida.impostores.length === 0);
       vibrar(acertaram ? 'pegou' : 'errou');
-      if (!acusadoEhImpostor) aoDecidir(false); // sem "última chance": já dá para pontuar
+      if (acusadoEhImpostor && temUltimaChance(partida)) return;      // ele tenta adivinhar a palavra
+      if (acusadoEhImpostor && temTestemunha) setEtapa('testemunha'); // ou vai direto apontar a testemunha
+      else aoDecidir(false);                                          // sem última chance: já dá para pontuar
     }, TEMPO_SUSPENSE);
     return () => clearTimeout(id);
   }, [etapa]); // eslint-disable-line
@@ -86,9 +91,7 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
         <div className="cartao">
           <p style={{ fontSize: '1.2rem' }}>
             <strong>Última chance:</strong> {acusado},{' '}
-            {partida.modo === 'pergunta'
-              ? 'agora que sabe que era o impostor, diga em voz alta qual era a pergunta do grupo.'
-              : partida.modo === 'parecida'
+            {partida.modo === 'parecida'
               ? 'agora que sabe que era o impostor, diga em voz alta qual era a palavra do grupo.'
               : 'diga em voz alta qual você acha que é a palavra secreta.'}
           </p>
@@ -99,7 +102,7 @@ export default function ResultScreen({ partida, resultado, decisao, placar, aoDe
         <p>O grupo decide: acertou?</p>
         <div className="linha-botoes empurra">
           <Botao cor="verde" onClick={() => aoDecidir(true)}>✅ Acertou</Botao>
-          <Botao cor="vermelho" onClick={() => (partida.testemunha && !usaEliminacao(partida) ? setEtapa('testemunha') : aoDecidir(false))}>❌ Errou</Botao>
+          <Botao cor="vermelho" onClick={() => (temTestemunha ? setEtapa('testemunha') : aoDecidir(false))}>❌ Errou</Botao>
         </div>
       </div>
     );
@@ -116,7 +119,7 @@ function TelaTestemunha({ partida, impostor, aoApontar }: { partida: Partida; im
       <div className="emoji-grande aparecer">🔍</div>
       <h1>Última cartada!</h1>
       <p className="cartao" style={{ fontSize: '1.1rem' }}>
-        Errou… mas tinha uma <strong>testemunha</strong> que sabia quem era o impostor.
+        {temUltimaChance(partida) ? 'Errou… mas' : `Pegaram ${impostor}! Mas`} tinha uma <strong>testemunha</strong> que sabia quem era o impostor.
         {' '}{impostor}, aponte quem você acha que é: se acertar, rouba a vitória!
       </p>
       <div className="grade-jogadores" style={{ width: '100%' }}>

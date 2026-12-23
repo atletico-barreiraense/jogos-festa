@@ -124,7 +124,7 @@ export default function ConfigScreen({
 
       {pergunta ? (
         <p className="cartao sutil" style={{ textAlign: 'center' }}>
-          💬 Cada um responde escondido. Depois, todos veem a pergunta do grupo e as respostas, e votam em quem destoou.
+          💬 Cada um responde escondido. Depois, todos veem a pergunta do grupo e as respostas, e votam em quem destoou. Pegaram o impostor? O grupo vence na hora.
         </p>
       ) : <section className="cartao">
         <span className="rotulo">Rodadas</span>

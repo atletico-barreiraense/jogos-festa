@@ -33,6 +33,12 @@ export const MIN_JOGADORES_PALHACO = 5;
 /** Testemunha só a partir deste número de jogadores (e com 1 impostor). */
 export const MIN_JOGADORES_TESTEMUNHA = 5;
 
+/**
+ * O impostor pego tem uma última chance de adivinhar a palavra?
+ * Na "Pergunta diferente", não: a pergunta do grupo já apareceu para todos junto com as respostas.
+ */
+export const temUltimaChance = (partida: Pick<Partida, 'modo'>): boolean => partida.modo !== 'pergunta';
+
 /** Modo "Pergunta diferente": duplas [pergunta do grupo, pergunta do impostor]. */
 export const PARES_PERGUNTAS: [string, string][] = perguntasImpostor.pares as [string, string][];
 export const CATEGORIA_PERGUNTA: Categoria = { id: 'pergunta', nome: 'Pergunta diferente', icone: '💬', palavras: [] };

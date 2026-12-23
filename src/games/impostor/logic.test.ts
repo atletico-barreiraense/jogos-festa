@@ -9,7 +9,7 @@ import {
   calcularPontos, CHANCE_SURPRESA, CONFIG_PADRAO, contarVotos, cumplicesValem, desfechoDe, estatisticas,
   maisVotados, maxImpostores, NINGUEM, novaPartida, PARTIDAS_ENTRE_SURPRESAS, registrarPartida,
   renomearPlacar, renomearRegistro, somarPlacar, sortearPerguntas,
-  avaliarRodada, ELIMINACAO_INICIAL, usaEliminacao, vivos, PARES_PERGUNTAS, corNoDesenho, VOLTAS_DESENHO,
+  avaliarRodada, ELIMINACAO_INICIAL, temUltimaChance, usaEliminacao, vivos, PARES_PERGUNTAS, corNoDesenho, VOLTAS_DESENHO,
 } from './logic';
 import { PARECIDAS } from '../../data/palavras';
 import { paraCategoria, paresDe, podeJogar } from '../../lib/categoriasPersonalizadas';
@@ -443,6 +443,10 @@ describe('pergunta diferente', () => {
     const par = PARES_PERGUNTAS.find(([a]) => a === p.palavra.palavra);
     expect(par?.[1]).toBe(p.palavraImpostor);
     expect(cumplicesValem(cfg, 9)).toBe(false); // o impostor nem sabe que é
+  });
+
+  it('o impostor pego só tem última chance quando há algo para adivinhar', () => {
+    expect((['classico', 'parecida', 'pergunta'] as const).map((modo) => temUltimaChance({ modo }))).toEqual([true, true, false]);
   });
 
   it('evita as perguntas já usadas e a surpresa nunca é "todos"', () => {

@@ -9,6 +9,11 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.12.1 — 23/12/2026 (Impostor: Pergunta diferente sem "última chance")
+- 💬 **Pergunta diferente:** o impostor pego não tenta mais adivinhar a pergunta, porque ela já apareceu para
+  todos junto com as respostas. Pegaram o impostor, o grupo vence na hora.
+  - Com a 🔍 testemunha ligada, o impostor ainda pode apontar quem ela é.
+
 ## 1.12.0 — 23/12/2026 (Continuar partidas e "fora hoje")
 - 💾 **Partidas que continuam:** se o app fechar no meio, a brincadeira ganha a etiqueta "⏸️ continuar" na tela
   inicial. Ao abrir, o app pergunta: ▶️ Continuar ou 🆕 Começar outra.
