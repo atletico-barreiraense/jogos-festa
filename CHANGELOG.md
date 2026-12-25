@@ -9,6 +9,12 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.14.2 — 25/12/2026 (Celular dobrável aberto não é DeX)
+- 🐛 **Dobráveis e tablets:** com a tela aberta, o app achava que estava no DeX ou na TV só porque a tela é grande.
+  Aparecia o aviso "Está no DeX?", e o Quem sou eu? e o Palavras proibidas desligavam o celular na testa.
+  Agora só TV, monitor e DeX de verdade contam; dobrável aberto e tablet jogam como um celular, usando a tela toda.
+- 📺 A segunda tela dos dobráveis não é mais confundida com uma TV.
+
 ## 1.14.0 — 23/12/2026 (Celular + TV juntos)
 - 📺 **Os segredos no celular, o placar na TV:** com o celular ligado numa TV ou monitor (por cabo ou sem fio), o app
   Android abre nela um painel com a vez de cada um, o cronômetro, o placar e os resultados. Papéis, palavras e votos

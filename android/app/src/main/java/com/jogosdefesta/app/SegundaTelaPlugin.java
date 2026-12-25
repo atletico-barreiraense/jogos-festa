@@ -3,7 +3,9 @@ package com.jogosdefesta.app;
 import android.app.ActivityOptions;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.graphics.Point;
+import android.hardware.display.DeviceProductInfo;
 import android.hardware.display.DisplayManager;
 import android.os.Build;
 import android.os.Handler;
@@ -84,8 +86,15 @@ public class SegundaTelaPlugin extends Plugin implements DisplayManager.DisplayL
 
     // ---------- Abrir e fechar ----------
 
+    /**
+     * O jogo está numa tela que todo mundo vê? (janela na TV, no monitor ou no DeX)
+     * Um dobrável aberto ou um tablet é grande, mas está na mão de alguém: não conta.
+     */
     private boolean jogoNaTv() {
-        return telaDoJogo() != Display.DEFAULT_DISPLAY;
+        if (telaDoJogo() != Display.DEFAULT_DISPLAY) return true;
+        // DeX antigo: a própria tela principal vira a mesa de trabalho (e não existe outra tela)
+        int modo = getActivity().getResources().getConfiguration().uiMode & Configuration.UI_MODE_TYPE_MASK;
+        return modo == Configuration.UI_MODE_TYPE_DESK && acharTv() == null;
     }
 
     @SuppressWarnings("deprecation") // getDefaultDisplay: funciona em todas as versões que o app aceita
@@ -96,18 +105,25 @@ public class SegundaTelaPlugin extends Plugin implements DisplayManager.DisplayL
     /** A TV ou o monitor ligado ao celular (ou null). */
     private Display acharTv() {
         for (Display d : telas.getDisplays(DisplayManager.DISPLAY_CATEGORY_PRESENTATION)) {
-            if (d.getDisplayId() != Display.DEFAULT_DISPLAY && d.isValid()) return d;
+            if (pareceTv(d)) return d;
         }
-        // Telas que não se dizem "de apresentação": só valem as grandes e deitadas
-        // (assim a telinha de fora dos celulares dobráveis não conta).
         for (Display d : telas.getDisplays()) {
-            if (d.getDisplayId() == Display.DEFAULT_DISPLAY || !d.isValid()) continue;
-            if ((d.getFlags() & Display.FLAG_PRIVATE) != 0) continue;
-            Point tamanho = new Point();
-            d.getRealSize(tamanho);
-            if (tamanho.x >= 1200 && tamanho.x > tamanho.y) return d;
+            if (pareceTv(d)) return d;
         }
         return null;
+    }
+
+    /** Grande, deitada e de fora do aparelho (a segunda tela dos celulares dobráveis não conta). */
+    private boolean pareceTv(Display d) {
+        if (d.getDisplayId() == Display.DEFAULT_DISPLAY || !d.isValid()) return false;
+        if ((d.getFlags() & Display.FLAG_PRIVATE) != 0) return false;
+        if (Build.VERSION.SDK_INT >= 31) {
+            DeviceProductInfo info = d.getDeviceProductInfo();
+            if (info != null && info.getConnectionToSinkType() == DeviceProductInfo.CONNECTION_TO_SINK_BUILT_IN) return false;
+        }
+        Point tamanho = new Point();
+        d.getRealSize(tamanho);
+        return tamanho.x >= 1200 && tamanho.x > tamanho.y;
     }
 
     /** Deixa o painel do jeito que deveria estar agora: aberto na TV certa, ou fechado. */
@@ -240,6 +256,11 @@ public class SegundaTelaPlugin extends Plugin implements DisplayManager.DisplayL
     @Override
     public void onDisplayChanged(int id) {
         // Muda também com o brilho e a rotação: nada a fazer aqui
+    }
+
+    @Override
+    protected void handleOnConfigurationChanged(Configuration nova) {
+        handler.post(this::atualizar); // ex.: o jogo foi levado do celular para a TV, ou o dobrável abriu
     }
 
     @Override

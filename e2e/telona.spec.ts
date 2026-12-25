@@ -56,6 +56,27 @@ test('Telona: o app usa a tela toda, e no celular nada muda', async ({ browser }
   }
 });
 
+test('Telona: dobrável aberto e tablet são grandes, mas não são TV nem DeX', async ({ browser }) => {
+  for (const viewport of [{ width: 884, height: 1000 }, { width: 1000, height: 884 }, { width: 800, height: 1280 }]) {
+    const { p, erros } = await abrir(browser, { viewport, isMobile: true, hasTouch: true });
+    expect(await porLinha(p), 'usa a tela toda').toBeGreaterThanOrEqual(3);
+    await expect(p.locator('.etiqueta.boa-na-tv')).toHaveCount(0);
+    await expect(p.locator('text=Um celular só, passando de mão em mão')).toBeVisible();
+    // Brincadeira com segredo: sem aviso de TV
+    await p.click('.cartao-mini[aria-label="Impostor"]');
+    await p.locator('.rodape-fixo').waitFor(); await p.waitForTimeout(300);
+    await expect(p.locator('text=Melhor no celular')).toHaveCount(0);
+    await p.click('[aria-label="Voltar"]');
+    // Quem sou eu?: continua com o aparelho na testa
+    await p.click('.cartao-mini[aria-label="Quem sou eu?"]');
+    await p.locator('.rodape-fixo').waitFor();
+    await expect(p.locator('text=/fica de costas para a tela/')).toHaveCount(0);
+    await p.screenshot({ path: test.info().outputPath(`dobravel-${viewport.width}.png`) });
+    expect(erros).toEqual([]);
+    await p.close();
+  }
+});
+
 test('Telona: setas, Enter e Esc jogam sem tocar na tela', async ({ browser }) => {
   const { p, erros } = await abrir(browser, DEX);
   const tecla = async (k: string) => { await p.keyboard.press(k); await p.waitForTimeout(150); };

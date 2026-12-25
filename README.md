@@ -105,6 +105,8 @@ O app percebe a tela grande sozinho (a partir de 700 × 480 pontos: `src/lib/tel
 - **Setas** andam pelos botões, **Enter** escolhe, **Esc** volta (`src/lib/teclado.ts`).
 - Cada brincadeira tem o campo `tela` na ficha (`src/games/registry.ts`): `tv` (boa na TV), `costas` (quem adivinha
   fica de costas para a tela) ou `celular` (tem segredo ou passa o aparelho de mão em mão: o app avisa antes).
+- **Grande não é o mesmo que TV:** `useTelona()` só muda o desenho das telas; `useTelaDeTodos()` diz se a turma vê a
+  tela (TV, monitor, DeX). Dobrável aberto e tablet são grandes, mas passam de mão em mão.
 - No Android, `MainActivity.java` deixa a tela livre para deitar só em tablet, DeX ou outra tela.
 - O site instalado pelo navegador (PWA) continua travado em pé: no DeX, use o app Android ou abra o site no navegador.
 
