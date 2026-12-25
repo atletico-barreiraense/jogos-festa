@@ -4,6 +4,9 @@ set -euo pipefail
 API=$1
 IMAGEM="system-images;android-$API;google_apis;x86_64"
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
+# A mesma pasta para quem cria e para quem liga o Android virtual
+export ANDROID_AVD_HOME="$HOME/.android/avd"
+mkdir -p "$ANDROID_AVD_HOME"
 FERRAMENTAS="$ANDROID_HOME/cmdline-tools/latest/bin"
 
 # Deixa o emulador usar a aceleração do processador
@@ -15,7 +18,9 @@ sudo udevadm trigger --name-match=kvm
 echo no | "$FERRAMENTAS/avdmanager" create avd --force -n teste -k "$IMAGEM" > /dev/null
 nohup "$ANDROID_HOME/emulator/emulator" -avd teste -no-window -no-audio -no-boot-anim -no-snapshot \
   -gpu swiftshader_indirect > emulador.log 2>&1 &
-timeout 420 bash -c 'adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done' \
+EMULADOR=$!
+export EMULADOR
+timeout 420 bash -c 'until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do kill -0 $EMULADOR || exit 1; sleep 3; done' \
   || { tail -30 emulador.log; exit 1; }
 sleep 10
 adb shell input keyevent 82 || true
