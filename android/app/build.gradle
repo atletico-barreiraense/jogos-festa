@@ -23,8 +23,9 @@ android {
         }
     }
     // Duas assinaturas:
-    // - "fixa": a do APK da página de versões (Releases). Fica no repositório para o GitHub
-    //   gerar o APK sozinho. O Android só aceita ATUALIZAR o app se a assinatura for a mesma.
+    // - "fixa": a chave antiga do APK. Já foi pública, então NÃO protege nada. Só continua aqui para
+    //   gerar o APK e passar o bastão: depois, scripts/android/assinar-apk.sh assina com a chave secreta.
+    //   Um APK feito no computador (só com esta chave) não atualiza o app publicado no Android 9 ou mais novo.
     // - "envio": a chave de envio da Play Store. É SECRETA: nunca fica no repositório.
     //   O GitHub Actions monta o arquivo a partir dos "secrets" e avisa pelas variáveis de ambiente.
     def chaveEnvio = System.getenv('PLAY_UPLOAD_KEYSTORE_ARQUIVO')

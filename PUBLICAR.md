@@ -28,9 +28,13 @@ Ela **não fica no código** (é segredo). Ela fica em dois lugares:
 
 3. Pronto. A partir daí, cada envio para o `main` gera também o pacote da loja (`.aab`).
 
-> ⚠️ **Não perca a chave nem a senha.** Se perder, dá para pedir uma chave nova ao Google
+> ⚠️ **Não perca a chave nem a senha.** Desde a versão 1.14.3, ela também assina o APK das Releases.
+> Sem ela, quem instalou pelo GitHub não consegue mais atualizar (só desinstalando e instalando de novo).
+
+> Para a Play Store, se perder a chave, dá para pedir uma chave nova ao Google
 > (Play Console → Integridade do app → Assinatura do app → "Solicitar redefinição da chave de envio"),
-> mas leva alguns dias.
+> mas leva alguns dias. Se fizer isso, **não troque os dois segredos acima**: o APK precisa continuar com
+> a chave de hoje. Crie segredos separados para a chave nova da Play Store.
 
 ### Onde pegar o pacote `.aab`
 
@@ -38,7 +42,8 @@ GitHub → aba **Actions** → clique na última execução de **"Android (APK)"
 lá embaixo, em **Artifacts**, baixe **`jogos-de-festa-…-play-store`**. Dentro do zip está o
 `jogos-de-festa-X.Y.Z-play.aab`. É esse arquivo que vai para o Play Console.
 
-> O APK das Releases do GitHub continua existindo, mas ele usa **outra assinatura**.
+> O APK das Releases do GitHub continua existindo, mas a Play Store entrega o app com **outra assinatura**
+> (a que o Google guarda).
 > Quem instalou pelo GitHub precisa **desinstalar antes** de instalar pela Play Store.
 > Para não perder jogadores e placares: **Ajustes → Seus dados → 📤 Copiar backup** antes,
 > e **📥 Restaurar backup** depois.

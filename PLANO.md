@@ -82,7 +82,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - **Sons:** ligados por padrão, com opção de desligar.
 - **Vibração:** força "Suave" por padrão. No site, a vibração comum (bloqueada no silencioso,
   não existe no iPhone). No app Android, a resposta tátil do sistema (funciona no silencioso).
-- **Assinatura do APK:** chave fixa no repositório (para as atualizações instalarem por cima).
+- **Assinatura do APK:** chave secreta (a de envio da Play Store), nos segredos do GitHub. A antiga, que era
+  pública, só passa o bastão para ela (`scripts/android/assinar-apk.sh`), e as atualizações instalam por cima.
   Antes da Play Store, trocar por chave secreta nos secrets do GitHub.
 - **Rodada surpresa (Fase 3): tem que ser RARA.**
   - chance de ~1 em 12 partidas (≈ 8%);

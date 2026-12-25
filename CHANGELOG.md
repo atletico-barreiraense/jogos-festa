@@ -9,6 +9,11 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.14.3 — 25/12/2026 (App Android com chave secreta)
+- 🔐 **Segurança do app Android:** o APK agora é assinado com uma chave secreta. No Android 9 ou mais novo, depois de
+  atualizar, ninguém consegue trocar o app por uma imitação. A atualização instala por cima, sem perder nada.
+  - No Android 7 e 8, o sistema não permite a troca, e o app continua com a chave antiga.
+
 ## 1.14.2 — 25/12/2026 (Celular dobrável aberto não é DeX)
 - 🐛 **Dobráveis e tablets:** com a tela aberta, o app achava que estava no DeX ou na TV só porque a tela é grande.
   Aparecia o aviso "Está no DeX?", e o Quem sou eu? e o Palavras proibidas desligavam o celular na testa.

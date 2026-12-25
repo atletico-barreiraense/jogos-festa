@@ -15,12 +15,14 @@ permissions:
   contents: write
 
 concurrency:
-  group: android
+  group: android-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   apk:
     runs-on: ubuntu-latest
+    outputs:
+      versao: ${{ steps.nome.outputs.versao }}
     steps:
       - name: Baixar o código
         uses: actions/checkout@v7
@@ -56,10 +58,28 @@ jobs:
         run: ./gradlew assembleRelease --no-daemon
 
       - name: Dar nome ao APK
+        id: nome
         run: |
           VERSAO=$(node -p "require('./package.json').version")
           echo "VERSAO=$VERSAO" >> "$GITHUB_ENV"
-          cp android/app/build/outputs/apk/release/app-release.apk "jogos-de-festa-$VERSAO.apk"
+          echo "versao=$VERSAO" >> "$GITHUB_OUTPUT"
+
+      # ---------- Assinatura do APK, com a chave secreta (a mesma de envio da Play Store) ----------
+      # Sem os segredos, para aqui: um APK com a chave antiga não atualizaria o app de ninguém no Android 9+.
+      - name: Assinar o APK
+        env:
+          CHAVE_BASE64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          CHAVE_SENHA: ${{ secrets.PLAY_UPLOAD_KEYSTORE_SENHA }}
+          CHAVE_DIGITAL: 08d9d4133b12262db73be6fb2882b154a4e34a9a712c53c0b46b2b6fe2dfb1ed
+        run: |
+          if [ -z "$CHAVE_BASE64" ] || [ -z "$CHAVE_SENHA" ]; then
+            echo "::error::Faltam os segredos PLAY_UPLOAD_KEYSTORE_BASE64 e PLAY_UPLOAD_KEYSTORE_SENHA (veja PUBLICAR.md)."
+            exit 1
+          fi
+          export CHAVE_ARQUIVO="$RUNNER_TEMP/chave-do-apk.jks"
+          trap 'rm -f "$CHAVE_ARQUIVO"' EXIT
+          echo "$CHAVE_BASE64" | base64 -d > "$CHAVE_ARQUIVO"
+          scripts/android/assinar-apk.sh android/app/build/outputs/apk/release/app-release.apk "jogos-de-festa-$VERSAO.apk"
 
       # ---------- Pacote da Play Store (.aab), assinado com a chave de envio ----------
       # Só acontece quando os segredos PLAY_UPLOAD_KEYSTORE_BASE64 e PLAY_UPLOAD_KEYSTORE_SENHA
@@ -121,3 +141,41 @@ jobs:
               --title "Jogos de Festa $VERSAO" \
               --notes "📲 Para instalar no Android: baixe o arquivo **$ARQUIVO** abaixo e abra no celular. Novidades: veja o CHANGELOG.md."
           fi
+
+  # ---------- Teste da atualização em Androids virtuais ----------
+  # Só quando roda à mão (Run workflow): use num ramo antes de mexer na assinatura do app.
+  # Instala a última versão publicada, atualiza para a nova e tenta trocá-la por imitações.
+  atualizacao:
+    if: github.event_name == 'workflow_dispatch'
+    needs: apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [24, 28, 30, 33, 35] # Android 7, 9, 11, 13 e 15
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7
+
+      - name: Baixar o APK novo
+        uses: actions/download-artifact@v7
+        with:
+          name: jogos-de-festa-${{ needs.apk.outputs.versao }}
+          path: novo
+
+      - name: Baixar a última versão publicada
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download --repo "$GITHUB_REPOSITORY" --pattern '*.apk' --dir publicado
+
+      - name: Ligar o Android ${{ matrix.api }}
+        timeout-minutes: 12
+        run: scripts/android/ligar-emulador.sh ${{ matrix.api }}
+
+      - name: Atualizar e tentar as imitações
+        timeout-minutes: 8
+        run: |
+          export PATH="$ANDROID_HOME/platform-tools:$PATH"
+          scripts/android/testar-atualizacao.sh ${{ matrix.api }} publicado/*.apk novo/*.apk
