@@ -16,7 +16,10 @@ sudo udevadm trigger --name-match=kvm
 
 (yes || true) | "$FERRAMENTAS/sdkmanager" --install "$IMAGEM" emulator platform-tools > /dev/null
 echo no | "$FERRAMENTAS/avdmanager" create avd --force -n teste -k "$IMAGEM" > /dev/null
-nohup "$ANDROID_HOME/emulator/emulator" -avd teste -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 \
+# O Android 15 cai com pouca memória, e o 7 nem liga com muita
+MEMORIA=()
+if [ "$API" -ge 33 ]; then MEMORIA=(-memory 4096); fi
+nohup "$ANDROID_HOME/emulator/emulator" -avd teste -no-window -no-audio -no-boot-anim -no-snapshot "${MEMORIA[@]}" \
   -gpu swiftshader_indirect > emulador.log 2>&1 &
 EMULADOR=$!
 export EMULADOR
