@@ -13,7 +13,7 @@ import { partidaValida, type PartidaGuardada, type Situacao } from '../lib/parti
 import { quandoComecou } from '../lib/festa';
 import { useVoltar } from '../lib/voltar';
 import { vibrar } from '../lib/sons';
-import { useTelona } from '../lib/telona';
+import { useTelaDeTodos } from '../lib/telona';
 import { contarParaTv, limparTv } from '../lib/painel';
 import AvisoTela from './AvisoTela';
 import Topo from './Topo';
@@ -36,7 +36,7 @@ export function usePartidaSalva<T>(): T | null {
 /** 📺 true quando a turma está jogando na tela grande uma brincadeira que funciona nela (ninguém passa o celular). */
 export function useNaTv(): boolean {
   const ctx = useContext(Contexto);
-  return useTelona() && ctx !== null && ctx.tela !== 'celular';
+  return useTelaDeTodos() && ctx !== null && ctx.tela !== 'celular';
 }
 
 /** Guarda o retrato da partida sempre que um dos "marcos" muda (ex.: a fase). */

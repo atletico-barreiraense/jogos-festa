@@ -12,7 +12,7 @@ import { carregar, salvar } from './storage';
 export type SituacaoTv = {
   temTela: boolean;   // tem uma TV ou monitor ligado
   aberto: boolean;    // o painel está aparecendo nela
-  appNaTv: boolean;   // o próprio jogo está na TV (janela do DeX): o painel não abre
+  appNaTv: boolean;   // o próprio jogo está numa tela que todos veem (TV, monitor, DeX): o painel não abre
   falhou: boolean;    // a TV não aceitou o painel
 };
 
