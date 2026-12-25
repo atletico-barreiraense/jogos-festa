@@ -21,14 +21,16 @@ async function abrir(browser: Browser, opcoes: object, extra: Record<string, unk
   await expect(p.locator('#abertura')).toHaveCount(0, { timeout: 10_000 });
   return { p, erros };
 }
-const DEX = { viewport: { width: 1920, height: 1080 } };
+// TV, monitor e DeX usam mouse, teclado ou controle (o padrão dos testes é um celular, com toque)
+const SEM_TOQUE = { isMobile: false, hasTouch: false };
+const DEX = { ...SEM_TOQUE, viewport: { width: 1920, height: 1080 } };
 /** Quantas brincadeiras cabem na primeira linha. */
 const porLinha = (p: Page) => p.locator('.cartao-mini').evaluateAll((l) => l.filter((e) => Math.abs(e.getBoundingClientRect().top - l[0].getBoundingClientRect().top) < 2).length);
 const escolhido = (p: Page) => p.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent ?? '');
 
 test('Telona: o app usa a tela toda, e no celular nada muda', async ({ browser }) => {
-  for (const [nome, viewport, minimo] of [['DeX', DEX.viewport, 5], ['TV', { width: 960, height: 540 }, 4], ['tablet em pé', { width: 800, height: 1280 }, 3]] as const) {
-    const { p, erros } = await abrir(browser, { viewport });
+  for (const [nome, viewport, minimo] of [['DeX', DEX.viewport, 5], ['TV', { width: 960, height: 540 }, 4], ['monitor em pé', { width: 800, height: 1280 }, 3]] as const) {
+    const { p, erros } = await abrir(browser, { ...SEM_TOQUE, viewport });
     expect(await porLinha(p), `${nome}: brincadeiras por linha`).toBeGreaterThanOrEqual(minimo);
     await expect(p.locator('.etiqueta.boa-na-tv')).toHaveCount(8);
     // Nada passa da largura da tela
@@ -123,7 +125,7 @@ test('Telona: setas, Enter e Esc jogam sem tocar na tela', async ({ browser }) =
 });
 
 test('Telona: a carta do Impostor só aparece com o Enter apertado, e o aviso surge ao ligar na TV', async ({ browser }) => {
-  const { p, erros } = await abrir(browser, { viewport: { width: 393, height: 727 } });
+  const { p, erros } = await abrir(browser, { ...SEM_TOQUE, viewport: { width: 393, height: 727 } });
   await p.click('.cartao-mini[aria-label="Impostor"]');
   await p.click('text=Sortear e começar');
   await p.locator('.carta').waitFor();
