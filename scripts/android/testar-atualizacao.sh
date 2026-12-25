@@ -16,6 +16,18 @@ APKSIGNER=${APKSIGNER:-$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V
 falhar() { echo "::error::Android API $API: $1"; exit 1; }
 versao() { adb shell dumpsys package $APP | tr -d '\r' | sed -n 's/.*versionName=//p' | head -1; }
 marca() { adb shell "cat /data/data/$APP/files/marca-do-teste 2>/dev/null" | tr -d '\r'; }
+# Tenta instalar por cima e mostra a resposta. Se o Android virtual cair no meio, espera e tenta de novo
+# (só vale como recusa a resposta do próprio Android, nunca uma queda de conexão).
+instalar_por_cima() {
+  local resposta
+  for _ in 1 2 3; do
+    resposta=$(adb install --no-streaming -r "$1" 2>&1 || true)
+    echo "$resposta" | grep -qE "Success|INSTALL_" && break
+    timeout 120 adb wait-for-device || true
+    sleep 15
+  done
+  echo "$resposta"
+}
 abrir() {
   adb shell am start -W -n $APP/.MainActivity > /dev/null
   sleep 8
@@ -36,6 +48,8 @@ DEPOIS=$(versao)
 abrir "novo"
 echo "Android API $API: atualizou de $ANTES para $DEPOIS e manteve os dados ✅"
 
+adb shell am force-stop $APP
+
 # 2. Imitações feitas com a chave antiga (que é pública)
 export SENHA=jogosdefesta
 "$APKSIGNER" sign --ks "$ANTIGA" --ks-pass env:SENHA --out "$PASTA/so-antiga.apk" "$NOVO"
@@ -45,7 +59,7 @@ keytool -genkeypair -keystore "$PASTA/falsa.jks" -storepass $SENHA -alias falsa 
 "$APKSIGNER" sign --ks "$ANTIGA" --ks-pass env:SENHA --next-signer --ks "$PASTA/falsa.jks" --ks-pass env:SENHA \
   --lineage "$PASTA/linhagem" --rotation-min-sdk-version 28 --out "$PASTA/herdeira-falsa.apk" "$NOVO"
 for imitacao in so-antiga herdeira-falsa; do
-  RESPOSTA=$(adb install -r "$PASTA/$imitacao.apk" 2>&1 || true)
+  RESPOSTA=$(instalar_por_cima "$PASTA/$imitacao.apk")
   if [ "$API" -lt 28 ]; then
     echo "Android API $API: imitação $imitacao -> $(echo "$RESPOSTA" | tail -1) (esperado: aqui ainda vale a chave antiga)"
   elif echo "$RESPOSTA" | grep -q "INSTALL_FAILED_UPDATE_INCOMPATIBLE"; then

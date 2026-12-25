@@ -16,7 +16,7 @@ sudo udevadm trigger --name-match=kvm
 
 (yes || true) | "$FERRAMENTAS/sdkmanager" --install "$IMAGEM" emulator platform-tools > /dev/null
 echo no | "$FERRAMENTAS/avdmanager" create avd --force -n teste -k "$IMAGEM" > /dev/null
-nohup "$ANDROID_HOME/emulator/emulator" -avd teste -no-window -no-audio -no-boot-anim -no-snapshot \
+nohup "$ANDROID_HOME/emulator/emulator" -avd teste -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 \
   -gpu swiftshader_indirect > emulador.log 2>&1 &
 EMULADOR=$!
 export EMULADOR
