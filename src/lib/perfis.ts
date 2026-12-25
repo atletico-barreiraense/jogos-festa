@@ -42,7 +42,8 @@ export function removerPerfil(perfis: Perfil[], id: string): Perfil[] {
 /** Lista salva estragada? Volta para o padrão, sem quebrar o app. */
 export function perfisValidos(lista: unknown): Perfil[] {
   if (!Array.isArray(lista)) return PERFIS_PADRAO;
-  const ok = lista.filter((p): p is Perfil =>
+  const ok = lista.filter((p, i): p is Perfil =>
+    lista.findIndex((q) => q?.id === p?.id) === i && // sem perfis repetidos
     !!p && typeof p === 'object' && typeof (p as Perfil).id === 'string' && typeof (p as Perfil).nome === 'string' && typeof (p as Perfil).emoji === 'string');
   return ok.length ? ok : PERFIS_PADRAO;
 }

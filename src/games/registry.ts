@@ -9,6 +9,9 @@
 import { lazy } from 'react';
 import type { FichaDoJogo } from './tipos';
 const ImpostorGame = lazy(() => import('./impostor/ImpostorGame'));
+import { renomearNoQuiz } from './quiz/dados';
+import { renomearNoStop } from './stop/dados';
+import { renomearNoMaisOuMenos } from './maisoumenos/dados';
 import { renomearNoImpostor } from './impostor/dados';
 const BatataGame = lazy(() => import('./batata/BatataGame'));
 import { renomearNaBatata } from './batata/dados';
@@ -224,6 +227,7 @@ export const JOGOS: FichaDoJogo[] = [
     minJogadores: 2,
     etiqueta: '⚔️ times',
     Componente: QuizGame,
+    aoRenomearJogador: renomearNoQuiz,
   },
   {
     id: 'maisoumenos',
@@ -241,6 +245,7 @@ export const JOGOS: FichaDoJogo[] = [
     minJogadores: 2,
     etiqueta: '🔥 sequência',
     Componente: MaisOuMenosGame,
+    aoRenomearJogador: renomearNoMaisOuMenos,
   },
   {
     id: 'stop',
@@ -258,6 +263,7 @@ export const JOGOS: FichaDoJogo[] = [
     minJogadores: 2,
     etiqueta: '⚡ rápido',
     Componente: StopGame,
+    aoRenomearJogador: renomearNoStop,
   },
   {
     id: 'emojis',

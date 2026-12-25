@@ -33,6 +33,12 @@ describe('times', () => {
     expect(times.flatMap((t) => t.jogadores).sort()).toEqual([...J].sort()); // ninguém ficou de fora
   });
 
+  it('times salvos estragados não travam, e ninguém fica em dois times', () => {
+    const salvos = [{ jogadores: ['Ana', 'Ana', 'Bia'] }, { jogadores: ['Ana'] }] as never;
+    expect(ajustarTimes(salvos, J, 2).flatMap((t) => t.jogadores).sort()).toEqual([...J].sort());
+    expect(ajustarTimes([null, { jogadores: 'x' }] as never, J, 2).flatMap((t) => t.jogadores).sort()).toEqual([...J].sort());
+  });
+
   it('tocar no jogador passa para o próximo time', () => {
     let times = sortearTimes(['Ana', 'Bia', 'Caio', 'Duda'], 2);
     const deOnde = times.findIndex((t) => t.jogadores.includes('Ana'));

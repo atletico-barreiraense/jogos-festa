@@ -24,7 +24,7 @@ export function partidaValida(salva: unknown, versao: string, agora = Date.now()
   if (!ehObjeto(salva)) return null;
   const p = salva as Partial<PartidaGuardada>;
   const certa = p.versao === versao
-    && typeof p.quando === 'number' && agora - p.quando < VALIDADE_PARTIDA
+    && typeof p.quando === 'number' && Math.abs(agora - p.quando) < VALIDADE_PARTIDA
     && Array.isArray(p.jogadores) && p.jogadores.length > 0 && p.jogadores.every((j) => typeof j === 'string')
     && ehObjeto(p.estado) && ehObjeto(p.estado.fase);
   return certa ? { ...(p as PartidaGuardada), resumo: p.resumo ?? '', config: p.config ?? null } : null;

@@ -9,6 +9,6 @@ export function renomearNaMimica(antigo: string, novo: string) {
   salvar('mimica:placar', renomearPlacar(carregar<PlacarMimica>('mimica:placar', {}), antigo, novo));
   salvar(
     'times',
-    carregar<Time[]>('times', []).map((t) => ({ ...t, jogadores: t.jogadores.map((j) => (j === antigo ? novo : j)) })),
+    carregar<Time[]>('times', []).filter((t) => Array.isArray(t?.jogadores)).map((t) => ({ ...t, jogadores: t.jogadores.map((j) => (j === antigo ? novo : j)) })),
   );
 }

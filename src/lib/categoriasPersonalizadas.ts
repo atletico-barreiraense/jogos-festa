@@ -2,6 +2,7 @@
 // Categorias personalizadas: listas de palavras criadas pelo grupo
 // no próprio app (ficam salvas no aparelho).
 // ============================================================
+import { useMemo } from 'react';
 import type { Categoria } from '../data/palavras';
 import { useSalvo } from './useSalvo';
 
@@ -50,7 +51,22 @@ export function paraCategoria(c: CategoriaPersonalizada): Categoria {
   };
 }
 
+const texto = (v: unknown) => (typeof v === 'string' ? v : undefined);
+
+/** Só as categorias e palavras com o formato certo (um dado estragado não pode travar o app). */
+export function categoriasValidas(lista: unknown): CategoriaPersonalizada[] {
+  if (!Array.isArray(lista)) return [];
+  return lista.flatMap((c: Partial<CategoriaPersonalizada> | null) => {
+    if (!texto(c?.id) || texto(c?.nome) === undefined || !Array.isArray(c?.palavras)) return [];
+    const palavras = c.palavras.filter((p) => texto(p?.palavra)?.trim())
+      .map((p) => ({ ...p, dica: texto(p.dica), parecida: texto(p.parecida) }));
+    return [{ id: c.id!, nome: c.nome!, icone: texto(c.icone) ?? '⭐', palavras }];
+  });
+}
+
 /** Use numa tela: const [minhas, setMinhas] = useCategoriasPersonalizadas(); */
 export function useCategoriasPersonalizadas() {
-  return useSalvo<CategoriaPersonalizada[]>('categorias-personalizadas', []);
+  const [salvas, setMinhas] = useSalvo<CategoriaPersonalizada[]>('categorias-personalizadas', []);
+  const minhas = useMemo(() => categoriasValidas(salvas), [salvas]);
+  return [minhas, setMinhas] as const;
 }

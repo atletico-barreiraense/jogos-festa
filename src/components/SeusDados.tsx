@@ -94,7 +94,11 @@ export default function SeusDados() {
             leitura.criadoEm ? `, de ${new Date(leitura.criadoEm).toLocaleDateString('pt-BR')}` : ''
           }. Os dados atuais deste aparelho serão trocados pelos do backup.`}
           textoSim="Sim, restaurar"
-          aoConfirmar={() => { aplicarBackup(leitura.dados); location.reload(); }}
+          aoConfirmar={() => {
+            if (aplicarBackup(leitura.dados)) return location.reload();
+            setLeitura({ ok: false, erro: 'Não coube neste aparelho. Nada mudou: seus dados continuam aqui.' });
+            setAberta('restaurar');
+          }}
           aoCancelar={() => setAberta('restaurar')}
         />
       )}

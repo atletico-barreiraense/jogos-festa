@@ -41,6 +41,14 @@ describe('backup', () => {
     expect(lerBackup('{"tipo":"jogos-de-festa-backup","dados":{"x":5}}').ok).toBe(false);
   });
 
+  it('sem espaço no aparelho: devolve false e mantém os dados de antes', () => {
+    const a = armazenamentoFalso({ 'jogos-festa:jogadores': '["Zé"]', 'outro-site': 'fica' });
+    const gravar = a.setItem;
+    a.setItem = (k, v) => { if (v.length > 50) throw new Error('cheio'); gravar(k, v); };
+    expect(aplicarBackup({ jogadores: '["Ana"]', 'quiz:placar': 'x'.repeat(99) }, a)).toBe(false);
+    expect([...a.mapa]).toEqual([['outro-site', 'fica'], ['jogos-festa:jogadores', '["Zé"]']]);
+  });
+
   it('apagar tudo só apaga os dados do app', () => {
     const a = armazenamentoFalso({ 'jogos-festa:jogadores': '[]', 'outro-site': 'fica' });
     apagarTudo(a);

@@ -17,7 +17,11 @@ import './styles/global.css';
 
 const raiz = ReactDOM.createRoot(document.getElementById('root')!);
 
-if (ehPainelDaTv()) {
+if (window.top !== window.self) {
+  // 🔒 Outro site abriu o jogo dentro da página dele: mostra só um link para o jogo de verdade
+  raiz.render(<a href={location.href} target="_blank" rel="noopener" style={{ color: '#fff', display: 'block', padding: 24 }}>Abrir o Jogos de Festa</a>);
+  document.getElementById('abertura')?.remove();
+} else if (ehPainelDaTv()) {
   // 📺 Esta página é o painel da TV: só mostra o que o celular manda
   iniciarPainelDaTv();
   void import('./tv/TvPainel').then(({ default: TvPainel }) => {

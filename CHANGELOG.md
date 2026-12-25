@@ -9,6 +9,17 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.14.1 — 25/12/2026 (Revisão de erros e de segurança)
+- 🧮 **Quem sou eu?, Palavras proibidas e Mímica:** se o tempo acabasse logo depois de tocar em "Acertou", a mesma
+  carta aparecia duas vezes no resumo. Agora conta uma vez só.
+- 🏆 **Mudar o nome de um jogador** não apaga mais as vitórias dele no Quiz, no Stop relâmpago e no Mais ou menos.
+- 📱 **Quem sou eu? no iPhone:** o iPhone mede o movimento ao contrário do Android. O app agora descobre isso sozinho,
+  para "abaixar" ser sempre acertou e "levantar" ser sempre pular.
+- 🎨 **Desenho:** encostar outro dedo ou a palma da mão não estraga mais o traço.
+- 💾 **Restaurar cópia:** se não couber no aparelho, os dados de antes continuam. Dados estragados não travam mais o app.
+- 🔒 **Segurança do site:** o navegador só roda código do próprio jogo, e outro site não consegue abrir o jogo dentro dele.
+- 🏪 **Play Store:** a versão da loja não manda mais baixar o APK do GitHub.
+
 ## 1.14.0 — 23/12/2026 (Celular + TV juntos)
 - 📺 **Os segredos no celular, o placar na TV:** com o celular ligado numa TV ou monitor (por cabo ou sem fio), o app
   Android abre nela um painel com a vez de cada um, o cronômetro, o placar e os resultados. Papéis, palavras e votos

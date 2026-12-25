@@ -21,7 +21,7 @@ export function useTelaAcesa(ativo: boolean) {
       try {
         const t = await (navigator as Navigator & { wakeLock: { request: (tipo: 'screen') => Promise<Trava> } }).wakeLock.request('screen');
         if (cancelado) void t.release();
-        else trava = t;
+        else { void trava?.release().catch(() => {}); trava = t; }
       } catch {
         /* sem permissão ou bateria fraca: tudo bem */
       }

@@ -24,6 +24,8 @@ concurrency:
 jobs:
   construir:
     runs-on: ubuntu-latest
+    env:
+      SITE: '1' # liga as regras de segurança do site (veja vite.config.ts)
     steps:
       - name: Baixar o código
         uses: actions/checkout@v7

@@ -20,6 +20,24 @@ function commit(): string {
   }
 }
 
+// 🔒 Regras de segurança do SITE: o navegador só roda código do próprio jogo e não fala com outros endereços.
+// Só entram com SITE=1 (usado ao publicar no GitHub Pages): o app Android coloca um código próprio na página.
+const REGRAS_DO_SITE = [
+  "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:",
+  "font-src 'self' data:", "connect-src 'self'", "worker-src 'self'", "manifest-src 'self'",
+  "object-src 'none'", "base-uri 'none'", "form-action 'none'",
+].join('; ');
+const seguranca = {
+  name: 'seguranca-do-site',
+  apply: 'build' as const,
+  transformIndexHtml: () => (process.env.SITE === '1'
+    ? [
+      { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: REGRAS_DO_SITE }, injectTo: 'head-prepend' as const },
+      { tag: 'meta', attrs: { name: 'referrer', content: 'no-referrer' }, injectTo: 'head-prepend' as const },
+    ]
+    : []),
+};
+
 // Configuração do Vite: o plugin do React entende os arquivos .tsx.
 // "base: './'" usa caminhos relativos, o que ajuda quando o app for
 // empacotado como app Android com o Capacitor.
@@ -31,11 +49,13 @@ export default defineConfig({
   },
   define: {
     __VERSAO__: JSON.stringify(versao()),
+    __DA_PLAY_STORE__: JSON.stringify(process.env.LOJA === 'play'),
     __COMMIT__: JSON.stringify(commit()),
     __DATA_BUILD__: JSON.stringify(new Date().toISOString()),
   },
   plugins: [
     react(),
+    seguranca,
 
     // PWA: deixa o app instalável e funcionando sem internet.
     VitePWA({

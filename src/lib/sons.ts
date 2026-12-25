@@ -195,7 +195,8 @@ export function tocar(nome: NomeSom) {
   if (!somLigado) return;
   try {
     audio ??= new AudioContext();
-    if (audio.state === 'suspended') void audio.resume();
+    // Parado pelo navegador, ou por uma ligação no iPhone: volta a tocar
+    if (audio.state !== 'running') void audio.resume().catch(() => {});
   } catch {
     return; // navegador sem áudio: segue em silêncio
   }

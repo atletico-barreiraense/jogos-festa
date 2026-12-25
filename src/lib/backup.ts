@@ -42,24 +42,36 @@ export function lerBackup(texto: string): LeituraBackup {
   } catch {
     return { ok: false, erro: 'Esse texto não é um backup. Copie o backup inteiro e cole de novo.' };
   }
-  if (backup?.tipo !== MARCA || typeof backup.dados !== 'object' || backup.dados === null) {
+  if (backup?.tipo !== MARCA || typeof backup.dados !== 'object' || backup.dados === null || Array.isArray(backup.dados)) {
     return { ok: false, erro: 'Esse texto não é um backup do Jogos de Festa.' };
   }
   const dados = backup.dados as Record<string, string>;
   if (Object.values(dados).some((v) => typeof v !== 'string')) return { ok: false, erro: 'O backup está danificado.' };
   let jogadores = 0;
   try {
-    jogadores = (JSON.parse(dados.jogadores ?? '[]') as unknown[]).length;
+    const lista = JSON.parse(dados.jogadores ?? '[]') as unknown;
+    if (Array.isArray(lista)) jogadores = lista.length;
   } catch {
     /* sem lista de jogadores */
   }
-  return { ok: true, dados, criadoEm: backup.criadoEm ?? '', jogadores };
+  return { ok: true, dados, criadoEm: Number.isNaN(Date.parse(String(backup.criadoEm))) ? '' : String(backup.criadoEm), jogadores };
 }
 
-/** Troca os dados atuais pelos do backup. */
-export function aplicarBackup(dados: Record<string, string>, armazenamento: Armazenamento = localStorage) {
-  apagarTudo(armazenamento);
-  for (const [k, v] of Object.entries(dados)) armazenamento.setItem(PREFIXO + k, v);
+/**
+ * Troca os dados atuais pelos do backup. Se não couber tudo no aparelho,
+ * devolve false e deixa os dados de antes como estavam.
+ */
+export function aplicarBackup(dados: Record<string, string>, armazenamento: Armazenamento = localStorage): boolean {
+  const antes = chavesDoApp(armazenamento).map((k) => [k, armazenamento.getItem(k) ?? ''] as const);
+  try {
+    apagarTudo(armazenamento);
+    for (const [k, v] of Object.entries(dados)) armazenamento.setItem(PREFIXO + k, v);
+    return true;
+  } catch {
+    apagarTudo(armazenamento);
+    for (const [k, v] of antes) armazenamento.setItem(k, v);
+    return false;
+  }
 }
 
 /** Apaga todos os dados do app (jogadores, placares, categorias…). */

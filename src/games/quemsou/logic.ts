@@ -28,6 +28,18 @@ export const LIMITE_NEUTRO = 4;     // |z| abaixo disso = voltou para a posiçã
 export type Gesto = 'acertou' | 'passou' | null;
 
 /**
+ * O iPhone mede a gravidade com o sinal trocado em relação ao Android. Para não depender do modelo,
+ * comparamos com a inclinação do aparelho (beta e gama), que é igual em todos: ela diz para onde fica "cima".
+ * Devolve 1 (sinal normal), -1 (trocado) ou null (não dá para saber agora).
+ */
+export function sinalDaGravidade(x: number, y: number, z: number, beta: number, gama: number): 1 | -1 | null {
+  const b = (beta * Math.PI) / 180, g = (gama * Math.PI) / 180;
+  const acordo = -x * Math.cos(b) * Math.sin(g) + y * Math.sin(b) + z * Math.cos(b) * Math.cos(g);
+  if (Math.abs(acordo) < 6) return null; // celular em movimento: espera uma leitura melhor
+  return acordo > 0 ? 1 : -1;
+}
+
+/**
  * Lê o "z" do sensor e diz se a pessoa abaixou (acertou) ou levantou (passou) a cabeça.
  * "armado" = o celular já voltou para a posição normal depois do último gesto
  * (assim um único movimento não conta duas vezes).

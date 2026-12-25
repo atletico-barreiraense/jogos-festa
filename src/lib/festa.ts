@@ -86,7 +86,7 @@ export const jogosJogados = (festa: Festa) => festa.jogos.filter((_, i) => i < f
 /** Quantas noites de festa cada pessoa venceu. */
 export function vitoriasDeNoites(noites: Noite[]): Record<string, number> {
   const v: Record<string, number> = {};
-  for (const n of noites) for (const nome of n.vencedores ?? []) v[nome] = (v[nome] ?? 0) + 1;
+  for (const n of noites) for (const nome of Array.isArray(n?.vencedores) ? n.vencedores : []) v[nome] = (v[nome] ?? 0) + 1;
   return v;
 }
 
@@ -123,10 +123,10 @@ export function renomearNaFesta(festa: Festa, antigo: string, novo: string): Fes
 
 /** O mesmo para as noites que já terminaram (elas aparecem nos Destaques). */
 export const renomearNasNoites = (noites: Noite[], antigo: string, novo: string): Noite[] =>
-  noites.map((n) => ({
-    ...n,
+  noites.filter(ehObjeto).map((n) => ({
+    ...(n as Noite),
     pontos: Object.fromEntries(Object.entries(n.pontos ?? {}).map(([k, p]) => [k === antigo ? novo : k, p])),
-    vencedores: (n.vencedores ?? []).map((v) => (v === antigo ? novo : v)),
+    vencedores: (Array.isArray(n.vencedores) ? n.vencedores : []).map((v) => (v === antigo ? novo : v)),
   }));
 
 /** Quando a festa começou, de um jeito fácil de ler: "hoje às 21:30", "ontem às 23:10" ou "20/12 às 20:00". */

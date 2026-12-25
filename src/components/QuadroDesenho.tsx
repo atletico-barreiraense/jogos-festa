@@ -80,6 +80,7 @@ const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho
   const base = turno?.iniciais.length ?? 0;            // traços dos outros (não dá para desfazer)
   const tracos = useRef<Traco[]>(turno?.iniciais ?? []);
   const atual = useRef<Traco | null>(null);
+  const dedo = useRef<number | null>(null);            // só um dedo desenha por vez (a palma da mão não atrapalha)
   const [cor, setCor] = useState(CORES_TINTA[0]);
   const [largura, setLargura] = useState(LARGURAS[1].valor);
   const [borracha, setBorracha] = useState(false);
@@ -127,9 +128,10 @@ const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho
   }
 
   function comecar(e: PointerEvent<HTMLCanvasElement>) {
-    if (desativado) return;
+    if (desativado || atual.current) return;
     if (turno && tracos.current.length - base >= turno.limite) { vibrar('errou'); return; }
     e.currentTarget.setPointerCapture(e.pointerId);
+    dedo.current = e.pointerId;
     atual.current = turno
       ? { cor: turno.cor, largura: LARGURAS[1].valor, pontos: [ponto(e)] }
       : { cor: borracha ? BORRACHA : cor, largura: borracha ? Math.max(largura, 0.05) : largura, pontos: [ponto(e)] };
@@ -140,7 +142,7 @@ const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho
 
   function mover(e: PointerEvent<HTMLCanvasElement>) {
     const t = atual.current;
-    if (!t) return;
+    if (!t || e.pointerId !== dedo.current) return;
     // Movimentos rápidos chegam juntos: aproveita todos os pontos (traço mais liso)
     const eventos = typeof e.nativeEvent.getCoalescedEvents === 'function' ? e.nativeEvent.getCoalescedEvents() : [e.nativeEvent];
     const r = e.currentTarget.getBoundingClientRect();
@@ -160,9 +162,9 @@ const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho
     desenharTraco(ctx, parte, lado);
   }
 
-  function terminar() {
+  function terminar(e: PointerEvent<HTMLCanvasElement>) {
     const t = atual.current;
-    if (!t) return;
+    if (!t || e.pointerId !== dedo.current) return;
     atual.current = null;
     tracos.current = [...tracos.current, t];
     redesenhar(canvasRef.current!, tracos.current, canvasRef.current!.width);
@@ -178,6 +180,7 @@ const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho
   }
 
   function limpar() {
+    atual.current = null;
     tracos.current = [];
     redesenhar(canvasRef.current!, tracos.current, canvasRef.current!.width);
     vibrar('toque');
@@ -195,6 +198,7 @@ const QuadroDesenho = forwardRef<QuadroDesenhoRef, Props>(function QuadroDesenho
         onPointerMove={mover}
         onPointerUp={terminar}
         onPointerCancel={terminar}
+        onLostPointerCapture={terminar}
         onContextMenu={(e) => e.preventDefault()}
       />
       {turno ? (

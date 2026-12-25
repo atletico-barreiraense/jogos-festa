@@ -18,6 +18,15 @@ describe('migrarJogadores', () => {
     expect(migrarJogadores(null)).toEqual([]);
     expect(migrarJogadores([42, { x: 1 }])).toEqual([]);
   });
+
+  it('conserta campos estragados e tira nomes repetidos ou vazios', () => {
+    const lista = migrarJogadores([
+      { nome: 'Ana', emoji: { x: 1 }, cor: 'url(https://exemplo.com/x.png)' }, 'ANA', '  ', { nome: 'B'.repeat(50) }, null,
+    ]);
+    expect(lista.map((j) => j.nome)).toEqual(['Ana', 'B'.repeat(20)]);
+    expect(EMOJIS).toContain(lista[0].emoji);
+    expect(lista[0].cor).toMatch(/^#/);
+  });
 });
 
 describe('novoJogador', () => {

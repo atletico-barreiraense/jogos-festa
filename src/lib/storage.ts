@@ -55,6 +55,16 @@ export function mesmoFormato(valor: unknown, padrao: unknown): boolean {
   return typeof valor === typeof padrao;
 }
 
+/** Num objeto (ex.: a configuração de um jogo), cada campo com o formato errado volta ao padrão. */
+export function conferirCampos<T>(valor: T, padrao: T): T {
+  if (padrao === null || typeof padrao !== 'object' || Array.isArray(padrao)) return valor;
+  const certo = { ...valor } as Record<string, unknown>;
+  for (const [k, v] of Object.entries(padrao)) {
+    if (k in certo && v !== null && v !== undefined && !mesmoFormato(certo[k], v)) certo[k] = v;
+  }
+  return certo as T;
+}
+
 /**
  * Lê um valor salvo. Se não existir, der erro ou estiver com o formato errado
  * (dado corrompido), devolve o valor padrão. Assim uma tela nunca quebra por causa disso.
@@ -65,7 +75,7 @@ export function carregar<T>(chave: string, padrao: T, perfil = perfilAtivo()): T
     const texto = localStorage.getItem(PREFIXO + chaveNoPerfil(chave, perfil));
     if (texto === null) return padrao;
     const valor = JSON.parse(texto) as unknown;
-    return mesmoFormato(valor, padrao) ? (valor as T) : padrao;
+    return mesmoFormato(valor, padrao) ? conferirCampos(valor as T, padrao) : padrao;
   } catch {
     return padrao;
   }

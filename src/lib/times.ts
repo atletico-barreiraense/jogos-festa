@@ -43,10 +43,16 @@ export function sortearTimes(jogadores: string[], quantos: number): Time[] {
  */
 export function ajustarTimes(salvos: Time[], jogadores: string[], quantos: number): Time[] {
   const times = timesVazios(quantos);
+  const jaEstao = new Set<string>();
   salvos.slice(0, quantos).forEach((t, i) => {
-    times[i].jogadores = t.jogadores.filter((j) => jogadores.includes(j));
+    const nomes: unknown = t?.jogadores;
+    if (!Array.isArray(nomes)) return; // dado estragado: esse time é montado de novo
+    for (const j of nomes as string[]) {
+      if (!jogadores.includes(j) || jaEstao.has(j)) continue;
+      jaEstao.add(j);
+      times[i].jogadores.push(j);
+    }
   });
-  const jaEstao = new Set(times.flatMap((t) => t.jogadores));
   for (const j of jogadores) {
     if (jaEstao.has(j)) continue;
     const menor = times.reduce((a, b) => (b.jogadores.length < a.jogadores.length ? b : a));

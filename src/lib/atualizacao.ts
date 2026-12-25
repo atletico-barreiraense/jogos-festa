@@ -20,7 +20,8 @@ const MEIA_HORA = 30 * 60 * 1000;
 export function iniciarAtualizacao() {
   // No app Android, os arquivos já vêm dentro do app: não precisa do "service worker".
   // (As atualizações do app são avisadas por verificarAppNovo, mais abaixo.)
-  if (ehAppNativo) return void verificarAppNovo();
+  // Quem instalou pela Play Store recebe as versões novas por ela.
+  if (ehAppNativo) return void (__DA_PLAY_STORE__ ? undefined : verificarAppNovo());
   if (!('serviceWorker' in navigator)) return;
   aplicar = registerSW({
     immediate: true,
@@ -42,6 +43,7 @@ export function iniciarAtualizacao() {
 // App Android: procura no GitHub se saiu um APK mais novo.
 // ------------------------------------------------------------
 const PAGINA_VERSOES = 'https://github.com/atletico-barreiraense/jogos-festa/releases/latest';
+const ENDERECO_DOS_APKS = 'https://github.com/atletico-barreiraense/jogos-festa/releases/download/';
 let linkAppNovo: string | null = null;
 
 /** Compara versões "0.8.0" x "0.9.1": a primeira é mais nova? */
@@ -57,9 +59,11 @@ async function verificarAppNovo() {
     const resposta = await fetch('https://api.github.com/repos/atletico-barreiraense/jogos-festa/releases/latest');
     if (!resposta.ok) return;
     const versao = await resposta.json() as { tag_name: string; assets?: { name: string; browser_download_url: string }[] };
-    if (!ehMaisNova(versao.tag_name, __VERSAO__)) return;
+    if (typeof versao.tag_name !== 'string' || !ehMaisNova(versao.tag_name, __VERSAO__)) return;
     // Link direto para baixar o APK (ou a página de versões, se não achar)
-    linkAppNovo = versao.assets?.find((a) => a.name.endsWith('.apk'))?.browser_download_url ?? PAGINA_VERSOES;
+    // 🔒 Só aceita um arquivo deste mesmo projeto
+    linkAppNovo = versao.assets?.map((a) => a.browser_download_url)
+      .find((url) => url.startsWith(ENDERECO_DOS_APKS) && url.endsWith('.apk')) ?? PAGINA_VERSOES;
     disponivel = true;
     ouvintes.forEach((f) => f(true));
   } catch {

@@ -24,7 +24,10 @@ type Props = {
 
 /** Os emojis entram um de cada vez, "pulando". */
 function Emojis({ texto }: { texto: string }) {
-  const partes = [...new Intl.Segmenter('pt-BR', { granularity: 'grapheme' }).segment(texto)].map((s) => s.segment).filter((s) => s.trim());
+  // Navegadores mais antigos não têm o Intl.Segmenter: mostra os emojis todos juntos
+  const partes = 'Segmenter' in Intl
+    ? [...new Intl.Segmenter('pt-BR', { granularity: 'grapheme' }).segment(texto)].map((s) => s.segment).filter((s) => s.trim())
+    : [texto];
   return (
     <div className="enigma-emojis" aria-label={`Enigma: ${texto}`}>
       {partes.map((p, i) => <span key={i} style={{ animationDelay: `${0.1 + i * 0.12}s` }}>{p}</span>)}

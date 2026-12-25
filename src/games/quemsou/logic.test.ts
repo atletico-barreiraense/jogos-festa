@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIAS } from '../../data/palavras';
 import {
-  anguloTexto, contarAcertos, corrigirJogada, jogadorDaVez, lerGesto, montarBaralho, vencedores, vezesPorRodada,
+  anguloTexto, contarAcertos, corrigirJogada, jogadorDaVez, lerGesto, montarBaralho, sinalDaGravidade, vencedores, vezesPorRodada,
 } from './logic';
 import { pontosDosTimes, type Time } from '../../lib/times';
 import type { Jogada } from './types';
@@ -45,6 +45,16 @@ describe('Quem sou eu?', () => {
     expect(anguloTexto(0, -9.8)).toBe(180);   // de cabeça para baixo
     expect(anguloTexto(9, 2)).toBe(90);       // meio torto: arredonda
     expect(anguloTexto(9.8, 0, 90)).toBe(0);  // o navegador já girou a tela: não gira de novo
+  });
+
+  it('descobre se o aparelho mede a gravidade com o sinal trocado (iPhone)', () => {
+    // [x, y, z, beta, gama] no padrão: em pé, deitado na mesa, de lado, tela para baixo
+    const poses = [[0, 9.8, 0, 90, 0], [0, 0, 9.8, 0, 0], [9.8, 0, 0, 0, -90], [-9.8, 0, 0, 0, 90], [0, 0, -9.8, 180, 0]];
+    for (const [x, y, z, b, g] of poses) {
+      expect(sinalDaGravidade(x, y, z, b, g)).toBe(1);
+      expect(sinalDaGravidade(-x, -y, -z, b, g)).toBe(-1);
+    }
+    expect(sinalDaGravidade(1, 1, 1, 0, 0)).toBeNull(); // não dá para saber
   });
 
   it('quem acertou mais vence (empate: todos os empatados)', () => {

@@ -37,6 +37,8 @@ export default function NaTesta<T>({ cartas, tempo, pausado, aoPausar, aoTermina
   const jogadas = useRef<JogadaTesta<T>[]>([]);
   const indiceRef = useRef(0);
   const acabou = useRef(false);
+  const esperaRef = useRef(0);
+  useEffect(() => () => clearTimeout(esperaRef.current), []); // saiu da tela: nada mais acontece
   const restanteMs = useRef(tempo * 1000);
   const jogando = contagem === 0 && !pausado && !acabou.current;
 
@@ -84,7 +86,8 @@ export default function NaTesta<T>({ cartas, tempo, pausado, aoPausar, aoTermina
     vibrar('alarme');
     // A carta que estava na tela quando o tempo acabou também aparece no resumo
     const naTela = cartas[indiceRef.current];
-    if (naTela) jogadas.current.push({ carta: naTela, resultado: 'tempo' });
+    // (se ela já foi respondida, e só o aviso "Acertou!" ainda estava na tela, não conta de novo)
+    if (naTela && jogadas.current.length === indiceRef.current) jogadas.current.push({ carta: naTela, resultado: 'tempo' });
     aoTerminar(jogadas.current);
   }
 
@@ -94,7 +97,7 @@ export default function NaTesta<T>({ cartas, tempo, pausado, aoPausar, aoTermina
     tocar(resultado === 'acertou' ? 'acerto' : resultado === 'proibida' ? 'derrota' : 'pulo');
     vibrar(resultado === 'acertou' ? 'confirmar' : resultado === 'proibida' ? 'errou' : 'toque');
     setFeedback(resultado);
-    setTimeout(() => {
+    esperaRef.current = window.setTimeout(() => {
       setFeedback(null);
       indiceRef.current += 1;
       setIndice(indiceRef.current);

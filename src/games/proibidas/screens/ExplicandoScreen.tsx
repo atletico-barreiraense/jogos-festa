@@ -27,6 +27,8 @@ export default function ExplicandoScreen({ cartas, config, time, comFiscal, paus
   const jogadasRef = useRef<JogadaProibida[]>([]);
   const indiceRef = useRef(0);
   const acabou = useRef(false);
+  const esperaRef = useRef(0);
+  useEffect(() => () => clearTimeout(esperaRef.current), []); // saiu da tela: nada mais acontece
   const restanteMs = useRef(config.tempo * 1000);
   const jogando = contagem === 0 && !pausado && !acabou.current;
   useTempoNaTv(contagem === 0 ? restante : null); // 📺 só o tempo: a carta nunca vai para a TV
@@ -65,7 +67,8 @@ export default function ExplicandoScreen({ cartas, config, time, comFiscal, paus
     tocar('tempo');
     vibrar('alarme');
     const naTela = cartas[indiceRef.current];
-    if (naTela) jogadasRef.current.push({ carta: naTela, resultado: 'tempo' });
+    // (se ela já foi respondida, e só o aviso "Acertou!" ainda estava na tela, não conta de novo)
+    if (naTela && jogadasRef.current.length === indiceRef.current) jogadasRef.current.push({ carta: naTela, resultado: 'tempo' });
     aoTerminar(jogadasRef.current);
   }
 
@@ -78,7 +81,7 @@ export default function ExplicandoScreen({ cartas, config, time, comFiscal, paus
     else if (resultado === 'proibida') { tocar('derrota'); vibrar('errou'); }
     else { tocar('pulo'); vibrar('toque'); }
     setFeedback(resultado);
-    setTimeout(() => {
+    esperaRef.current = window.setTimeout(() => {
       setFeedback(null);
       indiceRef.current += 1;
       setIndice(indiceRef.current);

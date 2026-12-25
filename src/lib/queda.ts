@@ -17,12 +17,11 @@ export function estaEmQuedaLivre(forca: number, msAbaixoDoLimite: number): boole
  * Precisa ser chamado a partir de um toque (ex.: no botão "Começar").
  */
 export async function pedirPermissaoMovimento(): Promise<void> {
-  const D = (window as unknown as { DeviceMotionEvent?: { requestPermission?: () => Promise<string> } }).DeviceMotionEvent;
-  try {
-    await D?.requestPermission?.();
-  } catch {
-    /* sem permissão: o detector simplesmente não funciona */
-  }
+  type Sensor = { requestPermission?: () => Promise<string> } | undefined;
+  const w = window as unknown as { DeviceMotionEvent?: Sensor; DeviceOrientationEvent?: Sensor };
+  // Os dois pedidos saem no mesmo toque (o iPhone mostra uma pergunta só)
+  await Promise.allSettled([w.DeviceMotionEvent, w.DeviceOrientationEvent].map(async (s) => s?.requestPermission?.()));
+  // Sem permissão: o detector simplesmente não funciona
 }
 
 /** Chama "aoDetectar" quando o celular for jogado (enquanto "ativo" for true). */

@@ -36,19 +36,24 @@ export function novoJogador(nome: string, existentes: Jogador[]): Jogador {
   };
 }
 
+export const MAX_LETRAS_NOME = 20;
+const corValida = (c: unknown): c is string => typeof c === 'string' && /^#[0-9a-f]{3,8}$/i.test(c);
+const emojiValido = (e: unknown): e is string => typeof e === 'string' && e.length > 0 && e.length <= 16;
+
 /**
  * Converte o que estava salvo no aparelho para o formato atual.
  * Versões antigas do app salvavam só os nomes: ['Ana', 'Bia'].
+ * Confere cada campo: um backup estragado não pode travar o app.
  */
 export function migrarJogadores(salvo: unknown): Jogador[] {
   if (!Array.isArray(salvo)) return [];
   const lista: Jogador[] = [];
   for (const item of salvo) {
-    if (typeof item === 'string') lista.push(novoJogador(item, lista));
-    else if (item && typeof item === 'object' && typeof (item as Jogador).nome === 'string') {
-      const j = item as Partial<Jogador>;
-      lista.push({ ...novoJogador(j.nome!, lista), ...j } as Jogador);
-    }
+    const j = (typeof item === 'string' ? { nome: item } : item ?? {}) as { nome?: unknown; emoji?: unknown; cor?: unknown };
+    const nome = typeof j.nome === 'string' ? j.nome.trim().slice(0, MAX_LETRAS_NOME) : '';
+    if (!nome || lista.some((x) => mesmoNome(x.nome, nome))) continue;
+    const padrao = novoJogador(nome, lista);
+    lista.push({ nome, emoji: emojiValido(j.emoji) ? j.emoji : padrao.emoji, cor: corValida(j.cor) ? j.cor : padrao.cor });
   }
   return lista;
 }
