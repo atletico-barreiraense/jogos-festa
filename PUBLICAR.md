@@ -111,6 +111,7 @@ A classificação deve sair por volta de **12 a 14 anos** no Brasil (ClassInd). 
 
 ### Segurança dos dados (Data safety)
 - **O app coleta ou compartilha dados do usuário?** → **Não**.
+- O app pede o **microfone** (Voz ao contrário), mas o som é usado só no aparelho e não é guardado: para o Google, isso não é coleta.
 - Pronto, é só isso. (Tudo fica no aparelho; o backup é um texto que a própria pessoa copia.)
 
 ### Apps governamentais / financeiros / de saúde / notícias
@@ -145,7 +146,7 @@ antes de liberar a produção.
      aceite **"Usar chave gerada pelo Google"** (recomendado). Sua chave `.jks` vira só a
      "chave de envio"; a chave final quem guarda é o Google.
    - Envie o arquivo **`jogos-de-festa-1.0.0-play.aab`**.
-   - Notas da versão: `Primeira versão na Play Store! 🎉 16 brincadeiras para jogar com um celular só.`
+   - Notas da versão: `Primeira versão na Play Store! 🎉 17 brincadeiras para jogar com um celular só.`
 5. **Revisar e lançar.** A primeira análise do Google leva de algumas horas a alguns dias.
 6. Quando aprovar, copie o **link de participação** (aparece na faixa de teste) e mande para
    os testadores. Cada um precisa:

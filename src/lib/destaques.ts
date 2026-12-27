@@ -51,6 +51,7 @@ export const LEITORES_DE_VITORIAS: Record<string, () => Contagem> = {
   stop: () => carregar<Contagem>('stop:placar', {}),
   quemdisse: () => carregar<Contagem>('quemdisse:placar', {}),
   pensando: () => carregar<Contagem>('pensando:placar', {}),
+  aocontrario: () => carregar<Contagem>('aocontrario:placar', {}),
 };
 
 /** Só números válidos e só de quem ainda está no perfil. */

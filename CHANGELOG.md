@@ -9,6 +9,14 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.15.0 — 27/12/2026 (Voz ao contrário e instalação no iPhone)
+- 🎙️ **Brincadeira nova: Voz ao contrário.** Uma pessoa grava uma frase escondido e o app toca de trás para frente.
+  Cada um imita o som maluco, o app desvira a imitação e dá uma nota de 0 a 100. Quem adivinhar a frase ganha bônus.
+  - A nota compara o som das duas falas no próprio celular, sem internet, e desconta voz fina ou grossa, volume e ritmo.
+  - 120 frases, ou uma inventada na hora. Dá para ouvir devagar e gravar até 3 vezes.
+  - As gravações ficam só na memória: nada é salvo nem enviado. O microfone só abre enquanto alguém grava.
+- 🍎 **iPhone:** a tela inicial agora tem "📲 Instalar no iPhone", com o passo a passo.
+
 ## 1.14.3 — 25/12/2026 (App Android com chave secreta)
 - 🔐 **Segurança do app Android:** o APK agora é assinado com uma chave secreta. No Android 9 ou mais novo, depois de
   atualizar, ninguém consegue trocar o app por uma imitação. A atualização instala por cima, sem perder nada.

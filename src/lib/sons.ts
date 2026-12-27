@@ -190,16 +190,22 @@ function explosao() {
   grave.stop(t + 1);
 }
 
-/** Toca um dos sons do app. */
-export function tocar(nome: NomeSom) {
-  if (!somLigado) return;
+/** O "aparelho de som" do app (um só para tudo). null = navegador sem áudio. */
+export function aparelhoDeSom(): AudioContext | null {
   try {
     audio ??= new AudioContext();
     // Parado pelo navegador, ou por uma ligação no iPhone: volta a tocar
     if (audio.state !== 'running') void audio.resume().catch(() => {});
+    return audio;
   } catch {
-    return; // navegador sem áudio: segue em silêncio
+    return null;
   }
+}
+
+/** Toca um dos sons do app. */
+export function tocar(nome: NomeSom) {
+  if (!somLigado) return;
+  if (!aparelhoDeSom()) return; // navegador sem áudio: segue em silêncio
 
   switch (nome) {
     case 'toque':

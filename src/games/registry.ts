@@ -34,6 +34,8 @@ const QuemDisseGame = lazy(() => import('./quemdisse/QuemDisseGame'));
 import { renomearNoQuemDisse } from './quemdisse/dados';
 const PensandoGame = lazy(() => import('./pensando/PensandoGame'));
 import { renomearNoPensando } from './pensando/dados';
+const AoContrarioGame = lazy(() => import('./aocontrario/AoContrarioGame'));
+import { renomearNoAoContrario } from './aocontrario/dados';
 import { renomearNaCidade } from './cidade/dados';
 
 export const JOGOS: FichaDoJogo[] = [
@@ -318,6 +320,24 @@ export const JOGOS: FichaDoJogo[] = [
     Componente: PensandoGame,
     aoRenomearJogador: renomearNoPensando,
   },
+  {
+    id: 'aocontrario',
+    tela: 'celular',
+    comoJogar: [
+      "Uma pessoa grava uma frase escondido. O app toca a frase de trás para frente.",
+      "Cada um imita aquele som maluco no microfone.",
+      "O app desvira as imitações e dá a nota. Quem adivinhar a frase ganha bônus!",
+    ],
+    grupos: ['rir'],
+    cor: '#f43f5e',
+    nome: 'Voz ao contrário',
+    icone: '🎙️',
+    descricao: 'Imite uma frase de trás para frente: o app desvira a sua voz e dá a nota!',
+    minJogadores: 2,
+    etiqueta: '🆕 nova',
+    Componente: AoContrarioGame,
+    aoRenomearJogador: renomearNoAoContrario,
+  },
 ];
 
 /** Baixa todas as brincadeiras em segundo plano (para abrirem na hora, mesmo offline). */
@@ -326,7 +346,7 @@ export function preCarregarJogos() {
     for (const caminho of [
       () => import('./impostor/ImpostorGame'), () => import('./batata/BatataGame'), () => import('./quemsou/QuemSouGame'),
       () => import('./mimica/MimicaGame'), () => import('./proibidas/ProibidasGame'), () => import('./provavel/ProvavelGame'),
-      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'), () => import('./quiz/QuizGame'), () => import('./maisoumenos/MaisOuMenosGame'), () => import('./stop/StopGame'), () => import('./emojis/EmojisGame'), () => import('./quemdisse/QuemDisseGame'), () => import('./pensando/PensandoGame'),
+      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'), () => import('./quiz/QuizGame'), () => import('./maisoumenos/MaisOuMenosGame'), () => import('./stop/StopGame'), () => import('./emojis/EmojisGame'), () => import('./quemdisse/QuemDisseGame'), () => import('./pensando/PensandoGame'), () => import('./aocontrario/AoContrarioGame'),
     ]) void caminho().catch(() => {});
   };
   if ('requestIdleCallback' in window) (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(carregar);

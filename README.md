@@ -88,6 +88,11 @@ Aparece um tema ("Uma fruta amarela") e cada um escreve escondido. O app junta a
 para acentos, maiúsculas, artigos ou plural) e a turma pode juntar as que querem dizer a mesma coisa.
 Quem está no grupo maior ganha 1 ponto. 200 temas.
 
+### 🎙️ Voz ao contrário
+Quem é mestre grava uma frase escondido e o app toca **de trás para frente**. Cada um imita o som, o app desvira a
+imitação e dá uma nota de 0 a 100. O mestre ganha a média das notas; quem adivinhar a frase ganha +20. 120 frases.
+A nota é calculada no aparelho (`nota.ts`: timbre da fala + alinhamento no tempo) e nenhum som é salvo ou enviado.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -141,7 +146,7 @@ O app é um **PWA**: pode ser instalado no celular e funciona **sem internet**.
 
 - **Android (Chrome):** toque em "📲 Instalar o app no celular" na tela inicial
   (ou menu ⋮ > "Instalar app").
-- **iPhone (Safari):** botão Compartilhar > "Adicionar à Tela de Início".
+- **iPhone (Safari):** botão Compartilhar > "Adicionar à Tela de Início" (o app mostra o passo a passo na tela inicial).
 
 > A instalação só funciona quando o app está publicado num endereço **https**
 > (ou em `localhost` no computador). O teste com `npm run dev -- --host` pelo
@@ -194,6 +199,8 @@ se o impostor for pego, ainda pode apontar a testemunha e roubar a vitória).
 | `src/games/emojis/` | Tudo do Enigma de emojis (enigmas em `src/data/emojis/enigmas.json`) |
 | `src/games/quemdisse/` | Tudo do Quem disse? (perguntas em `src/data/quemdisse/perguntas.json`) |
 | `src/games/pensando/` | Tudo do Pensando igual (temas em `src/data/pensando/temas.json`) |
+| `src/games/aocontrario/` + `src/lib/microfone.ts` | Tudo do Voz ao contrário: a nota (`nota.ts`), o gravador (`Som.tsx`) e o microfone (frases em `src/data/aocontrario/frases.json`) |
+| `src/lib/iphone.ts` + `src/components/InstalarIphone.tsx` | Passo a passo para instalar no iPhone |
 | `src/components/NaTesta.tsx` | O celular na testa (sensor, tempo e botões): usado pelo Quem sou eu? e pelo Palavras proibidas |
 | `src/games/proibidas/` | Tudo do Palavras proibidas (cartas em `src/data/proibidas/cartas.json`) |
 | `src/lib/times.ts` + `src/components/TimesEditor.tsx` | Sistema de times (reaproveitável) |

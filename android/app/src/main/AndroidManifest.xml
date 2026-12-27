@@ -57,6 +57,10 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 🎙️ Voz ao contrário: só pede quando a pessoa vai gravar; nada é salvo nem enviado -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <!-- Também funciona com mouse, teclado ou controle, sem tela de toque -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />

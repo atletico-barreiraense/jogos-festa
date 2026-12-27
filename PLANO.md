@@ -55,7 +55,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   **Continuar a festa de onde parou** ✅ (v1.11.0).
   **Continuar as partidas longas e "fora hoje"** ✅ (v1.12.0).
   **Telas grandes: DeX, monitor, tablet e TV** ✅ (v1.13.0).
-  **Celular + TV juntos (painel na TV)** ✅ (v1.14.0): falta conferir num DeX e numa TV de verdade.
+  **Celular + TV juntos (painel na TV)** ✅ (v1.14.0): testado numa TV de verdade e funcionou.
+  **Voz ao contrário** e passo a passo para instalar no iPhone ✅ (v1.15.0).
   Próximo: melhorar o resto, de preferência com o que a turma contar depois de jogar.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
@@ -65,6 +66,9 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - A cada publicação: aumentar `"version"` no `package.json` e anotar no `CHANGELOG.md`.
 
 ## 📌 Decisões
+- **Voz ao contrário:** os sons ficam só na memória (nunca em `localStorage`); por isso, ao continuar uma partida,
+  a rodada recomeça na vez do mestre. A nota foi ajustada com fala sintética em português; falta ajustar com vozes reais.
+- **iPhone:** vai pelo site instalado (Tela de Início). App na App Store exige um Mac e conta paga da Apple: por enquanto, não.
 - **Quiz:** só perguntas com fatos que não mudam com o tempo (nada de "atual campeão" ou
   "atual presidente"). Cada pergunta tem uma curiosidade. Um teste confere o banco inteiro.
 - **Cidade dorme:** à noite TODOS fazem uma escolha (a aldeia marca uma desconfiança), para

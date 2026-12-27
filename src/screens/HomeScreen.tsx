@@ -7,6 +7,7 @@ import type { Festa } from '../lib/festa';
 import { ConviteNatal } from '../components/EscolhaNatal';
 import FaixaTv from '../components/FaixaTv';
 import BotaoInstalar from '../components/BotaoInstalar';
+import InstalarIphone from '../components/InstalarIphone';
 import { atualizacaoEhDownload, atualizarAgora, useVersaoNova } from '../lib/atualizacao';
 import { JOGOS } from '../games/registry';
 import type { FichaDoJogo } from '../games/tipos';
@@ -191,6 +192,7 @@ export default function HomeScreen({ totalJogadores, totalFora, aoEscolherJogo, 
 
       <div className="empurra" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
         <BotaoInstalar />
+        <InstalarIphone />
         {cadastrados > 0 && <Botao cor="branco" onClick={aoAbrirJogadores}>👥 Jogadores ({totalJogadores})</Botao>}
       </div>
 
