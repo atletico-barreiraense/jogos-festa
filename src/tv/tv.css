@@ -79,3 +79,14 @@
 .tv-placar li.fora { opacity: .5; }
 .tv-placar li.fora .tv-nome { text-decoration: line-through; }
 .tv-placar small { display: block; text-align: center; margin-top: calc(1 * var(--t)); font-size: calc(2.8 * var(--t)); opacity: .8; }
+
+/* 🌈 Ordem das cores: as duas fileiras, do tamanho que couber */
+.tv .comparacao { max-width: none; }
+.tv .comparacao-rotulo { font-size: calc(4.6 * var(--t)); font-weight: 900; padding: calc(.6 * var(--t)) 0; }
+.tv .fileira { width: min(100%, calc(var(--garrafas) * 13 * var(--t))); margin: 0 auto; gap: 0; }
+.tv .fileira > span { aspect-ratio: auto; max-height: none; height: calc(23 * var(--t)); min-height: 0; }
+.tv .marcas-fileira > span { height: calc(5 * var(--t)); line-height: calc(5 * var(--t)); font-size: calc(4 * var(--t)); }
+.tv .fileira.caixa { padding: calc(1 * var(--t)) 0; border-width: calc(.5 * var(--t)); border-radius: calc(2 * var(--t)); }
+.tv .tv-titulo ~ .comparacao .fileira:not(.marcas-fileira) > span { height: calc(18 * var(--t)); }
+.tv .tv-pessoas ~ .comparacao .fileira:not(.marcas-fileira) > span { height: calc(10 * var(--t)); }
+.tv .tv-pessoas ~ .comparacao .fileira { width: min(100%, calc(var(--garrafas) * 8 * var(--t))); }

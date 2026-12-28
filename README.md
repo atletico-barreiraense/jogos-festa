@@ -95,6 +95,11 @@ Quem é mestre grava uma frase escondido e o app toca **de trás para frente**. 
 imitação e dá uma nota de 0 a 100. O mestre ganha a média das notas; quem adivinhar a frase ganha +20. 120 frases.
 A nota é calculada no aparelho (`nota.ts`: timbre da fala + alinhamento no tempo) e nenhum som é salvo ou enviado.
 
+### 🌈 Ordem das cores
+Garrafas coloridas têm uma **ordem escondida**. Cada um troca as suas de lugar e confere: o app só diz **quantas** estão
+certas. Vence quem completar conferindo menos vezes (ou, no jeito **em roda**, quem fizer a troca que completa tudo).
+Com uma TV ligada ao celular, quem joga fica de costas e a turma vê a resposta e as trocas ao vivo.
+
 ## 🤖 App Android
 
 O mesmo jogo, empacotado como app Android com o **Capacitor** (pasta `android/`).
@@ -202,6 +207,7 @@ se o impostor for pego, ainda pode apontar a testemunha e roubar a vitória).
 | `src/games/quemdisse/` | Tudo do Quem disse? (perguntas em `src/data/quemdisse/perguntas.json`) |
 | `src/games/pensando/` | Tudo do Pensando igual (temas em `src/data/pensando/temas.json`) |
 | `src/games/aocontrario/` + `src/lib/microfone.ts` | Tudo do Voz ao contrário: a nota (`nota.ts`), o gravador (`Som.tsx`) e o microfone (frases em `src/data/aocontrario/frases.json`) |
+| `src/games/cores/` | Tudo do Ordem das cores: regras (`logic.ts`), as garrafas de quem joga (`Prateleira.tsx`) e a comparação da TV (`Comparacao.tsx`) |
 | `src/lib/iphone.ts` + `src/components/InstalarIphone.tsx` | Passo a passo para instalar no iPhone |
 | `src/components/NaTesta.tsx` | O celular na testa (sensor, tempo e botões): usado pelo Quem sou eu? e pelo Palavras proibidas |
 | `src/games/proibidas/` | Tudo do Palavras proibidas (cartas em `src/data/proibidas/cartas.json`) |

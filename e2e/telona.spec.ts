@@ -32,7 +32,7 @@ test('Telona: o app usa a tela toda, e no celular nada muda', async ({ browser }
   for (const [nome, viewport, minimo] of [['DeX', DEX.viewport, 5], ['TV', { width: 960, height: 540 }, 4], ['monitor em pé', { width: 800, height: 1280 }, 3]] as const) {
     const { p, erros } = await abrir(browser, { ...SEM_TOQUE, viewport });
     expect(await porLinha(p), `${nome}: brincadeiras por linha`).toBeGreaterThanOrEqual(minimo);
-    await expect(p.locator('.etiqueta.boa-na-tv')).toHaveCount(8);
+    await expect(p.locator('.etiqueta.boa-na-tv')).toHaveCount(9);
     // Nada passa da largura da tela
     expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${nome}: sem rolagem para o lado`).toBeLessThanOrEqual(0);
     // Configuração em duas colunas

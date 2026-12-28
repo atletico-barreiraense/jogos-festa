@@ -4,6 +4,7 @@
 // ============================================================
 import { useSyncExternalStore } from 'react';
 import Confete from '../components/Confete';
+import Comparacao from '../games/cores/Comparacao';
 import Medidor from '../games/termometro/Medidor';
 import { ouvirTv, oQueATvMostra, type EstadoTv, type JogoTv, type LinhaPlacar } from '../lib/painel';
 import './tv.css';
@@ -46,7 +47,7 @@ function Espera() {
 
 function Meio({ painel, jogo }: { painel: EstadoTv['painel']; jogo: JogoTv }) {
   if (!painel) return <section className="tv-meio"><p className="tv-emojis">{jogo.icone}</p><h1 className="tv-titulo">{jogo.nome}</h1></section>;
-  const { chamada, time, pessoas = [], emojis, letra, titulo, texto, itens = [], imagem, medidor, festa } = painel;
+  const { chamada, time, pessoas = [], emojis, letra, titulo, texto, itens = [], imagem, medidor, garrafas, festa } = painel;
   const comprido = (titulo?.length ?? 0) > 60;
   return (
     <section className="tv-meio" aria-live="polite">
@@ -68,6 +69,7 @@ function Meio({ painel, jogo }: { painel: EstadoTv['painel']; jogo: JogoTv }) {
       {titulo && <h1 className={`tv-titulo ${comprido ? 'comprido' : ''}`}>{titulo}</h1>}
       {imagem && <img className="tv-imagem" src={imagem} alt="Desenho" />}
       {medidor && <Medidor escala={medidor} ponteiro={medidor.ponteiro ?? null} alvo={medidor.alvo ?? null} revelando={medidor.alvo !== undefined} />}
+      {garrafas && <Comparacao {...garrafas} />}
       {itens.length > 0 && (
         <ul className={`tv-itens ${itens.length > 6 ? 'muitos' : ''}`}>
           {itens.map((i, n) => (

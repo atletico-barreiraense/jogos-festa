@@ -1349,6 +1349,54 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
 .medidor svg:focus-visible { box-shadow: none; border-radius: 24px; }
 
 /* ============================================================
+   🌈 Ordem das cores
+   ============================================================ */
+.cor-garrafa { display: block; width: 100%; height: 100%; filter: drop-shadow(0 5px 7px rgba(0,0,0,.35)); }
+.cor-garrafa .corpo { stroke: rgba(255,255,255,.55); stroke-width: 2; }
+.cor-garrafa.misteriosa .corpo { fill: rgba(255,255,255,.14); stroke-dasharray: 6 5; }
+.vitrine-garrafas { display: flex; justify-content: center; gap: 4px; height: 76px; margin-bottom: 10px; }
+.vitrine-garrafas .cor-garrafa { width: auto; }
+.prateleira { position: relative; width: 100%; max-height: 37vh; touch-action: none; user-select: none; -webkit-user-select: none; }
+.lugar-garrafa {
+  position: absolute; display: flex; align-items: flex-end; justify-content: center;
+  font-size: .85rem; font-weight: 800; opacity: .8; border-bottom: 4px solid rgba(255,255,255,.55);
+}
+.garrafa-botao {
+  position: absolute; padding: 4px 3px 28px; background: none; border: none; cursor: grab; touch-action: none; border-radius: 16px;
+  transition: left .38s cubic-bezier(.34,1.35,.64,1), top .38s cubic-bezier(.34,1.35,.64,1), transform .2s ease;
+}
+.garrafa-botao.escolhida { transform: translateY(-14px) scale(1.06); z-index: 1; }
+.garrafa-botao.escolhida .cor-garrafa { filter: drop-shadow(0 0 10px #fde047) drop-shadow(0 10px 10px rgba(0,0,0,.4)); }
+.garrafa-botao.arrastando { transition: none; z-index: 2; cursor: grabbing; }
+.resultado-conferida { width: 100%; text-align: center; min-height: 96px; display: flex; align-items: center; justify-content: center; }
+/* Tela baixa: aperta para o botão Conferir caber sem rolar */
+@media (max-height: 660px) {
+  .tela-cores { gap: 8px; }
+  .tela-cores .dica-cores { display: none; }
+  .tela-cores .cronometro { font-size: 2rem; }
+  .tela-cores .resultado-conferida { min-height: 72px; padding: 8px 14px; }
+  .tela-cores .resultado-conferida .gigante { font-size: 1.6rem; }
+}
+@media (max-height: 430px) {
+  .tela-cores .cronometro { font-size: 1.2rem; }
+  .tela-cores .resultado-conferida { min-height: 56px; padding: 4px 14px; }
+}
+.vez-na-roda { display: flex; align-items: center; gap: 14px; text-align: left; }
+.ultimas-trocas { width: 100%; }
+.ultimas-trocas p { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ultimas-trocas p > * { flex: 1; } .ultimas-trocas p > :last-child { text-align: right; }
+.par-trocado { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.par-trocado .cor-garrafa { width: 16px; height: 40px; filter: none; }
+.comparacao { width: 100%; max-width: 30rem; margin: 0 auto; text-align: center; }
+.comparacao-rotulo { font-weight: 800; padding: 4px 0; }
+.fileira { display: grid; gap: 4px; }
+.fileira > span { display: block; aspect-ratio: 60 / 150; max-height: 24vh; }
+.garrafa-chegou { display: block; height: 100%; animation: garrafa-chegou .35s cubic-bezier(.34,1.35,.64,1); }
+@keyframes garrafa-chegou { from { transform: translateY(-22%) scale(.9); } }
+.marcas-fileira > span { aspect-ratio: auto; min-height: 1.6em; line-height: 1.6em; }
+.fileira.caixa { padding: 8px 0; border: 3px solid rgba(255,255,255,.6); border-radius: 14px; background: rgba(28,19,54,.35); }
+
+/* ============================================================
    📺 Telas grandes: tablet, monitor, Samsung DeX e TV
    A medida é a mesma de src/lib/telona.ts (um celular deitado não entra aqui).
    ============================================================ */

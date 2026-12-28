@@ -58,6 +58,7 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   **Celular + TV juntos (painel na TV)** ✅ (v1.14.0): testado numa TV de verdade e funcionou.
   **Voz ao contrário** e passo a passo para instalar no iPhone ✅ (v1.15.0).
   **Cidade dorme** com mais papéis, fantasmas, acontecimentos e história ✅ (v1.16.0). Próximo: mais funções nas outras.
+  **Ordem das cores** (ideia do dono do jogo, com foto das garrafas) ✅ (v1.17.0).
   Próximo: melhorar o resto, de preferência com o que a turma contar depois de jogar.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
@@ -67,6 +68,8 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - A cada publicação: aumentar `"version"` no `package.json` e anotar no `CHANGELOG.md`.
 
 ## 📌 Decisões
+- **Ordem das cores:** é a única em que a TV mostra a resposta antes da hora, de propósito: quem joga fica de costas.
+  O celular nunca diz quais estão certas, e o som da troca é sempre igual. Em roda, a resposta não vai para a TV.
 - **Cidade dorme, papéis novos:** todo papel precisa caber em "escolher UMA pessoa + confirmar" (mesmos passos para
   todos). Por isso o Pavio curto marca à noite quem levaria junto, e o Cupido forma par consigo. O par só vale a partir
   da manhã. Ligaram mais papéis do que cabem: a sorte decide, e sobra sempre 1 pessoa na aldeia.

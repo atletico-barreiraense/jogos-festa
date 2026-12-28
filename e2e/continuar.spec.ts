@@ -22,7 +22,7 @@ const cartao = (nome: string) => `.cartao-mini[aria-label="${nome}"]`;
 
 const JOGOS: [string, string][] = [
   ['quiz', 'Quiz'], ['cidade', 'Cidade dorme'], ['emojis', 'Enigma de emojis'], ['termometro', 'Termômetro'], ['quemdisse', 'Quem disse?'],
-  ['aocontrario', 'Voz ao contrário'], ['pensando', 'Pensando igual'], ['telefone', 'Telefone sem fio'], ['maisoumenos', 'Mais ou menos'], ['mimica', 'Mímica'],
+  ['aocontrario', 'Voz ao contrário'], ['cores', 'Ordem das cores'], ['pensando', 'Pensando igual'], ['telefone', 'Telefone sem fio'], ['maisoumenos', 'Mais ou menos'], ['mimica', 'Mímica'],
   ['proibidas', 'Palavras proibidas'], ['quemsou', 'Quem sou eu?'], ['verdade', 'Verdade ou desafio'], ['provavel', 'Quem é mais provável'], ['impostor', 'Impostor'],
 ];
 

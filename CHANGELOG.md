@@ -9,6 +9,13 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.17.0 — 28/12/2026 (brincadeira nova: Ordem das cores)
+- 🌈 **Ordem das cores:** as garrafas têm uma ordem escondida. Troque as suas de lugar (tocando ou arrastando) e
+  confira: o app só diz quantas estão certas, nunca quais. De 4 a 10 garrafas, cada cor com um símbolo.
+- 🙋 **Cada um na sua vez:** vence quem completar conferindo menos vezes. Com uma TV ligada ao celular, quem joga
+  fica de costas e a turma vê a resposta e as trocas lado a lado, ao vivo.
+- 🔄 **Em roda:** a mesma ordem para todos, uma troca por vez. Vence quem completar.
+
 ## 1.16.0 — 28/12/2026 (Cidade dorme com mais papéis, fantasmas e surpresas)
 - 🎪 **Cidade maluca:** um toque liga os papéis novos (conforme o tamanho do grupo), os fantasmas e as surpresas.
   O jeito clássico continua igual, e dá para escolher papel por papel.

@@ -4,7 +4,7 @@ import { test, expect, devices } from './base';
 
 const ok = (condicao: unknown, mensagem: string) => expect.soft(Boolean(condicao), mensagem).toBe(true);
 // Brincadeiras que dá para jogar com 2 pessoas
-const PARA_DOIS = ['Quem sou eu?', 'Palavras proibidas', 'Verdade ou desafio', 'Termômetro', 'Quiz', 'Mais ou menos', 'Stop relâmpago', 'Enigma de emojis', 'Voz ao contrário'];
+const PARA_DOIS = ['Quem sou eu?', 'Palavras proibidas', 'Verdade ou desafio', 'Termômetro', 'Quiz', 'Mais ou menos', 'Stop relâmpago', 'Enigma de emojis', 'Voz ao contrário', 'Ordem das cores'];
 
 test('Sorteio de brincadeira e tamanho do texto', async ({ browser }) => {
   const p = await browser.newPage({ ...devices['Pixel 5'] });

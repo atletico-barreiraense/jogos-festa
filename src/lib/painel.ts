@@ -3,11 +3,13 @@
 //
 // REGRA DE OURO: a TV só recebe o que está aqui, e cada tela monta à mão o que manda.
 // Papéis, palavras secretas e votos nunca entram num Painel antes de serem revelados no celular.
+// (Única exceção, de propósito: no Ordem das cores a turma vê a resposta e quem joga fica de costas para a TV.)
 //
 // Quem leva a mensagem:
 //  - no app Android, o plugin SegundaTela (abre o painel na TV ligada ao celular);
 //  - no navegador, um BroadcastChannel (serve para testar: abra o app em outra aba com ?tv no fim).
 // ============================================================
+import type { IdCor } from '../games/cores/types';
 
 export type PessoaTv = { nome: string; emoji: string; cor: string };
 export type FaixaTv = { nome: string; emoji: string; cor: string };
@@ -27,6 +29,7 @@ export type Painel = {
   itens?: ItemTv[];
   imagem?: string;      // desenho
   medidor?: { esquerda: string; direita: string; ponteiro?: number; alvo?: number };
+  garrafas?: { ordem: IdCor[]; resposta: IdCor[] | null; rotulo: string }; // Ordem das cores (null = caixa fechada)
   festa?: boolean;      // confete
 };
 

@@ -36,6 +36,8 @@ const PensandoGame = lazy(() => import('./pensando/PensandoGame'));
 import { renomearNoPensando } from './pensando/dados';
 const AoContrarioGame = lazy(() => import('./aocontrario/AoContrarioGame'));
 import { renomearNoAoContrario } from './aocontrario/dados';
+const CoresGame = lazy(() => import('./cores/CoresGame'));
+import { renomearNoCores } from './cores/dados';
 import { renomearNaCidade } from './cidade/dados';
 
 export const JOGOS: FichaDoJogo[] = [
@@ -334,9 +336,26 @@ export const JOGOS: FichaDoJogo[] = [
     icone: '🎙️',
     descricao: 'Imite uma frase de trás para frente: o app desvira a sua voz e dá a nota!',
     minJogadores: 2,
-    etiqueta: '🆕 nova',
     Componente: AoContrarioGame,
     aoRenomearJogador: renomearNoAoContrario,
+  },
+  {
+    id: 'cores',
+    tela: 'tv',
+    comoJogar: [
+      "As garrafas coloridas têm uma ordem escondida. Troque as suas de lugar para descobrir qual é.",
+      "Toque em Conferir: o app só diz quantas estão no lugar certo, nunca quais.",
+      "Com uma TV ligada ao celular, jogue de costas: a turma vê a resposta e as trocas ao vivo!",
+    ],
+    grupos: ['raciocinio', 'rapida'],
+    cor: '#06b6d4',
+    nome: 'Ordem das cores',
+    icone: '🌈',
+    descricao: 'Descubra a ordem escondida das garrafas. O app só diz quantas estão certas!',
+    minJogadores: 2,
+    etiqueta: '🆕 nova',
+    Componente: CoresGame,
+    aoRenomearJogador: renomearNoCores,
   },
 ];
 
@@ -346,7 +365,7 @@ export function preCarregarJogos() {
     for (const caminho of [
       () => import('./impostor/ImpostorGame'), () => import('./batata/BatataGame'), () => import('./quemsou/QuemSouGame'),
       () => import('./mimica/MimicaGame'), () => import('./proibidas/ProibidasGame'), () => import('./provavel/ProvavelGame'),
-      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'), () => import('./quiz/QuizGame'), () => import('./maisoumenos/MaisOuMenosGame'), () => import('./stop/StopGame'), () => import('./emojis/EmojisGame'), () => import('./quemdisse/QuemDisseGame'), () => import('./pensando/PensandoGame'), () => import('./aocontrario/AoContrarioGame'),
+      () => import('./verdade/VerdadeGame'), () => import('./cidade/CidadeGame'), () => import('./telefone/TelefoneGame'), () => import('./termometro/TermometroGame'), () => import('./quiz/QuizGame'), () => import('./maisoumenos/MaisOuMenosGame'), () => import('./stop/StopGame'), () => import('./emojis/EmojisGame'), () => import('./quemdisse/QuemDisseGame'), () => import('./pensando/PensandoGame'), () => import('./aocontrario/AoContrarioGame'), () => import('./cores/CoresGame'),
     ]) void caminho().catch(() => {});
   };
   if ('requestIdleCallback' in window) (window as Window & { requestIdleCallback: (f: () => void) => void }).requestIdleCallback(carregar);
