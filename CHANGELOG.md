@@ -9,6 +9,10 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.15.1 — 27/12/2026 (Voz ao contrário sem trapaça)
+- 🚫 **Voz ao contrário:** dava para tocar a frase ao contrário durante a gravação, e o microfone gravava o próprio
+  alto-falante em vez da voz. Agora, enquanto grava, a frase para e os botões de ouvir ficam travados.
+
 ## 1.15.0 — 27/12/2026 (Voz ao contrário e instalação no iPhone)
 - 🎙️ **Brincadeira nova: Voz ao contrário.** Uma pessoa grava uma frase escondido e o app toca de trás para frente.
   Cada um imita o som maluco, o app desvira a imitação e dá uma nota de 0 a 100. Quem adivinhar a frase ganha bônus.

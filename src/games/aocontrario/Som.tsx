@@ -53,10 +53,15 @@ const AVISOS: Record<FalhaMicrofone | 'mudo', string> = {
   mudo: 'Não ouvi nada! Fale mais alto e mais perto do celular.',
 };
 
-type PropsGravador = { segundos: number; rotulo: string; aoGravar: (audio: Audio) => void };
+type PropsGravador = {
+  segundos: number;
+  rotulo: string;
+  aoGravar: (audio: Audio) => void;
+  aoOcupar?: (ocupado: boolean) => void; // true do toque em gravar até o som ficar pronto
+};
 
 /** O botão de gravar: toque para começar, toque para parar (ou espere o tempo acabar). */
-export function Gravador({ segundos, rotulo, aoGravar }: PropsGravador) {
+export function Gravador({ segundos, rotulo, aoGravar, aoOcupar }: PropsGravador) {
   const [estado, setEstado] = useState<'parado' | 'abrindo' | 'gravando' | 'preparando'>('parado');
   const [erro, setErro] = useState<keyof typeof AVISOS | null>(null);
   const gravacao = useRef<Gravacao | null>(null);
@@ -67,6 +72,11 @@ export function Gravador({ segundos, rotulo, aoGravar }: PropsGravador) {
     naTela.current = true;
     return () => { naTela.current = false; gravacao.current?.cancelar(); };
   }, []);
+
+  useEffect(() => {
+    aoOcupar?.(estado !== 'parado');
+    return () => aoOcupar?.(false);
+  }, [estado]); // eslint-disable-line
 
   async function tocarBotao() {
     if (estado === 'gravando') { gravacao.current?.parar(); return; }
@@ -115,13 +125,15 @@ export function Gravador({ segundos, rotulo, aoGravar }: PropsGravador) {
   );
 }
 
-/** Ouvir (de novo) e ouvir devagar. */
-export function BotoesOuvir({ audio, som, texto = 'Ouvir' }: { audio: Audio; som: ReturnType<typeof useTocador>; texto?: string }) {
+type PropsOuvir = { audio: Audio; som: ReturnType<typeof useTocador>; texto?: string; travado?: boolean };
+
+/** Ouvir (de novo) e ouvir devagar. Travado enquanto o microfone grava. */
+export function BotoesOuvir({ audio, som, texto = 'Ouvir', travado = false }: PropsOuvir) {
   const ativo = som.tocando?.audio === audio;
   return (
     <div className="botoes-ouvir">
-      <Botao cor="amarelo" onClick={() => (ativo ? som.calar() : som.tocar(audio))} data-sem-som>{ativo ? '⏹️ Parar' : `▶️ ${texto}`}</Botao>
-      <Botao cor="branco" onClick={() => som.tocar(audio, 0.65)} aria-label="Ouvir devagar" data-sem-som>🐢 Devagar</Botao>
+      <Botao cor="amarelo" disabled={travado} onClick={() => (ativo ? som.calar() : som.tocar(audio))} data-sem-som>{ativo ? '⏹️ Parar' : `▶️ ${texto}`}</Botao>
+      <Botao cor="branco" disabled={travado} onClick={() => som.tocar(audio, 0.65)} aria-label="Ouvir devagar" data-sem-som>🐢 Devagar</Botao>
     </div>
   );
 }

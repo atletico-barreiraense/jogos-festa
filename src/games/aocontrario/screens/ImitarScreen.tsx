@@ -13,6 +13,7 @@ export default function ImitarScreen({ quem, indice, total, aoContrario, aoImita
   const [vendo, setVendo] = useState(false);
   const [gravado, setGravado] = useState<Audio | null>(null);
   const [usadas, setUsadas] = useState(0);
+  const [gravando, setGravando] = useState(false); // gravando, não dá para tocar a frase (o microfone pegaria o som dela)
   const som = useTocador();
   // Um pouco mais que a frase, para dar tempo de respirar
   const segundos = Math.ceil((aoContrario.amostras.length / aoContrario.taxa) * 1.5 + 1.5);
@@ -37,7 +38,7 @@ export default function ImitarScreen({ quem, indice, total, aoContrario, aoImita
       <div className="cartao cartao-som">
         <span className="rotulo">👂 A frase ao contrário</span>
         <Onda audio={aoContrario} tocando={som.tocando} />
-        <BotoesOuvir audio={aoContrario} som={som} />
+        <BotoesOuvir audio={aoContrario} som={som} travado={gravando} />
       </div>
       {gravado ? (
         <>
@@ -53,11 +54,10 @@ export default function ImitarScreen({ quem, indice, total, aoContrario, aoImita
         </>
       ) : (
         <div className="empurra" style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: 18 }}>
-          {/* A frase não pode tocar por cima da gravação */}
           <div onClickCapture={som.calar}>
-            <Gravador segundos={segundos} rotulo="Toque e imite o som" aoGravar={(a) => { setGravado(a); setUsadas(usadas + 1); }} />
+            <Gravador segundos={segundos} rotulo="Toque e imite o som" aoOcupar={setGravando} aoGravar={(a) => { setGravado(a); setUsadas(usadas + 1); }} />
           </div>
-          {usadas === 0 && <Botao cor="fantasma" onClick={() => { som.calar(); aoImitar(null); }}>🙈 Não quero imitar</Botao>}
+          {usadas === 0 && <Botao cor="fantasma" disabled={gravando} onClick={() => { som.calar(); aoImitar(null); }}>🙈 Não quero imitar</Botao>}
         </div>
       )}
     </div>

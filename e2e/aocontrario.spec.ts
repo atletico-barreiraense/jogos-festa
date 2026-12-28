@@ -96,8 +96,21 @@ test('Voz ao contrário: grava, imita, desvira, dá a nota e soma os pontos', as
         await gravar(p, 'mudo');
         await expect(p.locator('.aviso-microfone')).toContainText('Não ouvi nada');
       }
+      if (rodada === 0 && fala === 'boa') { // sem trapaça: gravando, a frase para de tocar e não dá para tocar de novo
+        await p.evaluate(() => { (window as unknown as { fala: string }).fala = 'boa'; });
+        await p.click('button:has-text("▶️ Ouvir")');
+        await expect(p.locator('.onda.tocando')).toBeVisible();
+        await p.locator('.gravador-botao').click();
+        await expect(p.locator('.onda.tocando')).toHaveCount(0);
+        await expect(p.locator('.gravador-botao.gravando')).toBeVisible();
+        await expect(p.locator('.botoes-ouvir button:disabled')).toHaveCount(2);
+        await p.waitForTimeout(1200);
+        await p.locator('.gravador-botao.gravando').click();
+        await expect(p.locator('.botoes-ouvir button:disabled'), 'depois de gravar, volta a tocar').toHaveCount(0);
+        await p.click('button:has-text("Gravar de novo (mais 2)")');
+      }
       await gravar(p, fala);
-      await expect(p.locator('button:has-text("Gravar de novo (mais 2)")')).toBeVisible();
+      await expect(p.locator(`button:has-text("Gravar de novo (mais ${rodada === 0 && fala === 'boa' ? 1 : 2})")`)).toBeVisible();
       await p.click('button:has-text("✅ Pronto")');
     }
     expect([...quem, mestre].sort(), 'todos participam, e quem grava não imita').toEqual([...J].sort());
