@@ -9,6 +9,18 @@ A versão fica no campo `"version"` do `package.json` e aparece em **⚙️ Ajus
 
 ---
 
+## 1.16.0 — 28/12/2026 (Cidade dorme com mais papéis, fantasmas e surpresas)
+- 🎪 **Cidade maluca:** um toque liga os papéis novos (conforme o tamanho do grupo), os fantasmas e as surpresas.
+  O jeito clássico continua igual, e dá para escolher papel por papel.
+- 🃏 **4 papéis novos:** 🧨 Pavio curto (se sair, leva junto quem marcou), 💘 Cupido (forma par: se um sai, o outro vai
+  junto), 🎭 Cúmplice (ajuda os lobisomens sem saber quem são) e 🃏 Coringa (vence se a cidade votar para tirar).
+  Todos têm os mesmos passos à noite, para ninguém se entregar.
+- 👻 **Fantasmas:** quem sai continua jogando à noite e sussurra um nome. De manhã, a cidade ouve dois: um é dos
+  fantasmas, o outro é sorteado.
+- 🎴 **12 acontecimentos do dia,** que mudam a conversa ou a votação.
+- 📜 **No fim,** a história de cada noite e o 👃 melhor faro.
+- 🐛 Com "Mostrar o papel de quem sai" desligado, o som depois da votação entregava se era lobisomem. Agora é neutro.
+
 ## 1.15.1 — 27/12/2026 (Voz ao contrário sem trapaça)
 - 🚫 **Voz ao contrário:** dava para tocar a frase ao contrário durante a gravação, e o microfone gravava o próprio
   alto-falante em vez da voz. Agora, enquanto grava, a frase para e os botões de ouvir ficam travados.

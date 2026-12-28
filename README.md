@@ -47,6 +47,8 @@ Há lobisomens disfarçados na cidade (de 5 a 15 pessoas). À noite, o celular p
 cada um vê o próprio papel (🐺 Lobisomem, 🔮 Vidente, 😇 Anjo da guarda ou 🏡 Aldeia) e faz sua
 escolha escondido. De dia, o celular conta o que aconteceu, todos conversam e votam em quem sai.
 A cidade vence se tirar todos os lobisomens; os lobisomens, se ficarem em número igual ao resto.
+Papéis opcionais: 🧨 Pavio curto, 💘 Cupido, 🎭 Cúmplice e 🃏 Coringa. Extras: 👻 fantasmas (quem sai continua jogando)
+e 🎴 acontecimentos do dia. O botão **Cidade maluca** liga tudo conforme o tamanho do grupo; no fim, aparece a história das noites.
 
 ### ✏️ Telefone sem fio desenhado
 Quem começa escreve uma frase (ou sorteia uma pronta). O próximo vê só a frase e a desenha com o dedo;
@@ -190,7 +192,7 @@ se o impostor for pego, ainda pode apontar a testemunha e roubar a vitória).
 | `src/games/mimica/` | Tudo da Mímica |
 | `src/games/verdade/` | Tudo do Verdade ou desafio (cartas em `src/data/verdade/cartas.json`) |
 | `src/games/provavel/` | Tudo do Quem é mais provável… (perguntas em `src/data/provavel/perguntas.json`) |
-| `src/games/cidade/` | Tudo do Cidade dorme: regras (`logic.ts`) e telas (noite, amanhecer, votação, fim) |
+| `src/games/cidade/` | Tudo do Cidade dorme: regras (`logic.ts`), surpresas do dia (`acontecimentos.ts`) e telas (noite, amanhecer, votação, fim) |
 | `src/games/telefone/` + `src/components/QuadroDesenho.tsx` | Tudo do Telefone sem fio desenhado e o quadro de desenho (frases em `src/data/telefone/frases.json`) |
 | `src/games/termometro/` | Tudo do Termômetro: regras, medidor (`Medidor.tsx`) e telas (escalas em `src/data/termometro/escalas.json`) |
 | `src/games/quiz/` | Tudo do Quiz: regras, trilha (`Trilha.tsx`) e telas (perguntas em `src/data/quiz/perguntas.json`) |

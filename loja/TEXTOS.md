@@ -29,7 +29,7 @@ Jogos de Festa reúne 17 brincadeiras para jogar em grupo com UM celular só, pa
 🚫 Palavras proibidas – explique sem dizer as palavras proibidas
 🙋 Quem é mais provável… – todo mundo aponta para alguém
 🍾 Verdade ou desafio – gire a garrafa e escolha
-🐺 Cidade dorme – lobisomens disfarçados na cidade
+🐺 Cidade dorme – lobisomens disfarçados na cidade, com 8 papéis, fantasmas e surpresas
 ✏️ Telefone sem fio desenhado – frase vira desenho, desenho vira frase
 🌡️ Termômetro – uma dica, um ponteiro e um alvo secreto
 🧠 Quiz – 400 perguntas, roleta e trilha até a chegada

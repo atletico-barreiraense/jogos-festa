@@ -17,6 +17,7 @@ import Confirmar from '../../components/Confirmar';
 import {
   apurarVotos, CONFIG_PADRAO_CIDADE, eliminarNaVotacao, novaPartida as sortearPartida,
   registrarPartida, resolverNoite, vencedor, PAPEIS } from './logic';
+import { regrasDoDia, sortearAcontecimento } from './acontecimentos';
 import type { AcoesNoite, ConfigCidade, Partida, PlacarCidade, ResultadoNoite, Vencedor } from './types';
 import RegrasCidade from './Regras';
 import ConfigScreen from './screens/ConfigScreen';
@@ -78,7 +79,7 @@ export default function CidadeGame({ jogadores, aoSair }: PropsDoJogo) {
   function fimDaNoite(acoes: AcoesNoite) {
     if (!partida) return;
     const { partida: depois, resultado } = resolverNoite(partida, acoes);
-    setPartida(depois);
+    setPartida(vencedor(depois) ? depois : sortearAcontecimento(depois, config));
     setFase({ nome: 'amanhecer', resultado });
   }
 
@@ -96,15 +97,18 @@ export default function CidadeGame({ jogadores, aoSair }: PropsDoJogo) {
     else setFase({ nome: 'noite' });
   }
 
+  const dia = partida ? regrasDoDia(partida, config) : null; // o acontecimento de hoje pode mudar o tempo e a votação
+
   // 📺 O que a TV mostra (só o que todos já podem ver)
   usePlacarNaTv(emPartida && partida ? partida.jogadores.map((nome) => {
     const saida = partida.saidas.find((s) => s.nome === nome);
     return { nome, pontos: saida ? (config.revelarPapel || fase.nome === 'fim' ? PAPEIS[saida.papel].icone : '💤') : '', fora: !!saida };
   }) : null);
   usePainel(
-    fase.nome === 'votacao' && config.votacao === 'aberta' ? { emojis: '🗳️', titulo: 'Quem sai da cidade?', texto: 'Contem até 3 e apontem todos juntos!' }
+    fase.nome === 'votacao' && !dia?.secreta ? { emojis: '🗳️', titulo: 'Quem sai da cidade?', texto: 'Contem até 3 e apontem todos juntos!' }
       : fase.nome === 'fim' && partida ? {
-        emojis: fase.vencedor === 'cidade' ? '🏘️' : '🐺', titulo: fase.vencedor === 'cidade' ? 'A cidade venceu!' : 'Os lobisomens venceram!', festa: true,
+        emojis: { cidade: '🏘️', lobisomens: '🐺', coringa: '🃏' }[fase.vencedor], festa: true,
+        titulo: { cidade: 'A cidade venceu!', lobisomens: 'Os lobisomens venceram!', coringa: 'O Coringa venceu!' }[fase.vencedor],
         itens: partida.jogadores.map((n) => ({ rotulo: PAPEIS[partida.papeis[n]].icone, texto: n, detalhe: PAPEIS[partida.papeis[n]].nome })),
       } : null,
   );
@@ -136,7 +140,7 @@ export default function CidadeGame({ jogadores, aoSair }: PropsDoJogo) {
     </>
   );
 
-  if (fase.nome === 'config' || !partida) {
+  if (fase.nome === 'config' || !partida || !dia) {
     return (
       <>
         <ConfigScreen
@@ -163,28 +167,28 @@ export default function CidadeGame({ jogadores, aoSair }: PropsDoJogo) {
           <button className="botao-redondo acao-direita" onClick={() => setJanela('pausa')} aria-label="Pausar">⏸️</button>
         </div>
       )}
-      {fase.nome === 'noite' && <NoiteScreen key={`noite-${partida.dia}`} partida={partida} aoTerminar={fimDaNoite} />}
+      {fase.nome === 'noite' && <NoiteScreen key={`noite-${partida.dia}`} partida={partida} fantasmas={config.fantasmas} aoTerminar={fimDaNoite} />}
       {fase.nome === 'amanhecer' && (
         <AmanhecerScreen
           key={`dia-${partida.dia}`}
           partida={partida}
           resultado={fase.resultado}
           revelarPapel={config.revelarPapel}
-          tempoConversa={config.tempoConversa}
+          tempoConversa={dia.tempo}
           fimDeJogo={quemVenceu !== null}
           pausado={janela !== null}
           aoVotar={() => setFase({ nome: 'votacao' })}
           aoVerFim={() => quemVenceu && terminar(partida, quemVenceu)}
         />
       )}
-      {fase.nome === 'votacao' && <VotacaoScreen key={`voto-${partida.dia}`} partida={partida} secreta={config.votacao === 'secreta'} aoTerminar={fimDaVotacao} />}
+      {fase.nome === 'votacao' && <VotacaoScreen key={`voto-${partida.dia}`} partida={partida} secreta={dia.secreta} alguemSai={dia.alguemSai} aoTerminar={fimDaVotacao} />}
       {fase.nome === 'resultado-voto' && (
         <ResultadoVotoScreen
           key={`resultado-${partida.dia}`}
           partida={partida}
           eliminado={fase.eliminado}
           contagem={fase.contagem}
-          secreta={config.votacao === 'secreta'}
+          secreta={dia.secreta}
           revelarPapel={config.revelarPapel}
           fimDeJogo={vencedor(eliminarNaVotacao(partida, fase.eliminado)) !== null}
           aoContinuar={() => depoisDoResultado(fase.eliminado)}

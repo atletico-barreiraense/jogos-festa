@@ -121,3 +121,87 @@ test('Cidade dorme: a cidade vence (votação aberta) e os lobisomens vencem (vo
   ok(placar2[lobo2]?.partidas === 2, 'placar soma as partidas');
   expect(errs, 'erros na página').toEqual([]);
 });
+
+/** Abre o jogo já com uma partida no meio (assim o teste escolhe quem é quem). */
+async function comPartida(p: Page, partida: Record<string, unknown>, config: Record<string, unknown>, fase: Record<string, unknown> = { nome: 'noite' }) {
+  await p.evaluate(({ partida, config, fase }) => {
+    const s = (k: string, v: unknown) => localStorage.setItem('jogos-festa:' + k, JSON.stringify(v));
+    const guardada = JSON.parse(localStorage.getItem('jogos-festa:cidade:partida')!);
+    s('cidade:config', config);
+    s('cidade:partida', { ...guardada, config, quando: Date.now(), jogadores: partida.jogadores, estado: { fase, partida } });
+  }, { partida, config, fase });
+  await p.reload();
+  await p.click('.cartao-mini:has-text("Cidade dorme")');
+  await p.click('button:has-text("▶️ Continuar")');
+}
+
+test('Cidade maluca: papéis novos com os mesmos passos, par, pavio, fantasmas, surpresas e a história', async ({ browser }) => {
+  const p = await browser.newPage({ ...devices['Pixel 5'] });
+  const errs: string[] = []; p.on('pageerror', (e) => errs.push(e.message));
+  const J = ['Ana', 'Bia', 'Caio', 'Duda', 'Edu', 'Fer', 'Gil', 'Hugo', 'Iara'];
+  await p.goto('http://localhost:4173/');
+  await p.evaluate((J) => { localStorage.clear(); localStorage.setItem('jogos-festa:ajustes', JSON.stringify({ dicasPrimeiraVez: false })); localStorage.setItem('jogos-festa:jogadores', JSON.stringify(J)); }, J);
+  await p.reload();
+  await p.click('.cartao-mini:has-text("Cidade dorme")');
+  await p.click('.escolha:has-text("Cidade maluca")');
+  for (const icone of ['🧨', '💘', '🎭', '🃏']) await expect(p.locator('.resumo-papeis')).toContainText(`${icone} 1`);
+  await expect(p.locator('[role="switch"]:has-text("Fantasmas")')).toHaveAttribute('aria-checked', 'true');
+  await p.click('button:has-text("Começar a noite")');
+  await expect(p.locator('button:has-text("ver meu papel")')).toBeVisible();
+  const config = await p.evaluate(() => JSON.parse(localStorage.getItem('jogos-festa:cidade:config')!));
+
+  // Um papel para cada pessoa. Dia 2, com Iara já fora (fantasma).
+  const papeis = { Ana: 'lobisomem', Bia: 'vidente', Caio: 'anjo', Duda: 'pavio', Edu: 'cupido', Fer: 'cumplice', Gil: 'coringa', Hugo: 'aldeia', Iara: 'aldeia' };
+  const inicio = {
+    jogadores: J, papeis, vivos: J.slice(0, 8), dia: 2, ultimoProtegido: null, visoes: [], buscas: [], par: null, marca: null, acontecimento: null, acontecimentosUsados: [], historia: [],
+    saidas: [{ nome: 'Iara', papel: 'aldeia', como: 'ataque', dia: 1 }],
+  };
+  await comPartida(p, inicio, config);
+  const vistos: Record<string, string> = {};
+  const alvo: Record<string, string> = { Lobisomem: 'Hugo', Vidente: 'Ana', 'Anjo da guarda': 'Hugo', 'Pavio curto': 'Ana', Cupido: 'Hugo', 'Cúmplice': 'Ana', Coringa: 'Bia', Aldeia: 'Fer', Fantasma: 'Ana' };
+  for (const k of Object.keys(passos)) delete passos[k];
+  await jogarNoite(p, vistos, (papel) => alvo[papel]);
+  expect(Object.values(vistos).sort()).toEqual(Object.keys(alvo).sort());
+  // Vivos veem 7 pessoas (todos menos a própria); o fantasma vê os 8 vivos
+  expect(new Set(Object.entries(passos).filter(([k]) => k !== 'Fantasma').map(([, n]) => n))).toEqual(new Set([7]));
+
+  await expect(p.locator('h1')).toContainText('O anjo salvou!');
+  await expect(p.locator('.sussurro-nomes')).toContainText('Ana');
+  await p.click('button:has-text("Começar a conversa")');
+  await expect(p.locator('text=O além sussurrou')).toBeVisible();
+
+  // Força o acontecimento "Ordem da prefeitura" e vota para tirar Hugo: o par (Edu) vai junto
+  const meio = await p.evaluate(() => JSON.parse(localStorage.getItem('jogos-festa:cidade:partida')!).estado.partida);
+  expect(meio.par).toEqual(['Edu', 'Hugo']);
+  await comPartida(p, { ...meio, acontecimento: 'decisao' }, config, { nome: 'votacao' });
+  await expect(p.locator('.grade-jogadores .opcao')).toHaveCount(8);
+  await expect(p.locator('text=Ninguém sai hoje')).toHaveCount(0);
+  await p.click('.grade-jogadores .opcao:has-text("Hugo")');
+  await p.click('button:has-text("Confirmar")');
+  await expect(p.locator('.gigante')).toContainText('Hugo saiu da cidade!');
+  await expect(p.locator('.foi-junto')).toContainText('Edu foi junto!');
+  await p.click('button:has-text("Anoitecer")');
+
+  // Noite 3: atacam o Pavio curto, que leva junto o único lobisomem. A cidade vence.
+  await jogarNoite(p, {}, (papel) => ({ ...alvo, Lobisomem: 'Duda', 'Anjo da guarda': 'Bia' }[papel] ?? 'Ana'));
+  await expect(p.locator('.gigante')).toContainText('Duda não acordou!');
+  await expect(p.locator('.foi-junto')).toContainText('Ana foi junto!');
+  await p.click('button:has-text("Ver quem venceu")');
+  await expect(p.locator('h1')).toContainText('A cidade venceu!');
+  await expect(p.locator('.lista li:has-text("Fer")')).not.toContainText('🏆'); // o Cúmplice perdeu
+  await p.click('.historia-cidade summary');
+  await expect(p.locator('.historia-cidade')).toContainText('A matilha atacou Hugo, mas o anjo salvou');
+  await expect(p.locator('.historia-cidade')).toContainText('Ana foi junto: estava na mira do Pavio curto');
+
+  // Votar no Coringa dá a vitória ao Coringa
+  await p.click('button:has-text("Jogar de novo")');
+  await expect(p.locator('button:has-text("ver meu papel")')).toBeVisible();
+  await comPartida(p, inicio, { ...config, revelarPapel: false }, { nome: 'votacao' });
+  await p.click('.grade-jogadores .opcao:has-text("Gil")');
+  await p.click('button:has-text("Confirmar")');
+  await expect(p.locator('text=Era tudo o que o Coringa queria')).toBeVisible();
+  await p.click('button:has-text("Ver quem venceu")');
+  await expect(p.locator('h1')).toContainText('O Coringa venceu!');
+  await expect(p.locator('.lista li:has-text("🏆")')).toHaveCount(1);
+  expect(errs, 'erros na página').toEqual([]);
+});

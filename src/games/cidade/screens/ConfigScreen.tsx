@@ -4,7 +4,7 @@ import Topo from '../../../components/Topo';
 import Avatar from '../../../components/Avatar';
 import Confirmar from '../../../components/Confirmar';
 import Interruptor from '../../../components/Interruptor';
-import { lobisomensSugeridos, maxLobisomens, PAPEIS, quantosLobisomens } from '../logic';
+import { ESPECIAIS, especiaisLigados, lobisomensSugeridos, maxLobisomens, montagem, PAPEIS, quantosLobisomens, vagasEspeciais } from '../logic';
 import type { ConfigCidade, PlacarCidade } from '../types';
 
 type Props = {
@@ -25,7 +25,10 @@ export default function ConfigScreen({ jogadores, config, placar, aoMudar, aoZer
   const mudar = (parte: Partial<ConfigCidade>) => aoMudar({ ...config, ...parte });
   const total = jogadores.length;
   const lobos = quantosLobisomens(config, total);
-  const aldeia = total - lobos - (config.vidente ? 1 : 0) - (config.anjo ? 1 : 0);
+  const ligados = especiaisLigados(config);
+  const vagas = vagasEspeciais(config, total);
+  const sorteiaPapeis = ligados.length > vagas; // mais papéis do que cabem: a sorte decide quais entram
+  const usando = (tipo: 'classica' | 'maluca') => Object.entries(montagem(tipo, total)).every(([k, v]) => config[k as keyof ConfigCidade] === v);
   const ranking = jogadores
     .filter((j) => placar[j]?.partidas)
     .sort((a, b) => (placar[b].vitorias - placar[a].vitorias) || (placar[a].partidas - placar[b].partidas));
@@ -43,11 +46,27 @@ export default function ConfigScreen({ jogadores, config, placar, aoMudar, aoZer
         <p>Há <strong>lobisomens</strong> na cidade! Descubram quem são antes que seja tarde.</p>
         <div className="resumo-papeis">
           <span>🐺 {lobos}</span>
-          {config.vidente && <span>🔮 1</span>}
-          {config.anjo && <span>😇 1</span>}
-          <span>🏡 {aldeia}</span>
+          {ligados.map((id) => <span key={id} title={PAPEIS[id].nome}>{PAPEIS[id].icone} {sorteiaPapeis ? '?' : 1}</span>)}
+          <span>🏡 {sorteiaPapeis ? 1 : total - lobos - ligados.length}</span>
         </div>
+        {sorteiaPapeis && <p className="sutil">🎲 Só cabem {vagas} papéis especiais com {total} pessoas: a sorte decide quais entram.</p>}
       </div>
+
+      <section className="cartao">
+        <span className="rotulo">Jeito de jogar</span>
+        <div className="escolhas">
+          <button className={`escolha ${usando('classica') ? 'ativa' : ''}`} onClick={() => mudar(montagem('classica', total))}>
+            <span className="escolha-icone">🌙</span>
+            <strong>Clássico</strong>
+            <small>Lobisomens, vidente e anjo. Bom para aprender.</small>
+          </button>
+          <button className={`escolha ${usando('maluca') ? 'ativa' : ''}`} onClick={() => mudar(montagem('maluca', total))}>
+            <span className="escolha-icone">🎪</span>
+            <strong>Cidade maluca</strong>
+            <small>Mais papéis, fantasmas e surpresas todo dia.</small>
+          </button>
+        </div>
+      </section>
 
       <section className="cartao">
         <span className="rotulo">Lobisomens</span>
@@ -63,22 +82,29 @@ export default function ConfigScreen({ jogadores, config, placar, aoMudar, aoZer
 
       <section className="cartao" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         <span className="rotulo" style={{ marginBottom: 0 }}>Papéis especiais</span>
+        {ESPECIAIS.map(({ id, descricao }) => (
+          <Interruptor key={id} icone={PAPEIS[id].icone} titulo={PAPEIS[id].nome} descricao={descricao} ligado={config[id]} aoMudar={(v) => mudar({ [id]: v })} />
+        ))}
+      </section>
+
+      <section className="cartao" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <span className="rotulo" style={{ marginBottom: 0 }}>Extras</span>
         <Interruptor
-          icone={PAPEIS.vidente.icone}
-          titulo="Vidente"
-          descricao="À noite, descobre se alguém é lobisomem."
-          ligado={config.vidente}
-          aoMudar={(v) => mudar({ vidente: v })}
+          icone="👻"
+          titulo="Fantasmas"
+          descricao="Quem sai continua jogando: à noite, sussurra um nome para a cidade."
+          ligado={config.fantasmas}
+          aoMudar={(v) => mudar({ fantasmas: v })}
         />
         <Interruptor
-          icone={PAPEIS.anjo.icone}
-          titulo="Anjo da guarda"
-          descricao="À noite, protege alguém do ataque."
-          ligado={config.anjo}
-          aoMudar={(v) => mudar({ anjo: v })}
+          icone="🎴"
+          titulo="Acontecimentos do dia"
+          descricao="Surpresas que mudam a conversa ou a votação."
+          ligado={config.acontecimentos}
+          aoMudar={(v) => mudar({ acontecimentos: v })}
         />
         <Interruptor
-          icone="🎭"
+          icone="🪪"
           titulo="Mostrar o papel de quem sai"
           descricao="Desligado, ninguém sabe se acertou até o fim. Mais difícil!"
           ligado={config.revelarPapel}

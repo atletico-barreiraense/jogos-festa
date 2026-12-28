@@ -814,6 +814,15 @@ html.modo-noite body::before { filter: brightness(.42) saturate(.7) hue-rotate(-
 .papel-nome { font-size: 1.8rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
 /* (todos os papéis com a mesma cor: ninguém descobre o papel de longe) */
 /* Selo do resultado da noite: igual para todos os papéis (mesma cor, mesmo tamanho) */
+.foi-junto, .acontecimento { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; }
+.acontecimento { border-color: rgba(251,191,36,.6); }
+.acontecimento-icone { font-size: 2.6rem; line-height: 1; }
+.sussurro { width: 100%; text-align: center; }
+.sussurro-nomes { font-size: 1.5rem; font-weight: 900; }
+.sussurro-nomes small { font-weight: 600; opacity: .7; }
+.historia-cidade summary { font-weight: 800; cursor: pointer; }
+.historia-cidade h3 { margin: 14px 0 4px; }
+.historia-cidade p { padding: 2px 0; }
 .selo-visao {
   font-size: 1.4rem; font-weight: 900; padding: 10px 20px; border-radius: 999px; text-align: center;
   background: var(--vidro-claro); color: var(--texto-escuro);

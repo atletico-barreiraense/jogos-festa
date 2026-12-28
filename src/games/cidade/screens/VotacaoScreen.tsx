@@ -9,6 +9,7 @@ import type { Partida } from '../types';
 type Props = {
   partida: Partida;
   secreta: boolean;
+  alguemSai: boolean; // acontecimento do dia: sem a opção "ninguém sai"
   aoTerminar: (votos: Record<string, string>) => void;
 };
 
@@ -24,7 +25,7 @@ function Candidato({ nome, ativo, aoEscolher }: { nome: string; ativo: boolean; 
 }
 
 // Votação do dia: aberta (um voto só, combinado por todos) ou secreta (passando o celular).
-export default function VotacaoScreen({ partida, secreta, aoTerminar }: Props) {
+export default function VotacaoScreen({ partida, secreta, alguemSai, aoTerminar }: Props) {
   const [indice, setIndice] = useState(0);
   const [votando, setVotando] = useState(!secreta);
   const [escolhido, setEscolhido] = useState<string | null>(null);
@@ -71,7 +72,7 @@ export default function VotacaoScreen({ partida, secreta, aoTerminar }: Props) {
       )}
       <div className="grade-jogadores">
         {candidatos.map((n) => <Candidato key={n} nome={n} ativo={escolhido === n} aoEscolher={() => { setEscolhido(n); vibrar('leve'); }} />)}
-        <Candidato nome={NINGUEM_SAI} ativo={escolhido === NINGUEM_SAI} aoEscolher={() => { setEscolhido(NINGUEM_SAI); vibrar('leve'); }} />
+        {!alguemSai && <Candidato nome={NINGUEM_SAI} ativo={escolhido === NINGUEM_SAI} aoEscolher={() => { setEscolhido(NINGUEM_SAI); vibrar('leve'); }} />}
       </div>
       <Botao cor="verde" className="empurra" disabled={!escolhido} onClick={confirmar} data-sem-som>
         ✅ {secreta ? 'Confirmar voto' : 'Confirmar'}

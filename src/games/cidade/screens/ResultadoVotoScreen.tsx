@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import Botao from '../../../components/Botao';
 import Avatar from '../../../components/Avatar';
 import { tocar, vibrar } from '../../../lib/sons';
-import { NINGUEM_SAI, PAPEIS } from '../logic';
+import { eliminarNaVotacao, NINGUEM_SAI, PAPEIS } from '../logic';
 import type { Partida } from '../types';
 import { usePainel } from '../../../lib/usePainel';
+import ForamJunto from './ForamJunto';
 
 type Props = {
   partida: Partida;                  // antes de tirar o eliminado
@@ -21,6 +22,9 @@ const TEMPO_SUSPENSE = 1800;
 // Resultado da votação, com um suspense antes de revelar.
 export default function ResultadoVotoScreen({ partida, eliminado, contagem, secreta, revelarPapel, fimDeJogo, aoContinuar }: Props) {
   const [revelado, setRevelado] = useState(eliminado === null);
+  const juntos = eliminarNaVotacao(partida, eliminado).saidas.slice(partida.saidas.length + 1); // o par e quem o Pavio curto levou
+  const coringa = eliminado !== null && partida.papeis[eliminado] === 'coringa'; // a partida acaba aqui: já pode contar
+  const mostrarPapel = revelarPapel || coringa;
 
   useEffect(() => {
     if (eliminado === null) { vibrar('empate'); return; }
@@ -28,6 +32,7 @@ export default function ResultadoVotoScreen({ partida, eliminado, contagem, secr
     vibrar('suspense');
     const id = setTimeout(() => {
       setRevelado(true);
+      if (!mostrarPapel) { tocar('revelar'); vibrar('alerta'); return; } // o som não pode entregar o papel
       const lobo = partida.papeis[eliminado] === 'lobisomem';
       tocar(lobo ? 'acerto' : 'derrota');
       vibrar(lobo ? 'pegou' : 'errou');
@@ -37,7 +42,7 @@ export default function ResultadoVotoScreen({ partida, eliminado, contagem, secr
 
   usePainel(
     !revelado ? { emojis: '🥁', titulo: 'A cidade decidiu…' }
-      : eliminado ? { chamada: '🗳️ Saiu da cidade', pessoas: [eliminado], texto: revelarPapel ? `${PAPEIS[partida.papeis[eliminado]].icone} Era ${PAPEIS[partida.papeis[eliminado]].nome}` : 'O papel só será revelado no fim… 🤫' }
+      : eliminado ? { chamada: '🗳️ Saiu da cidade', pessoas: [eliminado, ...juntos.map((s) => s.nome)], texto: juntos.length ? undefined : mostrarPapel ? `${PAPEIS[partida.papeis[eliminado]].icone} Era ${PAPEIS[partida.papeis[eliminado]].nome}` : 'O papel só será revelado no fim… 🤫' }
         : { emojis: '⚖️', titulo: 'Ninguém saiu hoje' },
   );
 
@@ -59,9 +64,11 @@ export default function ResultadoVotoScreen({ partida, eliminado, contagem, secr
             <Avatar nome={eliminado} tamanho={92} />
             <p className="gigante">{eliminado} saiu da cidade!</p>
           </div>
-          {revelarPapel
+          {mostrarPapel
             ? <p className="selo">{PAPEIS[partida.papeis[eliminado]].icone} Era {PAPEIS[partida.papeis[eliminado]].nome}</p>
             : <p className="sutil">O papel só será revelado no fim… 🤫</p>}
+          {coringa && <p>Era tudo o que o Coringa queria! 🎉</p>}
+          <ForamJunto saidas={juntos} revelarPapel={revelarPapel} />
         </>
       ) : (
         <>

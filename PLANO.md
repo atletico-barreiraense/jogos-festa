@@ -57,6 +57,7 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
   **Telas grandes: DeX, monitor, tablet e TV** ✅ (v1.13.0).
   **Celular + TV juntos (painel na TV)** ✅ (v1.14.0): testado numa TV de verdade e funcionou.
   **Voz ao contrário** e passo a passo para instalar no iPhone ✅ (v1.15.0).
+  **Cidade dorme** com mais papéis, fantasmas, acontecimentos e história ✅ (v1.16.0). Próximo: mais funções nas outras.
   Próximo: melhorar o resto, de preferência com o que a turma contar depois de jogar.
 - **Depois:** novas brincadeiras (só quando o app estiver bem polido) e app Android (Capacitor).
 
@@ -66,6 +67,10 @@ Roteiro combinado e decisões tomadas, para não esquecer nada.
 - A cada publicação: aumentar `"version"` no `package.json` e anotar no `CHANGELOG.md`.
 
 ## 📌 Decisões
+- **Cidade dorme, papéis novos:** todo papel precisa caber em "escolher UMA pessoa + confirmar" (mesmos passos para
+  todos). Por isso o Pavio curto marca à noite quem levaria junto, e o Cupido forma par consigo. O par só vale a partir
+  da manhã. Ligaram mais papéis do que cabem: a sorte decide, e sobra sempre 1 pessoa na aldeia.
+- **Fantasmas** falam por dois nomes (um é sorteado), para uma Vidente fantasma não entregar o jogo.
 - **Voz ao contrário:** os sons ficam só na memória (nunca em `localStorage`); por isso, ao continuar uma partida,
   a rodada recomeça na vez do mestre. A nota foi ajustada com fala sintética em português; falta ajustar com vozes reais.
 - **iPhone:** vai pelo site instalado (Tela de Início). App na App Store exige um Mac e conta paga da Apple: por enquanto, não.
